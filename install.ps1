@@ -1,130 +1,210 @@
-# TigerSYSTEM (ZZ-OS + ZZ-Skills) 1-Line Installer
-<#
-.SYNOPSIS
-    TigerSYSTEM (ZZ-OS + ZZ-Skills) 1줄 원클릭 설치기
-.DESCRIPTION
-    1) GitHub (https://github.com/zzsystems/tigersystem)에서 최신 tigeros 패키지를 내려받거나
-       이미 다운로드(ZIP/git clone)된 현재 폴더에서 설치합니다.
-    2) tigeros/zzos (15개 공식 모듈) 및 tigeros/zzskills (25개 스킬)를
-       %USERPROFILE%\tigersystem\tigeros 및 %USERPROFILE%\.gemini\config\skills 에 자동 등록합니다.
-    3) zzmdreader의 Windows 탐색기 .md 더블클릭·우클릭 연결을 자동 설정합니다 (-SkipExplorer 로 생략 가능).
-.EXAMPLE
-    # 원격 1줄 설치 (PowerShell)
-    irm https://raw.githubusercontent.com/zzsystems/tigersystem/main/install.ps1 | iex
-
-    # ZIP 다운로드 또는 git clone 후 로컬 설치
-    .\install.ps1
-#>
+# TigerSYSTEM (ZZ-OS + ZZ-Skills) 1-Line Installer & Mirror Updater
+# 100% Pure ASCII for universal Windows PowerShell 5.1 & PowerShell 7 compatibility (irm | iex & -File)
 param(
     [string]$RepoUrl    = "https://github.com/zzsystems/tigersystem",
     [string]$Branch     = "main",
     [string]$TargetHome = $env:USERPROFILE,
     [switch]$SkipExplorer,
-    [switch]$SkipSkillsRegister
+    [switch]$SkipSkillsRegister,
+    [switch]$SkipPythonCheck
 )
 
 $ErrorActionPreference = "Stop"
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+function Find-RealPython {
+    $cands = @(
+        "C:\Python314\python.exe",
+        "C:\Python313\python.exe",
+        "C:\Python312\python.exe",
+        "C:\Python311\python.exe",
+        (Join-Path $env:LOCALAPPDATA "Programs\Python\Python314\python.exe"),
+        (Join-Path $env:LOCALAPPDATA "Programs\Python\Python313\python.exe"),
+        (Join-Path $env:LOCALAPPDATA "Programs\Python\Python312\python.exe"),
+        (Join-Path $env:LOCALAPPDATA "Programs\Python\Python311\python.exe"),
+        (Join-Path $env:LOCALAPPDATA "Programs\Python\Python310\python.exe")
+    )
+    foreach ($c in $cands) {
+        if ($c -and (Test-Path -LiteralPath $c)) { return $c }
+    }
+    $cmd = Get-Command python -ErrorAction SilentlyContinue
+    if ($cmd -and $cmd.Source -and ($cmd.Source -notlike "*\WindowsApps\python.exe")) {
+        return $cmd.Source
+    }
+    return $null
+}
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  🐯 TigerSYSTEM (ZZ-OS 15 + ZZ-Skills 25) 원클릭 설치기" -ForegroundColor Cyan
+Write-Host "  TigerSYSTEM (ZZ-OS 15 + ZZ-Skills 25) 1-Line Installer" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
-$InstallBase = Join-Path $TargetHome "tigersystem"
-$InstallOS   = Join-Path $InstallBase "tigeros"
-$SkillsDest  = Join-Path $TargetHome ".gemini\config\skills"
+$InstallBase  = Join-Path $TargetHome "tigersystem"
+$InstallOS    = Join-Path $InstallBase "tigeros"
+$SkillsDest   = Join-Path $TargetHome ".gemini\config\skills"
+$ManifestPath = Join-Path $InstallOS "installed_manifest.json"
 
-# 1. 소스 위치 판별 (로컬 ZIP/clone 실행 vs 원격 irm | iex 실행)
-$LocalSource = ""
-if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "tigeros\zzos"))) {
-    $LocalSource = Join-Path $PSScriptRoot "tigeros"
-    Write-Host "[1/4] 로컬 패키지 감지: $LocalSource" -ForegroundColor Green
+# [1/5] Check Python 3 (and auto-install user-scope Python 3.12 if missing, no admin needed)
+if (-not $SkipPythonCheck) {
+    $pyExe = Find-RealPython
+    if ($pyExe) {
+        Write-Host "[1/5] Python OK: $pyExe" -ForegroundColor Green
+    } else {
+        Write-Host "[1/5] Python not found. Installing Python 3.12 (user scope, no admin required)..." -ForegroundColor Yellow
+        $winget = Get-Command winget -ErrorAction SilentlyContinue
+        if ($winget) {
+            try {
+                & winget install -e --id Python.Python.3.12 --source winget --scope user --accept-source-agreements --accept-package-agreements
+                $pyExe = Find-RealPython
+                if ($pyExe) {
+                    $pyDir = Split-Path $pyExe -Parent
+                    $env:Path = "$pyDir;$pyDir\Scripts;$env:Path"
+                    Write-Host "      Python 3.12 installed: $pyExe" -ForegroundColor Green
+                } else {
+                    Write-Host "      [INFO] Python installed. Please open a new PowerShell window if needed." -ForegroundColor Yellow
+                }
+            } catch {
+                Write-Host "      [INFO] Auto-install skipped. Download Python at: https://www.python.org/downloads/" -ForegroundColor Yellow
+            }
+        } else {
+            Write-Host "      [INFO] winget not found. Download Python at: https://www.python.org/downloads/" -ForegroundColor Yellow
+        }
+    }
 } else {
-    Write-Host "[1/4] GitHub에서 최신 TigerSYSTEM 패키지 다운로드 중..." -ForegroundColor Yellow
+    Write-Host "[1/5] Python check skipped (-SkipPythonCheck)" -ForegroundColor DarkGray
+}
+
+# [2/5] Locate source (local ZIP/clone vs remote irm | iex)
+$TmpDir = $null
+$LocalSource = ""
+if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "tigeros\zzos"))) {
+    $LocalSource = Join-Path $PSScriptRoot "tigeros"
+    Write-Host "[2/5] Local package detected: $LocalSource" -ForegroundColor Green
+} else {
+    Write-Host "[2/5] Downloading latest TigerSYSTEM package from GitHub..." -ForegroundColor Yellow
     $TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("tigersystem_install_" + [Guid]::NewGuid().ToString("N").Substring(0,8))
     New-Item -ItemType Directory -Path $TmpDir -Force | Out-Null
     $ZipUrl  = "$RepoUrl/archive/refs/heads/$Branch.zip"
     $ZipFile = Join-Path $TmpDir "tigersystem.zip"
     try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         Invoke-WebRequest -Uri $ZipUrl -OutFile $ZipFile -UseBasicParsing
         Expand-Archive -Path $ZipFile -DestinationPath $TmpDir -Force
-        $Extracted = Get-ChildItem -Path $TmpDir -Directory | Select-Object -First 1
+        $Extracted = Get-ChildItem -LiteralPath $TmpDir -Directory | Select-Object -First 1
         $LocalSource = Join-Path $Extracted.FullName "tigeros"
-        if (-not (Test-Path (Join-Path $LocalSource "zzos"))) {
-            throw "다운로드한 패키지에서 tigeros\zzos 폴더를 찾을 수 없습니다."
+        if (-not (Test-Path -LiteralPath (Join-Path $LocalSource "zzos"))) {
+            throw "tigeros\zzos folder not found inside downloaded archive."
         }
-        Write-Host "      다운로드 및 압축 해제 완료!" -ForegroundColor Green
+        Write-Host "      Download & extract complete!" -ForegroundColor Green
     } catch {
-        Write-Host "[ERROR] GitHub 다운로드 실패: $_" -ForegroundColor Red
-        Write-Host "        저장소($RepoUrl)가 Public 상태인지 확인하거나 ZIP을 직접 받아 .\install.ps1 을 실행하세요." -ForegroundColor Yellow
-        exit 1
+        Write-Host "[ERROR] GitHub download failed: $_" -ForegroundColor Red
+        return
     }
 }
 
-# 2. %USERPROFILE%\tigersystem\tigeros 로 복사 (기존 사용자 작업 폴더는 건드리지 않음)
-Write-Host "[2/4] 표준 경로 설치: $InstallOS" -ForegroundColor Yellow
+# Load previous manifest (for auto-removing obsolete TigerSYSTEM skills on update)
+$PrevSkills = @()
+if (Test-Path -LiteralPath $ManifestPath) {
+    try {
+        $prevObj = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($prevObj.skills) { $PrevSkills = @($prevObj.skills) }
+    } catch {}
+}
+
+# [3/5] Mirror sync to %USERPROFILE%\tigersystem\tigeros
+Write-Host "[3/5] Syncing standard directory: $InstallOS" -ForegroundColor Yellow
 New-Item -ItemType Directory -Path $InstallOS -Force | Out-Null
 
-$SrcResolved = (Resolve-Path $LocalSource).Path.TrimEnd('\')
-$DstResolved = (Resolve-Path $InstallOS).Path.TrimEnd('\')
+$SrcResolved = (Resolve-Path -LiteralPath $LocalSource).Path.TrimEnd('\')
+$DstResolved = (Resolve-Path -LiteralPath $InstallOS).Path.TrimEnd('\')
 if ($SrcResolved -ine $DstResolved) {
+    foreach ($sub in @("zzos", "zzskills")) {
+        $dstSub = Join-Path $InstallOS $sub
+        if (Test-Path -LiteralPath $dstSub) {
+            Remove-Item -LiteralPath $dstSub -Recurse -Force
+        }
+    }
     Copy-Item -Path (Join-Path $LocalSource "*") -Destination $InstallOS -Recurse -Force
 }
 
-# 3. Antigravity 전역 스킬 등록 (~/.gemini/config/skills/)
+# [4/5] Register Antigravity global skills + clean up deleted TigerSYSTEM skills only
 $zzosCount = 0
 $zzskillCount = 0
+$removedCount = 0
+$CurrentSkills = New-Object System.Collections.Generic.List[string]
+
 if (-not $SkipSkillsRegister) {
-    Write-Host "[3/4] Antigravity 전역 스킬 등록: $SkillsDest" -ForegroundColor Yellow
+    Write-Host "[4/5] Syncing Antigravity global skills: $SkillsDest" -ForegroundColor Yellow
     New-Item -ItemType Directory -Path $SkillsDest -Force | Out-Null
 
-    # 3-A. tigeros/zzos/* (15개 공식 모듈)
     $ZzosDir = Join-Path $InstallOS "zzos"
     Get-ChildItem -LiteralPath $ZzosDir -Directory | ForEach-Object {
         $skillMd = Join-Path $_.FullName "SKILL.md"
         if (Test-Path -LiteralPath $skillMd) {
+            $dstSkill = Join-Path $SkillsDest $_.Name
+            if (Test-Path -LiteralPath $dstSkill) { Remove-Item -LiteralPath $dstSkill -Recurse -Force }
             Copy-Item -LiteralPath $_.FullName -Destination $SkillsDest -Recurse -Force
+            $CurrentSkills.Add($_.Name)
             $zzosCount++
         }
     }
 
-    # 3-B. tigeros/zzskills/* (25개 등록 스킬 — 대괄호 [0001] 안전 복사)
     $ZzskillsDir = Join-Path $InstallOS "zzskills"
     if (Test-Path -LiteralPath $ZzskillsDir) {
         Get-ChildItem -LiteralPath $ZzskillsDir -Directory | ForEach-Object {
+            $dstSkill = Join-Path $SkillsDest $_.Name
+            if (Test-Path -LiteralPath $dstSkill) { Remove-Item -LiteralPath $dstSkill -Recurse -Force }
             Copy-Item -LiteralPath $_.FullName -Destination $SkillsDest -Recurse -Force
+            $CurrentSkills.Add($_.Name)
             $zzskillCount++
         }
     }
-    Write-Host "      등록 완료: zzos 모듈 ${zzosCount}개 + zzskills 자산 ${zzskillCount}개" -ForegroundColor Green
+
+    foreach ($oldName in $PrevSkills) {
+        if (-not $CurrentSkills.Contains($oldName)) {
+            $obsoleteDir = Join-Path $SkillsDest $oldName
+            if (Test-Path -LiteralPath $obsoleteDir) {
+                Remove-Item -LiteralPath $obsoleteDir -Recurse -Force
+                Write-Host "      [CLEANUP] Removed obsolete skill: $oldName" -ForegroundColor DarkYellow
+                $removedCount++
+            }
+        }
+    }
+
+    $manifestObj = @{
+        updated_at = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+        repo       = $RepoUrl
+        skills     = @($CurrentSkills)
+    }
+    $manifestJson = $manifestObj | ConvertTo-Json -Depth 4
+    [System.IO.File]::WriteAllText($ManifestPath, $manifestJson, (New-Object System.Text.UTF8Encoding($false)))
+
+    Write-Host "      Sync complete: zzos=$zzosCount, zzskills=$zzskillCount, removed=$removedCount" -ForegroundColor Green
 } else {
-    Write-Host "[3/4] 스킬 등록 생략 (-SkipSkillsRegister)" -ForegroundColor DarkGray
+    Write-Host "[4/5] Skill registration skipped (-SkipSkillsRegister)" -ForegroundColor DarkGray
 }
 
-# 4. zzmdreader Windows 탐색기 .md 더블클릭·우클릭 연결
+# [5/5] Register zzmdreader Windows Explorer .md double-click & right-click menu
 if (-not $SkipExplorer) {
     $MdInstaller = Join-Path $InstallOS "zzos\zzmdreader\install_zzmdreader.ps1"
-    if (Test-Path $MdInstaller) {
-        Write-Host "[4/4] ZZ MD Reader 탐색기(.md 더블클릭/우클릭) 연결 설정 중..." -ForegroundColor Yellow
+    if (Test-Path -LiteralPath $MdInstaller) {
+        Write-Host "[5/5] Registering ZZ MD Reader Explorer (.md double-click/right-click)..." -ForegroundColor Yellow
         & powershell -NoProfile -ExecutionPolicy Bypass -File $MdInstaller
     }
 } else {
-    Write-Host "[4/4] 탐색기 .md 연결 생략 (-SkipExplorer)" -ForegroundColor DarkGray
+    Write-Host "[5/5] Explorer association skipped (-SkipExplorer)" -ForegroundColor DarkGray
 }
 
-# 임시 다운로드 폴더 정리
-if ($TmpDir -and (Test-Path $TmpDir)) {
-    Remove-Item -Path $TmpDir -Recurse -Force -ErrorAction SilentlyContinue
+if ($TmpDir -and (Test-Path -LiteralPath $TmpDir)) {
+    Remove-Item -LiteralPath $TmpDir -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "  ✅ TigerSYSTEM 설치 완료!" -ForegroundColor Green
+Write-Host "  [PASS] TigerSYSTEM Install / Update Complete!" -ForegroundColor Green
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host "  • 설치 위치 : $InstallOS"
-Write-Host "  • 스킬 등록 : $SkillsDest (zzos ${zzosCount}개 + zzskills ${zzskillCount}개)"
-Write-Host "  • 바로 사용 : 채팅창에서 /zzmdreader, /zzcopy, /zzcmd, /zzstart 등 호출"
-Write-Host "  • 탐색기    : 아무 .md 파일이나 더블클릭 → ZZ MD Reader (StackEdit+Marp) 실행"
-Write-Host "  • 제거 방법 : .\uninstall.ps1 실행 시 깔끔하게 원복"
+Write-Host "  - Installed : $InstallOS"
+Write-Host "  - Skills    : $SkillsDest (zzos $zzosCount + zzskills $zzskillCount)"
+Write-Host "  - Commands  : /zzmdreader, /zzcopy, /zzcmd, /zzstart ..."
+Write-Host "  - Explorer  : Double-click any .md file -> ZZ MD Reader (StackEdit+Marp)"
+Write-Host "  - Update    : Re-run the exact same 1-line command anytime to sync changes/deletions"
 Write-Host ""
