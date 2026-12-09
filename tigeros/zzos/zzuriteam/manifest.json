@@ -1,0 +1,72 @@
+{
+  "id": "zz_통합피드백",
+  "display_name": "/zz통합피드백 — 전(全) AI 통합 실적 피드백 & 미자산화 특별 건의 엔진",
+  "version": "1.1.0",
+  "category": "SKILL",
+  "tier": "TIER_1_CORE",
+  "rank_exempt": false,
+  "status": "ACTIVE",
+  "owner": "이한규 본부장",
+  "created_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "triggers": [
+    "/zz통합피드백",
+    "/zz통합피드백_일일",
+    "/zz통합피드백-일일",
+    "/zz통합피드백_오늘",
+    "/zz통합피드백-오늘",
+    "/zz통합피드백_주간",
+    "/zz통합피드백-주간",
+    "/zz통합피드백_월간",
+    "/zz통합피드백-월간",
+    "/zz통합피드백_전월",
+    "/zz통합피드백-전월",
+    "/zz통합피드백_분기",
+    "/zz통합피드백-분기",
+    "/zz통합피드백_연간",
+    "/zz통합피드백-연간",
+    "zz통합피드백"
+  ],
+  "default_period": "daily_yesterday",
+  "supported_periods": [
+    "daily",
+    "today",
+    "weekly",
+    "monthly",
+    "last-month",
+    "quarterly",
+    "yearly",
+    "custom"
+  ],
+  "ai_channels": [
+    "Antigravity",
+    "Gemini",
+    "Google Stitch",
+    "Gemini Notebook / NotebookLM",
+    "Google AI Studio",
+    "Claude",
+    "GPT / ChatGPT",
+    "CAD / Physical AI",
+    "Other AI"
+  ],
+  "entrypoints": {
+    "constitution": "../../zzrules/H00_zz우리팀_헌법.md",
+    "skill": "SKILL.md",
+    "engine": "scripts/zz_unified_feedback_engine.py",
+    "config": "config/ai_sources.json",
+    "decisions": "config/asset_decisions.json",
+    "scheduler_installer": "scripts/install_feedback_schedule.ps1",
+    "reports_dir": "reports",
+    "result_dir": "../../result/zz통합피드백"
+  },
+  "compatibility": {
+    "model_agnostic": true,
+    "paid_api_cost_usd": 0.0,
+    "targets": [
+      "antigravity",
+      "gemini",
+      "claude",
+      "gpt_codex"
+    ]
+  }
+}

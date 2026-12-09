@@ -1,0 +1,47 @@
+{
+  "vault_id": "0014",
+  "skill_name": "402_화수_자동화팩토리",
+  "slug": "tue_wed_402",
+  "skill_folder": "zzskill[0014]_tue_wed_402",
+  "skill_path": "zzskills/zzskill[0014]_tue_wed_402",
+  "domain_tag": "시스템",
+  "work_origin": "v_수402, vq05_화요일402 외 1건",
+  "technique": "실전 워크플로우 반복 검증 및 멀티모달 산출물 통합 파이프라인",
+  "summary": "화요일402·수요일402 실전 자동화·문서·데이터·웹앱 통합 사례 묶음",
+  "alias": "/zz화수402",
+  "legacy_id": "ts06_002",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "시스템",
+    "402",
+    "화요일402",
+    "수요일402"
+  ],
+  "sha256": "c05ac25a971730ebf74e34b6a180ac1d631377363cc15cda0de36ad9bc5d39e8",
+  "created_at": "2026-12-07T10:10:25+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "v_수402",
+      "insight": "실전 워크플로우 반복 검증 및 멀티모달 산출물 통합 파이프라인",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_002_v_402",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_002_v_402\\result",
+      "created_at": "2026-12-07T10:10:25+09:00"
+    },
+    {
+      "title": "vq05_화요일402",
+      "insight": "실전 워크플로우 반복 검증 및 멀티모달 산출물 통합 파이프라인",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_229_vq05_402",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_229_vq05_402\\result",
+      "created_at": "2026-12-07T10:10:25+09:00"
+    },
+    {
+      "title": "vq06_수요일402",
+      "insight": "실전 워크플로우 반복 검증 및 멀티모달 산출물 통합 파이프라인",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_230_vq06_402",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_230_vq06_402\\result",
+      "created_at": "2026-12-07T10:10:26+09:00"
+    }
+  ]
+}

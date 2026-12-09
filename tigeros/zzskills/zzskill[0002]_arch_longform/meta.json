@@ -1,0 +1,34 @@
+{
+  "vault_id": "0002",
+  "skill_name": "건축롱폼_실사영상",
+  "slug": "arch_longform",
+  "skill_folder": "zzskill[0002]_arch_longform",
+  "skill_path": "zzskills/zzskill[0002]_arch_longform",
+  "domain_tag": "영상",
+  "work_origin": "vf71_건축롱폼_01_지적도부터실사영상",
+  "technique": "지적도에서 3D·실사 영상까지 엔드투엔드 파이프라인 + 2026 Veo3/Colab 하이브리드 확장",
+  "summary": "지적도·설계도 기반 건축 롱폼 실사화 영상 파이프라인 (vf71)",
+  "alias": "/zz건축롱폼",
+  "legacy_id": "ts01_002",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "영상",
+    "롱폼",
+    "건축",
+    "지적도",
+    "vf71"
+  ],
+  "sha256": "29cf222090aa92123be2636de58b258e8464ebb30192d173e95cb0abd21772df",
+  "created_at": "2026-12-07T10:10:20+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "vf71_건축롱폼_01_지적도부터실사영상",
+      "insight": "지적도에서 3D·실사 영상까지 엔드투엔드 파이프라인 + 2026 Veo3/Colab 하이브리드 확장",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_200_vf71_01",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_200_vf71_01\\result",
+      "created_at": "2026-12-07T10:10:20+09:00"
+    }
+  ]
+}

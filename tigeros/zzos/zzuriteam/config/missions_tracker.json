@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0",
+  "owner": "이한규 본부장",
+  "updated_at": "2026-12-08",
+  "description": "본부장님이 /zz우리팀에 하명한 특별업무 진척현황 공식 추적 장부",
+  "missions": [
+    {
+      "mission_id": "M-001",
+      "title": "ZZ-OS 에이전트 하네스 표준화 기틀 정립 (최대 100개 상한 · Top 50 유지 · 승강제)",
+      "status": "IN_PROGRESS",
+      "progress_pct": 65,
+      "assigned_owner": "총괄팀장 & 대장장이(기본 12명 중 4명 투입)",
+      "red_team_panel": "독립 레드팀 2회 전수 감사 통과",
+      "started_at": "2026-12-08",
+      "target_milestone": "tigerzzos 단일 본진(20개 공식 하네스) 완결 → /zzcopy 정비 → 100슬롯 승강 대시보드",
+      "blockers": "없음",
+      "next_action": "본부장님 최종 확인 후 구 zzassetization_zzrecall 폴더 냉동 격리 및 /zzcopy 카트리지 정비"
+    },
+    {
+      "mission_id": "M-002",
+      "title": "/zz우리팀 v2.1 + /zz통합피드백 v1.1 구축 및 매일 06:00 자동 보고 가동",
+      "status": "AWAITING_CEO_SIGN_OFF",
+      "progress_pct": 95,
+      "assigned_owner": "대장장이 (엔진 제작반)",
+      "red_team_panel": "독립 레드팀 P0/P1 전수 감사 및 패치 완료",
+      "started_at": "2026-12-08",
+      "target_milestone": "본부장님 개발완료 최종 선언",
+      "blockers": "없음",
+      "next_action": "본부장님 개발완료 선언 대기"
+    },
+    {
+      "mission_id": "M-003",
+      "title": "tigerzzos 단일 본진 통합 (zzassetization_zzrecall 흡수) + 4대 본부 대소문자 혼용 허용",
+      "status": "AWAITING_CEO_SIGN_OFF",
+      "progress_pct": 95,
+      "assigned_owner": "대장장이 (아키텍처 통합반)",
+      "red_team_panel": "무중단 복사 이관 · 경로 검증 · 대소문자 단위테스트 PASS",
+      "started_at": "2026-12-08",
+      "target_milestone": "구 zzassetization_zzrecall 안전 격리 승인 + normalize_case_tigerzzos.ps1 1회 실행",
+      "blockers": "현재 세션 CWD 점유로 탐색기 표시명(TigerZZOS->tigerzzos) 변경만 세션 종료 후 1회 실행 필요",
+      "next_action": "본부장님 최종 확인 및 구 폴더 정리 지시 대기"
+    }
+  ]
+}

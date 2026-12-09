@@ -1,0 +1,35 @@
+{
+  "vault_id": "0012",
+  "skill_name": "AI_데이터분석_파이프라인",
+  "slug": "ai_data_pipeline",
+  "skill_folder": "zzskill[0012]_ai_data_pipeline",
+  "skill_path": "zzskills/zzskill[0012]_ai_data_pipeline",
+  "domain_tag": "데이터",
+  "work_origin": "MOTHERSKILL5.0_AI-DATA",
+  "technique": "스키마 매핑 + 자동 품질 검증 + Supabase/BigQuery 연동 및 인터랙티브 차트 빌드",
+  "summary": "대규모 정형/비정형 데이터 수집·자동 정제·시각화·DB 적재 통합 AI 데이터 파이프라인 (MOTHERSKILL5.0)",
+  "alias": "/zzAI데이터",
+  "legacy_id": "ts05_001",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "데이터",
+    "AI데이터",
+    "분석",
+    "DB",
+    "대시보드",
+    "MS5"
+  ],
+  "sha256": "5a55fcaae71fbe00329f65b62c1482b41831020fffab494fa3732f062dc208dc",
+  "created_at": "2026-12-07T13:01:35+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "MOTHERSKILL5.0_AI-DATA",
+      "insight": "스키마 매핑 + 자동 품질 검증 + Supabase/BigQuery 연동 및 인터랙티브 차트 빌드",
+      "work_dir": "%USERPROFILE%\\MOTHERSKILL5.0_AI-DATA",
+      "path": "%USERPROFILE%\\MOTHERSKILL5.0_AI-DATA\\result",
+      "created_at": "2026-12-07T13:01:36+09:00"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "owner": "이한규 본부장",
+  "updated_at": "2026-12-08",
+  "description": "/zz통합피드백 9대 AI 채널 탐지 규칙 (브라우저 도메인, 로컬 경로, CAD/AI 확장자). 새 AI 툴 추가 시 항목만 추가하면 즉시 자동 집계.",
+  "local_sources": {
+    "antigravity_brain": "%USERPROFILE%\\.gemini\\antigravity-cli\\brain",
+    "claude_dir": "%USERPROFILE%\\.claude",
+    "codex_dir": "%USERPROFILE%\\.codex",
+    "downloads_dir": "%USERPROFILE%\\Downloads",
+    "workspace_roots": [
+      "%USERPROFILE%\\TigerSYSTEM",
+      "%USERPROFILE%\\TigerGROUP",
+      "%USERPROFILE%\\.gemini\\scripts",
+      "%USERPROFILE%\\.gemini\\config\\skills"
+    ],
+    "official_harness_roots": [
+      "%USERPROFILE%\\TigerSYSTEM\\tigerzzos\\zz_rules",
+      "%USERPROFILE%\\TigerSYSTEM\\tigerzzos\\zz_우리팀",
+      "%USERPROFILE%\\TigerSYSTEM\\tigerzzos\\zz_통합피드백",
+      "%USERPROFILE%\\TigerSYSTEM\\tigerzzos\\zz_commands",
+      "%USERPROFILE%\\TigerSYSTEM\\zzassetization_zzrecall\\zzskills"
+    ]
+  },
+  "browser_history_roots": [
+    "%USERPROFILE%\\AppData\\Local\\Google\\Chrome\\User Data",
+    "%USERPROFILE%\\AppData\\Local\\Microsoft\\Edge\\User Data"
+  ],
+  "web_ai_domains": {
+    "Gemini": [
+      "gemini.google.com",
+      "bard.google.com"
+    ],
+    "Google Stitch": [
+      "stitch.withgoogle.com",
+      "galileo.ai"
+    ],
+    "Gemini Notebook / NotebookLM": [
+      "notebooklm.google.com",
+      "colab.research.google.com"
+    ],
+    "Google AI Studio": [
+      "aistudio.google.com",
+      "makersuite.google.com"
+    ],
+    "Claude": [
+      "claude.ai",
+      "console.anthropic.com"
+    ],
+    "GPT / ChatGPT": [
+      "chatgpt.com",
+      "chat.openai.com",
+      "platform.openai.com"
+    ],
+    "CAD / Physical AI": [
+      "tinkercad.com",
+      "onshape.com",
+      "cad.onshape.com",
+      "wokwi.com",
+      "easyeda.com",
+      "meshy.ai",
+      "tripo3d.ai"
+    ],
+    "Other AI": [
+      "labs.google",
+      "vids.google.com",
+      "perplexity.ai",
+      "midjourney.com",
+      "runwayml.com",
+      "suno.com",
+      "klingai.com",
+      "elevenlabs.io",
+      "cursor.com",
+      "v0.dev",
+      "lovable.dev",
+      "bolt.new",
+      "replit.com",
+      "gamma.app",
+      "heygen.com",
+      "pika.art",
+      "luma.ai",
+      "huggingface.co",
+      "deepseek.com",
+      "grok.com",
+      "x.ai"
+    ]
+  },
+  "cad_extensions": [
+    ".3dm",
+    ".gh",
+    ".stl",
+    ".step",
+    ".stp",
+    ".dxf",
+    ".dwg",
+    ".kicad_pcb",
+    ".kicad_sch",
+    ".kicad_pro",
+    ".f3d",
+    ".scad",
+    ".ino",
+    ".obj",
+    ".glb",
+    ".gltf",
+    ".iges",
+    ".igs"
+  ],
+  "notebook_extensions": [
+    ".ipynb"
+  ],
+  "code_extensions": [
+    ".py",
+    ".ps1",
+    ".bat",
+    ".sh",
+    ".js",
+    ".ts",
+    ".tsx",
+    ".html",
+    ".css"
+  ],
+  "deliverable_extensions": [
+    ".md",
+    ".pdf",
+    ".docx",
+    ".hwpx",
+    ".pptx",
+    ".xlsx",
+    ".mp4",
+    ".mp3",
+    ".wav",
+    ".svg",
+    ".png",
+    ".zip"
+  ],
+  "privacy_block_keywords": [
+    "통장",
+    "신분증",
+    "주민등록",
+    "여권",
+    "계좌",
+    "이력서",
+    "신고확인증",
+    "사업자등록",
+    "비밀번호",
+    "password",
+    "secret",
+    "credential",
+    "결제"
+  ],
+  "ignore_web_titles": [
+    "google gemini",
+    "gemini",
+    "google colab",
+    "colab 시작하기",
+    "colab.research.google.com",
+    "chatgpt",
+    "claude",
+    "google ai studio",
+    "stitch - design with ai",
+    "labs.google/fx",
+    "home | elevenlabs",
+    "elevenlabs"
+  ]
+}

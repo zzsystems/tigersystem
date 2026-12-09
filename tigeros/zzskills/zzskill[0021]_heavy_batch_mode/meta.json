@@ -1,0 +1,36 @@
+{
+  "vault_id": "0021",
+  "skill_name": "야간대용량_무중단팩토리",
+  "slug": "heavy_batch_mode",
+  "skill_folder": "zzskill[0021]_heavy_batch_mode",
+  "skill_path": "zzskills/zzskill[0021]_heavy_batch_mode",
+  "domain_tag": "시스템",
+  "work_origin": "2시간 동영상 다중 동시 복제 및 야간·밤샘 대용량 무중단 작업 PC 7대 세팅 표준화",
+  "technique": "AC 절전/최대절전/디스크절전 0분 + 모니터 10분 절약 + C: 여유 사전 검증 + 커널 keep-awake + 원클릭 일상 복구(off)",
+  "summary": "야간·밤샘 대용량 연속작업(2시간 영상 3편 동시 복제 등) 시 전원·절전 중단을 원천 차단하는 7대 무중단 세팅 엔진 (/zz야간대용량)",
+  "alias": "/zznightmode",
+  "legacy_id": "",
+  "version": "v1.0",
+  "antigravity_native": true,
+  "tags": [
+    "시스템",
+    "야간대용량",
+    "대용량연속작업",
+    "밤샘모드",
+    "절전방지",
+    "powercfg",
+    "배포용"
+  ],
+  "sha256": "967202764c5b39c16d08e75a16b9a0f6b965df2f52034e4e8aa392dceadb9016",
+  "created_at": "2026-12-08T13:43:43+09:00",
+  "updated_at": "2026-12-08T14:35:52+09:00",
+  "cases": [
+    {
+      "title": "2시간 동영상 다중 동시 복제 및 야간·밤샘 대용량 무중단 작업 PC 7대 세팅 표준화",
+      "insight": "AC 절전/최대절전/디스크절전 0분 + 모니터 10분 절약 + C: 여유 사전 검증 + 커널 keep-awake + 원클릭 일상 복구(off)",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\tigeros\\zzos\\zzheavy_mode",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\zzassetization_zzrecall\\engine\\zz_heavy_mode.py",
+      "created_at": "2026-12-08T13:43:43+09:00"
+    }
+  ]
+}

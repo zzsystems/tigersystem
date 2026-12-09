@@ -1,0 +1,44 @@
+{
+  "vault_id": "0025",
+  "skill_name": "젠슨황_마이크로덕",
+  "slug": "jensen_microduck",
+  "skill_folder": "zzskill[0025]_jensen_microduck",
+  "skill_path": "zzskills/zzskill[0025]_jensen_microduck",
+  "domain_tag": "피지컬",
+  "work_origin": "로봇01_젠슨황로봇([001]~[117]) + 로봇02_수동조작_마이크로덕([001]~[010])",
+  "technique": "멀티모달 역공학·3단계 ERP BOM(1-8-123) + Hunyuan3D-2mv($0)·manifold3d 8파트 속파내기·0.25mm핀 + KiCad10 CLI 4종PCB(ERC=0) + 15-DOF STS3215·50Hz OQC + ESP32-S3 16B ESP-NOW 수동조종·10동작·부스터 + 3D 웹시뮬레이터·/zzdraw KS A3 설명도·Vercel 라이브허브",
+  "summary": "젠슨황 GTC 오리로봇(MicroDuck MD-01) 실물 MVP(13공정 A~M) + 전용 ESP32-S3 수동조종기·10대동작·오리날기 부스터·3D 시뮬레이터·/zzdraw KS A3 설명도·Vercel 라이브 허브까지 1인 CEO+AI로 24일·119만원에 완결하는 차세대 피지컬AI 로봇 풀스택 생산·자산화 우렁각시 스킬",
+  "alias": "zzskill[0025]_젠슨황_마이크로덕",
+  "legacy_id": "",
+  "version": "v1.0",
+  "antigravity_native": true,
+  "tags": [
+    "피지컬AI",
+    "로봇",
+    "마이크로덕",
+    "젠슨황로봇",
+    "Hunyuan3D",
+    "manifold3d",
+    "KiCad10",
+    "Rhino8",
+    "15DOF",
+    "STS3215",
+    "ESP32S3",
+    "ESP-NOW",
+    "zzdraw",
+    "Vercel",
+    "오리날기부스터"
+  ],
+  "sha256": "5ef6275ef9b91a948619e6dcdefa4d806c77fac76ec51c41dff8cda84cdb1a57",
+  "created_at": "2026-12-09T07:39:42+09:00",
+  "updated_at": "2026-12-09T07:43:56+09:00",
+  "cases": [
+    {
+      "title": "로봇01_젠슨황로봇([001]~[117]) + 로봇02_수동조작_마이크로덕([001]~[010])",
+      "insight": "멀티모달 역공학·3단계 ERP BOM(1-8-123) + Hunyuan3D-2mv($0)·manifold3d 8파트 속파내기·0.25mm핀 + KiCad10 CLI 4종PCB(ERC=0) + 15-DOF STS3215·50Hz OQC + ESP32-S3 16B ESP-NOW 수동조종·10동작·부스터 + 3D 웹시뮬레이터·/zzdraw KS A3 설명도·Vercel 라이브허브",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\tigerfactory\\tf04_robot\\로봇01_젠슨황로봇",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\tigerfactory\\tf04_robot\\로봇02_수동조작_마이크로덕\\result",
+      "created_at": "2026-12-09T07:39:42+09:00"
+    }
+  ]
+}

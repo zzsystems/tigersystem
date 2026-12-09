@@ -1,0 +1,35 @@
+{
+  "vault_id": "0022",
+  "skill_name": "터미널_대화다이어트",
+  "slug": "terminal_diet",
+  "skill_folder": "zzskill[0022]_terminal_diet",
+  "skill_path": "zzskills/zzskill[0022]_terminal_diet",
+  "domain_tag": "시스템",
+  "work_origin": "장문 대화 터미널 입력 버벅임 해소 — 100% 무손실 백업 + 상단 구간 분리·스크롤백 경량화",
+  "technique": "transcript.jsonl 100% 백업(MD+검색HTML) + 상단 구간 아카이브 분리 + ANSI 스크롤백 즉시 경량화(/zzdiet)",
+  "summary": "터미널 대화 내용이 많아 글씨 입력이 버벅일 때 즉시 100% 백업 후 상단 구간을 정리해 화면을 경량화하는 스킬 (/zzdiet)",
+  "alias": "/zzdiet",
+  "legacy_id": "",
+  "version": "v1.0",
+  "antigravity_native": true,
+  "tags": [
+    "시스템",
+    "다이어트",
+    "터미널",
+    "대화저장",
+    "zzdiet",
+    "zzrestore"
+  ],
+  "sha256": "08534d1694823edde6e875c3a1d58309f5e7ce40c04fe6c839a4d9d0ccc7900e",
+  "created_at": "2026-12-08T14:19:39+09:00",
+  "updated_at": "2026-12-08T14:35:52+09:00",
+  "cases": [
+    {
+      "title": "장문 대화 터미널 입력 버벅임 해소 — 100% 무손실 백업 + 상단 구간 분리·스크롤백 경량화",
+      "insight": "transcript.jsonl 100% 백업(MD+검색HTML) + 상단 구간 아카이브 분리 + ANSI 스크롤백 즉시 경량화(/zzdiet)",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\tigeros\\zzdiet",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\zzassetization_zzrecall\\engine\\zz_diet.py",
+      "created_at": "2026-12-08T14:19:39+09:00"
+    }
+  ]
+}

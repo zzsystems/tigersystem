@@ -1,0 +1,47 @@
+{
+  "vault_id": "0009",
+  "skill_name": "공공한글_HWPX_제어",
+  "slug": "gonggong_hwpx",
+  "skill_folder": "zzskill[0009]_gonggong_hwpx",
+  "skill_path": "zzskills/zzskill[0009]_gonggong_hwpx",
+  "domain_tag": "문서",
+  "work_origin": "vf11_hwpx-cli_skill, vf15_hwp_remocon 외 1건",
+  "technique": "표 중첩 0% TreatAsChar=1 및 한컴 리모컨 무인 자동화",
+  "summary": "대한민국 정부·행정 표준 HWPX 무인 컴파일 및 COM 리모컨 제어 (vf11~18)",
+  "alias": "/zz공공한글",
+  "legacy_id": "ts02_002",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "문서",
+    "HWPX",
+    "공공한글",
+    "vf11_18"
+  ],
+  "sha256": "a87d02ffad717e35515fc9a62d6e77e037d64234c3bfb850bfa3457f6608b1c1",
+  "created_at": "2026-12-07T10:10:22+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "vf11_hwpx-cli_skill",
+      "insight": "표 중첩 0% TreatAsChar=1 및 한컴 리모컨 무인 자동화",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts02_doc\\legacy_135_vf11_hwpx_cli_skill",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts02_doc\\legacy_135_vf11_hwpx_cli_skill\\result",
+      "created_at": "2026-12-07T10:10:22+09:00"
+    },
+    {
+      "title": "vf15_hwp_remocon",
+      "insight": "표 중첩 0% TreatAsChar=1 및 한컴 리모컨 무인 자동화",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts02_doc\\legacy_141_vf15_hwp_remocon",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts02_doc\\legacy_141_vf15_hwp_remocon\\result",
+      "created_at": "2026-12-07T10:10:23+09:00"
+    },
+    {
+      "title": "vf17_hwpx_clone_final",
+      "insight": "표 중첩 0% TreatAsChar=1 및 한컴 리모컨 무인 자동화",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts02_doc\\legacy_144_vf17_hwpx_clone_final",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts02_doc\\legacy_144_vf17_hwpx_clone_final\\result",
+      "created_at": "2026-12-07T10:10:23+09:00"
+    }
+  ]
+}

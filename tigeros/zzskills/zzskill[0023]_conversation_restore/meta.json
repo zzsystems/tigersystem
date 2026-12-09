@@ -1,0 +1,35 @@
+{
+  "vault_id": "0023",
+  "skill_name": "대화내용_전체복구모두보기",
+  "slug": "conversation_restore",
+  "skill_folder": "zzskill[0023]_conversation_restore",
+  "skill_path": "zzskills/zzskill[0023]_conversation_restore",
+  "domain_tag": "시스템",
+  "work_origin": "/zzdiet로 상단 정리했던 전체 대화 최상단~끝 100% 무손실 복구 및 모두보기",
+  "technique": "최신 백업 JSONL/MD/검색형 HTML에서 최상단 분리 구간 포함 100% 전체 대화 즉시 복구·브라우저/터미널 모두보기(/zzrestore)",
+  "summary": "/zzdiet로 정리했던 대화 내용을 최상단부터 끝까지 100% 복구하여 모두보기(HTML 채팅/터미널 출력)로 여는 스킬 (/zzrestore)",
+  "alias": "/zzrestore",
+  "legacy_id": "",
+  "version": "v1.0",
+  "antigravity_native": true,
+  "tags": [
+    "시스템",
+    "복구",
+    "모두보기",
+    "대화복구",
+    "zzrestore",
+    "zzdiet"
+  ],
+  "sha256": "6dd30bade918c6997596effa89a453c55eefd99337fb84e05c13a531103e87ab",
+  "created_at": "2026-12-08T14:19:39+09:00",
+  "updated_at": "2026-12-08T14:35:52+09:00",
+  "cases": [
+    {
+      "title": "/zzdiet로 상단 정리했던 전체 대화 최상단~끝 100% 무손실 복구 및 모두보기",
+      "insight": "최신 백업 JSONL/MD/검색형 HTML에서 최상단 분리 구간 포함 100% 전체 대화 즉시 복구·브라우저/터미널 모두보기(/zzrestore)",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\tigeros\\zzrestore",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\zzassetization_zzrecall\\engine\\zz_diet.py",
+      "created_at": "2026-12-08T14:19:39+09:00"
+    }
+  ]
+}

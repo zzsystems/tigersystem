@@ -1,0 +1,31 @@
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Secrets & Environment (NEVER commit!)
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credential*
+
+# Heavy media / workspace outputs (keep repo < 5MB!)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.zip
+*.7z
+*.bin
+_archive_*/
+tigerfactory/

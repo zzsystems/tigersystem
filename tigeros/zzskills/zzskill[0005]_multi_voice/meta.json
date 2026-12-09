@@ -1,0 +1,34 @@
+{
+  "vault_id": "0005",
+  "skill_name": "멀티보이스_성우시스템",
+  "slug": "multi_voice",
+  "skill_folder": "zzskill[0005]_multi_voice",
+  "skill_path": "zzskills/zzskill[0005]_multi_voice",
+  "domain_tag": "영상",
+  "work_origin": "vf08_VOICE.md",
+  "technique": "화자별 고정 음색 파라미터 + 감정/호흡 인젝션 표준화",
+  "summary": "등장인물별 불변 보이스 프로필 및 감정·호흡 변조 시스템 (vf08)",
+  "alias": "/zz보이스",
+  "legacy_id": "ts01_005",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "영상",
+    "보이스",
+    "TTS",
+    "더빙",
+    "vf08"
+  ],
+  "sha256": "2611a502a6e8d1bbce2296f62693323f408f031fa6d17fa269b64004cf5b5b3b",
+  "created_at": "2026-12-07T10:10:21+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "vf08_VOICE.md",
+      "insight": "화자별 고정 음색 파라미터 + 감정/호흡 인젝션 표준화",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_132_vf08_voice_md",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_132_vf08_voice_md\\result",
+      "created_at": "2026-12-07T10:10:21+09:00"
+    }
+  ]
+}

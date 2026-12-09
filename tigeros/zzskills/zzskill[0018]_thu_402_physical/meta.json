@@ -1,0 +1,48 @@
+{
+  "vault_id": "0018",
+  "skill_name": "목요일402_피지컬자동화",
+  "slug": "thu_402_physical",
+  "skill_folder": "zzskill[0018]_thu_402_physical",
+  "skill_path": "zzskills/zzskill[0018]_thu_402_physical",
+  "domain_tag": "피지컬",
+  "work_origin": "MOTHER402_03 전동자동차, MOTHER402_04 블루투스도어락 외 1건",
+  "technique": "회로 BOM + 펌웨어 + 13대 빵판 결선 원칙 1체형 검증 프로세스",
+  "summary": "목요일402·MOTHER402(전동자동차·블루투스도어락) 아두이노·회로·피지컬 컴퓨팅 실전 엔진",
+  "alias": "/zz목요일피지컬",
+  "legacy_id": "tf02_001",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "피지컬",
+    "자동화",
+    "아두이노",
+    "목요일402",
+    "MOTHER402"
+  ],
+  "sha256": "bb081e0f7383b08d775f700a525b733d76be132a9cfcd5be590693e3cebb0ff3",
+  "created_at": "2026-12-07T10:10:26+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "MOTHER402_03 전동자동차",
+      "insight": "회로 BOM + 펌웨어 + 13대 빵판 결선 원칙 1체형 검증 프로세스",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf02_physical\\legacy_115_mother402_03",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf02_physical\\legacy_115_mother402_03\\result",
+      "created_at": "2026-12-07T10:10:26+09:00"
+    },
+    {
+      "title": "MOTHER402_04 블루투스도어락",
+      "insight": "회로 BOM + 펌웨어 + 13대 빵판 결선 원칙 1체형 검증 프로세스",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf02_physical\\legacy_116_mother402_04",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf02_physical\\legacy_116_mother402_04\\result",
+      "created_at": "2026-12-07T10:10:26+09:00"
+    },
+    {
+      "title": "MOTHER402_03 전동자동차",
+      "insight": "회로 BOM + 펌웨어 + 13대 빵판 결선 원칙 1체형 검증 프로세스",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf02_physical\\legacy_117_mother402_03",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf02_physical\\legacy_117_mother402_03\\result",
+      "created_at": "2026-12-07T10:10:27+09:00"
+    }
+  ]
+}

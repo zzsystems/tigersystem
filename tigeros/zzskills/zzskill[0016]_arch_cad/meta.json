@@ -1,0 +1,33 @@
+{
+  "vault_id": "0016",
+  "skill_name": "건축캐드_도면자동화",
+  "slug": "arch_cad",
+  "skill_folder": "zzskill[0016]_arch_cad",
+  "skill_path": "zzskills/zzskill[0016]_arch_cad",
+  "domain_tag": "캐드",
+  "work_origin": "vf75_건축캐드",
+  "technique": "영문소문자 경로 고정 + KS/ISO A3 설명도 PDF 자동 컴파일 확장",
+  "summary": "건축 CAD 도면 분석·3D 설명도·자동 검토 파이프라인 (vf75)",
+  "alias": "/zz건축캐드",
+  "legacy_id": "tf01_001",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "캐드",
+    "CAD",
+    "도면",
+    "vf75"
+  ],
+  "sha256": "8d4cd1f4e98aaaa14ddc2b4aaee7592dc353b4e8e6d855ac7f293e6aa1b1b179",
+  "created_at": "2026-12-07T10:10:26+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "vf75_건축캐드",
+      "insight": "영문소문자 경로 고정 + KS/ISO A3 설명도 PDF 자동 컴파일 확장",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf01_cad\\legacy_204_vf75",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerFACTORY\\tf01_cad\\legacy_204_vf75\\result",
+      "created_at": "2026-12-07T10:10:26+09:00"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "vault_id": "0013",
+  "skill_name": "마더REA_역공학엔진",
+  "slug": "mother_rea",
+  "skill_folder": "zzskill[0013]_mother_rea",
+  "skill_path": "zzskills/zzskill[0013]_mother_rea",
+  "domain_tag": "시스템",
+  "work_origin": "MOTHERSKILL4.0, MS4.0_01_REA근본원리 외 1건",
+  "technique": "증거 기반 Pseudo 추출 + 조기탈출/비상브레이크 Smart Loop 0-Error 구현",
+  "summary": "MOTHERSKILL 4.0·6.0 기반 증거 추출·Smart Loop 자율 재구현 모태 엔진",
+  "alias": "/zz마더REA",
+  "legacy_id": "ts06_001",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "시스템",
+    "역공학",
+    "REA",
+    "MOTHERSKILL"
+  ],
+  "sha256": "e2a9758f0e2a55d5b20aaef0fc597bd5cdabd8c628f3e26048e2f9b321a78a05",
+  "created_at": "2026-12-07T10:10:24+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "MOTHERSKILL4.0",
+      "insight": "증거 기반 Pseudo 추출 + 조기탈출/비상브레이크 Smart Loop 0-Error 구현",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_008_motherskill4_0",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_008_motherskill4_0\\result",
+      "created_at": "2026-12-07T10:10:25+09:00"
+    },
+    {
+      "title": "MS4.0_01_REA근본원리",
+      "insight": "증거 기반 Pseudo 추출 + 조기탈출/비상브레이크 Smart Loop 0-Error 구현",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_010_ms4_0_01_rea",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_010_ms4_0_01_rea\\result",
+      "created_at": "2026-12-07T10:10:25+09:00"
+    },
+    {
+      "title": "MOTHERSKILL6.0_CLI-Anything",
+      "insight": "증거 기반 Pseudo 추출 + 조기탈출/비상브레이크 Smart Loop 0-Error 구현",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_111_motherskill6_0_cli_anything",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts06_system\\legacy_111_motherskill6_0_cli_anything\\result",
+      "created_at": "2026-12-07T10:10:25+09:00"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "vault_id": "0020",
+  "skill_name": "오픈우선_SOTA오픈소스",
+  "slug": "free_first_sota",
+  "skill_folder": "zzskill[0020]_free_first_sota",
+  "skill_path": "zzskills/zzskill[0020]_free_first_sota",
+  "domain_tag": "시스템",
+  "work_origin": "ZZ-OS 전역 /zzstart 기본 장착 및 단독 호출용 SOTA 딥러닝 오픈소스 우선 프로토콜",
+  "technique": "딥마인드·글로벌 SOTA 딥러닝 AI 오픈소스 최우선 적용 + 결정론적 로컬/Colab 오프로드로 LLM 토큰 소모 최소화 + 상업용 Tier-1 결과 극대화 (저품질 타협 0%)",
+  "summary": "딥마인드 등 최고급 딥러닝 AI 오픈소스를 최우선 적용해 토큰 소모를 최소화하고 결과를 극대화하는 ZZ-OS 핵심 전략 스킬 (/zz오픈우선 · /zzstart 기본 장착)",
+  "alias": "/zzopensource",
+  "legacy_id": "",
+  "version": "v1.0",
+  "antigravity_native": true,
+  "tags": [
+    "시스템",
+    "무료우선",
+    "오픈소스",
+    "딥마인드",
+    "SOTA",
+    "토큰최소화",
+    "zzstart"
+  ],
+  "sha256": "7c1df928adbd382912453aa0c49e3b5cc85a36fc4c16b8bda6180fc623a1460e",
+  "created_at": "2026-12-08T13:13:52+09:00",
+  "updated_at": "2026-12-08T14:35:51+09:00",
+  "cases": [
+    {
+      "title": "ZZ-OS 전역 /zzstart 기본 장착 및 단독 호출용 SOTA 딥러닝 오픈소스 우선 프로토콜",
+      "insight": "딥마인드·글로벌 SOTA 딥러닝 AI 오픈소스 최우선 적용 + 결정론적 로컬/Colab 오프로드로 LLM 토큰 소모 최소화 + 상업용 Tier-1 결과 극대화 (저품질 타협 0%)",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\tigeros\\zzos\\zzfree_first",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\tigeros\\zzos\\zzfree_first\\SKILL.md",
+      "created_at": "2026-12-08T13:13:52+09:00"
+    }
+  ]
+}

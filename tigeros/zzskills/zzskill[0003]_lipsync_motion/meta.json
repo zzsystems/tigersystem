@@ -1,0 +1,33 @@
+{
+  "vault_id": "0003",
+  "skill_name": "입동작_립싱크엔진",
+  "slug": "lipsync_motion",
+  "skill_folder": "zzskill[0003]_lipsync_motion",
+  "skill_path": "zzskills/zzskill[0003]_lipsync_motion",
+  "domain_tag": "영상",
+  "work_origin": "vf51_입동작_기술",
+  "technique": "Colab T4 MuseTalk 1.5 + LivePortrait 0원 하이브리드 립싱크 아키텍처",
+  "summary": "음소-입모양 정밀 동기화 및 표정·안면 모션 합성 기술 (vf51)",
+  "alias": "/zz입동작",
+  "legacy_id": "ts01_003",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "영상",
+    "입동작",
+    "립싱크",
+    "vf51"
+  ],
+  "sha256": "dc769181a12f575ea527dff2d1bedc451694802a2f84cb19799a562b3c6c95b2",
+  "created_at": "2026-12-07T10:10:20+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "vf51_입동작_기술",
+      "insight": "Colab T4 MuseTalk 1.5 + LivePortrait 0원 하이브리드 립싱크 아키텍처",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_180_vf51",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_180_vf51\\result",
+      "created_at": "2026-12-07T10:10:20+09:00"
+    }
+  ]
+}

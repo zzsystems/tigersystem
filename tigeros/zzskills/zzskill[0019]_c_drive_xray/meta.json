@@ -1,0 +1,36 @@
+{
+  "vault_id": "0019",
+  "skill_name": "C드라이브_엑스레이",
+  "slug": "c_drive_xray",
+  "skill_folder": "zzskill[0019]_c_drive_xray",
+  "skill_path": "zzskills/zzskill[0019]_c_drive_xray",
+  "domain_tag": "시스템",
+  "work_origin": "TigerLIBRARY 1TB C: <-> 20TB 투명포털 구축 (1.6GB -> 502.4GB 실질 확보)",
+  "technique": "0.5초 C: 공간여유·DriveFS 대기캐시·실질여유·500GB/300GB 신호등·20TB 포털 실시간 관제 + --deep TOP 10 X-레이",
+  "summary": "C: 드라이브 속성(전체·사용·즉시여유·DriveFS 대기·실질여유)과 20TB 포털 현황을 0.5초 만에 진단하는 ZZ-OS 공식 저장소 관제 스킬 (/zz엑스레이)",
+  "alias": "/zzxray",
+  "legacy_id": "",
+  "version": "v1.0",
+  "antigravity_native": true,
+  "tags": [
+    "시스템",
+    "엑스레이",
+    "디스크",
+    "용량",
+    "C드라이브",
+    "20TB",
+    "TigerLIBRARY"
+  ],
+  "sha256": "caeb386f5a820e34b777c681f695666b36b8ae39da065e736a063e3072029605",
+  "created_at": "2026-12-08T13:13:52+09:00",
+  "updated_at": "2026-12-08T14:35:51+09:00",
+  "cases": [
+    {
+      "title": "TigerLIBRARY 1TB C: <-> 20TB 투명포털 구축 (1.6GB -> 502.4GB 실질 확보)",
+      "insight": "0.5초 C: 공간여유·DriveFS 대기캐시·실질여유·500GB/300GB 신호등·20TB 포털 실시간 관제 + --deep TOP 10 X-레이",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\zzassetization_zzrecall",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\zzassetization_zzrecall\\catalog\\TIGERLIBRARY_COMPLETION_CERT_20261208.md",
+      "created_at": "2026-12-08T13:13:52+09:00"
+    }
+  ]
+}

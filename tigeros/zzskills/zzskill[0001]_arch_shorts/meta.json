@@ -1,0 +1,47 @@
+{
+  "vault_id": "0001",
+  "skill_name": "건축쇼츠_자동생산",
+  "slug": "arch_shorts",
+  "skill_folder": "zzskill[0001]_arch_shorts",
+  "skill_path": "zzskills/zzskill[0001]_arch_shorts",
+  "domain_tag": "영상",
+  "work_origin": "vf61_건축쇼츠_01, vf62_건축쇼츠_02_전주전동성당 외 1건",
+  "technique": "9:16 버티컬 훅 자막 + 다중 보이스 + BGM 오토더킹 실전 검증 완료",
+  "summary": "건축/역사 주제 9:16 숏폼(전주전동성당·세계의 위험한길·상암쓰레기산) 대본·음성·편집 자동화",
+  "alias": "/zz건축쇼츠",
+  "legacy_id": "ts01_001",
+  "version": "v1.1",
+  "antigravity_native": true,
+  "tags": [
+    "영상",
+    "쇼츠",
+    "건축",
+    "vf61_65"
+  ],
+  "sha256": "43a044da01efc9e4292b3ea5309cf48cf1244305cee376865ac9eea5626dbe2b",
+  "created_at": "2026-12-07T10:10:19+09:00",
+  "updated_at": "2026-12-08T12:11:21+09:00",
+  "cases": [
+    {
+      "title": "vf61_건축쇼츠_01",
+      "insight": "9:16 버티컬 훅 자막 + 다중 보이스 + BGM 오토더킹 실전 검증 완료",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_190_vf61_01",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_190_vf61_01\\result",
+      "created_at": "2026-12-07T10:10:19+09:00"
+    },
+    {
+      "title": "vf62_건축쇼츠_02_전주전동성당",
+      "insight": "9:16 버티컬 훅 자막 + 다중 보이스 + BGM 오토더킹 실전 검증 완료",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_191_vf62_02",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_191_vf62_02\\result",
+      "created_at": "2026-12-07T10:10:20+09:00"
+    },
+    {
+      "title": "vf63_건축쇼츠_03_세계의 위험한길15",
+      "insight": "9:16 버티컬 훅 자막 + 다중 보이스 + BGM 오토더킹 실전 검증 완료",
+      "work_dir": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_192_vf63_03_15",
+      "path": "%USERPROFILE%\\TigerSYSTEM\\TigerSTUDIO\\ts01_video\\legacy_192_vf63_03_15\\result",
+      "created_at": "2026-12-07T10:10:20+09:00"
+    }
+  ]
+}

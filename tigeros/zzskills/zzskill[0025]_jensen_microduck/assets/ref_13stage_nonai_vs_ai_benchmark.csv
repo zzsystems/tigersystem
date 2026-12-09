@@ -1,0 +1,15 @@
+﻿공정ID,공정명,과거_NonAI_방식,AI적용_신규방식,핵심_적용AI기술,과거소요일,AI소요일,기간단축률_%,과거인력_명,AI인력_명,과거투입비_만원,AI직접비_만원
+A,역공학·원가 BOM 확정,경쟁품 실물 구매 분해·수동 벤치마킹·엑셀 수작업 원가조사,멀티모달 영상 12컷 역공학 + 123종/84종 4대축 BOM 자동 산출,Multimodal Reverse-Eng AI,20,2,-90.0%,2,1,2200,0
+B,외관 디자인·3D 모델링,2D 스케치 → 클레이 목업 → 3D 스캔 → 수동 NURBS 서피스 역설계,생성형 컨셉·3면 정사영 정합 + Hunyuan3D-2mv 32.8초 0원 STL 추출,Vision AI + Hunyuan3D-2mv,30,2,-93.3%,2,1,3800,0
+C,8파트 분할·속파내기·공차,SolidWorks 수동 분할·보스/리브 설계·외주 SLA 시제품 3회 수정,Python+manifold3d 정밀 Boolean 분할·속파내기·0.25mm 핀 자동 가공,Algorithmic CAD / Boolean AI,35,2,-94.3%,1,1,4100,0
+D,내부 PCB 4종 설계·검증,Altium 수동 회로도·4층 수동 배선·시제품 Rev1→Rev2 2회 리스핀,Python S-Expr 자동생성 + KiCad 10 CLI ERC=0·Gerber·STEP·3D렌더,Automated EDA + KiCad CLI,42,3,-92.9%,1,1,4900,0
+E,조립개념도·조립지침서,CAD 캡처 후 Illustrator 수동 폭발도·Word 수작업 SOP 작성,3D 중심선 자동 폭발도([087]) + WebGL 실시간 3D 조립 시뮬레이터,Generative Technical Illust + WebGL,15,1,-93.3%,1,1,1600,0
+F,보행·비전·음성 S/W 개발,C++ 해석적 ZMP 보행수식 + OpenCV 규칙기반 비전 + 고정명령 음성,MuJoCo PPO 심층강화학습 보행 + Rust 드라이버 + 한국어 대화 AI,PPO RL + Edge Vision + LLM Voice,55,4,-92.7%,2,1,6800,0
+G,3D CAD·대시보드·검증툴,수작업 3면도·별도 외주 웹 대시보드·분산된 엑셀 관리,Rhino 8 NURBS 자동빌더 + Stitch 통합 대시보드 + 23종 자동생성기,Agentic Coding + Stitch UI AI,25,3,-88.0%,2,1,2900,0
+H,8파트 외피 시제품 제작,외주 CNC/SLA 수지 가공 2~3회 반복 (고비용·리드타임 10일),자체 FDM 3플레이트 색상별 자동 배치(677g PLA / 14h06m / 2.5만원),Automated 3-Plate Nesting,10,2,-80.0%,1,1,950,2.5
+I,기능 검증 PoC 테스트,오실로스코프·로직분석기 수동 계측 + C++ 테스트 코드 수작업 작성,14품목 기성모듈(21.5만원) + 자동 5대기능 셀프테스트 하네스 실행,Auto HIL Self-Test AI,14,4,-71.4%,2,1,1500,21.5
+J,PCB 발주·SMT 수령·IQC,수동 거버 체크·외주 국내 샘플 2회 리스핀(Rev1 오류 수정 포함),자동 Gerber/BOM/CPL 전수감사(0-Error) → JLCPCB 1회 5세트 발주,Zero-Error DFM/ERC Auditor,18,6,-66.7%,1,1,1250,33.0
+K,15-DOF 서보 조달·세팅,수동 서보 테스터로 15축 개별 ID·중립각 수작업 캘리브레이션,K01 자동 15축 STS3215 ID(01~15)·중립(2048) 패킷 일괄 검증,Auto Kinematic Calibrator,12,5,-58.3%,1,1,800,62.0
+L,최종 조립·배선·Smoke Test,종이 도면 보며 수동 시행착오 조립·배선 간섭 재작업 발생,5대 중심선 3D 뷰어([068]) 보며 6단계 무오류 체결·자동 Smoke Test,Digital-Twin Assembly SOP,8,2,-75.0%,2,1,600,0
+M,이족보행 튜닝·OQC 출하,현장 실물 넘어짐 반복하며 수동 ZMP/PID 게인 3주 튜닝,Sim-to-Real 50Hz 3만프레임 10분 내구 OQC·자동 텔레메트리 판정,Sim-to-Real OQC Telemetry AI,18,3,-83.3%,2,1,600,0
+TOTAL_CP,임계공기/총비용 합계 (병렬반영),전통 7명 R&D팀 6.5개월,CEO 1명 + 멀티에이전트 AI,9대 AI 기술 풀스택,182,24,-86.8%,7,1,32000,119.0
