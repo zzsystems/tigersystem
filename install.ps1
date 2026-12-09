@@ -1,4 +1,5 @@
-﻿<#
+# TigerSYSTEM (ZZ-OS + ZZ-Skills) 1-Line Installer
+<#
 .SYNOPSIS
     TigerSYSTEM (ZZ-OS + ZZ-Skills) 1줄 원클릭 설치기
 .DESCRIPTION

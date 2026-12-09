@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     TigerSYSTEM (ZZ-OS + ZZ-Skills) 깔끔한 제거 및 탐색기 연결 원복기
 .DESCRIPTION
