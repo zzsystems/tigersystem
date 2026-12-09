@@ -43,7 +43,7 @@ tigersystem/
 | **`/zzmdreader`** | **로컬 StackEdit + Marp 마크다운 리더/편집기** (탐색기 `.md` 더블클릭 · 파일째 드래그앤드롭 · 폴더째 열기 · 3패널 분할편집 · 16:9 Marp 슬라이드) |
 | **`/zzstart`** | ZZ-OS 유니버설 & 7대 사업부 고속 부팅 엔진 |
 | **`/zzcmd`** | WBS DAG 공정 시각화 및 5대 오케스트레이션 완주 |
-| **`/zzcopy`** | 화면 캡처(`Win+Shift+S`) 클립보드 직결 분석 |
+| **`/zzcopy` (`/zz복사`)** | 화면 캡처(`Win+Shift+S`) 클립보드 직결 분석 (영문 `/zzcopy` · 한글 `/zz복사` · `/zzos[0006]` 동시 지원) |
 | **`/zzassetization`** | 검증 완료 기법·스킬 영구 자산화 등록 |
 | **`/zzcallup` / `/zzrecall`** | 등록된 우렁금고 스킬 즉시 호출 |
 | **`/zzskills`** | 우렁금고 스킬 카탈로그 조회 및 관리 |
