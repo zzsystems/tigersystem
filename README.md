@@ -25,19 +25,19 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 ---
 
-## 📦 포함 구성 (`tigeros/zzoss` 18대 3벌식 54개 + `tigeros/zzskills` 25대)
+## 📦 포함 구성 (`tigeros/zzos` 18대 3벌식 54개 + `tigeros/zzskills` 25대)
 
 ```text
 tigersystem/
 ├── install.ps1          # 1줄 원클릭 자동 설치기 (Python 자동점검 + 54개 3벌식 + 25스킬 + 한글뭉침방어 + 탐색기 .md 연결)
 ├── uninstall.ps1        # 깔끔한 원복/제거기
 └── tigeros/
-    ├── zzoss/           # ★ 공식 ZZ-OS 01~18 (번호형 · 영문형 · 한글형 3벌식 54개 + 자립 Python 엔진)
+    ├── zzos/            # ★ 공식 ZZ-OS 01~18 (번호형 · 영문형 · 한글형 3벌식 54개 + 자립 Python 엔진)
     ├── zzskills/        # 25대 실전 검증 스킬 자산 (zzskill[0001]~[0025])
     └── zzos.ps1         # 통합 CLI 진입점
 ```
 
-### 1) `tigeros/zzoss` — 공식 18대 핵심 모듈 (`01 ~ 18` · 전 모듈 3벌식 고정)
+### 1) `tigeros/zzos` — 공식 18대 핵심 모듈 (`01 ~ 18` · 전 모듈 3벌식 고정)
 
 | 번호 | 번호형 (본체) | 영문형 | 한글형 | 핵심 기능 |
 | :---: | :--- | :--- | :--- | :--- |

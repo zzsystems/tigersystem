@@ -1,6 +1,6 @@
-# ZZ-OS 표준 모듈 공식 아카이브 (`tigeros/zzoss`)
+# ZZ-OS 표준 모듈 공식 아카이브 (`tigeros/zzos`)
 
-- **저장 경로**: `C:\Users\note\tigersystem\tigeros\zzoss\`
+- **저장 경로**: `C:\Users\note\tigersystem\tigeros\zzos\`
 - **갱신일**: `2026-12-10`
 - **명명 원칙**: 전 모듈 **3벌식 영구 고정 (`번호형` · `영문형` · `한글형`)**
 - **실행 원칙**: 전 엔진 Python 3 표준 라이브러리 전용 (외부 패키지 0개 · 유료 API `$0.00` · 100% 자립 실행)

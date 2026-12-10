@@ -13,10 +13,7 @@ $SkillsDest   = Join-Path $TargetHome ".gemini\config\skills"
 $ManifestPath = Join-Path $InstallOS "installed_manifest.json"
 
 if (-not $SkipExplorer) {
-    $MdUninstaller = Join-Path $InstallOS "zzoss\zz18mdreader\uninstall_zzmdreader.ps1"
-    if (-not (Test-Path -LiteralPath $MdUninstaller)) {
-        $MdUninstaller = Join-Path $InstallOS "zzos\zzmdreader\uninstall_zzmdreader.ps1"
-    }
+    $MdUninstaller = Join-Path $InstallOS "zzos\zz18mdreader\uninstall_zzmdreader.ps1"
     if (Test-Path -LiteralPath $MdUninstaller) {
         & powershell -NoProfile -ExecutionPolicy Bypass -File $MdUninstaller
     }
@@ -29,7 +26,7 @@ if (Test-Path -LiteralPath $ManifestPath) {
         foreach ($s in $mf.skills) { [void]$targets.Add([string]$s) }
     } catch {}
 }
-foreach ($sub in @("zzoss", "zzos", "zzskills")) {
+foreach ($sub in @("zzos", "zzskills")) {
     $srcDir = Join-Path $InstallOS $sub
     if (Test-Path -LiteralPath $srcDir) {
         Get-ChildItem -LiteralPath $srcDir -Directory | ForEach-Object { [void]$targets.Add($_.Name) }

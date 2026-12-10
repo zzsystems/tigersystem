@@ -78,12 +78,9 @@ if (-not $SkipPythonCheck) {
 # [2/6] Locate source (local ZIP/clone vs remote irm | iex)
 $TmpDir = $null
 $LocalSource = ""
-if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "tigeros\zzoss"))) {
+if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "tigeros\zzos"))) {
     $LocalSource = Join-Path $PSScriptRoot "tigeros"
     Write-Host "[2/6] Local package detected: $LocalSource" -ForegroundColor Green
-} elseif ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "tigeros\zzos"))) {
-    $LocalSource = Join-Path $PSScriptRoot "tigeros"
-    Write-Host "[2/6] Local legacy package detected: $LocalSource" -ForegroundColor Green
 } else {
     Write-Host "[2/6] Downloading latest TigerSYSTEM package from GitHub..." -ForegroundColor Yellow
     $TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("tigersystem_install_" + [Guid]::NewGuid().ToString("N").Substring(0,8))
@@ -96,8 +93,8 @@ if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "tigeros
         Expand-Archive -Path $ZipFile -DestinationPath $TmpDir -Force
         $Extracted = Get-ChildItem -LiteralPath $TmpDir -Directory | Select-Object -First 1
         $LocalSource = Join-Path $Extracted.FullName "tigeros"
-        if (-not (Test-Path -LiteralPath (Join-Path $LocalSource "zzoss")) -and -not (Test-Path -LiteralPath (Join-Path $LocalSource "zzos"))) {
-            throw "tigeros\zzoss folder not found inside downloaded archive."
+        if (-not (Test-Path -LiteralPath (Join-Path $LocalSource "zzos"))) {
+            throw "tigeros\zzos folder not found inside downloaded archive."
         }
         Write-Host "      Download & extract complete!" -ForegroundColor Green
     } catch {
@@ -122,7 +119,7 @@ New-Item -ItemType Directory -Path $InstallOS -Force | Out-Null
 $SrcResolved = (Resolve-Path -LiteralPath $LocalSource).Path.TrimEnd('\')
 $DstResolved = (Resolve-Path -LiteralPath $InstallOS).Path.TrimEnd('\')
 if ($SrcResolved -ine $DstResolved) {
-    foreach ($sub in @("zzoss", "zzos", "zzskills")) {
+    foreach ($sub in @("zzos", "zzskills")) {
         $srcSub = Join-Path $LocalSource $sub
         $dstSub = Join-Path $InstallOS $sub
         if (Test-Path -LiteralPath $srcSub) {
@@ -138,7 +135,7 @@ if ($SrcResolved -ine $DstResolved) {
 }
 
 # [4/6] Register Antigravity global skills + clean up deleted TigerSYSTEM skills only
-$zzossCount = 0
+$zzosCount = 0
 $zzskillCount = 0
 $removedCount = 0
 $CurrentSkills = New-Object System.Collections.Generic.List[string]
@@ -147,19 +144,15 @@ if (-not $SkipSkillsRegister) {
     Write-Host "[4/6] Syncing Antigravity global skills: $SkillsDest" -ForegroundColor Yellow
     New-Item -ItemType Directory -Path $SkillsDest -Force | Out-Null
 
-    $PrimaryOsDir = Join-Path $InstallOS "zzoss"
-    if (-not (Test-Path -LiteralPath $PrimaryOsDir)) {
-        $PrimaryOsDir = Join-Path $InstallOS "zzos"
-    }
-
-    Get-ChildItem -LiteralPath $PrimaryOsDir -Directory | ForEach-Object {
+    $ZzosDir = Join-Path $InstallOS "zzos"
+    Get-ChildItem -LiteralPath $ZzosDir -Directory | ForEach-Object {
         $skillMd = Join-Path $_.FullName "SKILL.md"
         if (Test-Path -LiteralPath $skillMd) {
             $dstSkill = Join-Path $SkillsDest $_.Name
             if (Test-Path -LiteralPath $dstSkill) { Remove-Item -LiteralPath $dstSkill -Recurse -Force }
             Copy-Item -LiteralPath $_.FullName -Destination $SkillsDest -Recurse -Force
             $CurrentSkills.Add($_.Name)
-            $zzossCount++
+            $zzosCount++
         }
     }
 
@@ -193,14 +186,14 @@ if (-not $SkipSkillsRegister) {
     $manifestJson = $manifestObj | ConvertTo-Json -Depth 4
     [System.IO.File]::WriteAllText($ManifestPath, $manifestJson, (New-Object System.Text.UTF8Encoding($false)))
 
-    Write-Host "      Sync complete: zzoss=$zzossCount (01~18 3-set), zzskills=$zzskillCount, removed=$removedCount" -ForegroundColor Green
+    Write-Host "      Sync complete: zzos=$zzosCount (01~18 3-set), zzskills=$zzskillCount, removed=$removedCount" -ForegroundColor Green
 } else {
     Write-Host "[4/6] Skill registration skipped (-SkipSkillsRegister)" -ForegroundColor DarkGray
 }
 
 # [5/6] Apply /zz17wthangeul CLI Hangul anti-garble guard (IDE & Windows Terminal)
 if (-not $SkipHangeulGuard) {
-    $HgScript = Join-Path $InstallOS "zzoss\zz17wthangeul\scripts\zzwthangeul_engine.py"
+    $HgScript = Join-Path $InstallOS "zzos\zz17wthangeul\scripts\zzwthangeul_engine.py"
     if (-not $pyExe) { $pyExe = Find-RealPython }
     if ($pyExe -and (Test-Path -LiteralPath $HgScript)) {
         Write-Host "[5/6] Applying /zz17wthangeul Hangul anti-garble guard..." -ForegroundColor Yellow
@@ -218,10 +211,7 @@ if (-not $SkipHangeulGuard) {
 
 # [6/6] Register zz18mdreader Windows Explorer .md double-click & right-click menu
 if (-not $SkipExplorer) {
-    $MdInstaller = Join-Path $InstallOS "zzoss\zz18mdreader\install_zzmdreader.ps1"
-    if (-not (Test-Path -LiteralPath $MdInstaller)) {
-        $MdInstaller = Join-Path $InstallOS "zzos\zzmdreader\install_zzmdreader.ps1"
-    }
+    $MdInstaller = Join-Path $InstallOS "zzos\zz18mdreader\install_zzmdreader.ps1"
     if (Test-Path -LiteralPath $MdInstaller) {
         Write-Host "[6/6] Registering ZZ MD Reader Explorer (.md double-click/right-click)..." -ForegroundColor Yellow
         & powershell -NoProfile -ExecutionPolicy Bypass -File $MdInstaller
@@ -239,7 +229,7 @@ Write-Host "================================================================" -F
 Write-Host "  [PASS] TigerSYSTEM (ZZ-OS 01~18 + ZZ-Skills 25) Installed!" -ForegroundColor Green
 Write-Host "================================================================" -ForegroundColor Green
 Write-Host "  - Installed : $InstallOS"
-Write-Host "  - Skills    : $SkillsDest (zzoss $zzossCount + zzskills $zzskillCount)"
+Write-Host "  - Skills    : $SkillsDest (zzos $zzosCount + zzskills $zzskillCount)"
 Write-Host "  - 3-Set OS  : /zz01basecamp../zz18mdreader (EN + KR aliases included)"
 Write-Host "  - Hangul    : /zz17wthangeul (/zzwthangeul) anti-garble applied"
 Write-Host "  - Explorer  : Double-click any .md file -> ZZ MD Reader"

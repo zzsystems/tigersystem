@@ -1,37 +1,13 @@
 ---
 name: zzxray
-description: "C: 드라이브 속성(전체·사용·즉시 여유·DriveFS 대기 캐시·실질 여유·500GB/300GB 신호등·연결 드라이브·20TB 포털 현황)을 0.5초 만에 신속하게 진단·보고하는 ZZ-OS 공식 저장소 관제 스킬(/zzxray). '/zzxray', 'zzxray', '/zz엑스레이', '엑스레이', 'C드라이브 여유 확인', '디스크 용량 확인' 호출 시 100% 자동 가동한다."
+description: "/zz13xray (= /zz엑스레이) 영문 공식 명령(/zzxray). 300GB 이하 시 시작 경고창, 100GB 이하 시 위험경보 반복 발령. /zz10nightmode 시에는 착수 전 사전 확보(preflight) 후 본작업 중에는 팝업 차단 없이 무중단 진행한다."
 ---
 
-# /zzxray — C: 드라이브 공간·속성 0.5초 초고속 관제
+# /zzxray (영문 공식 3벌식 → /zz13xray)
 
-> **공식 슬래시 명령**: `/zzxray` *(별칭: `/zz엑스레이`, `/zzxray --deep`)*  
-> **실행 엔진**: `%USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_xray.py`  
-> **PowerShell 단축기**: `%USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\zzxray.ps1`
+본 명령은 ZZ-OS [13] 공식 모듈 **`/zz13xray`**의 영문 공식 명령(3벌식: `/zz13xray` · `/zzxray` · `/zz엑스레이`)이다.
 
-## 절대 규칙 (Rule)
-1. **100% 읽기 전용(Read-Only)**: 어떠한 파일도 삭제·이동·수정하지 않고 오직 신속한 진단·보고만 수행한다.
-2. **즉답 원칙**: 기본 `/zzxray` 호출 시 1초 이내로 결과를 출력하고 핵심 수치(즉시 여유 · DriveFS 대기 캐시 · 실질 여유 · 신호등 판정)를 간결히 보고한다.
-3. **신호등 기준 (`catalog/library_policy.json` 연동)**:
-   - `[GREEN 정상]`: `C:` 여유 `>= 500 GB`
-   - `[YELLOW 주의]`: `C:` 여유 `300 ~ 500 GB`
-   - `[RED 긴급 경고]`: `C:` 여유 `<= 300 GB`
-
----
-
-## 실행 절차 (SOP)
-
-### 모드 1: 기본 초고속 진단 (`/zzxray`) — 0.5초
-```powershell
-python %USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_xray.py
-```
-
-### 모드 2: 심층 폴더별 용량 X-레이 (`/zzxray 상세` 또는 `--deep`) — 약 10초
-```powershell
-python %USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_xray.py --deep
-```
-
-### 모드 3: 초극속 확인 (`/zzxray --no-cache-scan`) — 0.05초
-```powershell
-python %USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_xray.py --no-cache-scan
-```
+호출 즉시 `zz13xray/SKILL.md` 및 `zz13xray/scripts/zzxray_engine.py`를 사용하여:
+1. `scan`: `C:` 및 전체 드라이브 용량 초고속 진단 (`<=300GB` 시작 경고창 · `<=100GB` 위험경보)
+2. `watch`: `<=100GB` 반복 위험경보 파수꾼 (`--nightmode` 시 팝업 차단 0% 무중단 로그 전용)
+3. `preflight`: `/zz10nightmode` 착수 전 공간 사전 확보 점검 및 `deep` 대용량 폴더 X-레이 분석

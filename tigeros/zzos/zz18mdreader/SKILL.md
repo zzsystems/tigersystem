@@ -10,8 +10,8 @@ description: "ZZ-OS [18] 공식 로컬 전용 StackEdit + Marp 마크다운 리�
 > - **영문형**: **`/zzmdreader`**
 > - **한글형**: **`/zz엠디열기`**
 >
-> **엔진 경로**: `./zzmdreader.py` (`C:\Users\note\tigersystem\tigeros\zzoss\zz18mdreader\zzmdreader.py`)  
-> **무창 런처**: `./zzmdreader_launch.vbs` (`C:\Users\note\tigersystem\tigeros\zzoss\zz18mdreader\zzmdreader_launch.vbs`)
+> **엔진 경로**: `./zzmdreader.py` (`C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader\zzmdreader.py`)  
+> **무창 런처**: `./zzmdreader_launch.vbs` (`C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader\zzmdreader_launch.vbs`)
 
 ---
 

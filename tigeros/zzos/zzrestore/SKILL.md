@@ -1,30 +1,12 @@
 ---
 name: zzrestore
-description: "/zzdiet로 백업·상단 정리했던 대화 내용을 최상단부터 끝까지 100% 무손실 복구하여 전체 모두보기(검색형 채팅 HTML 자동 열기 또는 터미널 원문 전체 출력)로 되돌려 보여주는 ZZ-OS 공식 스킬(/zzrestore). '/zzrestore', 'zzrestore', '대화복구', '화면모두보기' 호출 시 100% 자동 가동한다."
+description: "/zz09restore (= /zz복원) 영문 공식 명령(/zzrestore). /zz08diet로 줄인 화면이 불편할 때 원래 대화창(`/resume <원본ID>`) 복귀, 검색형 전체 HTML 열기(--open), 터미널 원문 출력(--print)으로 100% 복원한다."
 ---
 
-# /zzrestore — `/zzdiet` 백업 대화 100% 무손실 복구 · 화면 모두보기
+# /zzrestore (영문 공식 3벌식 → /zz09restore)
 
-> **공식 슬래시 명령**: `/zzrestore` *(순수 영문 `/소문자` 표준 · 짝꿍 명령: **`/zzdiet`**)*  
-> **실행 엔진**: `%USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_diet.py`  
-> **PowerShell 단축기**: `%USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\zzrestore.ps1`
+본 명령은 ZZ-OS [09] 공식 모듈 **`/zz09restore`**의 영문 공식 명령(3벌식: `/zz09restore` · `/zzrestore` · `/zz복원`)이다.
 
----
-
-## 실행 절차 (Antigravity Native)
-
-### 모드 1: 브라우저 채팅형 전체 모두보기 (`/zzrestore` — 기본 권장)
-```powershell
-python %USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_diet.py restore --open
-```
-- `/zzdiet`로 잘라냈던 최상단부터 마지막 턴까지 100% 전체 대화를 검색 가능한 채팅 HTML 화면으로 즉시 연다.
-
-### 모드 2: 터미널 화면에 원문 전체 출력 (`/zzrestore 터미널` 또는 `--print`)
-```powershell
-python %USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_diet.py restore --print
-```
-
-### 모드 3: 백업된 전체 대화 목록 조회 (`/zzrestore 목록` 또는 `--list`)
-```powershell
-python %USERPROFILE%\TigerSYSTEM\zzassetization_zzrecall\engine\zz_diet.py restore --list
-```
+호출 즉시 `zz09restore/SKILL.md` 및 `zz09restore/scripts/zzrestore_engine.py`를 실행하여:
+1. 기본 호출 시 원본 대화 ID 기반 **`/resume <원본ID>`** 원래 화면 복귀 경로 및 `FULL.md` / `FULL.html` 링크를 즉시 제시하고,
+2. 요청에 따라 `--open`(브라우저 전체 채팅 뷰어), `--print` / `--tail N`(터미널 원문 출력), `--list`(백업 목록)를 실행한다.
