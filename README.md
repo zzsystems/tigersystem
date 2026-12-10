@@ -1,6 +1,6 @@
-# 🐯 TigerSYSTEM — ZZ-OS & ZZ-Skills 통합 배포팩
+# 🐯 TigerSYSTEM — ZZ-OS (`01 ~ 18` 3벌식) & ZZ-Skills 통합 배포팩
 
-> **초경량 (~1 MB) · 원클릭 1줄 설치 · Windows 로컬 퍼스트 AI 운영체제 & 40대 마스터 스킬팩**  
+> **초경량 · 원클릭 1줄 설치 · Windows 로컬 퍼스트 AI 운영체제(`01 ~ 18` 3벌식 54개) & 25대 실전 스킬팩**  
 > 공식 저장소: `https://github.com/zzsystems/tigersystem`
 
 ---
@@ -25,35 +25,40 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 ---
 
-## 📦 포함 구성 (총 40대 공식 모듈 · 0.76 MB)
+## 📦 포함 구성 (`tigeros/zzoss` 18대 3벌식 54개 + `tigeros/zzskills` 25대)
 
 ```text
 tigersystem/
-├── install.ps1          # 1줄 원클릭 자동 설치기 (스킬 등록 + 탐색기 .md 연결)
+├── install.ps1          # 1줄 원클릭 자동 설치기 (Python 자동점검 + 54개 3벌식 + 25스킬 + 한글뭉침방어 + 탐색기 .md 연결)
 ├── uninstall.ps1        # 깔끔한 원복/제거기
 └── tigeros/
-    ├── zzos.ps1         # /zzos 통합 CLI 진입점
-    ├── zzos/            # 15대 핵심 OS 모듈
-    └── zzskills/        # 25대 실전 검증 스킬 자산 (zzskill[0001]~[0025])
+    ├── zzoss/           # ★ 공식 ZZ-OS 01~18 (번호형 · 영문형 · 한글형 3벌식 54개 + 자립 Python 엔진)
+    ├── zzskills/        # 25대 실전 검증 스킬 자산 (zzskill[0001]~[0025])
+    └── zzos.ps1         # 통합 CLI 진입점
 ```
 
-### 1) `tigeros/zzos` — 15대 핵심 모듈
-| 명령어 | 핵심 기능 |
-| :--- | :--- |
-| **`/zzmdreader`** | **로컬 StackEdit + Marp 마크다운 리더/편집기** (탐색기 `.md` 더블클릭 · 파일째 드래그앤드롭 · 폴더째 열기 · 3패널 분할편집 · 16:9 Marp 슬라이드) |
-| **`/zzstart`** | ZZ-OS 유니버설 & 7대 사업부 고속 부팅 엔진 |
-| **`/zzcmd`** | WBS DAG 공정 시각화 및 5대 오케스트레이션 완주 |
-| **`/zzcopy` (`/zz복사`)** | 화면 캡처(`Win+Shift+S`) 클립보드 직결 분석 (영문 `/zzcopy` · 한글 `/zz복사` · `/zzos[0006]` 동시 지원) |
-| **`/zzassetization`** | 검증 완료 기법·스킬 영구 자산화 등록 |
-| **`/zzcallup` / `/zzrecall`** | 등록된 우렁금고 스킬 즉시 호출 |
-| **`/zzskills`** | 우렁금고 스킬 카탈로그 조회 및 관리 |
-| **`/zzuriteam`** | 우리팀 4계층 상호 견제 지휘 헌법 |
-| **`/zzfeedback`** | 일일·주간 통합 피드백 감사 엔진 |
-| **`/zzopensource`** | 무료 SOTA 오픈소스 최우선 라우팅 |
-| **`/zzdiet`** | 토큰·컨텍스트 다이어트 최적화 |
-| **`/zznightmode`** | 야간 자율 배치 완주 모드 |
-| **`/zzrestore`** | 중단 대화·작업 무손실 복구 |
-| **`/zzxray`** | PC/C드라이브 정밀 X-Ray 진단 |
+### 1) `tigeros/zzoss` — 공식 18대 핵심 모듈 (`01 ~ 18` · 전 모듈 3벌식 고정)
+
+| 번호 | 번호형 (본체) | 영문형 | 한글형 | 핵심 기능 |
+| :---: | :--- | :--- | :--- | :--- |
+| **`01`** | `/zz01basecamp` | `/zzbasecamp` | `/zz베이스캠프` | 패턴(`mvp00~19` 등)별 4대 폴더 일괄 구축 & `[001]~[999]` 채번 감사 |
+| **`02`** | `/zz02start` | `/zzstart` | `/zz시작` | 오른쪽 Agent 패널 접힘 고정 → `/usage` → `/model` → `/resume` 순차 시동 |
+| **`03`** | `/zz03twinteam` | `/zztwinteam` | `/zz트윈팀` | **디지털 트윈 팀**: 현재 CLI 문답 중 방향 이탈·난해함·시각확인 미비 보완 |
+| **`04`** | `/zz04uriteam` | `/zzuriteam` | `/zz우리팀` | **우리팀**: CLI 문답과 무관한 5대 상시 고정업무(아침·저녁·API·돌발·이벤트) |
+| **`05`** | `/zz05swarm` | `/zzswarm` | `/zz병렬작업` | **선택적 병렬작업 가속**: 꼭 필요한 독립 공정만 선별 병렬 병행(속도+품질) |
+| **`06`** | `/zz06cmd` | `/zzcmd` | `/zz커맨드` | `/graph · /grill-me · /plan · /goal · /loop · /dod` 6대 기법 적응형 안배 |
+| **`07`** | `/zz07copy` | `/zzcopy` | `/zz복사` | `Win+Shift+S` 캡처 후 `Ctrl+V` 없이 클립보드 추출·시각 판독·보고 |
+| **`08`** | `/zz08diet` | `/zzdiet` | `/zz다이어트` | 전체 대화 `conversation/[NNN]` 상세 저장 + 최근 5단계 리듬 유지 경량화 |
+| **`09`** | `/zz09restore` | `/zzrestore` | `/zz복원` | `/zz08diet` 축소 대화 원래 화면(`/resume`) 100% 복귀 · 검색형 HTML 열기 |
+| **`10`** | `/zz10nightmode` | `/zznightmode` | `/zz야간작업` | `/zzdag`(무순환) + `/zzswarm` + `/zzgoal` + PC 무중단 야간 완주 사령부 |
+| **`11`** | `/zz11sow` | `/zzsow` | `/zz과업지시서` | 과업지시서(Statement of Work) `prompt/[NNN]_sow_*.md` 기준선 고정 |
+| **`12`** | `/zz12dod` | `/zzdod` | `/zz완료체크` | SOW 완료기준 1:1 실측 체크 · 가짜 완료 0% 차단 · `result/[NNN]` 성적서 |
+| **`13`** | `/zz13xray` | `/zzxray` | `/zz엑스레이` | `<=300GB` 시작 경고창 · `<=100GB` 반복 위험경보 · `/zz10nightmode` 비차단 연동 |
+| **`14`** | `/zz14assetization` | `/zzassetization` | `/zz자산등록` | 작업/기법 Antigravity 특화 리메이크 → `[15]` 영구 스킬 금고 SHA-256 등록 |
+| **`15`** | `/zz15skills` | `/zzskills` | `/zz스킬` | 영구 스킬 금고(`[0001]~[9999]`) 조회 · 검색 · SHA-256 무결성 감사 |
+| **`16`** | `/zz16callup` | `/zzcallup` | `/zz불러오기` | 금고 스킬 `[NNNN]` SHA-256 검증 소환·실전 재현 *(구 `/zz우렁각시`·`/zzrecall` 호환)* |
+| **`17`** | `/zz17wthangeul` | `/zzwthangeul` | `/zz반뭉한글` | CLI 한글 뭉침·자모분리 방지(IDE 5종 + WT 폰트 · `/zz01·/zz02·/zz08` 자동 내장) |
+| **`18`** | `/zz18mdreader` | `/zzmdreader` | `/zz엠디열기` | 로컬 전용 StackEdit + Marp 마크다운 리더·에디터 (`.md` 더블클릭·슬라이드) |
 
 ### 2) `tigeros/zzskills` — 25대 공식 실전 스킬 (`zzskill[0001]` ~ `zzskill[0025]`)
 - **영상·미디어**: `arch_shorts`, `arch_longform`, `lipsync_motion`, `remotion_video`, `multi_voice`, `fullscene_movie`, `nextstory_sequel`, `e2v_e2p_2026_forestry_outlook`
@@ -63,16 +68,8 @@ tigersystem/
 
 ---
 
-## 📖 `ZZ MD Reader` 빠른 사용법 (설치 즉시 활성화)
-1. **탐색기 더블클릭**: 윈도우 탐색기에서 아무 `.md` 파일이나 더블클릭 → 전용 앱 창 즉시 실행
-2. **우클릭 메뉴**: `.md` 파일 또는 폴더 우클릭 → `📖 ZZ MD Reader로 열기`
-3. **드래그앤드롭**: 다른 `.md` 파일을 창 안으로 끌어다 놓으면 즉시 열리고, `Ctrl+S`로 원본 저장
-4. **Marp 프레젠테이션**: 상단 중앙 `🎞️ Marp 슬라이드` 버튼 클릭 시 `---` 구분선 기준 16:9 발표 모드 전환
-
----
-
-## ⚙️ 요구 환경 (초보자 PC 완전 자동 대응)
+## ⚙️ 요구 환경 (초보자·수강생 PC 완전 자동 대응)
 - Windows 10 / 11 (PowerShell 기본 내장 · Git 설치 불필요)
 - **Python 3 자동 설치**: 수강생 PC에 Python이 없어도 위 1줄 설치기가 관리자 권한 없이(`--scope user`) Python 3.12를 자동 설치합니다.
-- **자동 업데이트 동기화**: 추후 스킬이 추가·수정·삭제되면 **같은 1줄을 한 번 더 실행**하기만 하면 삭제된 구 스킬까지 깔끔하게 자동 동기화됩니다(수강생이 따로 만든 개인 스킬은 100% 보존).
-- Edge 또는 Chrome 브라우저 (기본 내장)
+- **한글 뭉침 자동 방어**: 설치 시 `/zz17wthangeul`이 Antigravity IDE 및 Windows Terminal 한글 방어 설정을 자동 적용합니다.
+- **자동 업데이트 동기화**: 추후 모듈이 추가·수정·삭제되면 **같은 1줄을 한 번 더 실행**하기만 하면 깔끔하게 자동 동기화됩니다(개인 스킬 100% 보존).

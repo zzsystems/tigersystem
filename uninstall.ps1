@@ -1,4 +1,4 @@
-# TigerSYSTEM (ZZ-OS + ZZ-Skills) Clean Uninstaller (Pure ASCII, PS 5.1 & PS 7 Compatible)
+# TigerSYSTEM (ZZ-OS 01~18 + ZZ-Skills) Clean Uninstaller (Pure ASCII, PS 5.1 & PS 7 Compatible)
 param(
     [string]$TargetHome = $env:USERPROFILE,
     [switch]$RemoveTigerOSFolder,
@@ -13,7 +13,10 @@ $SkillsDest   = Join-Path $TargetHome ".gemini\config\skills"
 $ManifestPath = Join-Path $InstallOS "installed_manifest.json"
 
 if (-not $SkipExplorer) {
-    $MdUninstaller = Join-Path $InstallOS "zzos\zzmdreader\uninstall_zzmdreader.ps1"
+    $MdUninstaller = Join-Path $InstallOS "zzoss\zz18mdreader\uninstall_zzmdreader.ps1"
+    if (-not (Test-Path -LiteralPath $MdUninstaller)) {
+        $MdUninstaller = Join-Path $InstallOS "zzos\zzmdreader\uninstall_zzmdreader.ps1"
+    }
     if (Test-Path -LiteralPath $MdUninstaller) {
         & powershell -NoProfile -ExecutionPolicy Bypass -File $MdUninstaller
     }
@@ -26,7 +29,7 @@ if (Test-Path -LiteralPath $ManifestPath) {
         foreach ($s in $mf.skills) { [void]$targets.Add([string]$s) }
     } catch {}
 }
-foreach ($sub in @("zzos", "zzskills")) {
+foreach ($sub in @("zzoss", "zzos", "zzskills")) {
     $srcDir = Join-Path $InstallOS $sub
     if (Test-Path -LiteralPath $srcDir) {
         Get-ChildItem -LiteralPath $srcDir -Directory | ForEach-Object { [void]$targets.Add($_.Name) }
