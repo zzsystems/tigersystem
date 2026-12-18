@@ -166,6 +166,10 @@ def main() -> int:
         except Exception:
             pass
 
+    # STEP 0.6: conversation/ 100% 토씨 무손실 원문 기록 절대 헌법 고정 안내
+    print("\n[STEP 0.6] [절대 헌법] conversation/ 100% 토씨 무손실 원문 기록 원칙")
+    print("  - 요약·축약·생략 0% 절대 금지 — transcript_full.jsonl 기반 전 턴·도구호출·실행결과 100% 원문 보존 (/zz08diet)")
+
     # STEP 1: /usage
     print_header("[STEP 1/3] /usage — 실시간 계정 쿼터 잔여량")
     rc_u, out_u = run_agy(["usage"])

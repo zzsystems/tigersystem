@@ -29,7 +29,7 @@ from collections import Counter
 from pathlib import Path
 
 BASECAMP_5 = [
-    ("conversation", "지휘 대화 및 의사결정 로그 ([001]~[999] 순차 기록)"),
+    ("conversation", "100% 토씨 무손실 전체 대화·작업과정 원문 아카이브 (요약·생략 절대 금지 · transcript_full.jsonl 직결 · [001]~[999])"),
     ("prompt", "아이디어([0]_IDEA) 및 지시 프롬프트 원문 ([001]~[999] 순차 기록)"),
     ("zzcopy", "Win+Shift+S 클립보드 화면 캡처 저장고 (/zz07copy 직결 · [001]~[999])"),
     ("result", "완제품·보고서·코드·산출물 ([001]~[999] 순차 기록)"),
@@ -169,6 +169,7 @@ def cmd_init(args: argparse.Namespace) -> int:
         "opensource_armed": True,
         "elapsed_ms": round(dt_ms, 1),
         "numbering_rule": "ALL 5 golden folders strictly require [001]~[999] sequential order (0 gaps, 0 duplicates, 0 overwrites).",
+        "conversation_rule": "conversation/ MUST preserve 100% verbatim lossless full transcript & work logs (transcript_full.jsonl -> 0% summary/omission).",
     }
 
     if args.json:
@@ -183,6 +184,7 @@ def cmd_init(args: argparse.Namespace) -> int:
         print("  5 Folders     : conversation/ | prompt/ | zzcopy/ | result/ | upload/")
         print(f"  Active Mode   : {args.mode}  |  /zz19opensource (SOTA $0 최우선) 기본 장착 ON")
         print("  Number Rule   : [001]~[999] 순차 번호 의무 (누락 0 · 중첩 0 · 덮어쓰기 0)")
+        print("  Conv Rule     : conversation/ 요약·생략 0% — transcript_full.jsonl 100% 토씨 무손실 원문 필수")
         if len(targets) <= 5:
             for t in targets:
                 print(f"    -> {t}")

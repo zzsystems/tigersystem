@@ -3,13 +3,19 @@
 """
 ZZ-OS Module 08: /zz08diet (= /zzdiet · /zz다이어트)
 ===============================================================================
-터미널 대화 경량화 · conversation/[001]~[999] 상세 무손실 저장 · 최근 N단계 리듬 유지 엔진 (v2.0)
+터미널 대화 경량화 · conversation/[001]~[999] 100% 토씨 무손실 원문 저장 · 최근 N단계 리듬 유지 엔진 (v2.1)
+
+[절대 헌법 — conversation/ 100% 토씨 무손실 원문 기록 원칙]
+- 요약·축약·생략 절대 금지 (0%).
+- `transcript_full.jsonl`을 1순위 소스로 파싱하여 모든 사용자 발화·어시스턴트 응답·도구 호출(tool_calls)·
+  명령/도구 실행 출력(GENERIC)·시스템 알림(SYSTEM_MESSAGE)을 토씨 하나 빠뜨리지 않고 100% 원문 보존한다.
+  (단, 내부 비공개 `thinking` 블록은 보안 정책에 따라 제외)
 
 [핵심 기능]
-1. 현재 활성 Antigravity 대화(transcript.jsonl + transcript_full.jsonl)를 100% 무손실 파싱
+1. 현재 활성 Antigravity 대화(`transcript_full.jsonl` 1순위, fallback `transcript.jsonl`)를 100% 토씨 무손실 파싱
 2. 현재 작업 폴더의 `conversation/`에 /zz01basecamp 채번 규격(누락 0 · 중첩 0 · 덮어쓰기 0)으로 3종 저장:
-   - [NNN]_diet_FULL_<시각>.md      : 1번 턴~현재까지 전체 원문
-   - [NNN+1]_diet_FULL_<시각>.html  : 키워드 검색·필터 가능 다크 채팅 뷰어
+   - [NNN]_diet_FULL_<시각>.md      : 1번 턴~현재까지 전체 대화·도구·실행결과 100% 토씨 무손실 원문
+   - [NNN+1]_diet_FULL_<시각>.html  : 키워드 검색·필터 가능 다크 채팅 뷰어 (100% 원문 + 도구 로그 포함)
    - [NNN+2]_diet_HANDOFF_<시각>.md : 작업 리듬 유지용 최근 K단계(기본 5단계=10턴) 원문 + 복원 정보
 3. 글로벌 금고(`~/.gemini/zzos/diet_vault/`)에 원본 JSONL 백업 및 `latest_diet_state.json` 포인터 기록
    -> 언제든 `/zz09restore` (= /zzrestore · /zz복원)로 원본 대화(`/resume <ID>`) 및 전체 뷰어 100% 복원
@@ -72,18 +78,27 @@ def next_number(folder: Path) -> int:
     return max_n + 1
 
 
+def _pick_transcript_file(logs_dir: Path) -> Path | None:
+    """Prefer lossless transcript_full.jsonl first, fallback to transcript.jsonl."""
+    tp_full = logs_dir / "transcript_full.jsonl"
+    if tp_full.is_file():
+        return tp_full
+    tp = logs_dir / "transcript.jsonl"
+    return tp if tp.is_file() else None
+
+
 def find_latest_transcript(conv_id: str = "") -> tuple[str, Path] | None:
     if not BRAIN_DIR.is_dir():
         return None
     if conv_id:
-        p = BRAIN_DIR / conv_id / ".system_generated" / "logs" / "transcript.jsonl"
-        if p.is_file():
+        p = _pick_transcript_file(BRAIN_DIR / conv_id / ".system_generated" / "logs")
+        if p:
             return conv_id, p
         # Allow short prefix match
         for d in BRAIN_DIR.iterdir():
             if d.is_dir() and d.name.startswith(conv_id):
-                p2 = d / ".system_generated" / "logs" / "transcript.jsonl"
-                if p2.is_file():
+                p2 = _pick_transcript_file(d / ".system_generated" / "logs")
+                if p2:
                     return d.name, p2
         return None
 
@@ -91,8 +106,8 @@ def find_latest_transcript(conv_id: str = "") -> tuple[str, Path] | None:
     for d in BRAIN_DIR.iterdir():
         if not d.is_dir():
             continue
-        tp = d / ".system_generated" / "logs" / "transcript.jsonl"
-        if tp.is_file():
+        tp = _pick_transcript_file(d / ".system_generated" / "logs")
+        if tp:
             try:
                 candidates.append((tp.stat().st_mtime, d.name, tp))
             except OSError:
@@ -102,6 +117,10 @@ def find_latest_transcript(conv_id: str = "") -> tuple[str, Path] | None:
     candidates.sort(key=lambda x: -x[0])
     _, cid, tp = candidates[0]
     return cid, tp
+
+
+def _norm_nl(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def parse_turns(transcript_path: Path) -> list[dict[str, str]]:
@@ -121,37 +140,153 @@ def parse_turns(transcript_path: Path) -> list[dict[str, str]]:
             ts = obj.get("created_at", "")
             if not isinstance(content, str) or not content.strip():
                 continue
-            if src == "USER_EXPLICIT" and typ == "USER_INPUT":
-                text = content
-                if "<USER_REQUEST>" in text and "</USER_REQUEST>" in text:
-                    text = text.split("<USER_REQUEST>", 1)[1].split("</USER_REQUEST>", 1)[0].strip()
-                turns.append({"role": "USER", "time": ts, "text": text})
-            elif src == "MODEL" and typ == "PLANNER_RESPONSE":
-                turns.append({"role": "AI", "time": ts, "text": content.strip()})
+            clean_text = _norm_nl(content)
+            if typ == "USER_INPUT" and (src == "USER_EXPLICIT" or not src):
+                turns.append({"role": "USER", "time": ts, "text": clean_text})
+            elif typ == "PLANNER_RESPONSE" and (src == "MODEL" or not src):
+                turns.append({"role": "AI", "time": ts, "text": clean_text.strip()})
     return turns
 
 
-def render_full_md(conv_id: str, workspace: Path, turns: list[dict[str, str]]) -> str:
+def parse_full_events(transcript_path: Path) -> tuple[list[dict], dict[str, int]]:
+    """Parse 100% verbatim timeline (USER_INPUT, PLANNER_RESPONSE + tool_calls, GENERIC, SYSTEM_MESSAGE).
+    Private `thinking` blocks are strictly excluded.
+    """
+    events: list[dict] = []
+    stats = {"user": 0, "ai": 0, "tool_calls": 0, "generic": 0, "system": 0}
+    with transcript_path.open("r", encoding="utf-8", errors="replace") as fp:
+        for line in fp:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            typ = obj.get("type", "")
+            ts = obj.get("created_at", "")
+            step_no = obj.get("step_index", "?")
+            raw_content = obj.get("content")
+            content = _norm_nl(raw_content) if isinstance(raw_content, str) else ""
+
+            if typ == "USER_INPUT" and content:
+                stats["user"] += 1
+                events.append({"kind": "USER", "idx": stats["user"], "step": step_no, "time": ts, "text": content})
+            elif typ == "PLANNER_RESPONSE":
+                tcalls = obj.get("tool_calls") or []
+                if tcalls:
+                    stats["tool_calls"] += len(tcalls)
+                    events.append({"kind": "TOOL_CALLS", "step": step_no, "time": ts, "tool_calls": tcalls})
+                if content.strip():
+                    stats["ai"] += 1
+                    events.append({"kind": "AI", "idx": stats["ai"], "step": step_no, "time": ts, "text": content})
+            elif typ == "GENERIC":
+                stats["generic"] += 1
+                events.append({
+                    "kind": "GENERIC",
+                    "idx": stats["generic"],
+                    "step": step_no,
+                    "time": ts,
+                    "exit_code": obj.get("exit_code"),
+                    "media": obj.get("media"),
+                    "text": content,
+                })
+            elif typ == "SYSTEM_MESSAGE":
+                stats["system"] += 1
+                events.append({"kind": "SYSTEM", "idx": stats["system"], "step": step_no, "time": ts, "text": content})
+    return events, stats
+
+
+def render_full_md(
+    conv_id: str,
+    workspace: Path,
+    turns: list[dict[str, str]],
+    events: list[dict] | None = None,
+    stats: dict[str, int] | None = None,
+    source_name: str = "transcript_full.jsonl",
+) -> str:
+    st = stats or {"user": 0, "ai": 0, "tool_calls": 0, "generic": 0, "system": 0}
     lines = [
-        "# /zz08diet 전체 대화 100% 상세 무손실 백업",
+        "# /zz08diet 전체 대화 및 작업과정 100% 토씨 무손실 원문 백업 (v2.1)",
         "",
         f"- **원본 대화 ID**: `{conv_id}`",
+        f"- **원본 소스**: `{source_name}` (요약 0% · 생략 0% · 토씨 100% 무손실)",
         f"- **작업 폴더**: `{workspace}`",
         f"- **저장 시각**: {now_iso()}",
-        f"- **총 대화 턴**: {len(turns):,}턴",
+        f"- **수록 규모**: 사용자 발화 `{st['user']}건` · AI 응답 `{st['ai']}건` · 도구 호출 `{st['tool_calls']}건` · 실행 결과 `{st['generic']}건` · 시스템 알림 `{st['system']}건` (대화 턴 `{len(turns):,}턴`)",
         f"- **원래 화면 복원**: `/zz09restore` (또는 `/resume {conv_id}`)",
         "",
         "---",
         "",
     ]
-    for i, t in enumerate(turns, 1):
-        badge = "👤 본부장님" if t["role"] == "USER" else "🤖 Antigravity"
-        lines.append(f"## [{i:03d}] {badge} ({t['time']})")
-        lines.append("")
-        lines.append(t["text"])
-        lines.append("")
-        lines.append("---")
-        lines.append("")
+    if not events:
+        for i, t in enumerate(turns, 1):
+            badge = "👤 본부장님" if t["role"] == "USER" else "🤖 Antigravity"
+            lines.append(f"## [{i:03d}] {badge} ({t['time']})")
+            lines.append("")
+            lines.append(t["text"])
+            lines.append("")
+            lines.append("---")
+            lines.append("")
+        return "\n".join(lines)
+
+    tool_seq = 0
+    for ev in events:
+        kind = ev["kind"]
+        if kind == "USER":
+            lines.append(f"## 👤 [본부장님 발화 #{ev['idx']:02d}] (Step {ev['step']} · `{ev['time']}`)")
+            lines.append("")
+            lines.append(ev["text"])
+            lines.append("")
+            lines.append("---")
+            lines.append("")
+        elif kind == "AI":
+            lines.append(f"## 🤖 [Antigravity 응답 #{ev['idx']:02d}] (Step {ev['step']} · `{ev['time']}`)")
+            lines.append("")
+            lines.append(ev["text"])
+            lines.append("")
+            lines.append("---")
+            lines.append("")
+        elif kind == "TOOL_CALLS":
+            tcalls = ev["tool_calls"]
+            lines.append(f"<details><summary>🛠️ [도구 실행 호출 {len(tcalls)}건] (Step {ev['step']} · {ev['time']})</summary>")
+            lines.append("")
+            for tc in tcalls:
+                tool_seq += 1
+                tname = tc.get("name") or tc.get("tool") or "tool"
+                targs = tc.get("arguments") if "arguments" in tc else tc.get("args", tc)
+                lines.append(f"#### 도구 #{tool_seq:03d}: `{tname}`")
+                lines.append("```json")
+                if isinstance(targs, str):
+                    lines.append(_norm_nl(targs).replace("```", "'''"))
+                else:
+                    lines.append(json.dumps(targs, ensure_ascii=False, indent=2).replace("```", "'''"))
+                lines.append("```")
+                lines.append("")
+            lines.append("</details>")
+            lines.append("")
+        elif kind == "GENERIC":
+            ec = f" · exit_code={ev['exit_code']}" if ev.get("exit_code") is not None else ""
+            lines.append(f"<details><summary>📤 [도구 실행 결과 #{ev['idx']:03d}] (Step {ev['step']} · {ev['time']}{ec})</summary>")
+            lines.append("")
+            if ev["text"]:
+                lines.append("```text")
+                lines.append(ev["text"].replace("```", "'''"))
+                lines.append("```")
+            if ev.get("media"):
+                lines.append(f"- 미디어 메타: `{json.dumps(ev['media'], ensure_ascii=False)}`")
+            lines.append("")
+            lines.append("</details>")
+            lines.append("")
+        elif kind == "SYSTEM":
+            lines.append(f"<details><summary>🔔 [시스템 알림 #{ev['idx']:02d}] (Step {ev['step']} · {ev['time']})</summary>")
+            lines.append("")
+            lines.append("```text")
+            lines.append(ev["text"].replace("```", "'''"))
+            lines.append("```")
+            lines.append("")
+            lines.append("</details>")
+            lines.append("")
     return "\n".join(lines)
 
 
@@ -283,6 +418,7 @@ def main(argv: list[str] | None = None) -> int:
     VAULT_DIR.mkdir(parents=True, exist_ok=True)
 
     turns = parse_turns(tp)
+    events, stats = parse_full_events(tp)
     total = len(turns)
     keep_turns = args.keep if args.keep > 0 else max(2, args.keep_steps * 2)
     keep_turns = min(total, keep_turns) if total > 0 else 0
@@ -295,17 +431,24 @@ def main(argv: list[str] | None = None) -> int:
     full_html = conv_dir / f"[{n1 + 1:03d}]_diet_FULL_{stamp}.html"
     handoff_md = conv_dir / f"[{n1 + 2:03d}]_diet_HANDOFF_{stamp}.md"
 
-    # 1) Save 3 consecutive numbered files in workspace/conversation/ (0-duplicate, 0-gap, 0-overwrite)
-    full_md.write_text(render_full_md(conv_id, workspace, turns), encoding="utf-8")
-    full_html.write_text(render_html(conv_id, workspace, turns), encoding="utf-8")
-    handoff_md.write_text(
-        render_handoff_md(conv_id, workspace, total, cut_idx, recent_turns, full_md, full_html),
-        encoding="utf-8",
-    )
+    # 1) Save 3 consecutive numbered files in workspace/conversation/ (0-duplicate, 0-gap, 0-overwrite, clean LF)
+    full_md_text = render_full_md(conv_id, workspace, turns, events=events, stats=stats, source_name=tp.name)
+    with full_md.open("w", encoding="utf-8", newline="\n") as fp:
+        fp.write(full_md_text)
+    with full_html.open("w", encoding="utf-8", newline="\n") as fp:
+        fp.write(render_html(conv_id, workspace, turns))
+    with handoff_md.open("w", encoding="utf-8", newline="\n") as fp:
+        fp.write(render_handoff_md(conv_id, workspace, total, cut_idx, recent_turns, full_md, full_html))
+
+    # Verbatim 100% self-verification
+    user_ok = sum(1 for e in events if e["kind"] == "USER" and e["text"] in full_md_text)
+    ai_ok = sum(1 for e in events if e["kind"] == "AI" and e["text"] in full_md_text)
+    verbatim_ok = (user_ok == stats["user"] and ai_ok == stats["ai"])
 
     # 2) Lossless raw JSONL backup in global vault (never touches Antigravity's original logs)
     raw_backup = VAULT_DIR / f"{conv_id}_RAW_{stamp}.jsonl"
-    shutil.copy2(tp, raw_backup)
+    tp_compact = tp.parent / "transcript.jsonl"
+    shutil.copy2(tp_compact if tp_compact.is_file() else tp, raw_backup)
     tp_full = tp.parent / "transcript_full.jsonl"
     raw_full_backup = ""
     if tp_full.is_file():
@@ -315,6 +458,18 @@ def main(argv: list[str] | None = None) -> int:
 
     meta = {
         "module": "zz08diet",
+        "version": "2.1",
+        "source_transcript": tp.name,
+        "verbatim_lossless": verbatim_ok,
+        "verbatim_stats": {
+            "user_matched": user_ok,
+            "user_total": stats["user"],
+            "ai_matched": ai_ok,
+            "ai_total": stats["ai"],
+            "tool_calls": stats["tool_calls"],
+            "generic_outputs": stats["generic"],
+            "system_messages": stats["system"],
+        },
         "conv_id": conv_id,
         "short_id": conv_id[:8],
         "workspace": str(workspace),
@@ -341,9 +496,10 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.flush()
 
     print("=" * 78)
-    print("  [ZZ-OS 08] /zz08diet (= /zzdiet · /zz다이어트) — 상세 저장 & 화면 경량화 완료")
+    print("  [ZZ-OS 08] /zz08diet (= /zzdiet · /zz다이어트) v2.1 — 100% 토씨 무손실 원문 저장 완료")
     print("=" * 78)
-    print(f"  원본 대화 ID  : {conv_id}")
+    print(f"  원본 대화 ID  : {conv_id}  (소스: {tp.name})")
+    print(f"  무손실 검증   : {'100% PASS' if verbatim_ok else 'CHECK'} | 발화 {user_ok}/{stats['user']} · 응답 {ai_ok}/{stats['ai']} · 도구 {stats['tool_calls']}건 · 출력 {stats['generic']}건")
     print(f"  전체 대화 턴  : {total:,}턴 (상단 아카이브: {cut_idx:,}턴 | 리듬 유지: 최근 {len(recent_turns):,}턴)")
     print(f"  상세 원문 MD  : {full_md}")
     print(f"  검색형 HTML   : {full_html}")

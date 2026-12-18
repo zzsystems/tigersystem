@@ -40,6 +40,14 @@ python "<본_스킬폴더>\scripts\zzstart_cli.py" --in-session
 
 ---
 
+## 3. [절대 헌법] `conversation/` 100% 토씨 무손실 원문 기록 원칙 (시동 시 상시 고정)
+> **세션 시작과 동시에 고정되는 절대 규칙**: 작업 폴더의 `conversation/`은 요약본 저장소가 아니라 **"전체 대화와 작업과정을 토씨 하나도 빠뜨리지 않고 100% 완벽하게 보존"**하는 원문 블랙박스이다.
+1. **요약·생략·임의 편집 `0%` 엄금**: 본부장님이 `conversation/` 저장을 지시하면 절대 요약문을 작성하지 않는다.
+2. **`transcript_full.jsonl` 전수 추출 의무**: 모든 사용자 발화(`USER_INPUT`) · 모든 어시스턴트 응답(`PLANNER_RESPONSE`) · 모든 도구 호출(`tool_calls`) · 모든 실행 결과(`GENERIC`·`SYSTEM_MESSAGE`)를 토씨 100% 원문 그대로 타임라인 순 저장한다 *(내부 `thinking` 제외)*.
+3. **표준 실행 연동**: `/zz08diet` (`= /zzdiet` · `/zz다이어트`) 호출 시 본 원칙을 자동 적용하며, 기존 `conversation/[001]~[999]` 파일 덮어쓰기 `0건`을 절대 준수한다.
+
+---
+
 ## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource 동등·초월 품질 규격
 - **적용 엔진**: **`/zz36sota`** (`/zzsota` · `/zz오픈탑`) **+** **`/zz19opensource`** (`/zzopensource` · `/zz오픈소스`) — **단독·합동 실행 완전 호환**
 - **동등·초월 품질 보증 (`G1 · SOTA ≥ Parity`)**: 저품질 타협 `0%` — 상용·기존 도구 대비 **동등 또는 동등 이상(`≥100%`)의 기술·모델·성능·출력 품질**을 기본 기준선으로 유지한다.
@@ -51,7 +59,7 @@ python "<본_스킬폴더>\scripts\zzstart_cli.py" --in-session
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz02start" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz02start" --with-opensource
      ```
 
 ---

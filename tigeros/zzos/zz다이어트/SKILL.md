@@ -7,8 +7,9 @@ description: "[4조1셋트 ③ 한글형] /zz08diet (/zz08diet · /zzdiet · /zz
 
 본 명령은 공식 ZZ-OS 모듈 **`/zz08diet`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
 - **공식 4조 1셋트**: `/zz08diet · /zzdiet · /zz다이어트 · /zz다이어트_적용기법`
-- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz08diet\SKILL.md`
-- **적용기법·오픈소스 근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz08diet\APPLIED_TECH_SBOM.md` (`/zz다이어트_적용기법`)
+- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz08diet\SKILL.md`
+- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz08diet\APPLIED_TECH_SBOM.md` (`/zz다이어트_적용기법`)
 
 ## 호출 즉시 실행 프로토콜
-1. 원본 본체 `%USERPROFILE%\tigersystem\tigeros\zzos\zz08diet\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz08diet\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+2. **[절대 헌법] `conversation/` 100% 토씨 무손실 원문 원칙**: 요약·축약·생략 0% 절대 금지 — `transcript_full.jsonl` 1순위로 전 턴·도구호출·실행결과를 토씨 하나 빠짐없이 100% 원문 저장(`v2.1`)한다.

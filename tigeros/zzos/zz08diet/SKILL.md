@@ -3,7 +3,7 @@ name: zz08diet
 description: "ZZ-OS [08] 공식 터미널 대화 경량화·상세저장 엔진(/zz08diet · /zzdiet · /zz다이어트). 터미널 대화가 길어져 글씨가 깨지거나 버벅일 때 현재 대화 전체를 conversation/[001]~[999]에 100% 상세 저장하고, 작업 리듬이 끊이지 않도록 최근 N단계(기본 5단계=10턴) 맥락을 남겨 화면을 경량화한다. 불편 시 짝꿍 /zz09restore(/zzrestore·/zz복원)로 원래 화면 100% 복원. [4조1셋트: /zz08diet · /zzdiet · /zz다이어트 · /zz다이어트_적용기법]"
 ---
 
-# /zz08diet (= /zzdiet · /zz다이어트) — 대화 상세 저장 · 리듬 유지 · 화면 경량화 (`v2.0`)
+# /zz08diet (= /zzdiet · /zz다이어트) — 100% 토씨 무손실 원문 저장 · 리듬 유지 · 화면 경량화 (`v2.1`)
 
 > **공식 3벌식 호출 표준 (완전 고정)**:
 > - **번호형 (원본 본체)**: **`/zz08diet`**
@@ -11,8 +11,15 @@ description: "ZZ-OS [08] 공식 터미널 대화 경량화·상세저장 엔진(
 > - **한글형**: **`/zz다이어트`**
 > - **짝꿍 복원 명령**: **`/zz09restore`** (`= /zzrestore` · `/zz복원`)
 >
-> **단독 책임**: 터미널 대화가 길어져 글씨가 엉망이 되거나 입력이 버벅일 때, 현재 작업 리듬이 끊이지 않도록 **최근 `N`단계(기본 5단계 = 10턴)**를 남기고 전체 대화를 `conversation/[001]~[999]`에 상세 저장한 뒤 화면을 경량화한다.  
+> **단독 책임**: 터미널 대화가 길어져 글씨가 엉망이 되거나 입력이 버벅일 때, 또는 전체 작업과정을 영구 보존할 때 **`transcript_full.jsonl` 기반으로 사용자 발화·어시스턴트 응답·도구 호출·실행 출력까지 토씨 하나 빠뜨리지 않고 100% 원문 무손실로 `conversation/[001]~[999]`에 저장**하고, 작업 리듬 유지용 최근 `N`단계(기본 5단계 = 10턴)를 승계한다.  
 > **자립 실행 엔진**: `./scripts/zzdiet_engine.py` *(Python 표준 라이브러리 전용 · 외부 패키지 0개)*
+
+---
+
+## 0. [절대 헌법] `conversation/` 100% 토씨 무손실 원문 기록 원칙 (요약 절대 금지)
+1. **요약본 대체 절대 금지 (`0%`)**: `conversation/` 폴더에 대화·작업과정을 저장할 때 임의로 요약·축약·생략하는 행위를 절대 금지한다.
+2. **`transcript_full.jsonl` 1순위 직결**: 축약본(`transcript.jsonl`)보다 완전 원문(`transcript_full.jsonl`)을 1순위로 파싱하여 **① 모든 사용자 발화(100%) ② 모든 어시스턴트 최종 응답(100%) ③ 모든 도구 호출(`tool_calls` + 인자) ④ 모든 명령·도구 실행 출력(`GENERIC`) ⑤ 시스템 알림(`SYSTEM_MESSAGE`)**을 타임라인 순서대로 100% 원문 보존한다 *(내부 `thinking` 블록 제외)*.
+3. **1:1 원문 일치 실측 보장**: 저장된 `FULL.md`에 원본의 모든 사용자 발화와 어시스턴트 응답이 토씨 하나 누락 없이 포함됨을 엔진이 자동 검증(`verbatim_lossless: true`)하며, 기존 `[001]~[999]` 파일을 절대 덮어쓰지 않는다.
 
 ---
 
@@ -24,11 +31,11 @@ python "<본_스킬폴더>\scripts\zzdiet_engine.py" --dir "<현재_작업폴더
 ```
 
 ### 자동 생성되는 3종 파일 (`conversation/` 연속 순차 채번 — `/zz01basecamp` 100% 호환)
-1. **`conversation/[NNN]_diet_FULL_<시각>.md`**: 1번 턴~현재까지 전체 대화 100% 상세 원문
-2. **`conversation/[NNN+1]_diet_FULL_<시각>.html`**: 키워드 실시간 검색 가능한 다크 채팅 뷰어
+1. **`conversation/[NNN]_diet_FULL_<시각>.md`**: 1번 턴~현재까지 전체 대화·도구호출·실행결과 **100% 토씨 무손실 원문** (`transcript_full.jsonl` 1순위)
+2. **`conversation/[NNN+1]_diet_FULL_<시각>.html`**: 키워드 실시간 검색·도구 로그 펼침 가능한 다크 채팅 뷰어 (100% 원문 수록)
 3. **`conversation/[NNN+2]_diet_HANDOFF_<시각>.md`**: 작업 리듬 유지용 **최근 N단계 원문 + 원본 대화 ID** 승계 문서
 
-*(원본 `transcript.jsonl` 및 복원 포인터는 `%USERPROFILE%\.gemini\zzos\diet_vault\latest_diet_state.json`에도 이중 보존되며, Antigravity 시스템 원본 로그는 1바이트도 훼손하지 않는다.)*
+*(원본 `transcript.jsonl` 및 복원 포인터는 `C:\Users\note\.gemini\zzos\diet_vault\latest_diet_state.json`에도 이중 보존되며, Antigravity 시스템 원본 로그는 1바이트도 훼손하지 않는다.)*
 
 ---
 
@@ -53,7 +60,7 @@ python "<본_스킬폴더>\scripts\zzdiet_engine.py" --dir "<현재_작업폴더
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz08diet" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz08diet" --with-opensource
      ```
 
 ---

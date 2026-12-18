@@ -7,8 +7,9 @@ description: "[4조1셋트 ③ 한글형] /zz02start (/zz02start · /zzstart · 
 
 본 명령은 공식 ZZ-OS 모듈 **`/zz02start`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
 - **공식 4조 1셋트**: `/zz02start · /zzstart · /zz시작 · /zz시작_적용기법`
-- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz02start\SKILL.md`
-- **적용기법·오픈소스 근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz02start\APPLIED_TECH_SBOM.md` (`/zz시작_적용기법`)
+- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz02start\SKILL.md`
+- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz02start\APPLIED_TECH_SBOM.md` (`/zz시작_적용기법`)
 
 ## 호출 즉시 실행 프로토콜
-1. 원본 본체 `%USERPROFILE%\tigersystem\tigeros\zzos\zz02start\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz02start\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+2. **[절대 헌법] `conversation/` 100% 토씨 무손실 원문 원칙**: 시동과 동시에 `conversation/` 저장 시 요약·생략 0%(`transcript_full.jsonl` 100% 토씨 원문 보존) 헌법을 상시 고정한다.
