@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>/zzbrainstorming (= /zz26brainstorming · /zz브레인스토밍 v2) — AI 발산·수렴 스튜디오</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --obsidian: #0B0F17;
+    --slate: #0F172A;
+    --card: #1E293B;
+    --border: #334155;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --blue: #3B82F6;
+    --cyan: #06B6D4;
+    --emerald: #10B981;
+    --amber: #F59E0B;
+    --rose: #F43F5E;
+    --stage: #111622;
+    --font-ui: 'Inter', 'Noto Sans KR', 'Segoe UI', 'Malgun Gothic', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', 'D2Coding', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--obsidian); color: var(--text); font-family: var(--font-ui); }
+
+  .app-root { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
+
+  /* ==================== [030] SCREEN 3 TOP BAR (54px) ==================== */
+  .g-bar {
+    height: 54px; padding: 0 16px; background: var(--slate); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .g-brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+  .b-ico {
+    width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #FBBF24, #F97316);
+    color: #0B0F17; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900;
+    box-shadow: 0 0 16px rgba(245,158,11,0.38);
+  }
+  .b-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .b-sub { font-size: 10.5px; color: var(--muted); }
+
+  .fw-tabs { display: flex; align-items: center; gap: 5px; }
+  .fw-tab {
+    height: 32px; padding: 0 11px; border-radius: 999px; background: rgba(30,41,59,0.75);
+    border: 1px solid var(--border); color: #CBD5E1; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all 120ms;
+  }
+  .fw-tab:hover { border-color: var(--amber); color: #fff; }
+  .fw-tab.active {
+    background: linear-gradient(90deg, #F59E0B, #3B82F6);
+    border-color: transparent; color: #0B0F17; font-weight: 800;
+    box-shadow: 0 0 14px rgba(245,158,11,0.35);
+  }
+
+  .g-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .abtn {
+    height: 31px; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; border: 1px solid var(--border); background: var(--obsidian); color: #E2E8F0;
+  }
+  .abtn.cyan { border-color: var(--cyan); color: #67E8F9; background: rgba(6,182,212,0.12); }
+  .abtn.cyan:hover { background: rgba(6,182,212,0.24); color: #fff; }
+  .abtn.rose { border-color: var(--rose); color: #FDA4AF; background: rgba(244,63,94,0.14); }
+  .abtn.rose:hover { background: rgba(244,63,94,0.28); color: #fff; }
+  .abtn.em { border-color: transparent; background: var(--emerald); color: #022C22; }
+  .abtn.em:hover { filter: brightness(1.08); }
+  .abtn.direct { border-color: transparent; background: linear-gradient(90deg, var(--blue), var(--cyan)); color: #0B0F17; box-shadow: 0 0 14px rgba(6,182,212,0.32); }
+  .abtn.direct:hover { filter: brightness(1.08); }
+
+  /* ==================== TWO-COLUMN WORKSPACE (320px + Flex-1) ==================== */
+  .shell { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; overflow: hidden; }
+
+  .left {
+    background: var(--slate); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: 12px; gap: 10px;
+  }
+  .left::-webkit-scrollbar { width: 5px; }
+  .left::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 11px; display: flex; flex-direction: column; gap: 8px; }
+  .card.dark { background: var(--obsidian); }
+  .ch { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ck { font-size: 10.5px; font-weight: 800; color: #FCD34D; letter-spacing: 0.04em; text-transform: uppercase; }
+  .inp, .txt {
+    width: 100%; background: var(--obsidian); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-family: var(--font-ui); font-size: 12.5px; padding: 8px 9px; outline: none;
+  }
+  .inp:focus, .txt:focus { border-color: var(--amber); }
+  .txt { resize: vertical; min-height: 54px; line-height: 1.4; }
+
+  .spark-btn {
+    width: 100%; height: 36px; border-radius: 8px; border: none;
+    background: linear-gradient(90deg, #F59E0B, #F97316); color: #0B0F17;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 5px 16px rgba(245,158,11,0.28);
+  }
+  .spark-btn:hover { filter: brightness(1.06); }
+
+  .dot-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .dots { display: flex; gap: 6px; }
+  .cdot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 120ms; }
+  .cdot.active { border-color: #fff; transform: scale(1.16); }
+
+  .rank-list { display: flex; flex-direction: column; gap: 6px; }
+  .rank-item {
+    background: var(--obsidian); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 9px; font-size: 11.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .rank-item.top1 { border-color: rgba(245,158,11,0.7); background: rgba(245,158,11,0.1); }
+  .rank-v { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #34D399; white-space: nowrap; }
+
+  /* RIGHT INFINITE IDEATION BOARD */
+  .right { background: var(--stage); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .canvas-stage { flex: 1; padding: 14px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .board {
+    flex: 1; width: 100%; border-radius: 12px; position: relative; overflow: auto;
+    background-color: #F8FAFC;
+    background-image: radial-gradient(#CBD5E1 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.48); color: #0F172A;
+  }
+
+  /* Cluster Backdrop Frames (visible in sticky mode) */
+  .cluster-bg {
+    position: absolute; border-radius: 14px; border: 2px dashed; padding: 10px 14px; pointer-events: none;
+  }
+  .cluster-bg .cl-hd {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; color: #fff;
+  }
+  .cl-core { left: 22px; top: 20px; width: 458px; height: 340px; border-color: rgba(202,138,4,0.45); background: rgba(254,249,195,0.28); }
+  .cl-core .cl-hd { background: #CA8A04; }
+  .cl-exec { left: 498px; top: 20px; width: 458px; height: 340px; border-color: rgba(37,99,235,0.42); background: rgba(219,234,254,0.28); }
+  .cl-exec .cl-hd { background: #2563EB; }
+  .cl-risk { left: 22px; top: 378px; width: 650px; height: 220px; border-color: rgba(225,29,72,0.45); background: rgba(255,228,230,0.34); }
+  .cl-risk .cl-hd { background: #E11D48; }
+
+  /* Draggable Sticky Notes */
+  .sticky {
+    position: absolute; width: 206px; min-height: 128px; border-radius: 9px;
+    padding: 10px 11px 32px; cursor: grab; z-index: 10;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.13); border: 2px solid rgba(0,0,0,0.14);
+    display: flex; flex-direction: column; gap: 5px; user-select: none;
+  }
+  .sticky:active { cursor: grabbing; z-index: 40; box-shadow: 0 18px 34px rgba(15,23,42,0.26); }
+  .sticky-tag { font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; opacity: 0.85; display: flex; justify-content: space-between; }
+  .sticky-title { font-size: 13px; font-weight: 800; color: #0F172A; line-height: 1.32; outline: none; }
+  .sticky-desc { font-size: 11px; color: #334155; line-height: 1.4; outline: none; }
+  .sticky-foot { position: absolute; left: 10px; right: 10px; bottom: 7px; display: flex; align-items: center; justify-content: space-between; }
+  .vote-btn {
+    background: rgba(255,255,255,0.85); border: 1px solid rgba(15,23,42,0.18); border-radius: 999px;
+    padding: 2px 8px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; cursor: pointer; color: #0F172A;
+  }
+  .vote-btn:hover { background: #fff; transform: scale(1.06); }
+  .del-btn { background: none; border: none; font-size: 11px; opacity: 0.5; cursor: pointer; }
+  .del-btn:hover { opacity: 1; color: #E11D48; }
+
+  /* Polaroid /zzcopy Pinned Card */
+  .ref-pin {
+    position: absolute; right: 24px; bottom: 24px; width: 224px; background: #FFFFFF;
+    border: 2px solid #CBD5E1; border-radius: 10px; padding: 8px 8px 10px; z-index: 25;
+    box-shadow: 0 16px 36px rgba(15,23,42,0.22); transform: rotate(1.4deg); display: none;
+  }
+  .ref-pin.on { display: block; }
+  .pushpin {
+    width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FCA5A5, #DC2626);
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.35);
+  }
+  .ref-pin img { width: 100%; height: 116px; object-fit: cover; border-radius: 5px; display: block; border: 1px solid #E2E8F0; }
+  .ref-cap { margin-top: 6px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #0F172A; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Structured Framework Grid Views */
+  .grid-wrap { padding: 18px; width: 100%; height: 100%; display: grid; gap: 12px; }
+  .g-scamper { grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(160px, 1fr); }
+  .g-hats { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+  .g-crazy8 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); }
+  .g-matrix { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .fw-card {
+    background: #FFFFFF; border-radius: 11px; padding: 13px; border: 2px solid #CBD5E1;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.06); display: flex; flex-direction: column; gap: 6px;
+  }
+  .fw-card h3 { font-size: 13.5px; font-weight: 800; display: flex; justify-content: space-between; }
+  .fw-card p { font-size: 12px; color: #334155; line-height: 1.48; outline: none; }
+
+  /* Floating Bottom-Center Quick Controls */
+  .float-dock {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 30;
+    background: rgba(11,15,23,0.92); border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .fd-btn { background: none; border: none; color: #E2E8F0; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 4px 8px; border-radius: 999px; }
+  .fd-btn:hover { background: var(--card); color: #FCD34D; }
+  .fd-sep { width: 1px; height: 14px; background: var(--border); }
+
+  /* SLIM 36px HUD */
+  .hud {
+    height: 36px; padding: 0 14px; background: var(--obsidian); border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--emerald); flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="app-root">
+  <!-- TOP BAR (54px) -->
+  <header class="g-bar">
+    <div class="g-brand">
+      <div class="b-ico">💡</div>
+      <div>
+        <div class="b-title">/zzbrainstorming</div>
+        <div class="b-sub">AI 발산·수렴 스튜디오 v2</div>
+      </div>
+    </div>
+
+    <nav class="fw-tabs" id="fwTabs">
+      <button class="fw-tab active" data-fw="sticky">📌 포스트잇 클러스터</button>
+      <button class="fw-tab" data-fw="scamper">⚡ SCAMPER</button>
+      <button class="fw-tab" data-fw="hats">🎩 6 Thinking Hats</button>
+      <button class="fw-tab" data-fw="crazy8">⏱️ Crazy 8s</button>
+      <button class="fw-tab" data-fw="matrix">⊞ 2×2 우선순위</button>
+    </nav>
+
+    <div class="g-actions">
+      <button class="abtn cyan" id="btnZzcopy" title="Win+Shift+S 캡처 이미지를 폴라로이드 카드로 보드에 핀고정">📋 /zzcopy 핀고정</button>
+      <button class="abtn rose" id="btnRedTeam">🔥 레드팀 반론</button>
+      <button class="abtn em" id="btnSaveMd">📝 회의록 MD → result/</button>
+      <button class="abtn direct" id="btnSendDirect" title="1위 선정 아이디어를 /zzdirect 무한창작으로 바로 전송">🚀 /zz무한창작으로 전송</button>
+      <input id="fileInp" type="file" accept="image/*" style="display:none;" />
+    </div>
+  </header>
+
+  <!-- SPLIT WORKSPACE -->
+  <div class="shell">
+    <!-- LEFT 320px FACILITATION PANEL -->
+    <aside class="left">
+      <section class="card">
+        <div class="ch"><span class="ck">세션 주제 · /grill-me 퍼실리테이터</span></div>
+        <input id="inpTopic" class="inp" type="text" value="1인 CEO·수강생을 위한 차세대 $0 AI 무한창작 서비스" />
+        <button class="spark-btn" id="btnSpark">✨ AI 아이디어 5개 자동 발산</button>
+      </section>
+
+      <section class="card">
+        <div class="ch"><span class="ck">포스트잇 즉시 붙이기</span></div>
+        <textarea id="newNoteTxt" class="txt" placeholder="새 아이디어 입력 후 [Enter] 또는 아래 [+ 붙이기] 클릭..."></textarea>
+        <div class="dot-row">
+          <div class="dots" id="noteColors">
+            <span class="cdot active" data-bg="#FEF08A" data-bd="#CA8A04" data-tag="💡 핵심가치" style="background:#FEF08A;"></span>
+            <span class="cdot" data-bg="#BAE6FD" data-bd="#0284C7" data-tag="⚙️ 실행전략" style="background:#BAE6FD;"></span>
+            <span class="cdot" data-bg="#BBF7D0" data-bd="#16A34A" data-tag="💰 수익/가치" style="background:#BBF7D0;"></span>
+            <span class="cdot" data-bg="#E9D5FF" data-bd="#7C3AED" data-tag="🖍️ 창작아이디어" style="background:#E9D5FF;"></span>
+            <span class="cdot" data-bg="#FECACA" data-bd="#E11D48" data-tag="🔥 레드팀반론" style="background:#FECACA;"></span>
+          </div>
+          <button class="abtn em" id="btnAddNote" style="height:28px;">+ 붙이기</button>
+        </div>
+      </section>
+
+      <section class="card dark" style="flex:1;">
+        <div class="ch"><span class="ck" style="color:#34D399;">🏆 실시간 득표 TOP 랭킹</span><span id="rankMeta" style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">LIVE</span></div>
+        <div class="rank-list" id="rankBox"></div>
+        <button class="abtn" id="btnSaveJson" style="margin-top:auto;width:100%;height:30px;">📦 보드 원본 JSON → result/ 저장</button>
+      </section>
+    </aside>
+
+    <!-- RIGHT INFINITE IDEATION CANVAS -->
+    <main class="right">
+      <section class="canvas-stage">
+        <div class="board" id="board"></div>
+
+        <!-- Polaroid Pinned /zzcopy Card -->
+        <div class="ref-pin" id="refPin">
+          <div class="pushpin"></div>
+          <img id="refImg" alt="zzcopy" />
+          <div class="ref-cap">
+            <span id="refName">📋 zzcopy_capture.png</span>
+            <button id="btnCloseRef" style="background:none;border:none;cursor:pointer;font-size:12px;">✕</button>
+          </div>
+        </div>
+
+        <div class="float-dock" id="floatDock">
+          <button class="fd-btn" id="fdAdd">➕ 포스트잇</button>
+          <span class="fd-sep"></span>
+          <button class="fd-btn" id="fdAlign">🧹 클러스터 자동 정렬</button>
+          <span class="fd-sep"></span>
+          <button class="fd-btn" id="fdUndo">↩ 실행취소</button>
+        </div>
+      </section>
+
+      <footer class="hud">
+        <span id="hudLeft">● 포스트잇 8개 · ● 총 투표 62표 · ● 레드팀 점검 완료 · ● result/ 회의록 자동저장 ($0 Local)</span>
+        <span id="hudRight" style="color:var(--muted);">/zz26brainstorming ↔ /zz25direct 양방향 연동</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const API = location.protocol.startsWith('http') ? '' : 'http://127.0.0.1:8725';
+
+  const S = {
+    fw: 'sticky',
+    serverOnline: false,
+    selColor: { bg: '#FEF08A', bd: '#CA8A04', tag: '💡 핵심가치' },
+    history: [],
+    notes: [
+      { id: 1, x: 40,  y: 66,  bg: '#FEF08A', bd: '#CA8A04', tag: '💡 핵심가치',   t: '/zzcopy 캡처 → 즉시 색칠공부·35mm 영상화', d: 'Win+Shift+S 화면 캡처를 0.5초 만에 흑백 색칠선화나 실사 영상으로 변환', v: 14 },
+      { id: 2, x: 256, y: 66,  bg: '#FEF08A', bd: '#CA8A04', tag: '💡 핵심가치',   t: '수업 중 실시간 투표 → 자동 PERT-CPM', d: '수강생이 뽑은 1등 아이디어를 곧바로 공정표와 전개도로 구현', v: 11 },
+      { id: 3, x: 40,  y: 212, bg: '#E9D5FF', bd: '#7C3AED', tag: '🖍️ 창작아이디어', t: '색연필 손그림을 CAD 전개도로 변환', d: '아이·어른 누구나 칠한 색칠공부를 A4 인쇄 및 3D 전개도로 확장', v: 9 },
+      { id: 4, x: 516, y: 66,  bg: '#BAE6FD', bd: '#0284C7', tag: '⚙️ 실행전략',   t: '$0 오픈소스 100% 로컬 완결', d: '유료 API 과금 없이 수강생 노트북 어디서나 무제한 실습', v: 10 },
+      { id: 5, x: 732, y: 66,  bg: '#BBF7D0', bd: '#16A34A', tag: '💰 수익/가치',  t: '30분 수업 완주형 마스터 키트', d: '발산(10분) → 무한창작 5연타(15분) → result/ 자산화 확인(5분)', v: 8 },
+      { id: 6, x: 516, y: 212, bg: '#BAE6FD', bd: '#0284C7', tag: '⚙️ 실행전략',   t: 'result/[001]~[999] 무덮어쓰기 저장', d: '모든 회의록·도안·영상이 자동 채번되어 수업 포트폴리오로 축적', v: 6 },
+      { id: 7, x: 40,  y: 424, bg: '#FECACA', bd: '#E11D48', tag: '🔥 레드팀반론', t: '오프라인 강의장 Wi-Fi 끊김 대비책은?', d: 'HTML 더블클릭 100% 오프라인 동작 모드 및 내장 35mm 스틸로 해결', v: 2 },
+      { id: 8, x: 264, y: 424, bg: '#FECACA', bd: '#E11D48', tag: '🔥 레드팀반론', t: '초보자 3클릭 이내 완성 보장 필요', d: '1·2·3단계 고정 + [↩ 원래대로] 안전 복구 버튼 상시 노출', v: 2 }
+    ]
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+  function pushHist() { S.history.push(JSON.stringify(S.notes)); if (S.history.length > 25) S.history.shift(); }
+
+  async function pingServer() {
+    try { const r = await fetch(API + '/api/health', { signal: AbortSignal.timeout(1200) }); if (r.ok) S.serverOnline = true; } catch (_) {}
+  }
+
+  function updateRankAndHud() {
+    const sorted = [...S.notes].sort((a, b) => b.v - a.v);
+    const totalVotes = S.notes.reduce((a, b) => a + b.v, 0);
+    const box = $('rankBox'); box.innerHTML = '';
+    const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+    sorted.slice(0, 5).forEach((n, i) => {
+      const d = document.createElement('div');
+      d.className = `rank-item ${i === 0 ? 'top1' : ''}`;
+      d.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${medals[i]} ${esc(n.t)}</span><span class="rank-v">👍 ${n.v}</span>`;
+      box.appendChild(d);
+    });
+    $('rankMeta').textContent = `${S.notes.length}개 · ${totalVotes}표`;
+    $('hudLeft').textContent = `● 포스트잇 ${S.notes.length}개 · ● 총 투표 ${totalVotes}표 · ● 레드팀 점검 완료 · ● result/ 회의록 자동저장 ($0 Local)`;
+  }
+
+  function renderBoard() {
+    const b = $('board'); b.innerHTML = '';
+    const topic = $('inpTopic').value.trim() || 'AI 무한창작 서비스';
+    $('floatDock').style.display = S.fw === 'sticky' ? 'flex' : 'none';
+
+    if (S.fw === 'sticky') {
+      // Cluster backdrop containers matching [030] Screen 3
+      b.innerHTML = `
+        <div class="cluster-bg cl-core"><span class="cl-hd">💡 핵심 가치 · Core Value</span></div>
+        <div class="cluster-bg cl-exec"><span class="cl-hd">⚙️ 실행 전략 · Execution</span></div>
+        <div class="cluster-bg cl-risk"><span class="cl-hd">🔥 레드팀 반론 · Red Team Risk</span></div>
+      `;
+      S.notes.forEach((n) => {
+        const el = document.createElement('div');
+        el.className = 'sticky';
+        el.style.cssText = `left:${n.x}px;top:${n.y}px;background:${n.bg};border-color:${n.bd};`;
+        el.innerHTML = `
+          <div class="sticky-tag" style="color:${n.bd};"><span>${esc(n.tag)}</span><button class="del-btn" title="삭제">✕</button></div>
+          <div class="sticky-title" contenteditable="true">${esc(n.t)}</div>
+          <div class="sticky-desc" contenteditable="true">${esc(n.d)}</div>
+          <div class="sticky-foot">
+            <button class="vote-btn">👍 ${n.v}</button>
+            <span style="font-family:var(--font-mono);font-size:9.5px;color:${n.bd};font-weight:700;">#${n.id}</span>
+          </div>
+        `;
+        el.querySelector('.sticky-title').oninput = (e) => { n.t = e.target.textContent; updateRankAndHud(); };
+        el.querySelector('.sticky-desc').oninput = (e) => { n.d = e.target.textContent; };
+        el.querySelector('.vote-btn').onclick = (e) => { e.stopPropagation(); n.v++; e.target.textContent = `👍 ${n.v}`; updateRankAndHud(); };
+        el.querySelector('.del-btn').onclick = (e) => { e.stopPropagation(); pushHist(); S.notes = S.notes.filter((x) => x.id !== n.id); renderBoard(); };
+
+        // Smooth drag
+        el.onpointerdown = (e) => {
+          if (e.target.closest('[contenteditable]') || e.target.closest('button')) return;
+          const ox = e.clientX - n.x, oy = e.clientY - n.y;
+          el.setPointerCapture(e.pointerId);
+          el.onpointermove = (mv) => {
+            n.x = Math.max(12, mv.clientX - ox);
+            n.y = Math.max(12, mv.clientY - oy);
+            el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+          };
+          el.onpointerup = () => { el.onpointermove = null; el.onpointerup = null; };
+        };
+        b.appendChild(el);
+      });
+    } else if (S.fw === 'scamper') {
+      const items = [
+        ['S · Substitute (대체)', '#3B82F6', `유료 AI API를 $0 로컬 SOTA 오픈소스 + 웹 캔버스 엔진으로 100% 대체 (${topic})`],
+        ['C · Combine (결합)', '#10B981', '브레인스토밍 + 색칠공부 + 35mm 실사 비디오 + CAD 전개도를 단일 도구로 결합'],
+        ['A · Adapt (응용)', '#F59E0B', '샘 알트만 Skydive 실시간 작도 원리를 교육·기획·색칠공부 체험으로 응용'],
+        ['M · Modify (확대/수정)', '#8B5CF6', 'Win+Shift+S 캡처(/zzcopy)만으로 흑백 선화·영상·차트까지 즉석 확장'],
+        ['P · Put to other uses (전용)', '#06B6D4', '기업 워크숍, 시니어 디지털 교육, 청소년 창의력 수업, 1인 CEO 기획서로 전용'],
+        ['E · Eliminate (제거)', '#EF4444', '복잡한 설치·결제·허접한 도형 애니메이션을 제거하고 1·2·3단계만 유지'],
+        ['R · Reverse (재배열)', '#EC4899', '결과물부터 1초 만에 먼저 보여주고 말로 수정(/grill-me & Steering)하는 역발상'],
+        ['★ 최종 수렴 실행안', '#0F172A', `TOP 득표 아이디어: "${([...S.notes].sort((a,c)=>c.v-a.v)[0]||{}).t || topic}" → 우상단 [🚀 /zz무한창작으로 전송]`]
+      ];
+      b.innerHTML = `<div class="grid-wrap g-scamper">${items.map(([h,c,p]) => `<div class="fw-card" style="border-color:${c};"><h3 style="color:${c};">${h}</h3><p contenteditable="true">${esc(p)}</p></div>`).join('')}</div>`;
+    } else if (S.fw === 'hats') {
+      const hats = [
+        ['⚪ White Hat (객관적 사실)', '#64748B', '비용 $0, 로컬 HTML/Python 단독 실행, A4 색칠공부 인쇄 및 FFmpeg MP4 저장 실측 검증 완료'],
+        ['🔴 Red Hat (직관·감성)', '#E11D48', '수강생이 자기 아이디어가 35mm 영상과 색칠공부 도안으로 눈앞에서 탄생할 때 폭발적 몰입감'],
+        ['⚫ Black Hat (레드팀 위험)', '#0F172A', '강의장 Wi-Fi 장애 및 초보자 클릭 실수 가능성 → 오프라인 내장 스틸 + [↩ 원래대로]로 선제 차단'],
+        ['🟡 Yellow Hat (긍정·가치)', '#CA8A04', '1인 CEO가 디자이너·영상편집자 없이 30분 만에 기획·시안·영상·인쇄 도안까지 올인원 완결'],
+        ['🟢 Green Hat (창의·확장)', '#16A34A', '수강생이 그린 색칠공부를 스캔(/zzcopy)해 다시 35mm 시네마 비디오로 역변환하는 순환 창작'],
+        ['🔵 Blue Hat (진행·결론)', '#2563EB', '1등 아이디어 확정 → 회의록 MD result/ 저장 → /zzdirect 무한창작으로 즉시 실물화']
+      ];
+      b.innerHTML = `<div class="grid-wrap g-hats">${hats.map(([h,c,p]) => `<div class="fw-card" style="border-color:${c};"><h3 style="color:${c};">${h}</h3><p contenteditable="true">${esc(p)}</p></div>`).join('')}</div>`;
+    } else if (S.fw === 'crazy8') {
+      const cells = S.notes.slice(0, 8);
+      while (cells.length < 8) cells.push({ t: `아이디어 #${cells.length + 1}`, d: '클릭해서 1분 즉석 아이디어를 채워 보세요', v: 1 });
+      b.innerHTML = `<div class="grid-wrap g-crazy8">${cells.map((c, i) => `<div class="fw-card" style="border-color:#F59E0B;"><h3 style="color:#B45309;"><span>#${i + 1} · 1분 스케치</span><span>👍 ${c.v}</span></h3><p contenteditable="true"><strong>${esc(c.t)}</strong><br/>${esc(c.d)}</p></div>`).join('')}</div>`;
+    } else {
+      const sorted = [...S.notes].sort((a, c) => c.v - a.v);
+      const q1 = sorted.slice(0, 2).map((n) => `• ${n.t} (👍${n.v})`).join('<br/>');
+      const q2 = sorted.slice(2, 4).map((n) => `• ${n.t} (👍${n.v})`).join('<br/>');
+      const q3 = sorted.slice(4, 6).map((n) => `• ${n.t} (👍${n.v})`).join('<br/>');
+      const q4 = sorted.slice(6).map((n) => `• ${n.t} (👍${n.v})`).join('<br/>');
+      b.innerHTML = `<div class="grid-wrap g-matrix">
+        <div class="fw-card" style="border-color:#10B981;background:#ECFDF5;"><h3 style="color:#047857;">🚀 1순위 · 고임팩트 × 저난이도 (Quick Win)</h3><p contenteditable="true">${q1 || '• 즉시 실행 과제'}</p></div>
+        <div class="fw-card" style="border-color:#3B82F6;background:#EFF6FF;"><h3 style="color:#1D4ED8;">🏔️ 2순위 · 고임팩트 × 고난이도 (전략 과제)</h3><p contenteditable="true">${q2 || '• 장기 확장 과제'}</p></div>
+        <div class="fw-card" style="border-color:#F59E0B;background:#FFFBEB;"><h3 style="color:#B45309;">⚡ 3순위 · 보조 개선 (Fill-in)</h3><p contenteditable="true">${q3 || '• 여력 시 보강'}</p></div>
+        <div class="fw-card" style="border-color:#E11D48;background:#FFF1F2;"><h3 style="color:#BE123C;">🔥 레드팀 점검 · 리스크 해소 필수</h3><p contenteditable="true">${q4 || '• 위험 요소 선제 제거'}</p></div>
+      </div>`;
+    }
+    updateRankAndHud();
+  }
+
+  function addNote(title, desc, colObj = S.selColor) {
+    pushHist();
+    const id = Math.max(0, ...S.notes.map((n) => n.id)) + 1;
+    const isRisk = colObj.tag.includes('레드팀');
+    const x = isRisk ? 40 + ((id * 224) % 460) : (colObj.tag.includes('실행') ? 516 + ((id * 110) % 220) : 40 + ((id * 110) % 220));
+    const y = isRisk ? 424 : 66 + ((id % 2) * 144);
+    S.notes.push({ id, x, y, bg: colObj.bg, bd: colObj.bd, tag: colObj.tag, t: title, d: desc, v: 1 });
+    S.fw = 'sticky';
+    document.querySelectorAll('#fwTabs .fw-tab').forEach((b) => b.classList.toggle('active', b.dataset.fw === 'sticky'));
+    renderBoard();
+  }
+
+  async function saveResult(text, slug, ext) {
+    if (S.serverOnline) {
+      try {
+        const r = await fetch(API + '/api/save-result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, ext, content: text, is_base64: false }) });
+        if (r.ok) { const j = await r.json(); if (j.ok) { $('hudRight').textContent = `✅ result/${j.name} 저장 완료!`; return; } }
+      } catch (_) {}
+    }
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = `${slug}${ext}`; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+    $('hudRight').textContent = `✅ ${slug}${ext} 다운로드 완료`;
+  }
+
+  function buildMarkdownMinutes() {
+    const topic = $('inpTopic').value.trim();
+    const sorted = [...S.notes].sort((a, b) => b.v - a.v);
+    let md = `# 💡 /zzbrainstorming 회의록 — ${topic}\n\n`;
+    md += `- 생성 시각: ${new Date().toLocaleString('ko-KR')}\n- 총 아이디어: ${S.notes.length}개 / 총 투표: ${S.notes.reduce((a, b) => a + b.v, 0)}표\n\n`;
+    md += `## 🏆 득표 순위별 아이디어\n\n| 순위 | 분류 | 아이디어 | 세부 내용 | 득표 |\n| :---: | :--- | :--- | :--- | :---: |\n`;
+    sorted.forEach((n, i) => { md += `| ${i + 1} | ${n.tag} | **${n.t}** | ${n.d} | 👍 ${n.v} |\n`; });
+    return md;
+  }
+
+  // /zzcopy Pin to Board
+  function showPinnedImage(dataUrl, name) {
+    $('refImg').src = dataUrl;
+    $('refName').textContent = `📋 ${name}`;
+    $('refPin').classList.add('on');
+    $('hudRight').textContent = `📋 /zzcopy "${name}" 보드 핀고정 완료!`;
+  }
+  async function grabZzcopy() {
+    if (S.serverOnline) {
+      try {
+        const r = await fetch(API + '/api/zzcopy-grab', { method: 'POST' });
+        if (r.ok) { const j = await r.json(); if (j.ok && j.data_url) { showPinnedImage(j.data_url, j.name); return; } }
+        const r2 = await fetch(API + '/api/zzcopy-latest');
+        if (r2.ok) { const j2 = await r2.json(); if (j2.ok && j2.data_url) { showPinnedImage(j2.data_url, j2.name); return; } }
+      } catch (_) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.read) {
+      try {
+        const items = await navigator.clipboard.read();
+        for (const it of items) {
+          const t = it.types.find((x) => x.startsWith('image/'));
+          if (t) { const b = await it.getType(t); const fr = new FileReader(); fr.onload = () => showPinnedImage(fr.result, 'clipboard_capture.png'); fr.readAsDataURL(b); return; }
+        }
+      } catch (_) {}
+    }
+    $('fileInp').click();
+  }
+
+  // Event bindings
+  document.querySelectorAll('#fwTabs .fw-tab').forEach((b) => {
+    b.onclick = () => {
+      S.fw = b.dataset.fw;
+      document.querySelectorAll('#fwTabs .fw-tab').forEach((x) => x.classList.toggle('active', x === b));
+      renderBoard();
+    };
+  });
+  document.querySelectorAll('#noteColors .cdot').forEach((d) => {
+    d.onclick = () => {
+      S.selColor = { bg: d.dataset.bg, bd: d.dataset.bd, tag: d.dataset.tag };
+      document.querySelectorAll('#noteColors .cdot').forEach((x) => x.classList.toggle('active', x === d));
+    };
+  });
+  $('btnAddNote').onclick = () => {
+    const v = $('newNoteTxt').value.trim(); if (!v) return;
+    addNote(v, '클릭하여 세부 실행 내용을 바로 편집하세요');
+    $('newNoteTxt').value = '';
+  };
+  $('newNoteTxt').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('btnAddNote').click(); } };
+  $('btnRedTeam').onclick = () => addNote('🔥 레드팀 반론: 현장 실행의 최대 병목은?', '예외 상황·비용·학습 곡선 중 가장 취약한 1가지를 즉시 보완', { bg: '#FECACA', bd: '#E11D48', tag: '🔥 레드팀반론' });
+  $('btnSpark').onclick = () => {
+    const topic = $('inpTopic').value.trim().slice(0, 14) || 'AI 창작';
+    const sparks = [
+      ['💡 핵심가치', '#FEF08A', '#CA8A04', `${topic} — 10초 라이브 시연`, '설명 대신 첫 10초에 결과물을 바로 보여줘 청중 몰입 극대화'],
+      ['🖍️ 창작아이디어', '#E9D5FF', '#7C3AED', `${topic} 색칠공부 워크북`, '참가자가 직접 칠한 도안을 A4 인쇄 + 35mm 영상으로 저장'],
+      ['⚙️ 실행전략', '#BAE6FD', '#0284C7', '원클릭 /zzcopy 캡처 연동', '강의 슬라이드·웹 화면을 캡처 즉시 분석·리메이크'],
+      ['💰 수익/가치', '#BBF7D0', '#16A34A', '수강생 포트폴리오 자동화', '수업 종료와 동시에 result/ 폴더를 개인 작품집으로 제공'],
+      ['🔥 레드팀반론', '#FECACA', '#E11D48', '질문 폭주 시 시간 관리 대책', '/grill-me 2문항 고정으로 30분 수업 타임박싱 유지']
+    ];
+    sparks.forEach(([tag, bg, bd, t, d]) => addNote(t, d, { tag, bg, bd }));
+  };
+  $('fdAdd').onclick = () => addNote('새 아이디어 카드', '더블클릭/클릭해서 바로 편집하세요');
+  $('fdAlign').onclick = () => {
+    pushHist();
+    let c1 = 0, c2 = 0, c3 = 0;
+    S.notes.forEach((n) => {
+      if (n.tag.includes('레드팀')) { n.x = 40 + (c3 % 3) * 212; n.y = 424; c3++; }
+      else if (n.tag.includes('실행') || n.tag.includes('수익')) { n.x = 516 + (c2 % 2) * 216; n.y = 66 + Math.floor(c2 / 2) * 144; c2++; }
+      else { n.x = 40 + (c1 % 2) * 216; n.y = 66 + Math.floor(c1 / 2) * 144; c1++; }
+    });
+    renderBoard();
+  };
+  $('fdUndo').onclick = () => { if (S.history.length) { S.notes = JSON.parse(S.history.pop()); renderBoard(); } };
+  $('btnSaveMd').onclick = () => saveResult(buildMarkdownMinutes(), 'zzbrainstorming_회의록', '.md');
+  $('btnSaveJson').onclick = () => saveResult(JSON.stringify({ topic: $('inpTopic').value, notes: S.notes }, null, 2), 'zzbrainstorming_board', '.json');
+  $('btnSendDirect').onclick = () => {
+    const top = [...S.notes].sort((a, b) => b.v - a.v)[0];
+    const kw = (top && top.t) ? top.t : $('inpTopic').value.trim();
+    try { localStorage.setItem('zz_bridge_idea', kw); } catch (_) {}
+    const target = location.protocol.startsWith('http')
+      ? `/?cat=whiteboard&sub=coloring&kw=${encodeURIComponent(kw)}`
+      : `[031]_zz25direct_v2_studio.html?cat=whiteboard&sub=coloring&kw=${encodeURIComponent(kw)}`;
+    window.open(target, '_blank');
+  };
+  $('btnZzcopy').onclick = grabZzcopy;
+  $('btnCloseRef').onclick = () => $('refPin').classList.remove('on');
+  $('fileInp').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const fr = new FileReader(); fr.onload = () => showPinnedImage(fr.result, f.name); fr.readAsDataURL(f);
+  };
+  window.addEventListener('paste', (e) => {
+    for (const it of ((e.clipboardData || {}).items || [])) {
+      if (it.type && it.type.startsWith('image/')) { const fr = new FileReader(); fr.onload = () => showPinnedImage(fr.result, 'clipboard.png'); fr.readAsDataURL(it.getAsFile()); break; }
+    }
+  });
+
+  pingServer();
+  renderBoard();
+})();
+</script>
+</body>
+</html>

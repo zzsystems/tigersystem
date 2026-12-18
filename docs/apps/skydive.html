@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>/zz22skydrive (= /zz알트만시계) — AI 자동최적 범용 실시간 작도 스튜디오 v2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* === Google Stitch /zzskydive Design System Tokens (100% Faithful · Offline Self-Contained) === */
+  :root {
+    --obsidian-base: #0B0F17;
+    --on-obsidian: #F8FAFC;
+    --deep-slate: #0F172A;
+    --on-deep-slate: #F1F5F9;
+    --slate-card: #1E293B;
+    --on-slate-card: #F8FAFC;
+    --slate-border: #334155;
+    --text-muted: #94A3B8;
+    --text-subtle: #64748B;
+    --electric-blue: #3B82F6;
+    --on-electric-blue: #0B0F17;
+    --cyan-accent: #06B6D4;
+    --emerald-sota: #10B981;
+    --on-emerald-sota: #022C22;
+    --cad-magenta: #E040FB;
+    --cad-lime: #7CB342;
+    --stage-backdrop: #282B33;
+    --stage-bar: #141821;
+    --tool-rail: #1B202B;
+    --artboard-illustrator: #F3F3F3;
+    --artboard-whiteboard: #F8FAFC;
+    --artboard-3d: #0D121D;
+    --warning-amber: #FBBF24;
+    --error-rose: #F43F5E;
+    --font-ui: 'Inter', 'Noto Sans KR', 'Segoe UI', 'Malgun Gothic', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', 'D2Coding', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--obsidian-base);
+    color: var(--on-obsidian);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .app-shell {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ==================== 1. LEFT PANEL (380px Obsidian Studio) ==================== */
+  .left-panel {
+    background: var(--deep-slate);
+    border-right: 1px solid var(--slate-border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .left-header {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--slate-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--electric-blue), var(--cyan-accent));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--on-electric-blue);
+    box-shadow: 0 4px 14px rgba(59,130,246,0.35);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--on-deep-slate); line-height: 1.15; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  .sota-pill {
+    height: 24px; padding: 0 10px; border-radius: 999px;
+    background: var(--emerald-sota); color: var(--on-emerald-sota);
+    font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+    flex-shrink: 0;
+  }
+  .sota-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--on-emerald-sota); }
+
+  /* 3-Step Progress Stepper */
+  .stepper {
+    padding: 10px 16px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .step-pill {
+    padding: 6px 6px; border-radius: 6px;
+    background: var(--obsidian-base);
+    border: 1px solid var(--slate-border);
+    color: var(--text-muted);
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; transition: all 120ms ease-out;
+  }
+  .step-pill.done {
+    background: var(--slate-card);
+    border-color: rgba(16,185,129,0.5);
+    color: var(--emerald-sota);
+  }
+  .step-pill.active {
+    background: rgba(59,130,246,0.18);
+    border-color: var(--electric-blue);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(59,130,246,0.28);
+  }
+  .step-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan-accent); }
+
+  /* Left Scrollable Workspace */
+  .left-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .left-body::-webkit-scrollbar { width: 5px; }
+  .left-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+  .panel-card {
+    background: var(--obsidian-base);
+    border: 1px solid var(--slate-border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .panel-card.elevated {
+    background: var(--slate-card);
+    border-color: rgba(59,130,246,0.65);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.32), 0 0 0 1px rgba(59,130,246,0.22);
+  }
+
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .card-kicker {
+    font-size: 11px; font-weight: 700; color: var(--text-muted);
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .link-btn {
+    background: none; border: none; color: var(--cyan-accent);
+    font-size: 11px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .link-btn:hover { text-decoration: underline; }
+
+  .field-label { font-size: 11.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 4px; display: block; }
+  .input-box, .textarea-box {
+    width: 100%;
+    background: var(--deep-slate);
+    border: 1px solid var(--slate-border);
+    border-radius: 7px;
+    color: var(--on-obsidian);
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 120ms;
+  }
+  .input-box:focus, .textarea-box:focus { border-color: var(--electric-blue); box-shadow: 0 0 0 1px rgba(59,130,246,0.35); }
+  .textarea-box { resize: vertical; min-height: 68px; line-height: 1.5; }
+
+  /* Image Dropzone */
+  .dropzone {
+    border: 1px dashed var(--slate-border);
+    background: rgba(30,41,59,0.45);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; transition: all 120ms;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--cyan-accent);
+    background: rgba(6,182,212,0.08);
+  }
+  .ref-thumb {
+    width: 40px; height: 40px; border-radius: 6px;
+    background: #172033; border: 1px solid var(--slate-border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0; color: var(--text-muted);
+  }
+  .ref-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  .dna-swatches { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.25); }
+
+  /* Sample Quick-Idea Chips */
+  .idea-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .idea-chip {
+    padding: 4px 9px; border-radius: 999px;
+    background: var(--slate-card); border: 1px solid var(--slate-border);
+    color: #cbd5e1; font-size: 11px; font-weight: 500;
+    cursor: pointer; transition: all 120ms;
+  }
+  .idea-chip:hover { border-color: var(--cyan-accent); color: #fff; background: #26354d; }
+
+  /* AI Auto-Route Banner */
+  .ai-route-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(6,182,212,0.10));
+    border: 1px solid rgba(16,185,129,0.5);
+    border-radius: 8px;
+    padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .ai-route-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--emerald-sota); }
+  .ai-route-reason { font-size: 11.5px; color: #e2e8f0; line-height: 1.45; }
+
+  /* Step 2 /grill-me Option Cards */
+  .grill-badge {
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.5);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--cyan-accent);
+  }
+  .grill-q { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.45; }
+  .opt-list { display: flex; flex-direction: column; gap: 7px; }
+  .opt-card {
+    border-radius: 8px; padding: 10px 11px;
+    background: rgba(11,15,23,0.72);
+    border: 1px solid var(--slate-border);
+    display: flex; align-items: flex-start; gap: 9px;
+    cursor: pointer; transition: all 120ms;
+  }
+  .opt-card:hover { border-color: var(--electric-blue); }
+  .opt-card.selected {
+    background: var(--deep-slate);
+    border: 2px solid var(--emerald-sota);
+    box-shadow: 0 0 0 1px rgba(16,185,129,0.25);
+  }
+  .opt-radio {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    margin-top: 2px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .opt-card.selected .opt-radio { border-color: var(--emerald-sota); }
+  .opt-card.selected .opt-radio::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-sota);
+  }
+  .opt-title { font-size: 12.5px; font-weight: 600; color: #f8fafc; line-height: 1.35; }
+  .opt-sub { font-size: 11.5px; color: var(--emerald-sota); margin-top: 2px; }
+
+  /* Step 3 Live Action Stream */
+  .stream-list {
+    display: flex; flex-direction: column; gap: 6px;
+    max-height: 310px; overflow-y: auto;
+    font-family: var(--font-mono); font-size: 11px;
+  }
+  .stream-item {
+    background: rgba(11,15,23,0.75);
+    border: 1px solid rgba(51,65,85,0.75);
+    border-radius: 6px; padding: 7px 9px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .stream-item.hl-blue { border-color: rgba(59,130,246,0.6); }
+  .stream-item.hl-em { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.6); }
+  .tag-vision { color: var(--cyan-accent); font-weight: 700; }
+  .tag-route { color: #a78bfa; font-weight: 700; }
+  .tag-grill { color: var(--emerald-sota); font-weight: 700; }
+  .tag-action { color: var(--electric-blue); font-weight: 700; }
+  .tag-voice { color: var(--warning-amber); font-weight: 700; }
+  .stream-msg { font-family: var(--font-ui); font-size: 12px; color: #e2e8f0; line-height: 1.4; }
+
+  /* Sticky Bottom Dock */
+  .left-footer {
+    padding: 12px 16px 14px;
+    border-top: 1px solid var(--slate-border);
+    background: var(--deep-slate);
+    display: flex; flex-direction: column; gap: 8px;
+    flex-shrink: 0;
+  }
+  .primary-cta {
+    width: 100%; height: 44px; border-radius: 8px; border: none;
+    background: linear-gradient(90deg, var(--electric-blue), var(--cyan-accent));
+    color: var(--on-electric-blue);
+    font-family: var(--font-ui); font-size: 13.5px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+    box-shadow: 0 6px 20px rgba(59,130,246,0.32);
+    transition: opacity 120ms, transform 120ms;
+  }
+  .primary-cta:hover { opacity: 0.94; }
+  .primary-cta:active { transform: translateY(1px); }
+
+  .steer-bar {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--obsidian-base);
+    border: 1px solid var(--slate-border);
+    border-radius: 8px; padding: 4px 6px;
+  }
+  .mic-btn {
+    height: 30px; padding: 0 9px; border-radius: 6px;
+    background: rgba(59,130,246,0.16); border: 1px solid rgba(59,130,246,0.45);
+    color: var(--cyan-accent); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .mic-btn.listening {
+    background: rgba(244,63,94,0.2); border-color: var(--error-rose); color: var(--error-rose);
+    animation: pulseMic 1.1s infinite;
+  }
+  @keyframes pulseMic {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(244,63,94,0); }
+  }
+  .steer-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--on-obsidian); font-size: 12px; font-family: var(--font-ui); min-width: 0;
+  }
+  .steer-send {
+    height: 28px; padding: 0 10px; border-radius: 5px; border: none;
+    background: var(--slate-card); color: #e2e8f0; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .steer-send:hover { background: var(--electric-blue); color: #0B0F17; }
+
+  .steer-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .steer-chip {
+    height: 25px; padding: 0 9px; border-radius: 999px;
+    background: var(--slate-card); border: 1px solid var(--slate-border);
+    color: #e2e8f0; font-size: 11px; font-weight: 500;
+    cursor: pointer; transition: all 120ms;
+  }
+  .steer-chip:hover { border-color: var(--electric-blue); color: #fff; }
+  .steer-chip.cyan { border-color: rgba(6,182,212,0.55); color: var(--cyan-accent); }
+
+  /* ==================== 2. RIGHT PANEL (Adaptive Multi-Artboard Stage) ==================== */
+  .right-panel {
+    background: var(--stage-backdrop);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  /* Top Slim Stage Bar (48px) */
+  .stage-bar {
+    height: 48px; padding: 0 14px;
+    background: var(--stage-bar);
+    border-bottom: 1px solid var(--slate-border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .mode-group { display: flex; align-items: center; gap: 6px; }
+  .mode-pill {
+    height: 28px; padding: 0 11px; border-radius: 999px;
+    background: var(--slate-card); border: 1px solid var(--slate-border);
+    color: var(--text-muted); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: all 120ms; white-space: nowrap;
+  }
+  .mode-pill:hover { color: #fff; border-color: #64748b; }
+  .mode-pill.active {
+    background: var(--electric-blue); border-color: var(--electric-blue);
+    color: var(--on-electric-blue); font-weight: 700;
+  }
+  .auto-tag {
+    padding: 1px 5px; border-radius: 999px;
+    background: var(--emerald-sota); color: var(--on-emerald-sota);
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+  }
+
+  .stage-mid { display: flex; align-items: center; gap: 6px; }
+  .speed-seg {
+    display: inline-flex; background: var(--obsidian-base);
+    border: 1px solid var(--slate-border); border-radius: 6px; padding: 2px;
+  }
+  .speed-seg button {
+    background: transparent; border: none; color: var(--text-muted);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    padding: 3px 7px; border-radius: 4px; cursor: pointer;
+  }
+  .speed-seg button.active { background: var(--electric-blue); color: var(--on-electric-blue); }
+
+  .stage-btn {
+    height: 28px; padding: 0 9px; border-radius: 6px;
+    background: var(--slate-card); border: 1px solid var(--slate-border);
+    color: #e2e8f0; font-size: 11.5px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  .stage-btn:hover { border-color: var(--electric-blue); color: #fff; }
+
+  .export-group { display: flex; align-items: center; gap: 4px; }
+  .exp-btn {
+    height: 28px; padding: 0 8px; border-radius: 6px;
+    background: var(--obsidian-base); border: 1px solid var(--slate-border);
+    color: #e2e8f0; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: border-color 120ms;
+  }
+  .exp-btn:hover { border-color: var(--cyan-accent); color: var(--cyan-accent); }
+
+  /* Middle Workspace: Tool Rail + Live Canvas */
+  .stage-middle {
+    flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden;
+  }
+
+  .tool-rail {
+    width: 42px; background: var(--tool-rail);
+    border-right: 1px solid var(--slate-border);
+    padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    flex-shrink: 0;
+  }
+  .tool-btn {
+    width: 28px; height: 28px; border-radius: 6px; border: 1px solid transparent;
+    background: transparent; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 120ms;
+  }
+  .tool-btn:hover { background: var(--slate-card); color: #fff; }
+  .tool-btn.active {
+    background: var(--electric-blue); color: var(--on-electric-blue);
+    box-shadow: 0 0 0 2px rgba(6,182,212,0.38);
+  }
+  .tool-sep { width: 20px; height: 1px; background: var(--slate-border); margin: 3px 0; }
+
+  .canvas-stage {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; position: relative; overflow: hidden;
+  }
+
+  /* Adaptive Artboard Frame */
+  .artboard-frame {
+    position: relative;
+    border-radius: 6px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.48), 0 0 0 1px rgba(51,65,85,0.55);
+    transition: width 220ms ease, height 220ms ease, background 220ms ease;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .artboard-frame.mode-vector2d {
+    width: min(64vh, 56vw, 560px);
+    height: min(64vh, 56vw, 560px);
+    background: var(--artboard-illustrator);
+  }
+  .artboard-frame.mode-whiteboard {
+    width: min(86vw, 840px, calc(100% - 20px));
+    height: min(64vh, 530px);
+    background-color: var(--artboard-whiteboard);
+    background-image: radial-gradient(#CBD5E1 1.25px, transparent 1.25px);
+    background-size: 20px 20px;
+  }
+  .artboard-frame.mode-studio3d {
+    width: min(86vw, 820px, calc(100% - 20px));
+    height: min(64vh, 530px);
+    background: radial-gradient(circle at 50% 42%, #1b2842 0%, #0d121d 72%);
+  }
+
+  .artboard-label {
+    position: absolute; top: 10px; left: 13px; z-index: 6;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    color: var(--text-subtle); pointer-events: none;
+  }
+  .artboard-frame.mode-studio3d .artboard-label { color: #94a3b8; }
+
+  .artboard-svg { width: 100%; height: 100%; display: block; }
+  .canvas-3d { width: 100%; height: 100%; display: none; cursor: grab; }
+  .canvas-3d:active { cursor: grabbing; }
+  .artboard-frame.mode-studio3d .artboard-svg { display: none; }
+  .artboard-frame.mode-studio3d .canvas-3d { display: block; }
+
+  /* Floating Bottom-Center Dark Glass Narration Pill */
+  .narration-pill {
+    margin-top: 14px; padding: 8px 16px; border-radius: 999px;
+    background: rgba(11,15,23,0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--slate-border);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    display: flex; align-items: center; gap: 10px;
+    max-width: 92%;
+  }
+  .narration-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan-accent); flex-shrink: 0; }
+  .narration-quote { font-size: 13.5px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .narration-sep { width: 1px; height: 14px; background: var(--slate-border); flex-shrink: 0; }
+  .narration-sub { font-size: 12px; font-weight: 500; color: var(--warning-amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Bottom Telemetry HUD Strip (56px) */
+  .hud-footer {
+    height: 54px; padding: 0 16px;
+    background: rgba(20,24,33,0.96);
+    border-top: 1px solid var(--slate-border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-shrink: 0;
+  }
+  .hud-lamps { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .lamp {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    color: var(--text-subtle); display: inline-flex; align-items: center; gap: 5px;
+    transition: color 150ms; white-space: nowrap; flex-shrink: 0;
+  }
+  .lamp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-subtle); }
+  .lamp.em { color: var(--emerald-sota); }
+  .lamp.em .lamp-dot { background: var(--emerald-sota); box-shadow: 0 0 6px var(--emerald-sota); }
+  .lamp.cy { color: var(--cyan-accent); }
+  .lamp.cy .lamp-dot { background: var(--cyan-accent); box-shadow: 0 0 6px var(--cyan-accent); }
+  .lamp.bl { color: var(--electric-blue); }
+  .lamp.bl .lamp-dot { background: var(--electric-blue); box-shadow: 0 0 6px var(--electric-blue); }
+
+  .hud-telemetry {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    color: var(--on-obsidian); font-variant-numeric: tabular-nums;
+    background: var(--obsidian-base); border: 1px solid var(--slate-border);
+    padding: 4px 11px; border-radius: 6px; white-space: nowrap;
+  }
+  .hud-stack { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+  /* Fullscreen Clean Mode */
+  body.fs-mode .left-panel,
+  body.fs-mode .stage-bar,
+  body.fs-mode .tool-rail,
+  body.fs-mode .hud-footer { display: none; }
+  body.fs-mode .app-shell { grid-template-columns: 1fr; }
+  body.fs-mode .artboard-frame.mode-vector2d { width: min(84vh, 84vw); height: min(84vh, 84vw); }
+  body.fs-mode .artboard-frame.mode-whiteboard,
+  body.fs-mode .artboard-frame.mode-studio3d { width: min(92vw, 1280px); height: min(82vh, 780px); }
+  .fs-exit {
+    display: none; position: fixed; top: 14px; right: 16px; z-index: 99;
+    background: rgba(11,15,23,0.88); color: #fff; border: 1px solid var(--slate-border);
+    padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  body.fs-mode .fs-exit { display: block; }
+
+  @media (max-width: 1120px) {
+    .hud-stack { display: none; }
+    .app-shell { grid-template-columns: 340px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<button class="fs-exit" id="btnFsExit">ESC / 작게하기 (F)</button>
+
+<div class="app-shell">
+  <!-- ==================== 1. LEFT PANEL (380px) ==================== -->
+  <aside class="left-panel">
+    <header class="left-header">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">/zz22skydrive</div>
+          <div class="brand-sub">범용 AI 자동최적 실시간 작도 스튜디오</div>
+        </div>
+      </div>
+      <span class="sota-pill"><span class="dot"></span>$0 SOTA Local</span>
+    </header>
+
+    <!-- 3-Step Stepper -->
+    <nav class="stepper" aria-label="진행 단계">
+      <button type="button" class="step-pill active" id="stepPill1">1. 입력</button>
+      <button type="button" class="step-pill" id="stepPill2">2. /grill-me</button>
+      <button type="button" class="step-pill" id="stepPill3">3. 실시간 작도</button>
+    </nav>
+
+    <!-- Scrollable Left Body -->
+    <div class="left-body">
+
+      <!-- ===== STEP 1: UNIVERSAL INPUT VIEW ===== -->
+      <div id="viewStep1" style="display:flex;flex-direction:column;gap:11px;">
+        <section class="panel-card">
+          <div class="card-head">
+            <span class="card-kicker">Step 1 · 무엇이든 자유롭게 입력</span>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--emerald-sota);">AI 자동 모드 선택 ON</span>
+          </div>
+
+          <div>
+            <label class="field-label" for="inpKeywords">키워드 / 주제 (무엇이든 가능)</label>
+            <input id="inpKeywords" class="input-box" type="text"
+                   placeholder="예: 아날로그 시계, AI 파이프라인, 카페 평면도, 우주선 3D..."
+                   value="아날로그 시계, 미니멀" />
+          </div>
+
+          <div>
+            <label class="field-label">참고 이미지 (드래그 · 클릭 · Ctrl+V 붙여넣기)</label>
+            <div class="dropzone" id="dropzone">
+              <div class="ref-thumb" id="refThumb">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                </svg>
+              </div>
+              <div style="min-width:0;flex:1;">
+                <div id="refFileName" style="font-size:12px;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">이미지 추가 (선택) · Vision DNA 자동 추출</div>
+                <div id="refDnaStatus" style="font-size:11px;color:var(--text-muted);">색상·구도·명암을 로컬 $0 캔버스로 즉시 분석</div>
+                <div class="dna-swatches" id="dnaSwatches"></div>
+              </div>
+              <input id="fileInput" type="file" accept="image/*" style="display:none;" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="inpComment">코멘트 / 요구사항</label>
+            <textarea id="inpComment" class="textarea-box"
+                      placeholder="원하는 분위기, 구성 요소, 용도를 자유롭게 적어주세요. AI가 2D 벡터 · 도트 화이트보드 · 3D PBR 중 가장 효과적인 방식을 자동 결정합니다.">일러스트레이터 스타일로 정밀하게 그려주고 지금 시간으로 맞춰줘</textarea>
+          </div>
+        </section>
+
+        <!-- AI Live Auto-Recommendation Preview -->
+        <div class="ai-route-box" id="liveRoutePreview">
+          <div class="ai-route-top">
+            <span id="routePreviewBadge">🤖 AI 자동 추천: ✦ Illustrator 2D 벡터</span>
+            <span id="routePreviewConf" style="font-family:var(--font-mono);">98% 적합</span>
+          </div>
+          <div class="ai-route-reason" id="routePreviewReason">
+            시계·정밀 도형·타이포그래피 키워드 감지 → 일러스트레이터 2D 벡터 작도 후 60fps 실시간 시계 구동이 가장 효과적입니다.
+          </div>
+        </div>
+
+        <!-- Quick Example Chips (Prove universal anything-goes AI routing!) -->
+        <section class="panel-card">
+          <div class="card-head">
+            <span class="card-kicker">원클릭 테스트 — 아무 주제나 AI 자동 분기</span>
+          </div>
+          <div class="idea-grid" id="ideaGrid">
+            <button type="button" class="idea-chip" data-kw="아날로그 시계, 미니멀" data-cm="일러스트레이터 스타일로 정밀하게 그려주고 지금 시간으로 맞춰줘">⌚ 샘알트만 시계</button>
+            <button type="button" class="idea-chip" data-kw="AI 에이전트 아키텍처, 파이프라인" data-cm="음성 입력부터 비전 DNA, 추론, 실시간 작도까지 흐름도를 그려줘">🧩 AI 아키텍처 도표</button>
+            <button type="button" class="idea-chip" data-kw="3D 피지컬AI 로봇, 입체 모델" data-cm="3D 스튜디오에서 회전 가능한 메탈릭 피지컬AI 로봇 입체 모델로 만들어줘">🤖 3D 로봇 모델</button>
+            <button type="button" class="idea-chip" data-kw="스마트 카페 평면도, 건축 배치" data-cm="카운터, 좌석 존, 테라스 동선이 보이는 깔끔한 건축 평면도를 그려줘">🏛️ 건축 평면도</button>
+            <button type="button" class="idea-chip" data-kw="2027 사업 성장 로드맵, 전략" data-cm="1분기 기획부터 4분기 글로벌 확장까지 4단계 전략 순서도로 정리해줘">🗺️ 사업 전략 로드맵</button>
+            <button type="button" class="idea-chip" data-kw="3D 우주선 디오라마, 입체" data-cm="미래형 우주선과 궤도 링을 3D PBR 조명으로 입체 구현해줘">🚀 3D 우주선</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== STEP 2: INTERACTIVE /GRILL-ME VIEW ===== -->
+      <div id="viewStep2" style="display:none;flex-direction:column;gap:11px;">
+        <!-- Compact Step 1 Summary -->
+        <section class="panel-card">
+          <div class="card-head">
+            <span class="card-kicker">Step 1 입력 요약</span>
+            <button type="button" class="link-btn" id="btnEditStep1">수정하기 ✎</button>
+          </div>
+          <div class="idea-grid" id="summaryTags"></div>
+          <p id="summaryComment" style="font-size:12px;color:var(--text-muted);font-style:italic;line-height:1.4;"></p>
+          <div class="ai-route-box" style="margin-top:2px;">
+            <div class="ai-route-top">
+              <span id="step2RouteBadge">🤖 AI 자동 선택 엔진</span>
+              <span id="step2RouteConf" style="font-family:var(--font-mono);">AUTO</span>
+            </div>
+            <div class="ai-route-reason" id="step2RouteReason"></div>
+          </div>
+        </section>
+
+        <!-- Elevated /grill-me Question Card -->
+        <article class="panel-card elevated">
+          <div class="card-head">
+            <span class="grill-badge" id="grillProgress">/grill-me 질문 1 / 2</span>
+            <button type="button" class="link-btn" id="btnSkipGrill" style="color:var(--text-muted);">문답 건너뛰기 →</button>
+          </div>
+          <h2 class="grill-q" id="grillQuestion">질문 로딩 중...</h2>
+          <div class="opt-list" id="grillOptions"></div>
+          <input id="grillCustomInput" class="input-box" type="text" placeholder="또는 직접 세부 조건 입력 (Enter로 다음)..." />
+        </article>
+      </div>
+
+      <!-- ===== STEP 3: LIVE SKYDIVE STREAM & STEERING VIEW ===== -->
+      <div id="viewStep3" style="display:none;flex-direction:column;gap:11px;">
+        <!-- Compact New Topic Quick Bar -->
+        <section class="panel-card" style="flex-shrink:0;">
+          <div class="card-head">
+            <span class="card-kicker">현재 주제 · AI 자동최적 실행</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="link-btn" id="btnUndoState" style="color:var(--warning-amber);">↩ 원래대로</button>
+              <button type="button" class="link-btn" id="btnNewTopic">+ 새 주제</button>
+            </div>
+          </div>
+          <div class="idea-grid" id="step3Tags"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--emerald-sota);font-weight:600;">
+            <span id="step3ModeLabel">🤖 AI 자동 선택: Illustrator 2D 벡터</span>
+            <span style="font-family:var(--font-mono);color:var(--cyan-accent);" id="step3SpeedLabel">2x · 120fps</span>
+          </div>
+        </section>
+
+        <!-- Live Skydive Action Stream Log -->
+        <article class="panel-card elevated" style="border-color:var(--slate-border);flex:1;min-height:0;">
+          <div class="card-head" style="padding-bottom:6px;border-bottom:1px solid var(--slate-border);">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="width:8px;height:8px;border-radius:50%;background:var(--emerald-sota);"></span>
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:#fff;">Live Skydive Action Stream</span>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="streamCount">0 ops</span>
+          </div>
+          <div class="stream-list" id="streamList"></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Footer Dock -->
+    <footer class="left-footer">
+      <button type="button" class="primary-cta" id="btnPrimaryCta">
+        ▶ 생성하기 — AI 자동분석 &amp; /grill-me 시작
+      </button>
+
+      <!-- Always-Available Voice / Text Live Steering Bar -->
+      <div class="steer-bar">
+        <button type="button" class="mic-btn" id="btnMic" title="한국어/영어 음성 지시 (Web Speech API)">🎤 말로 지시</button>
+        <input id="steerInput" class="steer-input" type="text" placeholder="중간 지시: 더 빨리, 색 바꿔줘, 요소 추가, 3D..." />
+        <button type="button" class="steer-send" id="btnSteerSend">전송</button>
+      </div>
+
+      <div class="steer-chips">
+        <button type="button" class="steer-chip" data-steer="원래대로 복구해줘">↩ 원래대로</button>
+        <button type="button" class="steer-chip" data-steer="초침 켜줘">🔴 초침</button>
+        <button type="button" class="steer-chip" data-steer="3시 옆에 날짜 창 만들어줘">📅 날짜창</button>
+        <button type="button" class="steer-chip" data-steer="강조 색상을 에메랄드로 바꿔줘">🎨 색상</button>
+        <button type="button" class="steer-chip cyan" data-steer="3D 입체 스튜디오로 변환해줘">◈ 3D</button>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- ==================== 2. RIGHT PANEL (Adaptive Multi-Artboard) ==================== -->
+  <main class="right-panel">
+    <!-- Top Slim Stage Bar (48px) -->
+    <header class="stage-bar">
+      <div class="mode-group">
+        <button type="button" class="mode-pill active" id="pillVector2d" data-mode="vector2d">
+          <span>✦ Illustrator 2D 벡터</span>
+          <span class="auto-tag" id="autoTagVector2d">AI AUTO</span>
+        </button>
+        <button type="button" class="mode-pill" id="pillWhiteboard" data-mode="whiteboard">
+          <span>⊞ 도트 화이트보드</span>
+          <span class="auto-tag" id="autoTagWhiteboard" style="display:none;">AI AUTO</span>
+        </button>
+        <button type="button" class="mode-pill" id="pillStudio3d" data-mode="studio3d">
+          <span>◈ 3D PBR 스튜디오</span>
+          <span class="auto-tag" id="autoTagStudio3d" style="display:none;">AI AUTO</span>
+        </button>
+      </div>
+
+      <div class="stage-mid">
+        <div class="speed-seg" title="작도 배속">
+          <button type="button" data-speed="1">1x</button>
+          <button type="button" data-speed="2" class="active">2x</button>
+          <button type="button" data-speed="4">4x</button>
+        </div>
+        <button type="button" class="stage-btn" id="btnReplay">↺ 다시 작도</button>
+        <button type="button" class="stage-btn" id="btnFullscreen" title="전체화면 (F)">⛶ 전체화면</button>
+      </div>
+
+      <div class="export-group">
+        <button type="button" class="exp-btn" id="btnExpSvg">SVG</button>
+        <button type="button" class="exp-btn" id="btnExpPng">4K PNG</button>
+        <button type="button" class="exp-btn" id="btnExp3d">3D OBJ</button>
+        <button type="button" class="exp-btn" id="btnExpHtml">HTML</button>
+      </div>
+    </header>
+
+    <!-- Middle Stage: Mini Tool Rail + Adaptive Artboard -->
+    <div class="stage-middle">
+      <aside class="tool-rail" aria-label="CAD 작도 도구">
+        <button type="button" class="tool-btn" data-tool="select" title="Selection (V)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-6.5 1.5L10 20z"/></svg>
+        </button>
+        <button type="button" class="tool-btn active" data-tool="direct" title="Direct Anchor (A)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-6.5 1.5L10 20z"/></svg>
+        </button>
+        <button type="button" class="tool-btn" data-tool="shape" title="Shape / Ellipse / Box (L)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
+        </button>
+        <button type="button" class="tool-btn" data-tool="pen" title="Pen / Path (P)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+        </button>
+        <button type="button" class="tool-btn" data-tool="type" title="Type Tool (T)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 6h14M12 6v13M9 19h6"/></svg>
+        </button>
+        <button type="button" class="tool-btn" data-tool="connect" title="Line / Connector (\)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <button type="button" class="tool-btn" data-tool="extrude" title="3D PBR Extrude" style="color:var(--cyan-accent);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+        </button>
+      </aside>
+
+      <section class="canvas-stage">
+        <div class="artboard-frame mode-vector2d" id="artboardFrame">
+          <span class="artboard-label" id="artboardLabel">Artboard 1 · 600 × 600 pt · Illustrator 2D 벡터</span>
+
+          <!-- Shared 2D Vector & Whiteboard SVG Stage -->
+          <svg id="stageSvg" class="artboard-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrSlate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+              </marker>
+              <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#3B82F6"/>
+              </marker>
+              <marker id="arrEm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#10B981"/>
+              </marker>
+            </defs>
+            <g id="sceneLayer"></g>
+            <!-- Shared CAD Smart Guides -->
+            <g id="smartGuides" opacity="0" pointer-events="none">
+              <line id="gMagLine" x1="0" y1="0" x2="600" y2="0" stroke="#E040FB" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <rect id="gMagBg" x="0" y="0" width="66" height="16" rx="3" fill="#E040FB"/>
+              <text id="gMagTxt" x="0" y="0" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">anchor</text>
+              <line id="gGrnLine" x1="0" y1="0" x2="0" y2="600" stroke="#7CB342" stroke-width="1.1" stroke-dasharray="4 3"/>
+              <rect id="gGrnBg" x="0" y="0" width="72" height="16" rx="3" fill="#7CB342"/>
+              <text id="gGrnTxt" x="0" y="0" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">glyphbound</text>
+            </g>
+            <!-- Lorem Ipsum Illustrator Flash -->
+            <g id="loremBox" opacity="0" pointer-events="none">
+              <rect id="loremRect" x="0" y="0" width="74" height="22" rx="2" fill="#0F172A"/>
+              <text id="loremTxt" x="0" y="0" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">Lorem ipsum</text>
+            </g>
+            <!-- Floating Measurement Tooltip -->
+            <g id="measureTip" opacity="0" pointer-events="none">
+              <rect id="measureBg" x="0" y="0" width="148" height="24" rx="4" fill="#1E293B" fill-opacity="0.94" stroke="#475569" stroke-width="0.8"/>
+              <text id="measureTxt" x="8" y="15.5" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10">X: 300.0 pt / Y: 300.0 pt</text>
+            </g>
+            <!-- Crisp Black Skydive AI Cursor -->
+            <g id="aiCursor" transform="translate(520,520)" opacity="0" pointer-events="none">
+              <circle id="clickRipple" cx="2" cy="2" r="4" fill="none" stroke="#06B6D4" stroke-width="2" opacity="0"/>
+              <path d="M0 0 L0 19 L5 14.5 L9.5 23 L12.5 21.5 L8 13 L15 13 Z"
+                    fill="#0B0F17" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"
+                    filter="drop-shadow(0 2px 4px rgba(0,0,0,0.45))"/>
+            </g>
+          </svg>
+
+          <!-- Self-Contained Real-Time 3D PBR Studio Canvas (Zero-CDN, 60fps Interactive Orbit) -->
+          <canvas id="canvas3d" class="canvas-3d" width="820" height="530"></canvas>
+        </div>
+
+        <!-- Floating Bottom-Center Narration Pill -->
+        <div class="narration-pill" id="narrationPill">
+          <span class="narration-dot" id="narrationDot"></span>
+          <span class="narration-quote" id="narrationQuote">"무엇이든 입력하시면 AI가 최적 방식을 자동 선택해 실시간 작도합니다"</span>
+          <span class="narration-sep"></span>
+          <span class="narration-sub" id="narrationSub">2D 벡터 · 도트 화이트보드 · 3D PBR 자동 전환</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Telemetry HUD Strip (54px) -->
+    <footer class="hud-footer">
+      <div class="hud-lamps">
+        <span class="lamp em" id="lampVision"><span class="lamp-dot"></span>1. Vision DNA</span>
+        <span class="lamp em" id="lampGrill"><span class="lamp-dot"></span>2. /grill-me</span>
+        <span class="lamp cy" id="lampMath"><span class="lamp-dot"></span>3. AI Router</span>
+        <span class="lamp bl" id="lampGui"><span class="lamp-dot"></span>4. 120fps GUI</span>
+      </div>
+      <div class="hud-telemetry" id="hudTelemetry">Mode: AUTO | Anchor: (300.0, 300.0) pt | 0.0ms lag</div>
+      <div class="hud-stack">SVG · 3D PBR · Voice · $0</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const pad2 = (n) => String(Math.floor(n)).padStart(2, '0');
+  const deg2rad = (d) => (d * Math.PI) / 180;
+
+  // ==================== APP STATE ====================
+  const state = {
+    step: 1,                  // 1: Input, 2: /grill-me, 3: Live Drawing
+    mode: 'vector2d',         // 'vector2d' | 'whiteboard' | 'studio3d'
+    aiPickedMode: 'vector2d',
+    archetype: 'clock',       // 'clock' | 'flowchart' | 'floorplan' | 'dashboard' | 'logo' | '3d_robot' | '3d_ship' | '3d_clock' | '3d_arch'
+    speed: 2,
+    runToken: 0,
+    liveClockRaf: null,
+    threeDRaf: null,
+    cursor: { x: 520, y: 520 },
+    accentColor: '#3B82F6',
+    accentFill: '#EFF6FF',
+    highlightEmerald: false,
+    darkVector: false,
+    showSecondHand: false,
+    showDateWindow: false,
+    extraNodes: 0,
+    history: [],
+    imageDNA: {
+      loaded: false,
+      name: '',
+      palette: ['#3B82F6', '#10B981', '#06B6D4'],
+      brightness: 0.72,
+      aspect: 1.0,
+      dataUrl: ''
+    },
+    grill: {
+      index: 0,
+      questions: [],
+      answers: []
+    },
+    sceneData: {
+      nodes: [],
+      edges: [],
+      title: '아날로그 시계',
+      clockCurMin: { x: 300, y: 300 },
+      clockCurHour: { x: 300, y: 300 }
+    },
+    orbit: { yaw: 0.55, pitch: 0.36, zoom: 1.0, autoSpin: true, wireframe: false, dragging: false, lastX: 0, lastY: 0 },
+    opCount: 0
+  };
+
+  // ==================== 1. AI AUTO-ROUTER (아무것이나 자동 최적 선택) ====================
+  function analyzeAndRoute(rawKw, rawComment, imgDNA) {
+    const text = `${rawKw || ''} ${rawComment || ''}`.trim();
+    const low = text.toLowerCase();
+
+    // Score each canvas family + archetype cleanly
+    const scores = { vector2d: 10, whiteboard: 10, studio3d: 10 };
+    let archetype = 'flowchart';
+    let reason = '';
+    let conf = 94;
+
+    const is3D = /(3d|입체|pbr|회전|우주선|로봇|드론|디오라마|건물\s*모델|큐브|스튜디오\s*모델|blender|three\.js|mesh)/i.test(low);
+    const isCar = /(람보르기니|lamborghini|아벤타도르|350\s*gt|슈퍼카|스포츠카|페라리|자동차|1호차)/i.test(low);
+    const isBike = /(자전거|사이클|싸이클|bicycle|bike)/i.test(low);
+    const isCasio = /(카시오|casio|전자\s*시계|디지털\s*시계|f-91w|lcd)/i.test(low);
+    const isClock = /(시계|clock|watch|타임피스|알트만|로렉스|파텍|오메가|바늘|시침|분침)/i.test(low);
+    const isFloor = /(평면도|배치도|인테리어|건축|도면|동선|카페|사무실|거실|floorplan|blueprint)/i.test(low);
+    const isUI = /(ui|ux|와이어프레임|대시보드|웹앱|랜딩|모바일\s*화면|차트|그래프|dashboard|wireframe|app)/i.test(low);
+    const isLogo = /(로고|심볼|아이콘|엠블럼|브랜드|마크|logo|icon|badge|emblem)/i.test(low);
+    const isFlow = /(아키텍처|파이프라인|플로우|흐름|순서도|조직도|로드맵|전략|프로세스|마인드맵|단계|구조도|레시피|계획|워크플로우|네트워크|시스템|diagram|flowchart|roadmap|architecture|pipeline|org)/i.test(low);
+
+    if (is3D) {
+      scores.studio3d += 85;
+      if (/(우주선|로켓|위성|spaceship|rocket)/i.test(low)) archetype = '3d_ship';
+      else if (isClock) archetype = '3d_clock';
+      else if (/(건물|타워|빌딩|건축|도시|city|tower)/i.test(low)) archetype = '3d_arch';
+      else archetype = '3d_robot';
+      reason = '입체·공간·3D 모델 의도 감지 → 360° 회전·실시간 조명이 가능한 다크 3D PBR 스튜디오로 자동 진입합니다.';
+      conf = 97;
+    } else if (isCar) {
+      scores.vector2d += 92;
+      archetype = /(1호|최초|초기|클래식|350\s*gt|1963|첫)/i.test(low) ? 'lambo_350gt' : 'lambo_aventador';
+      reason = archetype === 'lambo_350gt'
+        ? '1963 람보르기니 1호차(350 GT) 클래식 패스트백 GT 감지 → Illustrator 2D 정밀 벡터 작도를 자동 선택했습니다.'
+        : '람보르기니 아벤타도르 쐐기형 슈퍼카 감지 → Illustrator 2D 정밀 벡터 작도를 자동 선택했습니다.';
+      conf = 98;
+    } else if (isBike) {
+      scores.vector2d += 90;
+      archetype = 'bicycle';
+      reason = '자전거 기계 구조(프레임·스포크 휠·드롭바) 감지 → Illustrator 2D 정밀 벡터 모드를 자동 선택했습니다.';
+      conf = 98;
+    } else if (isCasio) {
+      scores.vector2d += 92;
+      archetype = 'casio';
+      reason = '초기 전자시계 카시오 F-91W 감지 → 팔각 레진 케이스 + 실시간 디지털 LCD 2D 벡터 작도를 선택했습니다.';
+      conf = 99;
+    } else if (isClock) {
+      scores.vector2d += 90;
+      archetype = 'clock';
+      reason = '정밀 시계·기하학 작도 감지 → Illustrator 2D 벡터 아트보드(스마트가이드 + 60fps 실시간 시계)가 가장 효과적입니다.';
+      conf = 99;
+    } else if (isFloor) {
+      scores.vector2d += 82;
+      archetype = 'floorplan';
+      reason = '공간 배치·건축 도면 의도 감지 → 치수선(pt)과 정확한 벽체 스냅이 가능한 Illustrator 2D 벡터 CAD 모드를 자동 선택했습니다.';
+      conf = 96;
+    } else if (isUI) {
+      scores.vector2d += 80;
+      archetype = 'dashboard';
+      reason = 'UI·대시보드·시각화 의도 감지 → 정밀 레이아웃 그리드와 컴포넌트 작도가 가능한 Illustrator 2D 벡터 모드를 선택했습니다.';
+      conf = 95;
+    } else if (isLogo) {
+      scores.vector2d += 82;
+      archetype = 'logo';
+      reason = '심볼·로고·브랜드 그래픽 의도 감지 → 순수 벡터 패스(.SVG 내보내기 최적화) Illustrator 2D 모드가 최적입니다.';
+      conf = 96;
+    } else if (isFlow) {
+      scores.whiteboard += 88;
+      archetype = 'flowchart';
+      reason = '프로세스·구조·단계·전략 관계 감지 → 노드 배치와 직교 커넥터가 한눈에 보이는 무한 도트 화이트보드가 가장 효과적입니다.';
+      conf = 97;
+    } else {
+      // Universal intelligent fallback for ANY arbitrary topic!
+      const words = extractKeywords(text);
+      if (words.length >= 3 || /(부터|까지|방법|과정|기획|정리|비교|분석)/.test(low)) {
+        scores.whiteboard += 76;
+        archetype = 'flowchart';
+        reason = `"${words.slice(0, 2).join(' · ')}" 주제의 핵심 구조를 체계적으로 전개하기 위해 도트 화이트보드 다이어그램 모드를 자동 선택했습니다.`;
+        conf = 92;
+      } else {
+        scores.vector2d += 74;
+        archetype = 'logo';
+        reason = `"${words[0] || '맞춤 그래픽'}" 단일 콘셉트 시각화 → 정밀 벡터 구성과 3D 확장이 쉬운 Illustrator 2D 벡터 모드를 자동 선택했습니다.`;
+        conf = 91;
+      }
+    }
+
+    // Reference image DNA boost
+    if (imgDNA && imgDNA.loaded) {
+      reason += ` (참고 이미지 "${imgDNA.name}" 컬러 DNA 자동 반영)`;
+    }
+
+    let picked = 'vector2d';
+    if (scores.studio3d >= scores.vector2d && scores.studio3d >= scores.whiteboard) picked = 'studio3d';
+    else if (scores.whiteboard > scores.vector2d) picked = 'whiteboard';
+
+    const labels = {
+      vector2d: '✦ Illustrator 2D 벡터',
+      whiteboard: '⊞ 도트 화이트보드',
+      studio3d: '◈ 3D PBR 스튜디오'
+    };
+
+    return { mode: picked, modeLabel: labels[picked], archetype, reason, conf, keywords: extractKeywords(text) };
+  }
+
+  function extractKeywords(text) {
+    const clean = (text || '').replace(/[#,"'()[\]{}]/g, ' ').trim();
+    if (!clean) return ['실시간 작도'];
+    const parts = clean.split(/[\s,·/]+/).filter((w) => w.length >= 2);
+    const stop = new Set(['그려줘', '만들어줘', '해줘', '스타일로', '정밀하게', '자동으로', '그리고', '으로', '에서', '보이는', '깔끔한', '맞춰줘']);
+    const uniq = [];
+    for (const p of parts) {
+      if (!stop.has(p) && !uniq.includes(p)) uniq.push(p);
+      if (uniq.length >= 6) break;
+    }
+    return uniq.length ? uniq : [clean.slice(0, 14)];
+  }
+
+  // Dynamic context-aware /grill-me generator (tailored to whatever the user typed!)
+  function buildGrillQuestions(routeInfo) {
+    const { mode, modeLabel, archetype } = routeInfo;
+    const topicName = routeInfo.keywords.slice(0, 2).join(' ');
+
+    if (archetype === 'clock') {
+      return [
+        {
+          q: `AI가 "${modeLabel}"을 최적 방식으로 골랐습니다. 완성 후 동작 방식을 선택해 주세요.`,
+          options: [
+            { title: '★ (추천) Skydive 1:1 작도 후 실시간 60fps 시계 자동 가동', sub: '지금 시각 자동 맞춤 + 마우스 앵커 드래그 편집', val: 'clock_live' },
+            { title: '초침(레드) + 60 눈금까지 풀 디테일 스위스 스타일 확장', sub: '정밀 틱 마크 & 부드러운 스윕 초침 추가', val: 'clock_detail' },
+            { title: '2D 작도 직후 3D PBR 입체 시계 스튜디오로 자동 전환', sub: '360° 회전 메탈릭 입체 시계 체험', val: 'to_3d' }
+          ]
+        },
+        {
+          q: '작도 연출 속도와 컬러 톤은 어떻게 맞출까요?',
+          options: [
+            { title: '★ (추천) OpenAI Skydive 원본 2배속 · 라이트 아트보드', sub: '마젠타/그린 스마트가이드 & X/Y pt 툴팁 풀 가동', val: 'std_2x' },
+            { title: '4배속 초고속 작도 · 하이테크 다크 테마', sub: '어두운 캔버스 위 고대비 네온 벡터 연출', val: 'fast_dark' },
+            { title: '1배속 정밀 시연 (강의·발표용 천천히 보기)', sub: '도구 전환과 Lorem ipsum 타이핑 과정을 또렷하게 시연', val: 'slow_1x' }
+          ]
+        }
+      ];
+    }
+
+    if (mode === 'whiteboard') {
+      return [
+        {
+          q: `AI가 "${topicName}"에 가장 효과적인 "${modeLabel}"를 자동 선택했습니다. 구성 밀도를 골라주세요.`,
+          options: [
+            { title: '★ (추천) 6노드 표준 아키텍처 + 직교 커넥터 + 강조 노드', sub: '완성 후 마우스로 각 노드를 자유롭게 드래그 재배치 가능', val: 'wb_6' },
+            { title: '4단계 핵심 요약 (임원 보고용 초간결 구조)', sub: '넓은 여백과 대형 타이포그래피로 한눈에 파악', val: 'wb_4' },
+            { title: '도표 완성 후 3D 입체 블록 구조도로 즉시 전환', sub: 'Three.js 스타일 3D 파이프라인 시각화', val: 'to_3d' }
+          ]
+        },
+        {
+          q: '핵심 결과 노드 강조 컬러와 작도 속도를 선택해 주세요.',
+          options: [
+            { title: '★ (추천) 에메랄드($0 SOTA) 강조 + 2배속 Skydive 작도', sub: '우측 핵심 산출물 노드에 블루 선택 핸들 & align center 가이드', val: 'wb_em_2x' },
+            { title: '일렉트릭 블루 엔터프라이즈 톤 + 4배속 초고속', sub: '즉시 초안 완성 후 음성/채팅으로 실시간 수정', val: 'wb_bl_4x' },
+            { title: '참고 이미지 컬러 DNA 우선 적용 + 1배속 상세 시연', sub: '업로드한 이미지 팔레트 또는 멀티 파스텔 자동 매칭', val: 'wb_dna_1x' }
+          ]
+        }
+      ];
+    }
+
+    if (mode === 'studio3d') {
+      return [
+        {
+          q: `AI가 "${topicName}"에 최적인 "${modeLabel}"를 자동 선택했습니다. 렌더링 스타일을 골라주세요.`,
+          options: [
+            { title: '★ (추천) CAD 와이어프레임 작도 ➔ 메탈릭 PBR 솔리드 입체화', sub: 'Skydive 커서가 뼈대를 그린 뒤 360° 회전 3D로 자동 마감', val: 'pbr_solid' },
+            { title: '공학 청사진(Blueprint) 네온 와이어프레임 모드', sub: '내부 골격과 치수 좌표가 투시되는 CAD 모드', val: 'pbr_wire' },
+            { title: '2D 벡터 설명도로 먼저 평면 작도하기', sub: 'Illustrator 아트보드에서 2D 설계도 먼저 확인', val: 'to_2d' }
+          ]
+        },
+        {
+          q: '카메라 움직임과 조명 분위기를 선택해 주세요.',
+          options: [
+            { title: '★ (추천) 360° 부드러운 자동 턴테이블 + 마우스 자유 회전', sub: '스튜디오 사이언/블루 림라이트 조명', val: 'spin_on' },
+            { title: '정면 고정 정밀 뷰 (마우스 드래그 시에만 회전)', sub: '발표·캡처에 최적화된 정적 구도', val: 'spin_off' }
+          ]
+        }
+      ];
+    }
+
+    // Other 2D Vector (floorplan, dashboard, logo)
+    return [
+      {
+        q: `AI가 "${topicName}"에 최적인 "${modeLabel}"를 자동 선택했습니다. 작도 방향을 확정해 주세요.`,
+        options: [
+          { title: '★ (추천) 정밀 CAD 벡터 작도 + 치수·스마트가이드 풀 연출', sub: 'SVG 100% 벡터 내보내기 & 클릭 드래그 수정 지원', val: 'vec_pro' },
+          { title: '화이트보드 프로세스 다이어그램으로 구조 중심 표현', sub: '도트 그리드 위 단계별 흐름도로 전환', val: 'to_wb' },
+          { title: '3D PBR 입체 스튜디오 모델로 자동 변환', sub: '입체 회전 가능한 3D 프리뷰로 즉시 생성', val: 'to_3d' }
+        ]
+      },
+      {
+        q: '작도 속도와 색상 테마를 선택해 주세요.',
+        options: [
+          { title: '★ (추천) 2배속 Skydive 표준 · 클린 라이트 아트보드', sub: '가독성 최상급 · 일러스트레이터 표준 감성', val: 'std_2x' },
+          { title: '4배속 초고속 · 다크 하이테크 캔버스', sub: '어두운 배경 + 사이언/블루 포인트 강조', val: 'fast_dark' }
+        ]
+      }
+    ];
+  }
+
+  // ==================== 2. LOGGING & HUD HELPERS ====================
+  function addStreamLog(tagType, tagText, message, highlightClass = '') {
+    state.opCount++;
+    $('streamCount').textContent = `${state.opCount} ops`;
+    const list = $('streamList');
+    const div = document.createElement('div');
+    div.className = `stream-item ${highlightClass}`;
+    div.innerHTML = `<span class="${tagType}">[${tagText}]</span><span class="stream-msg">${escapeHtml(message)}</span>`;
+    list.prepend(div);
+    while (list.children.length > 40) list.removeChild(list.lastChild);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function setNarration(quote, sub, dotColor = 'var(--cyan-accent)') {
+    $('narrationQuote').textContent = quote;
+    $('narrationSub').textContent = sub;
+    $('narrationDot').style.background = dotColor;
+  }
+
+  function setActiveTool(name) {
+    document.querySelectorAll('.tool-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.tool === name);
+    });
+  }
+
+  function setTelemetry(txt) {
+    $('hudTelemetry').textContent = txt;
+  }
+
+  function setStepUI(stepNum) {
+    state.step = stepNum;
+    $('viewStep1').style.display = stepNum === 1 ? 'flex' : 'none';
+    $('viewStep2').style.display = stepNum === 2 ? 'flex' : 'none';
+    $('viewStep3').style.display = stepNum === 3 ? 'flex' : 'none';
+
+    const p1 = $('stepPill1'), p2 = $('stepPill2'), p3 = $('stepPill3');
+    [p1, p2, p3].forEach((p) => p.classList.remove('active', 'done'));
+
+    if (stepNum === 1) {
+      p1.classList.add('active');
+      p1.innerHTML = '<span class="step-dot"></span>1. 입력';
+      p2.innerHTML = '2. /grill-me';
+      p3.innerHTML = '3. 실시간 작도';
+      $('btnPrimaryCta').textContent = '▶ 생성하기 — AI 자동분석 & /grill-me 시작';
+    } else if (stepNum === 2) {
+      p1.classList.add('done'); p1.innerHTML = '✓ 1. 입력';
+      p2.classList.add('active'); p2.innerHTML = '<span class="step-dot"></span>2. /grill-me';
+      p3.innerHTML = '3. 실시간 작도';
+      const isLast = state.grill.index >= state.grill.questions.length - 1;
+      $('btnPrimaryCta').textContent = isLast ? '▶ 확인 · Skydive 실시간 작도 시작' : '▶ 다음 질문으로 (2 / 2)';
+    } else {
+      p1.classList.add('done'); p1.innerHTML = '✓ 1. 입력';
+      p2.classList.add('done'); p2.innerHTML = '✓ 2. /grill-me';
+      p3.classList.add('active'); p3.innerHTML = '<span class="step-dot"></span>3. 실시간 작도';
+      $('btnPrimaryCta').textContent = '↺ 현재 주제 Skydive 다시 작도';
+    }
+  }
+
+  function setCanvasMode(modeName, isAiAuto = false) {
+    state.mode = modeName;
+    if (isAiAuto) state.aiPickedMode = modeName;
+    const frame = $('artboardFrame');
+    frame.classList.remove('mode-vector2d', 'mode-whiteboard', 'mode-studio3d');
+    frame.classList.add('mode-' + modeName);
+
+    document.querySelectorAll('.mode-pill').forEach((p) => {
+      p.classList.toggle('active', p.dataset.mode === modeName);
+    });
+    $('autoTagVector2d').style.display = state.aiPickedMode === 'vector2d' ? 'inline-block' : 'none';
+    $('autoTagWhiteboard').style.display = state.aiPickedMode === 'whiteboard' ? 'inline-block' : 'none';
+    $('autoTagStudio3d').style.display = state.aiPickedMode === 'studio3d' ? 'inline-block' : 'none';
+
+    const svg = $('stageSvg');
+    if (modeName === 'vector2d') {
+      svg.setAttribute('viewBox', '0 0 600 600');
+      $('artboardLabel').textContent = `Artboard 1 · 600 × 600 pt · Illustrator 2D 벡터 (${state.sceneData.title})`;
+    } else if (modeName === 'whiteboard') {
+      svg.setAttribute('viewBox', '0 0 820 520');
+      $('artboardLabel').textContent = `Whiteboard · Infinite Dot Grid · ${state.sceneData.title}`;
+    } else {
+      $('artboardLabel').textContent = `3D PBR Studio · 360° Interactive Orbit · ${state.sceneData.title}`;
+    }
+
+    const modeMap = { vector2d: '✦ Illustrator 2D 벡터', whiteboard: '⊞ 도트 화이트보드', studio3d: '◈ 3D PBR 스튜디오' };
+    $('step3ModeLabel').textContent = `${state.aiPickedMode === modeName ? '🤖 AI 자동 선택' : '사용자 전환'}: ${modeMap[modeName]}`;
+  }
+
+  // ==================== 3. ANIMATION & SKYDIVE CURSOR ENGINE ====================
+  function cancelAnimations() {
+    state.runToken++;
+    if (state.liveClockRaf) { cancelAnimationFrame(state.liveClockRaf); state.liveClockRaf = null; }
+    if (state.threeDRaf) { cancelAnimationFrame(state.threeDRaf); state.threeDRaf = null; }
+    return state.runToken;
+  }
+
+  function sleep(ms, token) {
+    return new Promise((res) => setTimeout(() => res(token === state.runToken), Math.max(14, ms / state.speed)));
+  }
+
+  function tween(durMs, token, fn) {
+    return new Promise((res) => {
+      const dur = Math.max(24, durMs / state.speed);
+      const t0 = performance.now();
+      function frame(now) {
+        if (token !== state.runToken) return res(false);
+        const raw = Math.min(1, (now - t0) / dur);
+        const p = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+        fn(p);
+        if (raw < 1) requestAnimationFrame(frame);
+        else res(true);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function setCursor(x, y) {
+    state.cursor.x = x;
+    state.cursor.y = y;
+    $('aiCursor').setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+  }
+
+  async function moveCursor(tx, ty, ms, token) {
+    const sx = state.cursor.x, sy = state.cursor.y;
+    $('aiCursor').setAttribute('opacity', '1');
+    return tween(ms, token, (p) => setCursor(sx + (tx - sx) * p, sy + (ty - sy) * p));
+  }
+
+  async function clickPulse(token) {
+    const rip = $('clickRipple');
+    rip.setAttribute('opacity', '0.95');
+    await tween(150, token, (p) => {
+      rip.setAttribute('r', (4 + p * 14).toFixed(1));
+      rip.setAttribute('opacity', (0.95 * (1 - p)).toFixed(2));
+    });
+    rip.setAttribute('opacity', '0');
+  }
+
+  function showGuides(x, y, magText = 'anchor', grnText = 'glyphbound', maxX = 600, maxY = 600) {
+    $('gMagLine').setAttribute('x1', '20');
+    $('gMagLine').setAttribute('y1', y.toFixed(1));
+    $('gMagLine').setAttribute('x2', String(maxX - 20));
+    $('gMagLine').setAttribute('y2', y.toFixed(1));
+    const mbx = Math.min(maxX - 88, Math.max(24, x + 28));
+    $('gMagBg').setAttribute('x', mbx.toFixed(1));
+    $('gMagBg').setAttribute('y', (y - 19).toFixed(1));
+    $('gMagTxt').setAttribute('x', (mbx + 33).toFixed(1));
+    $('gMagTxt').setAttribute('y', (y - 7.5).toFixed(1));
+    $('gMagTxt').textContent = magText;
+
+    $('gGrnLine').setAttribute('x1', x.toFixed(1));
+    $('gGrnLine').setAttribute('y1', '24');
+    $('gGrnLine').setAttribute('x2', x.toFixed(1));
+    $('gGrnLine').setAttribute('y2', String(maxY - 24));
+    const gbx = Math.min(maxX - 84, Math.max(12, x + 6));
+    $('gGrnBg').setAttribute('x', gbx.toFixed(1));
+    $('gGrnBg').setAttribute('y', '34');
+    $('gGrnTxt').setAttribute('x', (gbx + 36).toFixed(1));
+    $('gGrnTxt').setAttribute('y', '45.5');
+    $('gGrnTxt').textContent = grnText;
+
+    $('smartGuides').setAttribute('opacity', '1');
+  }
+
+  function showMeasure(x, y, text, maxX = 600, maxY = 600) {
+    const bx = Math.min(maxX - 165, Math.max(12, x + 16));
+    const by = Math.min(maxY - 34, Math.max(12, y + 12));
+    $('measureTip').setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+    $('measureTxt').textContent = text;
+    $('measureTip').setAttribute('opacity', '1');
+  }
+
+  function hideOverlays() {
+    $('smartGuides').setAttribute('opacity', '0');
+    $('measureTip').setAttribute('opacity', '0');
+    $('loremBox').setAttribute('opacity', '0');
+  }
+
+  function elSvg(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  // ==================== 4A. GENERATOR: SAM ALTMAN LIVE CLOCK (2D VECTOR) ====================
+  async function drawClock2D(token) {
+    const g = $('sceneLayer');
+    g.innerHTML = '';
+    hideOverlays();
+    const bg = state.darkVector ? '#0F172A' : '#F3F3F3';
+    const dialFill = state.darkVector ? '#141B2D' : '#FFFFFF';
+    const ink = state.darkVector ? '#F8FAFC' : '#0F172A';
+    $('artboardFrame').style.background = bg;
+
+    const CX = 300, CY = 300, R = 205, R_NUM = 160, L_MIN = 128, L_HOUR = 90, L_SEC = 148;
+    elSvg('rect', { x: 0, y: 0, width: 600, height: 600, fill: bg }, g);
+
+    // Outer bezel circle
+    setActiveTool('shape');
+    setNarration('"일러스트레이터로 시계 그려 줘"', 'Ellipse Tool — 외곽 정원 베젤 작도 중');
+    addStreamLog('tag-action', 'ACTION', 'Ellipse Tool 활성화 → 정원 베젤(r=205pt) 작도 시작', 'hl-blue');
+
+    const outer = elSvg('circle', {
+      cx: CX, cy: CY, r: R, fill: dialFill, stroke: ink, 'stroke-width': 3.2,
+      transform: `rotate(-90 ${CX} ${CY})`,
+      'stroke-dasharray': 1290, 'stroke-dashoffset': 1290
+    }, g);
+    const innerRing = elSvg('circle', { cx: CX, cy: CY, r: R - 11, fill: 'none', stroke: state.darkVector ? '#334155' : '#CBD5E1', 'stroke-width': 1, opacity: 0 }, g);
+
+    setCursor(300, 95);
+    if (!(await tween(720, token, (p) => {
+      outer.setAttribute('stroke-dashoffset', (1290 * (1 - p)).toFixed(1));
+      const a = -Math.PI / 2 + p * Math.PI * 2;
+      const cxp = CX + R * Math.cos(a), cyp = CY + R * Math.sin(a);
+      setCursor(cxp, cyp);
+      setTelemetry(`Mode: 2D Vector | Ellipse: (${cxp.toFixed(1)}, ${cyp.toFixed(1)}) pt | 0.0ms lag`);
+    }))) return;
+    innerRing.setAttribute('opacity', '1');
+
+    // Major ticks
+    if (state.showSecondHand) {
+      for (let i = 0; i < 60; i++) {
+        const a = deg2rad(i * 6 - 90);
+        const r1 = i % 5 === 0 ? R - 20 : R - 14;
+        const r2 = R - 6;
+        elSvg('line', {
+          x1: (CX + r1 * Math.cos(a)).toFixed(1), y1: (CY + r1 * Math.sin(a)).toFixed(1),
+          x2: (CX + r2 * Math.cos(a)).toFixed(1), y2: (CY + r2 * Math.sin(a)).toFixed(1),
+          stroke: ink, 'stroke-width': i % 5 === 0 ? 2.2 : 1, opacity: 0.75
+        }, g);
+      }
+    }
+
+    // Type Tool: 12, 1..11 with authentic Lorem ipsum flash
+    setActiveTool('type');
+    setNarration('"네, 숫자를 생각했어요 — 더 빨리 넣어 줘"', 'Type Tool (Myriad Pro 30pt) — 12~11 초고속 배치 중');
+    addStreamLog('tag-action', 'ACTION', 'Type Tool: 12개 숫자 원주(r=0.78R · 30° 간격) 초고속 배치');
+
+    for (let i = 0; i < 12; i++) {
+      const a = deg2rad(i * 30 - 90);
+      const nx = CX + R_NUM * Math.cos(a), ny = CY + R_NUM * Math.sin(a);
+      const fast = i >= 2;
+      if (!(await moveCursor(nx, ny, fast ? 95 : 260, token))) return;
+      await clickPulse(token);
+      $('loremRect').setAttribute('x', (nx - 37).toFixed(1));
+      $('loremRect').setAttribute('y', (ny - 11).toFixed(1));
+      $('loremTxt').setAttribute('x', nx.toFixed(1));
+      $('loremTxt').setAttribute('y', (ny + 4).toFixed(1));
+      $('loremBox').setAttribute('opacity', '1');
+      if (!(await sleep(fast ? 50 : 260, token))) return;
+      $('loremBox').setAttribute('opacity', '0');
+
+      const txt = elSvg('text', {
+        x: nx.toFixed(1), y: ny.toFixed(1),
+        fill: ink, 'font-family': 'Inter, Myriad Pro, Segoe UI, sans-serif',
+        'font-size': 26, 'font-weight': 600,
+        'text-anchor': 'middle', 'dominant-baseline': 'central'
+      }, g);
+      txt.textContent = String(i === 0 ? 12 : i);
+    }
+
+    // Classic 3 o'clock Date Aperture Window (toggled live via "날짜창 만들어줘"!)
+    const dateGrp = elSvg('g', { id: 'clkDateGroup', opacity: state.showDateWindow ? '1' : '0' }, g);
+    elSvg('rect', { x: 394, y: 286, width: 38, height: 28, rx: 4, fill: state.darkVector ? '#0B0F17' : '#F8FAFC', stroke: ink, 'stroke-width': 2 }, dateGrp);
+    elSvg('rect', { x: 397, y: 289, width: 32, height: 22, rx: 2, fill: 'none', stroke: state.darkVector ? '#334155' : '#CBD5E1', 'stroke-width': 1 }, dateGrp);
+    const dateTxt = elSvg('text', { id: 'clkDateText', x: 413, y: 300.5, fill: ink, 'font-family': 'JetBrains Mono, Inter, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, dateGrp);
+    dateTxt.textContent = String(new Date().getDate());
+
+    // Line Segment Tool: initial 10:10 hands
+    setActiveTool('connect');
+    setNarration('"시침이랑 분침도 넣고"', 'Line Segment Tool — 시침·분침 및 중심 허브 링 작도');
+
+    const getHands = (h, m, s = 0) => {
+      const mr = deg2rad((m + s / 60) * 6 - 90);
+      const hr = deg2rad(((h % 12) + m / 60 + s / 3600) * 30 - 90);
+      const sr = deg2rad(s * 6 - 90);
+      return {
+        mx: CX + L_MIN * Math.cos(mr), my: CY + L_MIN * Math.sin(mr),
+        hx: CX + L_HOUR * Math.cos(hr), hy: CY + L_HOUR * Math.sin(hr),
+        sx: CX + L_SEC * Math.cos(sr), sy: CY + L_SEC * Math.sin(sr)
+      };
+    };
+
+    const initH = getHands(10, 10, 0);
+    const minLine = elSvg('line', { id: 'clkMin', x1: CX, y1: CY, x2: CX, y2: CY, stroke: ink, 'stroke-width': 4.4, 'stroke-linecap': 'round' }, g);
+    const hourHi = elSvg('line', { id: 'clkHourHi', x1: CX, y1: CY, x2: CX, y2: CY, stroke: state.accentColor, 'stroke-width': 7.5, 'stroke-linecap': 'round', opacity: 0 }, g);
+    const hourLine = elSvg('line', { id: 'clkHour', x1: CX, y1: CY, x2: CX, y2: CY, stroke: ink, 'stroke-width': 4.6, 'stroke-linecap': 'round' }, g);
+    const secLine = elSvg('line', { id: 'clkSec', x1: CX, y1: CY, x2: CX, y2: CY - L_SEC, stroke: '#F43F5E', 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0 }, g);
+    const hub = elSvg('circle', { cx: CX, cy: CY, r: 8.5, fill: dialFill, stroke: ink, 'stroke-width': 3.4 }, g);
+    const hubDot = elSvg('circle', { cx: CX, cy: CY, r: 2.8, fill: state.accentColor }, g);
+    const anchorSq = elSvg('rect', { x: -20, y: -20, width: 9, height: 9, fill: '#FFFFFF', stroke: state.accentColor, 'stroke-width': 2, opacity: 0 }, g);
+
+    await moveCursor(CX, CY, 220, token);
+    if (!(await tween(360, token, (p) => {
+      const nx = CX + (initH.mx - CX) * p, ny = CY + (initH.my - CY) * p;
+      minLine.setAttribute('x2', nx.toFixed(1)); minLine.setAttribute('y2', ny.toFixed(1));
+      setCursor(nx, ny);
+    }))) return;
+
+    await moveCursor(CX, CY, 180, token);
+    if (!(await tween(360, token, (p) => {
+      const nx = CX + (initH.hx - CX) * p, ny = CY + (initH.hy - CY) * p;
+      hourLine.setAttribute('x2', nx.toFixed(1)); hourLine.setAttribute('y2', ny.toFixed(1));
+      setCursor(nx, ny);
+    }))) return;
+
+    // Direct Selection: Drag hands to REAL CURRENT TIME
+    setActiveTool('direct');
+    const now = new Date();
+    const tgt = getHands(now.getHours(), now.getMinutes(), now.getSeconds());
+    setNarration(`"지금 시간으로 맞춰 줄래?" (${pad2(now.getHours())}:${pad2(now.getMinutes())})`, 'Direct Selection 앵커 실시간 이동 · 마우스로 직접 드래그 가능');
+    addStreamLog('tag-action', 'ACTION', `Direct Selection: 현재 시각(${pad2(now.getHours())}:${pad2(now.getMinutes())})으로 시침·분침 앵커 드래그`, 'hl-em');
+
+    // Drag minute hand
+    await moveCursor(initH.mx, initH.my, 240, token);
+    await clickPulse(token);
+    anchorSq.setAttribute('opacity', '1');
+    if (!(await tween(540, token, (p) => {
+      const nx = initH.mx + (tgt.mx - initH.mx) * p, ny = initH.my + (tgt.my - initH.my) * p;
+      minLine.setAttribute('x2', nx.toFixed(1)); minLine.setAttribute('y2', ny.toFixed(1));
+      anchorSq.setAttribute('x', (nx - 4.5).toFixed(1)); anchorSq.setAttribute('y', (ny - 4.5).toFixed(1));
+      setCursor(nx, ny);
+      showGuides(nx, ny, 'endpoint', 'glyphbound');
+      showMeasure(nx, ny, `X: ${nx.toFixed(1)} pt / Y: ${ny.toFixed(1)} pt`);
+      setTelemetry(`Anchor: (${nx.toFixed(2)}, ${ny.toFixed(2)}) pt | Paths: 15 | 0.0ms lag`);
+    }))) return;
+
+    // Drag hour hand
+    await moveCursor(initH.hx, initH.hy, 240, token);
+    await clickPulse(token);
+    hourHi.setAttribute('opacity', '0.55');
+    if (!(await tween(540, token, (p) => {
+      const nx = initH.hx + (tgt.hx - initH.hx) * p, ny = initH.hy + (tgt.hy - initH.hy) * p;
+      hourLine.setAttribute('x2', nx.toFixed(1)); hourLine.setAttribute('y2', ny.toFixed(1));
+      hourHi.setAttribute('x2', nx.toFixed(1)); hourHi.setAttribute('y2', ny.toFixed(1));
+      anchorSq.setAttribute('x', (nx - 4.5).toFixed(1)); anchorSq.setAttribute('y', (ny - 4.5).toFixed(1));
+      setCursor(nx, ny);
+      showGuides(nx, ny, 'anchor', 'glyphbound');
+      showMeasure(nx, ny, `X: ${nx.toFixed(1)} pt / Y: ${ny.toFixed(1)} pt`);
+      setTelemetry(`Anchor: (${nx.toFixed(2)}, ${ny.toFixed(2)}) pt | Paths: 15 | 0.0ms lag`);
+    }))) return;
+
+    hourHi.setAttribute('opacity', '0');
+    anchorSq.setAttribute('opacity', '0');
+    hideOverlays();
+    await moveCursor(530, 530, 260, token);
+    $('aiCursor').setAttribute('opacity', '0');
+
+    // Interactive invisible drag handles + 60fps Live Real-Time Clock
+    const dragMin = elSvg('circle', { cx: tgt.mx, cy: tgt.my, r: 18, fill: 'transparent', style: 'cursor:grab' }, g);
+    const dragHr = elSvg('circle', { cx: tgt.hx, cy: tgt.hy, r: 18, fill: 'transparent', style: 'cursor:grab' }, g);
+    let dragging = null;
+    dragMin.onpointerdown = (e) => { e.preventDefault(); dragging = 'min'; if (state.liveClockRaf) { cancelAnimationFrame(state.liveClockRaf); state.liveClockRaf = null; } };
+    dragHr.onpointerdown = (e) => { e.preventDefault(); dragging = 'hr'; if (state.liveClockRaf) { cancelAnimationFrame(state.liveClockRaf); state.liveClockRaf = null; } };
+    const onMove = (e) => {
+      if (!dragging || state.mode !== 'vector2d') return;
+      const rect = $('stageSvg').getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 600;
+      const py = ((e.clientY - rect.top) / rect.height) * 600;
+      const a = Math.atan2(py - CY, px - CX);
+      const len = dragging === 'min' ? L_MIN : L_HOUR;
+      const nx = CX + len * Math.cos(a), ny = CY + len * Math.sin(a);
+      if (dragging === 'min') {
+        minLine.setAttribute('x2', nx.toFixed(1)); minLine.setAttribute('y2', ny.toFixed(1));
+        dragMin.setAttribute('cx', nx.toFixed(1)); dragMin.setAttribute('cy', ny.toFixed(1));
+      } else {
+        hourLine.setAttribute('x2', nx.toFixed(1)); hourLine.setAttribute('y2', ny.toFixed(1));
+        dragHr.setAttribute('cx', nx.toFixed(1)); dragHr.setAttribute('cy', ny.toFixed(1));
+      }
+      showGuides(nx, ny, 'anchor', 'glyphbound');
+      showMeasure(nx, ny, `X: ${nx.toFixed(1)} pt / Y: ${ny.toFixed(1)} pt`);
+      setTelemetry(`Manual Drag: (${nx.toFixed(1)}, ${ny.toFixed(1)}) pt`);
+    };
+    const onUp = () => { if (dragging) { dragging = null; hideOverlays(); } };
+    window.onpointermove = onMove;
+    window.onpointerup = onUp;
+
+    setNarration('완성! 실시간 60fps 아날로그 시계 가동 중', '바늘 끝 앵커를 직접 드래그하거나 "3D 전환"·"색상 강조"를 지시해 보세요', 'var(--emerald-sota)');
+
+    function tick() {
+      if (token !== state.runToken || state.mode !== 'vector2d') return;
+      const d = new Date();
+      const s = d.getSeconds() + d.getMilliseconds() / 1000;
+      const pos = getHands(d.getHours(), d.getMinutes(), s);
+      minLine.setAttribute('x2', pos.mx.toFixed(1)); minLine.setAttribute('y2', pos.my.toFixed(1));
+      hourLine.setAttribute('x2', pos.hx.toFixed(1)); hourLine.setAttribute('y2', pos.hy.toFixed(1));
+      secLine.setAttribute('x2', pos.sx.toFixed(1)); secLine.setAttribute('y2', pos.sy.toFixed(1));
+      secLine.setAttribute('opacity', state.showSecondHand ? '1' : '0');
+      if ($('clkDateGroup')) $('clkDateGroup').setAttribute('opacity', state.showDateWindow ? '1' : '0');
+      if ($('clkDateText')) $('clkDateText').textContent = String(d.getDate());
+      dragMin.setAttribute('cx', pos.mx.toFixed(1)); dragMin.setAttribute('cy', pos.my.toFixed(1));
+      dragHr.setAttribute('cx', pos.hx.toFixed(1)); dragHr.setAttribute('cy', pos.hy.toFixed(1));
+      setTelemetry(`LIVE ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())} | Hour:(${pos.hx.toFixed(1)},${pos.hy.toFixed(1)}) pt`);
+      state.liveClockRaf = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  // ==================== 4B. GENERATOR: VECTOR FLOORPLAN / DASHBOARD / LOGO ====================
+  async function drawVectorSpecial2D(token, archetype, keywords) {
+    const g = $('sceneLayer');
+    g.innerHTML = '';
+    hideOverlays();
+    const bg = state.darkVector ? '#0F172A' : '#F3F3F3';
+    const ink = state.darkVector ? '#F8FAFC' : '#0F172A';
+    const cardBg = state.darkVector ? '#1E293B' : '#FFFFFF';
+    const acc = state.highlightEmerald ? '#10B981' : state.accentColor;
+    $('artboardFrame').style.background = bg;
+    elSvg('rect', { x: 0, y: 0, width: 600, height: 600, fill: bg }, g);
+
+    setActiveTool('shape');
+    const title = keywords.slice(0, 2).join(' ') || 'Vector Design';
+
+    if (archetype === 'lambo_350gt' || archetype === 'lambo_aventador') {
+      const isFirst = archetype === 'lambo_350gt';
+      const carCol = state.highlightEmerald ? '#10B981' : (isFirst ? '#DC2626' : '#FACC15');
+      setNarration(isFirst ? '"1963 람보르기니 1호차 (350 GT)" 실시간 작도 중' : '"람보르기니 아벤타도르" 슈퍼카 실시간 작도 중', '유선형 차체 · 캐노피 · 휠 · 헤드램프 단계별 벡터 작도');
+      addStreamLog('tag-action', 'ACTION', isFirst ? '1963 람보르기니 350 GT(1호차) 패스트백 차체 및 보라니 와이어 휠 작도' : '람보르기니 아벤타도르 쐐기형 차체 및 알로이 휠 작도', 'hl-blue');
+      elSvg('ellipse', { cx: 300, cy: 392, rx: 252, ry: 13, fill: state.darkVector ? '#1E293B' : '#CBD5E1' }, g);
+      const bodyD = isFirst
+        ? 'M52 320 C60 282, 102 268, 194 264 C236 260, 274 214, 354 210 C424 208, 480 250, 536 276 C554 284, 558 312, 546 334 L516 346 L488 346 A44 44 0 0 0 400 346 L200 346 A44 44 0 0 0 112 346 L66 344 C54 340, 48 330, 52 320 Z'
+        : 'M56 336 L86 276 L180 260 L278 206 L412 208 L508 254 L556 278 L562 330 L534 352 L496 352 A50 50 0 0 0 396 352 L210 352 A50 50 0 0 0 110 352 L66 350 Z';
+      const body = elSvg('path', { d: bodyD, fill: carCol, 'fill-opacity': 0, stroke: ink, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g);
+      const bLen = body.getTotalLength ? body.getTotalLength() : 1400;
+      body.setAttribute('stroke-dasharray', String(bLen));
+      body.setAttribute('stroke-dashoffset', String(bLen));
+      if (!(await tween(760, token, (p) => {
+        body.setAttribute('stroke-dashoffset', (bLen * (1 - p)).toFixed(1));
+        if (body.getPointAtLength) {
+          const pt = body.getPointAtLength(bLen * p);
+          setCursor(pt.x, pt.y);
+          showGuides(pt.x, pt.y, 'body path', 'aero');
+          showMeasure(pt.x, pt.y, `X: ${pt.x.toFixed(1)} pt / Y: ${pt.y.toFixed(1)} pt`);
+        }
+      }))) return;
+      body.removeAttribute('stroke-dasharray'); body.setAttribute('fill-opacity', '1');
+      // Cabin glass + trim
+      const glassD = isFirst
+        ? 'M226 262 C264 222, 310 218, 354 218 C404 218, 444 238, 480 266 Z'
+        : 'M202 258 L286 214 L402 216 L458 258 Z';
+      elSvg('path', { d: glassD, fill: '#0F172A', stroke: '#CBD5E1', 'stroke-width': 2 }, g);
+      if (isFirst) {
+        elSvg('ellipse', { cx: 76, cy: 294, rx: 14, ry: 9, fill: '#FEF08A', stroke: '#E2E8F0', 'stroke-width': 2.5 }, g);
+        elSvg('rect', { x: 42, y: 324, width: 28, height: 11, rx: 2, fill: '#E2E8F0', stroke: '#334155', 'stroke-width': 1.5 }, g);
+        elSvg('rect', { x: 536, y: 322, width: 24, height: 11, rx: 2, fill: '#E2E8F0', stroke: '#334155', 'stroke-width': 1.5 }, g);
+      } else {
+        elSvg('path', { d: 'M496 248 L514 224 L568 218 L560 232 L522 238 L514 256 Z', fill: '#111827', stroke: ink, 'stroke-width': 2 }, g);
+        elSvg('polygon', { points: '342,286 410,270 398,332 326,332', fill: '#111827', stroke: ink, 'stroke-width': 2 }, g);
+      }
+      // Wheels (Borrani wire spokes for 350 GT / alloy spokes for Aventador)
+      for (const wx of [156, 444]) {
+        await moveCursor(wx, 348, 160, token);
+        elSvg('circle', { cx: wx, cy: 348, r: 42, fill: '#111827', stroke: '#090D16', 'stroke-width': 4 }, g);
+        elSvg('circle', { cx: wx, cy: 348, r: 29, fill: '#1E293B', stroke: '#E2E8F0', 'stroke-width': 2.5 }, g);
+        const cnt = isFirst ? 12 : 6;
+        for (let k = 0; k < cnt; k++) {
+          const a = deg2rad(k * (360 / cnt));
+          elSvg('line', { x1: wx, y1: 348, x2: (wx + 28 * Math.cos(a)).toFixed(1), y2: (348 + 28 * Math.sin(a)).toFixed(1), stroke: '#CBD5E1', 'stroke-width': isFirst ? 1.3 : 2.6 }, g);
+        }
+        elSvg('circle', { cx: wx, cy: 348, r: 8, fill: isFirst ? '#E2E8F0' : carCol, stroke: '#0F172A', 'stroke-width': 1.8 }, g);
+      }
+      const lbl = elSvg('text', { x: 300, y: 472, fill: ink, 'font-family': 'Inter, Noto Sans KR, sans-serif', 'font-size': 18, 'font-weight': 800, 'text-anchor': 'middle', 'letter-spacing': '0.08em' }, g);
+      lbl.textContent = isFirst ? 'LAMBORGHINI 350 GT (1963 · 1호차)' : 'LAMBORGHINI AVENTADOR V12';
+    } else if (archetype === 'bicycle') {
+      setNarration('"로드 자전거" 정밀 벡터 작도 중', '타이어 · 스포크 · 다이아몬드 프레임 · 드롭바 · 체인 작도');
+      for (const wx of [152, 448]) {
+        await moveCursor(wx, 350, 160, token);
+        elSvg('circle', { cx: wx, cy: 350, r: 92, fill: 'none', stroke: '#1E293B', 'stroke-width': 11 }, g);
+        elSvg('circle', { cx: wx, cy: 350, r: 80, fill: 'none', stroke: '#94A3B8', 'stroke-width': 3 }, g);
+        for (let k = 0; k < 12; k++) {
+          const a = deg2rad(k * 30);
+          elSvg('line', { x1: wx, y1: 350, x2: (wx + 78 * Math.cos(a)).toFixed(1), y2: (350 + 78 * Math.sin(a)).toFixed(1), stroke: '#64748B', 'stroke-width': 1.2 }, g);
+        }
+      }
+      elSvg('path', { d: 'M152 350 L282 350 L240 218 L152 350 M240 218 L402 212 L282 350 M394 188 L448 350', fill: 'none', stroke: '#EF4444', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      elSvg('path', { d: 'M394 188 L388 164 L428 164 C456 164 458 206 426 210', fill: 'none', stroke: ink, 'stroke-width': 6.5, 'stroke-linecap': 'round' }, g);
+      elSvg('path', { d: 'M198 174 Q236 168 270 178 Q262 188 224 186 Z', fill: ink }, g);
+      elSvg('circle', { cx: 282, cy: 350, r: 26, fill: 'none', stroke: ink, 'stroke-width': 4 }, g);
+      const lbl = elSvg('text', { x: 300, y: 504, fill: ink, 'font-family': 'Inter, sans-serif', 'font-size': 18, 'font-weight': 800, 'text-anchor': 'middle', 'letter-spacing': '0.1em' }, g);
+      lbl.textContent = 'AERO ROAD BICYCLE';
+    } else if (archetype === 'casio') {
+      setNarration('"카시오 F-91W 초기 전자시계" 실시간 작도 중', '팔각 레진 케이스 · 디지털 LCD 실시간 시계 가동');
+      elSvg('path', { d: 'M228 40 L372 40 L360 132 L240 132 Z M240 468 L360 468 L372 560 L228 560 Z', fill: '#181A1F', stroke: '#090A0D', 'stroke-width': 2.5 }, g);
+      elSvg('polygon', { points: '192,126 408,126 448,172 448,428 408,474 192,474 152,428 152,172', fill: '#1E2026', stroke: '#0A0B0E', 'stroke-width': 3.5 }, g);
+      elSvg('polygon', { points: '208,154 392,154 424,188 424,412 392,446 208,446 176,412 176,188', fill: '#111318', stroke: '#2563EB', 'stroke-width': 2.8 }, g);
+      elSvg('rect', { x: 196, y: 224, width: 208, height: 152, rx: 7, fill: '#9CA88E', stroke: '#334155', 'stroke-width': 2.5 }, g);
+      const tBrand = elSvg('text', { x: 214, y: 196, fill: '#F8FAFC', 'font-family': 'Inter, sans-serif', 'font-size': 20, 'font-weight': 800 }, g); tBrand.textContent = 'CASIO  F-91W';
+      const now = new Date();
+      const tLcd = elSvg('text', { x: 300, y: 318, fill: '#141B14', 'font-family': 'JetBrains Mono, monospace', 'font-size': 44, 'font-weight': 800, 'text-anchor': 'middle' }, g);
+      tLcd.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+    } else if (archetype === 'floorplan') {
+      setNarration(`"${title}" 건축 평면도 CAD 작도 중`, '벽체 외곽선 · 존 구획 · 치수선 실시간 작도');
+      addStreamLog('tag-action', 'ACTION', 'CAD 벽체 외곽(480×380 pt) 및 내부 공간 존 구획 작도 시작', 'hl-blue');
+      const rooms = [
+        { x: 60, y: 100, w: 480, h: 380, label: '', stroke: ink, sw: 4, fill: cardBg },
+        { x: 60, y: 100, w: 200, h: 170, label: 'MAIN BAR / COUNTER', fill: state.darkVector ? '#172554' : '#EFF6FF', stroke: acc, sw: 2 },
+        { x: 260, y: 100, w: 280, h: 210, label: 'LOUNGE SEATING ZONE', fill: state.darkVector ? '#1E293B' : '#F8FAFC', stroke: '#64748B', sw: 1.8 },
+        { x: 60, y: 270, w: 200, h: 210, label: 'ROASTING & STORAGE', fill: state.darkVector ? '#1E293B' : '#FFFBEB', stroke: '#F59E0B', sw: 1.8 },
+        { x: 260, y: 310, w: 280, h: 170, label: 'OPEN TERRACE', fill: state.darkVector ? '#064E3B' : '#ECFDF5', stroke: '#10B981', sw: 2.2 }
+      ];
+      for (let i = 0; i < rooms.length; i++) {
+        const rm = rooms[i];
+        await moveCursor(rm.x, rm.y, 180, token);
+        const r = elSvg('rect', { x: rm.x, y: rm.y, width: 0, height: 0, fill: rm.fill, stroke: rm.stroke, 'stroke-width': rm.sw }, g);
+        if (!(await tween(360, token, (p) => {
+          const w = rm.w * p, h = rm.h * p;
+          r.setAttribute('width', w.toFixed(1)); r.setAttribute('height', h.toFixed(1));
+          setCursor(rm.x + w, rm.y + h);
+          showGuides(rm.x + w, rm.y + h, 'wall snap', 'grid');
+          showMeasure(rm.x + w, rm.y + h, `W: ${w.toFixed(0)} pt / H: ${h.toFixed(0)} pt`);
+        }))) return;
+        if (rm.label) {
+          setActiveTool('type');
+          const t = elSvg('text', { x: rm.x + rm.w / 2, y: rm.y + rm.h / 2, fill: ink, 'font-family': 'Inter, sans-serif', 'font-size': 12.5, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+          t.textContent = rm.label;
+          setActiveTool('shape');
+        }
+      }
+      // Dimension line
+      elSvg('line', { x1: 60, y1: 76, x2: 540, y2: 76, stroke: acc, 'stroke-width': 1.4, 'marker-end': 'url(#arrBlue)' }, g);
+      const dim = elSvg('text', { x: 300, y: 68, fill: acc, 'font-family': 'JetBrains Mono, monospace', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+      dim.textContent = '12,000 mm (Scale 1:50)';
+    } else if (archetype === 'dashboard') {
+      setNarration(`"${title}" UI 대시보드 벡터 와이어프레임 작도 중`, '그리드 카드 · KPI 지표 · 스파크라인 실시간 생성');
+      addStreamLog('tag-action', 'ACTION', 'UI 프레임 + 3 KPI 카드 + 메인 차트 벡터 컴포넌트 배치', 'hl-blue');
+      const blocks = [
+        { x: 48, y: 66, w: 504, h: 468, rx: 12, fill: cardBg, stroke: ink, sw: 2, title: '' },
+        { x: 66, y: 84, w: 468, h: 46, rx: 8, fill: state.darkVector ? '#0B0F17' : '#0F172A', stroke: acc, sw: 1.5, title: `${title} · Executive Dashboard`, lightTxt: true },
+        { x: 66, y: 146, w: 148, h: 92, rx: 8, fill: state.darkVector ? '#172554' : '#EFF6FF', stroke: acc, sw: 1.8, title: 'KPI 01 · +142%' },
+        { x: 226, y: 146, w: 148, h: 92, rx: 8, fill: state.darkVector ? '#064E3B' : '#ECFDF5', stroke: '#10B981', sw: 1.8, title: 'KPI 02 · 99.4%' },
+        { x: 386, y: 146, w: 148, h: 92, rx: 8, fill: state.darkVector ? '#164E63' : '#ECFEFF', stroke: '#06B6D4', sw: 1.8, title: 'KPI 03 · $0 API' },
+        { x: 66, y: 254, w: 468, h: 258, rx: 10, fill: state.darkVector ? '#0B0F17' : '#F8FAFC', stroke: '#64748B', sw: 1.5, title: 'REAL-TIME ANALYTICS CURVE' }
+      ];
+      for (const b of blocks) {
+        await moveCursor(b.x, b.y, 160, token);
+        const r = elSvg('rect', { x: b.x, y: b.y, width: 0, height: b.h, rx: b.rx, fill: b.fill, stroke: b.stroke, 'stroke-width': b.sw }, g);
+        if (!(await tween(300, token, (p) => {
+          r.setAttribute('width', (b.w * p).toFixed(1));
+          setCursor(b.x + b.w * p, b.y + b.h / 2);
+          showGuides(b.x + b.w * p, b.y + b.h / 2, 'grid snap', 'margin');
+        }))) return;
+        if (b.title) {
+          const t = elSvg('text', { x: b.x + 14, y: b.y + 28, fill: b.lightTxt ? '#F8FAFC' : ink, 'font-family': 'Inter, Noto Sans KR, sans-serif', 'font-size': 12.5, 'font-weight': 700 }, g);
+          t.textContent = b.title;
+        }
+      }
+      // Animated Growth Curve
+      const curve = elSvg('path', { d: 'M92 468 C165 450, 215 390, 290 385 C365 380, 425 320, 508 296', fill: 'none', stroke: acc, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-dasharray': 520, 'stroke-dashoffset': 520 }, g);
+      if (!(await tween(550, token, (p) => curve.setAttribute('stroke-dashoffset', (520 * (1 - p)).toFixed(1))))) return;
+    } else {
+      // Emblem / Brand Logo / Universal Graphic
+      setNarration(`"${title}" 정밀 기하학 벡터 심볼 작도 중`, '황금비 가이드 · 베지어 엠블럼 · 타이포그래피 조합');
+      addStreamLog('tag-action', 'ACTION', `"${title}" 황금비 벡터 엠블럼 및 브랜드 타이포 작도`, 'hl-blue');
+      const rings = [176, 138, 92];
+      for (const rad of rings) {
+        const c = elSvg('circle', { cx: 300, cy: 270, r: rad, fill: 'none', stroke: rad === 138 ? acc : ink, 'stroke-width': rad === 138 ? 3.5 : 1.4, 'stroke-dasharray': rad === 176 ? '6 5' : 900, 'stroke-dashoffset': rad === 176 ? 0 : 900 }, g);
+        if (!(await tween(360, token, (p) => {
+          if (rad !== 176) c.setAttribute('stroke-dashoffset', (900 * (1 - p)).toFixed(1));
+          const a = -Math.PI / 2 + p * Math.PI * 2;
+          setCursor(300 + rad * Math.cos(a), 270 + rad * Math.sin(a));
+          showGuides(300 + rad * Math.cos(a), 270 + rad * Math.sin(a), 'tangent', 'center');
+        }))) return;
+      }
+      const hexPts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = deg2rad(i * 60 - 90);
+        hexPts.push(`${(300 + 112 * Math.cos(a)).toFixed(1)},${(270 + 112 * Math.sin(a)).toFixed(1)}`);
+      }
+      elSvg('polygon', { points: hexPts.join(' '), fill: acc, 'fill-opacity': 0.14, stroke: acc, 'stroke-width': 3 }, g);
+      elSvg('path', { d: 'M300 205 L318 252 L365 270 L318 288 L300 335 L282 288 L235 270 L282 252 Z', fill: acc }, g);
+      const t = elSvg('text', { x: 300, y: 492, fill: ink, 'font-family': 'Inter, Noto Sans KR, sans-serif', 'font-size': 26, 'font-weight': 700, 'text-anchor': 'middle', 'letter-spacing': '0.06em' }, g);
+      t.textContent = title.toUpperCase();
+    }
+
+    hideOverlays();
+    $('aiCursor').setAttribute('opacity', '0');
+    setNarration(`"${title}" 2D 벡터 작도 완료`, 'SVG 벡터 즉시 다운로드 또는 "3D 전환"으로 입체화 가능', 'var(--emerald-sota)');
+    setTelemetry(`2D Vector Complete | Subject: ${title} | SVG Ready`);
+  }
+
+  // ==================== 4C. GENERATOR: INFINITE DOT WHITEBOARD (INTERACTIVE DRAG!) ====================
+  async function drawWhiteboardFlow(token, keywords, rawComment) {
+    const g = $('sceneLayer');
+    g.innerHTML = '';
+    hideOverlays();
+    $('artboardFrame').style.background = '';
+
+    // Build topic-specific 6-node architecture from user's exact keywords!
+    const kw = keywords.length ? keywords : ['입력', '분석', '설계', '실행'];
+    const isAi = /(ai|에이전트|파이프라인|skydive|모델|llm)/i.test(`${kw.join(' ')} ${rawComment}`);
+    const isRoadmap = /(로드맵|전략|사업|분기|성장|마케팅|계획)/i.test(`${kw.join(' ')} ${rawComment}`);
+
+    let nodes = [];
+    if (isAi) {
+      nodes = [
+        { id: 0, x: 40,  y: 95,  w: 162, h: 78, k: '01 · INPUT',     title: '음성 · 키워드 입력', fill: '#EFF6FF', stroke: '#3B82F6', kColor: '#1E40AF' },
+        { id: 1, x: 40,  y: 315, w: 162, h: 78, k: '02 · VISION DNA', title: '참고 이미지 분석',   fill: '#ECFEFF', stroke: '#06B6D4', kColor: '#0E7490' },
+        { id: 2, x: 305, y: 205, w: 168, h: 78, k: '03 · /GRILL-ME',  title: 'AI 자동최적 라우터', fill: '#F5F3FF', stroke: '#8B5CF6', kColor: '#5B21B6' },
+        { id: 3, x: 565, y: 80,  w: 178, h: 78, k: '04 · MATH',       title: '병렬 좌표 · 벡터 연산', fill: '#FFFBEB', stroke: '#F59E0B', kColor: '#B45309' },
+        { id: 4, x: 565, y: 330, w: 178, h: 78, k: '05 · 3D STUDIO',  title: '3D PBR 입체 변환',   fill: '#FDF2F8', stroke: '#EC4899', kColor: '#9D174D' },
+        { id: 5, x: 585, y: 205, w: 192, h: 78, k: '06 · SOTA OUTPUT',title: '120fps 실시간 작도', fill: '#ECFDF5', stroke: '#10B981', kColor: '#047857', highlight: true }
+      ];
+    } else if (isRoadmap) {
+      nodes = [
+        { id: 0, x: 40,  y: 95,  w: 162, h: 78, k: 'Q1 · DISCOVERY', title: `${kw[0]} 시장 검증`, fill: '#EFF6FF', stroke: '#3B82F6', kColor: '#1E40AF' },
+        { id: 1, x: 40,  y: 315, w: 162, h: 78, k: 'Q1 · RESOURCE',  title: '핵심 역량 · $0 스택', fill: '#ECFEFF', stroke: '#06B6D4', kColor: '#0E7490' },
+        { id: 2, x: 305, y: 205, w: 168, h: 78, k: 'Q2 · MVP BUILD', title: `${kw[1] || '제품'} MVP 구축`, fill: '#F5F3FF', stroke: '#8B5CF6', kColor: '#5B21B6' },
+        { id: 3, x: 565, y: 80,  w: 178, h: 78, k: 'Q3 · PILOT',     title: '파일럿 고객 실증',   fill: '#FFFBEB', stroke: '#F59E0B', kColor: '#B45309' },
+        { id: 4, x: 565, y: 330, w: 178, h: 78, k: 'Q3 · SCALE OPS', title: '자동화 · 파트너십',   fill: '#FDF2F8', stroke: '#EC4899', kColor: '#9D174D' },
+        { id: 5, x: 585, y: 205, w: 192, h: 78, k: 'Q4 · GLOBAL',    title: '글로벌 양산 · 자산화', fill: '#ECFDF5', stroke: '#10B981', kColor: '#047857', highlight: true }
+      ];
+    } else {
+      nodes = [
+        { id: 0, x: 40,  y: 95,  w: 162, h: 78, k: '01 · SOURCE',   title: `${kw[0] || '핵심 주제'} 정의`, fill: '#EFF6FF', stroke: '#3B82F6', kColor: '#1E40AF' },
+        { id: 1, x: 40,  y: 315, w: 162, h: 78, k: '02 · CONTEXT',  title: `${kw[1] || '참고 자료'} 분석`, fill: '#ECFEFF', stroke: '#06B6D4', kColor: '#0E7490' },
+        { id: 2, x: 305, y: 205, w: 168, h: 78, k: '03 · CORE',     title: `${kw[2] || '핵심 엔진'} 설계`, fill: '#F5F3FF', stroke: '#8B5CF6', kColor: '#5B21B6' },
+        { id: 3, x: 565, y: 80,  w: 178, h: 78, k: '04 · DETAIL A', title: `${kw[3] || '세부 실행'} A`, fill: '#FFFBEB', stroke: '#F59E0B', kColor: '#B45309' },
+        { id: 4, x: 565, y: 330, w: 178, h: 78, k: '05 · DETAIL B', title: `${kw[4] || '검증·피드백'} B`, fill: '#FDF2F8', stroke: '#EC4899', kColor: '#9D174D' },
+        { id: 5, x: 585, y: 205, w: 192, h: 78, k: '06 · OUTCOME',  title: `${kw[0] || '최종'} 완성 성과`, fill: '#ECFDF5', stroke: '#10B981', kColor: '#047857', highlight: true }
+      ];
+    }
+
+    // Add extra nodes if user requested via live steering
+    for (let e = 0; e < state.extraNodes; e++) {
+      nodes.push({
+        id: 6 + e, x: 305, y: 40 + e * 380, w: 168, h: 66,
+        k: `0${7 + e} · ADDED`, title: `실시간 추가 모듈 #${e + 1}`,
+        fill: '#ECFDF5', stroke: '#10B981', kColor: '#047857', highlight: true
+      });
+    }
+
+    const edges = [
+      { from: 0, to: 2 },
+      { from: 1, to: 2 },
+      { from: 2, to: 3 },
+      { from: 2, to: 4 },
+      { from: 2, to: 5, active: true }
+    ];
+    for (let e = 0; e < state.extraNodes; e++) edges.push({ from: 2, to: 6 + e, active: true });
+
+    state.sceneData.nodes = nodes;
+    state.sceneData.edges = edges;
+
+    const edgeLayer = elSvg('g', { id: 'wbEdges' }, g);
+    const nodeLayer = elSvg('g', { id: 'wbNodes' }, g);
+
+    function orthoPath(a, b) {
+      const sx = a.x + a.w, sy = a.y + a.h / 2;
+      const ex = b.x, ey = b.y + b.h / 2;
+      if (Math.abs(sy - ey) < 12) return `M${sx} ${sy} L${ex - 4} ${ey}`;
+      const mx = sx + (ex - sx) * 0.5;
+      return `M${sx} ${sy} L${mx} ${sy} L${mx} ${ey} L${ex - 4} ${ey}`;
+    }
+
+    setActiveTool('shape');
+    setNarration(`"${state.sceneData.title}" 화이트보드 아키텍처 작도 중`, '노드 배치 · 라벨 타이핑 · 직교 커넥터 실시간 연결');
+    addStreamLog('tag-action', 'ACTION', `도트 화이트보드: 노드 ${nodes.length}개 배치 및 직교 커넥터 연결 시작`, 'hl-blue');
+
+    const nodeEls = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const nd = nodes[i];
+      await moveCursor(nd.x + nd.w / 2, nd.y + nd.h / 2, 160, token);
+      await clickPulse(token);
+
+      const ng = elSvg('g', { transform: `translate(${nd.x}, ${nd.y})`, style: 'cursor:grab' }, nodeLayer);
+      const strokeCol = (nd.highlight && state.highlightEmerald) ? '#10B981' : nd.stroke;
+      const rect = elSvg('rect', {
+        width: 0, height: nd.h, rx: 10,
+        fill: nd.fill, stroke: strokeCol, 'stroke-width': nd.highlight ? 2.5 : 1.8
+      }, ng);
+      if (!(await tween(240, token, (p) => {
+        rect.setAttribute('width', (nd.w * p).toFixed(1));
+        setCursor(nd.x + nd.w * p, nd.y + nd.h / 2);
+        showGuides(nd.x + nd.w * p, nd.y + nd.h / 2, 'align center', 'snap', 820, 520);
+        showMeasure(nd.x + nd.w * p, nd.y + nd.h / 2, `X: ${nd.x} pt / Y: ${nd.y} pt`, 820, 520);
+      }))) return;
+
+      const tk = elSvg('text', { x: 14, y: 28, fill: nd.kColor, 'font-family': 'JetBrains Mono, monospace', 'font-size': 10.5, 'font-weight': 700 }, ng);
+      tk.textContent = nd.k;
+      const tt = elSvg('text', { x: 14, y: 51, fill: '#0F172A', 'font-family': 'Noto Sans KR, Inter, sans-serif', 'font-size': 13, 'font-weight': 700 }, ng);
+      tt.textContent = nd.title;
+
+      if (nd.highlight) {
+        [[ -4, -4 ], [ nd.w - 4, -4 ], [ -4, nd.h - 4 ], [ nd.w - 4, nd.h - 4 ]].forEach(([hx, hy]) => {
+          elSvg('rect', { x: hx, y: hy, width: 8, height: 8, fill: '#FFFFFF', stroke: '#3B82F6', 'stroke-width': 1.8 }, ng);
+        });
+      }
+      nodeEls.push({ nd, ng });
+    }
+
+    // Draw Orthogonal Connectors
+    setActiveTool('connect');
+    const edgeEls = [];
+    for (const ed of edges) {
+      const a = nodes[ed.from], b = nodes[ed.to];
+      const dStr = orthoPath(a, b);
+      await moveCursor(a.x + a.w, a.y + a.h / 2, 130, token);
+      const pEl = elSvg('path', {
+        d: dStr, fill: 'none',
+        stroke: ed.active ? (state.highlightEmerald ? '#10B981' : '#3B82F6') : '#475569',
+        'stroke-width': ed.active ? 2.5 : 2,
+        'marker-end': ed.active ? (state.highlightEmerald ? 'url(#arrEm)' : 'url(#arrBlue)') : 'url(#arrSlate)',
+        'stroke-dasharray': 420, 'stroke-dashoffset': 420
+      }, edgeLayer);
+      if (!(await tween(260, token, (p) => {
+        pEl.setAttribute('stroke-dashoffset', (420 * (1 - p)).toFixed(1));
+        const cxp = (a.x + a.w) + (b.x - (a.x + a.w)) * p;
+        const cyp = (a.y + a.h / 2) + ((b.y + b.h / 2) - (a.y + a.h / 2)) * p;
+        setCursor(cxp, cyp);
+        showMeasure(cxp, cyp, `dX: +${(b.x - (a.x + a.w)).toFixed(0)} pt / dY: ${((b.y - a.y)).toFixed(0)} pt`, 820, 520);
+      }))) return;
+      pEl.removeAttribute('stroke-dasharray');
+      edgeEls.push({ ed, pEl });
+    }
+
+    hideOverlays();
+    await moveCursor(760, 470, 220, token);
+    $('aiCursor').setAttribute('opacity', '0');
+    setActiveTool('select');
+
+    // Interactive Mouse Dragging on EVERY Whiteboard Node (re-routes arrows live!)
+    let dragNode = null, offX = 0, offY = 0;
+    nodeEls.forEach(({ nd, ng }) => {
+      ng.onpointerdown = (e) => {
+        e.preventDefault();
+        const rect = $('stageSvg').getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * 820;
+        const py = ((e.clientY - rect.top) / rect.height) * 520;
+        dragNode = { nd, ng };
+        offX = px - nd.x; offY = py - nd.y;
+      };
+    });
+    window.onpointermove = (e) => {
+      if (!dragNode || state.mode !== 'whiteboard') return;
+      const rect = $('stageSvg').getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 820;
+      const py = ((e.clientY - rect.top) / rect.height) * 520;
+      dragNode.nd.x = Math.max(10, Math.min(810 - dragNode.nd.w, px - offX));
+      dragNode.nd.y = Math.max(10, Math.min(510 - dragNode.nd.h, py - offY));
+      dragNode.ng.setAttribute('transform', `translate(${dragNode.nd.x.toFixed(1)}, ${dragNode.nd.y.toFixed(1)})`);
+      edgeEls.forEach(({ ed, pEl }) => pEl.setAttribute('d', orthoPath(nodes[ed.from], nodes[ed.to])));
+      showGuides(dragNode.nd.x + dragNode.nd.w / 2, dragNode.nd.y + dragNode.nd.h / 2, 'align center', 'snap', 820, 520);
+      showMeasure(dragNode.nd.x + dragNode.nd.w, dragNode.nd.y, `X: ${dragNode.nd.x.toFixed(0)} pt / Y: ${dragNode.nd.y.toFixed(0)} pt`, 820, 520);
+      setTelemetry(`Whiteboard Drag | Nodes: ${nodes.length} | Connectors: ${edges.length} | 0.0ms lag`);
+    };
+    window.onpointerup = () => { if (dragNode) { dragNode = null; hideOverlays(); } };
+
+    setTelemetry(`Nodes: ${nodes.length} | Connectors: ${edges.length} | Interactive Drag Ready`);
+    setNarration(`"${state.sceneData.title}" 화이트보드 완성!`, '아무 노드나 마우스로 드래그하거나 음성/채팅으로 실시간 수정해 보세요', 'var(--emerald-sota)');
+  }
+
+  // ==================== 4D. GENERATOR: SELF-CONTAINED 3D PBR STUDIO (ZERO CDN · 60FPS) ====================
+  function build3DPrimitives(archetype) {
+    const boxes = [];
+    const addBox = (cx, cy, cz, w, h, d, color, metal = 0.7) => boxes.push({ cx, cy, cz, w, h, d, color, metal });
+
+    if (archetype === '3d_ship') {
+      addBox(0, 0, 0, 180, 32, 66, '#3B82F6', 0.9);      // Hull
+      addBox(85, 4, 0, 75, 22, 34, '#06B6D4', 0.95);     // Nose cone
+      addBox(-20, 26, 0, 68, 22, 42, '#E2E8F0', 0.85);   // Cockpit
+      addBox(-25, -4, 72, 90, 10, 78, '#1E293B', 0.8);   // Left Wing
+      addBox(-25, -4, -72, 90, 10, 78, '#1E293B', 0.8);  // Right Wing
+      addBox(-96, 0, 20, 26, 22, 22, '#10B981', 1.0);    // Thruster L
+      addBox(-96, 0, -20, 26, 22, 22, '#10B981', 1.0);   // Thruster R
+    } else if (archetype === '3d_clock' || archetype === 'clock') {
+      addBox(0, 0, 0, 175, 175, 28, '#94A3B8', 0.95);    // Octagonal/steel case
+      addBox(0, 0, 14, 148, 148, 8, '#0F172A', 0.6);     // Deep navy dial
+      addBox(0, 118, 0, 76, 62, 16, '#334155', 0.85);    // Top strap
+      addBox(0, -118, 0, 76, 62, 16, '#334155', 0.85);   // Bottom strap
+      addBox(94, 0, 0, 18, 24, 18, '#FBBF24', 1.0);      // Gold Crown
+      addBox(18, 24, 22, 62, 6, 4, '#06B6D4', 1.0);      // Luminous Minute Hand
+      addBox(-16, 18, 25, 44, 7, 4, '#10B981', 1.0);     // Luminous Hour Hand
+    } else if (archetype === '3d_arch') {
+      addBox(0, -82, 0, 260, 14, 220, '#334155', 0.5);   // Base plinth
+      addBox(-46, -15, -20, 86, 120, 86, '#3B82F6', 0.85); // Main Tower
+      addBox(54, -36, 16, 82, 78, 78, '#06B6D4', 0.85);    // Annex Tower
+      addBox(-46, 55, -20, 56, 20, 56, '#10B981', 0.95);   // Sky Crown
+      addBox(12, -62, 68, 120, 26, 36, '#E2E8F0', 0.7);    // Atrium Entrance
+    } else {
+      // 3D Physical-AI Robot (default 3D hero)
+      addBox(0, 82, 0, 68, 52, 56, '#E2E8F0', 0.9);      // Head
+      addBox(0, 85, -29, 46, 18, 6, '#06B6D4', 1.0);     // Glowing Visor (front-facing)
+      addBox(0, 14, 0, 88, 86, 54, '#3B82F6', 0.9);      // Torso
+      addBox(0, 22, -28, 34, 34, 6, '#10B981', 1.0);     // Core Reactor (front-facing)
+      addBox(-64, 16, 0, 26, 76, 26, '#64748B', 0.85);   // Left Arm
+      addBox(64, 16, 0, 26, 76, 26, '#64748B', 0.85);    // Right Arm
+      addBox(-24, -66, 0, 30, 74, 34, '#334155', 0.85);  // Left Leg
+      addBox(24, -66, 0, 30, 74, 34, '#334155', 0.85);   // Right Leg
+    }
+    return boxes;
+  }
+
+  function startStudio3D(token, archetype) {
+    const canvas = $('canvas3d');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const boxes = build3DPrimitives(archetype);
+    const tStart = performance.now();
+    setActiveTool('extrude');
+    addStreamLog('tag-action', '3D PBR', `3D PBR 스튜디오 가동 (${boxes.length}개 입체 메쉬 · 마우스 360° 회전 가능)`, 'hl-em');
+    setNarration(`"${state.sceneData.title}" 3D PBR 입체 작도 완료`, '마우스로 드래그해 360° 회전 · "3D OBJ"로 메쉬 내보내기 가능', 'var(--emerald-sota)');
+
+    // Mouse Orbit Controls
+    canvas.onpointerdown = (e) => {
+      state.orbit.dragging = true;
+      state.orbit.autoSpin = false;
+      state.orbit.lastX = e.clientX;
+      state.orbit.lastY = e.clientY;
+    };
+    window.onpointermove = (e) => {
+      if (!state.orbit.dragging || state.mode !== 'studio3d') return;
+      state.orbit.yaw += (e.clientX - state.orbit.lastX) * 0.01;
+      state.orbit.pitch = Math.max(-1.1, Math.min(1.1, state.orbit.pitch + (e.clientY - state.orbit.lastY) * 0.01));
+      state.orbit.lastX = e.clientX;
+      state.orbit.lastY = e.clientY;
+    };
+    window.onpointerup = () => { state.orbit.dragging = false; };
+
+    function project(x, y, z, yaw, pitch) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const fov = 580 * state.orbit.zoom;
+      const dist = 460 + z2;
+      const sc = fov / Math.max(80, dist);
+      return { sx: W / 2 + x1 * sc, sy: H / 2 - y2 * sc, z: z2 };
+    }
+
+    function shadeHex(hex, factor) {
+      const r = Math.min(255, Math.max(0, Math.round(parseInt(hex.slice(1, 3), 16) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(parseInt(hex.slice(3, 5), 16) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round(parseInt(hex.slice(5, 7), 16) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function render(now) {
+      if (token !== state.runToken || state.mode !== 'studio3d') return;
+      const elapsed = (now - tStart) / 1000;
+      const buildProg = Math.min(1, elapsed * (0.65 * state.speed));
+      if (state.orbit.autoSpin) state.orbit.yaw += 0.008;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle perspective studio floor grid
+      ctx.strokeStyle = 'rgba(59,130,246,0.16)';
+      ctx.lineWidth = 1;
+      for (let g = -180; g <= 180; g += 45) {
+        const p1 = project(g, -110, -180, state.orbit.yaw, state.orbit.pitch);
+        const p2 = project(g, -110, 180, state.orbit.yaw, state.orbit.pitch);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+        const p3 = project(-180, -110, g, state.orbit.yaw, state.orbit.pitch);
+        const p4 = project(180, -110, g, state.orbit.yaw, state.orbit.pitch);
+        ctx.beginPath(); ctx.moveTo(p3.sx, p3.sy); ctx.lineTo(p4.sx, p4.sy); ctx.stroke();
+      }
+
+      // Collect faces of all boxes up to buildProg
+      const faces = [];
+      const activeCount = Math.max(1, Math.ceil(boxes.length * buildProg));
+      const lightDir = { x: 0.45, y: 0.72, z: 0.52 };
+
+      for (let bi = 0; bi < activeCount; bi++) {
+        const b = boxes[bi];
+        const hw = b.w / 2, hh = b.h / 2, hd = b.d / 2;
+        const verts = [
+          [b.cx - hw, b.cy - hh, b.cz - hd], [b.cx + hw, b.cy - hh, b.cz - hd],
+          [b.cx + hw, b.cy + hh, b.cz - hd], [b.cx - hw, b.cy + hh, b.cz - hd],
+          [b.cx - hw, b.cy - hh, b.cz + hd], [b.cx + hw, b.cy - hh, b.cz + hd],
+          [b.cx + hw, b.cy + hh, b.cz + hd], [b.cx - hw, b.cy + hh, b.cz + hd]
+        ];
+        const proj = verts.map(([x, y, z]) => project(x, y, z, state.orbit.yaw, state.orbit.pitch));
+        const quads = [
+          { idx: [0, 1, 2, 3], n: [0, 0, -1] },
+          { idx: [4, 5, 6, 7], n: [0, 0, 1] },
+          { idx: [0, 4, 7, 3], n: [-1, 0, 0] },
+          { idx: [1, 5, 6, 2], n: [1, 0, 0] },
+          { idx: [3, 2, 6, 7], n: [0, 1, 0] },
+          { idx: [0, 1, 5, 4], n: [0, -1, 0] }
+        ];
+        for (const q of quads) {
+          const pts = q.idx.map((i) => proj[i]);
+          const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) / 4;
+          // Rotate normal for Lambert + specular PBR look
+          const cy = Math.cos(state.orbit.yaw), sy = Math.sin(state.orbit.yaw);
+          const nx = q.n[0] * cy - q.n[2] * sy;
+          const ny = q.n[1];
+          const nz = q.n[0] * sy + q.n[2] * cy;
+          const dot = Math.max(0.28, Math.min(1.28, 0.52 + (nx * lightDir.x + ny * lightDir.y + nz * lightDir.z) * 0.65));
+          const baseCol = (state.highlightEmerald && bi === 0) ? '#10B981' : b.color;
+          faces.push({ pts, avgZ, fill: shadeHex(baseCol, dot), stroke: state.orbit.wireframe ? '#06B6D4' : 'rgba(255,255,255,0.18)' });
+        }
+      }
+
+      faces.sort((a, b) => b.avgZ - a.avgZ);
+      for (const f of faces) {
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+        ctx.lineTo(f.pts[1].sx, f.pts[1].sy);
+        ctx.lineTo(f.pts[2].sx, f.pts[2].sy);
+        ctx.lineTo(f.pts[3].sx, f.pts[3].sy);
+        ctx.closePath();
+        if (!state.orbit.wireframe && buildProg >= 0.82) {
+          ctx.fillStyle = f.fill;
+          ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(59,130,246,0.12)';
+          ctx.fill();
+        }
+        ctx.strokeStyle = f.stroke;
+        ctx.lineWidth = state.orbit.wireframe || buildProg < 0.82 ? 1.4 : 0.9;
+        ctx.stroke();
+      }
+
+      // CAD 3D HUD corner badge
+      ctx.fillStyle = 'rgba(15,23,42,0.82)';
+      ctx.fillRect(W - 210, H - 36, 196, 24);
+      ctx.fillStyle = '#06B6D4';
+      ctx.font = '600 11px JetBrains Mono, Consolas, monospace';
+      const phaseTxt = buildProg < 0.82 ? `CAD WIRE ${(buildProg * 100).toFixed(0)}%` : 'PBR SOLID · 60fps';
+      ctx.fillText(`${phaseTxt} | YAW ${(state.orbit.yaw * 57.3 % 360).toFixed(0)}°`, W - 200, H - 20);
+
+      setTelemetry(`3D PBR Studio | Meshes: ${boxes.length} | Yaw: ${(state.orbit.yaw * 57.3 % 360).toFixed(0)}° | 60fps`);
+      state.threeDRaf = requestAnimationFrame(render);
+    }
+    state.threeDRaf = requestAnimationFrame(render);
+  }
+
+  // ==================== 5. ORCHESTRATE EXECUTION + HISTORY SNAPSHOT ====================
+  function pushHistory() {
+    const snap = {
+      kw: $('inpKeywords').value,
+      cm: $('inpComment').value,
+      mode: state.mode,
+      archetype: state.archetype,
+      showSecondHand: state.showSecondHand,
+      showDateWindow: state.showDateWindow,
+      darkVector: state.darkVector,
+      highlightEmerald: state.highlightEmerald,
+      extraNodes: state.extraNodes
+    };
+    const prev = state.history[state.history.length - 1];
+    if (!prev || prev.kw !== snap.kw || prev.mode !== snap.mode || prev.showDateWindow !== snap.showDateWindow || prev.showSecondHand !== snap.showSecondHand) {
+      state.history.push(snap);
+      if (state.history.length > 20) state.history.shift();
+    }
+  }
+
+  function restorePreviousState() {
+    let snap = null;
+    if (state.history.length > 1) {
+      state.history.pop(); // drop current
+      snap = state.history[state.history.length - 1];
+    } else {
+      // Clean factory default restore: Sam Altman Minimal Analog Clock
+      snap = {
+        kw: '아날로그 시계, 미니멀',
+        cm: '일러스트레이터 스타일로 정밀하게 그려주고 지금 시간으로 맞춰줘',
+        mode: 'vector2d',
+        archetype: 'clock',
+        showSecondHand: false,
+        showDateWindow: false,
+        darkVector: false,
+        highlightEmerald: false,
+        extraNodes: 0
+      };
+    }
+    $('inpKeywords').value = snap.kw;
+    $('inpComment').value = snap.cm;
+    state.showSecondHand = snap.showSecondHand;
+    state.showDateWindow = snap.showDateWindow;
+    state.darkVector = snap.darkVector;
+    state.highlightEmerald = snap.highlightEmerald;
+    state.extraNodes = snap.extraNodes;
+    refreshLiveRoutePreview();
+    addStreamLog('tag-grill', 'RESTORE', `이전 정상 상태("${snap.kw}")로 100% 복구 완료`, 'hl-em');
+    executeLiveDrawing(snap.mode, true);
+  }
+
+  function executeLiveDrawing(overrideMode = null, skipHistory = false) {
+    const token = cancelAnimations();
+    const rawKw = $('inpKeywords').value.trim();
+    const rawCm = $('inpComment').value.trim();
+    const route = analyzeAndRoute(rawKw, rawCm, state.imageDNA);
+    state.sceneData.title = route.keywords.slice(0, 2).join(' ') || 'Skydive 작도';
+    state.archetype = route.archetype;
+    state.aiPickedMode = route.mode;
+
+    const targetMode = overrideMode || route.mode;
+    setCanvasMode(targetMode, !overrideMode || targetMode === route.mode);
+    setStepUI(3);
+    const lb = document.querySelector('.left-body');
+    if (lb) lb.scrollTop = 0;
+    if (!skipHistory) pushHistory();
+
+    // Populate Step 3 tags
+    $('step3Tags').innerHTML = route.keywords.slice(0, 4).map((k) => `<span class="idea-chip" style="cursor:default;color:var(--cyan-accent);">#${escapeHtml(k)}</span>`).join('');
+    $('step3SpeedLabel').textContent = `${state.speed}x · 120fps`;
+
+    addStreamLog('tag-route', 'AI-ROUTE', `${route.modeLabel} 자동 선택 (${route.conf}%) — ${route.reason}`, 'hl-em');
+
+    if (targetMode === 'studio3d') {
+      startStudio3D(token, state.archetype);
+    } else if (targetMode === 'whiteboard') {
+      drawWhiteboardFlow(token, route.keywords, rawCm);
+    } else if (state.archetype === 'clock') {
+      drawClock2D(token);
+    } else {
+      drawVectorSpecial2D(token, state.archetype, route.keywords);
+    }
+  }
+
+  // ==================== 6. STEP 1 ➔ STEP 2 (/GRILL-ME) FLOW ====================
+  function refreshLiveRoutePreview() {
+    const route = analyzeAndRoute($('inpKeywords').value, $('inpComment').value, state.imageDNA);
+    $('routePreviewBadge').textContent = `🤖 AI 자동 추천: ${route.modeLabel}`;
+    $('routePreviewConf').textContent = `${route.conf}% 적합`;
+    $('routePreviewReason').textContent = route.reason;
+  }
+
+  function startGrillMe() {
+    const rawKw = $('inpKeywords').value.trim();
+    const rawCm = $('inpComment').value.trim();
+    const route = analyzeAndRoute(rawKw, rawCm, state.imageDNA);
+    state.aiPickedMode = route.mode;
+    state.mode = route.mode;
+    state.archetype = route.archetype;
+    state.sceneData.title = route.keywords.slice(0, 2).join(' ') || 'Skydive 작도';
+    state.grill.questions = buildGrillQuestions(route);
+    state.grill.index = 0;
+    state.grill.answers = [];
+
+    $('summaryTags').innerHTML = route.keywords.slice(0, 4).map((k) => `<span class="idea-chip" style="cursor:default;color:var(--cyan-accent);">#${escapeHtml(k)}</span>`).join('');
+    $('summaryComment').textContent = rawCm ? `"${rawCm}"` : '"코멘트 없음 — AI 자동 구성"';
+    $('step2RouteBadge').textContent = `🤖 AI 자동 선택: ${route.modeLabel}`;
+    $('step2RouteConf').textContent = `${route.conf}%`;
+    $('step2RouteReason').textContent = route.reason;
+
+    setCanvasMode(route.mode, true);
+    renderGrillQuestion();
+    setStepUI(2);
+    addStreamLog('tag-grill', '/GRILL-ME', `주제 "${state.sceneData.title}" 분석 완료 → AI 추천 모드(${route.modeLabel}) 기반 2문항 문답 시작`);
+  }
+
+  function renderGrillQuestion() {
+    const qObj = state.grill.questions[state.grill.index];
+    if (!qObj) { executeLiveDrawing(); return; }
+    $('grillProgress').textContent = `/grill-me 질문 ${state.grill.index + 1} / ${state.grill.questions.length}`;
+    $('grillQuestion').textContent = qObj.q;
+    $('grillCustomInput').value = '';
+
+    const box = $('grillOptions');
+    box.innerHTML = '';
+    qObj.options.forEach((opt, idx) => {
+      const card = document.createElement('div');
+      card.className = `opt-card ${idx === 0 ? 'selected' : ''}`;
+      card.dataset.val = opt.val;
+      card.innerHTML = `
+        <div class="opt-radio"></div>
+        <div>
+          <div class="opt-title">${escapeHtml(opt.title)}</div>
+          <div class="opt-sub">${escapeHtml(opt.sub)}</div>
+        </div>
+      `;
+      card.onclick = () => {
+        box.querySelectorAll('.opt-card').forEach((c) => c.classList.remove('selected'));
+        card.classList.add('selected');
+      };
+      box.appendChild(card);
+    });
+    setStepUI(2);
+  }
+
+  function commitGrillAnswer() {
+    const sel = $('grillOptions').querySelector('.opt-card.selected');
+    const custom = $('grillCustomInput').value.trim();
+    const val = sel ? sel.dataset.val : '';
+    state.grill.answers.push(custom || val);
+
+    // Apply chosen branch cleanly
+    if (val === 'to_3d') state.mode = 'studio3d';
+    else if (val === 'to_wb') state.mode = 'whiteboard';
+    else if (val === 'to_2d') state.mode = 'vector2d';
+    else if (val === 'clock_detail') state.showSecondHand = true;
+    else if (val === 'fast_dark') { setSpeed(4); state.darkVector = true; }
+    else if (val === 'slow_1x') setSpeed(1);
+    else if (val === 'wb_em_2x') { state.highlightEmerald = true; setSpeed(2); }
+    else if (val === 'wb_bl_4x') { state.highlightEmerald = false; setSpeed(4); }
+    else if (val === 'pbr_wire') state.orbit.wireframe = true;
+    else if (val === 'pbr_solid') state.orbit.wireframe = false;
+    else if (val === 'spin_off') state.orbit.autoSpin = false;
+    else if (val === 'spin_on') state.orbit.autoSpin = true;
+
+    if (custom) addStreamLog('tag-grill', '/GRILL-ME', `사용자 맞춤 응답 반영: "${custom}"`);
+
+    state.grill.index++;
+    if (state.grill.index < state.grill.questions.length) {
+      renderGrillQuestion();
+    } else {
+      addStreamLog('tag-grill', '/GRILL-ME', '2문항 확정 완료 → Skydive 실시간 작도 개시', 'hl-em');
+      executeLiveDrawing(state.mode);
+    }
+  }
+
+  // ==================== 7. REAL-TIME MID-FLIGHT STEERING (SAFE — NEVER DESTROYS CANVAS!) ====================
+  function handleSteering(raw) {
+    const txt = (raw || '').trim();
+    if (!txt) return;
+    addStreamLog('tag-voice', 'VOICE', `사용자 중간 개입: "${txt}"`, 'hl-em');
+
+    // 1) Undo / Restore / Reset — NEVER overwrites topic!
+    if (/원래대로|되돌|취소|복구|이전으로|초기화|undo|reset/i.test(txt)) {
+      restorePreviousState();
+      return;
+    }
+
+    // 2) Classic 3 o'clock Date Window (instant toggle without wiping the clock!)
+    if (/날짜|데이트|달력|date|3시\s*옆/i.test(txt)) {
+      const turnOff = /빼|없애|숨겨|지워|꺼|off/i.test(txt);
+      state.showDateWindow = !turnOff;
+      if ($('clkDateGroup')) {
+        $('clkDateGroup').setAttribute('opacity', state.showDateWindow ? '1' : '0');
+        if ($('clkDateText')) $('clkDateText').textContent = String(new Date().getDate());
+        setNarration(
+          state.showDateWindow ? `3시 옆 클래식 날짜창 [${new Date().getDate()}일] 추가 완료!` : '날짜창 숨김 완료',
+          '기존 시계를 유지한 채 실시간 요소만 반영했습니다',
+          'var(--emerald-sota)'
+        );
+      } else {
+        $('inpKeywords').value = '아날로그 시계, 미니멀';
+        $('inpComment').value = '시계에 초침과 3시 옆 날짜창을 추가해줘';
+        executeLiveDrawing('vector2d');
+      }
+      return;
+    }
+
+    // 3) Second hand / 시·분·초 toggle (instant, no wipe!)
+    if (/초침|시\.?분\.?초/i.test(txt)) {
+      const turnOff = /빼|없애|숨겨|꺼|off/i.test(txt);
+      state.showSecondHand = turnOff ? false : (/켜|넣어|그려|보여|on|까지/i.test(txt) ? true : !state.showSecondHand);
+      if ($('clkSec')) $('clkSec').setAttribute('opacity', state.showSecondHand ? '1' : '0');
+      setNarration(`초침 ${state.showSecondHand ? 'ON (실시간 60fps 스윕)' : 'OFF'}`, '현재 시계를 유지하며 즉시 반영 완료', 'var(--emerald-sota)');
+      return;
+    }
+
+    if (/4배|더\s*빨리|가속|빨리/i.test(txt)) {
+      setSpeed(4);
+      setNarration(`"${txt}"`, 'Skydive 추론·커서 속도 4x 가속 반영', 'var(--warning-amber)');
+      return;
+    }
+    if (/1배|천천히|느리게/i.test(txt)) {
+      setSpeed(1);
+      setNarration(`"${txt}"`, 'Skydive 커서 속도 1x 정밀 모드 반영');
+      return;
+    }
+    if (/3d|입체/i.test(txt)) {
+      executeLiveDrawing('studio3d');
+      return;
+    }
+    if (/화이트보드|도표|플로우/i.test(txt)) {
+      executeLiveDrawing('whiteboard');
+      return;
+    }
+    if (/2d|일러스트|벡터/i.test(txt)) {
+      executeLiveDrawing('vector2d');
+      return;
+    }
+    if (/에메랄드|초록|색|강조|테마/i.test(txt)) {
+      state.highlightEmerald = !state.highlightEmerald;
+      state.accentColor = state.highlightEmerald ? '#10B981' : '#3B82F6';
+      executeLiveDrawing(state.mode);
+      return;
+    }
+    if (/다크|어둡|블랙/i.test(txt)) {
+      state.darkVector = !state.darkVector;
+      executeLiveDrawing(state.mode);
+      return;
+    }
+    if (/노드|요소\s*추가/i.test(txt)) {
+      state.extraNodes = Math.min(2, state.extraNodes + 1);
+      executeLiveDrawing('whiteboard');
+      return;
+    }
+    if (/와이어|투시/i.test(txt)) {
+      state.orbit.wireframe = !state.orbit.wireframe;
+      return;
+    }
+
+    // ONLY switch to a new topic if an explicit drawable subject keyword is present!
+    const hasKnownSubject = /(시계|카시오|casio|자전거|람보르기니|lamborghini|350\s*gt|1호차|슈퍼카|자동차|clock|watch|평면도|배치도|건축|대시보드|와이어프레임|로고|심볼|아키텍처|파이프라인|로드맵|전략|조직도|로봇|우주선|건물|타워)/i.test(txt);
+    if (hasKnownSubject) {
+      $('inpKeywords').value = txt;
+      $('inpComment').value = txt;
+      refreshLiveRoutePreview();
+      state.extraNodes = 0;
+      executeLiveDrawing();
+    } else {
+      setNarration(`현재 화면을 보호했습니다 ("${txt}")`, '지원 수정: 초침 · 날짜창 · 색상 · 다크 · 3D · 원래대로 / 새 그림은 [1. 입력] 또는 /zz23direct(d) 이용', 'var(--warning-amber)');
+    }
+  }
+
+  // ==================== 8. CLIENT-SIDE VISION DNA EXTRACTOR ($0) ====================
+  function processReferenceImage(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 48; c.height = 48;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 48, 48);
+        const data = ctx.getImageData(0, 0, 48, 48).data;
+        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        const samples = [];
+        for (let i = 0; i < data.length; i += 4 * 17) {
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          rSum += r; gSum += g; bSum += b; count++;
+          if (samples.length < 4) samples.push(`#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`);
+        }
+        const bright = (rSum + gSum + bSum) / (3 * 255 * Math.max(1, count));
+        state.imageDNA = {
+          loaded: true,
+          name: file.name || 'clipboard_image.png',
+          palette: samples,
+          brightness: bright,
+          aspect: img.width / Math.max(1, img.height),
+          dataUrl: ev.target.result
+        };
+        state.accentColor = samples[0] || '#3B82F6';
+        state.darkVector = bright < 0.38;
+
+        $('refThumb').innerHTML = `<img src="${ev.target.result}" alt="ref"/>`;
+        $('refFileName').textContent = state.imageDNA.name;
+        $('refDnaStatus').textContent = `Vision DNA 추출 완료 · ${img.width}×${img.height} · ${bright < 0.38 ? '다크 톤' : '라이트 톤'}`;
+        $('refDnaStatus').style.color = 'var(--emerald-sota)';
+        $('dnaSwatches').innerHTML = samples.map((hex) => `<span class="swatch" style="background:${hex};" title="${hex}"></span>`).join('');
+        addStreamLog('tag-vision', 'VISION', `참고 이미지 "${state.imageDNA.name}" 컬러·명암 DNA 추출 완료`);
+        refreshLiveRoutePreview();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ==================== 9. REAL WORKING PRO EXPORTS (SVG / 4K PNG / 3D OBJ / HTML) ====================
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportSVG() {
+    const clone = $('stageSvg').cloneNode(true);
+    ['aiCursor', 'smartGuides', 'measureTip', 'loremBox'].forEach((id) => {
+      const n = clone.querySelector('#' + id); if (n) n.remove();
+    });
+    const str = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    downloadBlob(new Blob([str], { type: 'image/svg+xml;charset=utf-8' }), 'zz22skydrive_artwork.svg');
+    addStreamLog('tag-action', 'EXPORT', 'SVG 벡터 파일 다운로드 완료 (Illustrator/Inkscape 즉시 편집)');
+  }
+
+  function exportPNG() {
+    if (state.mode === 'studio3d') {
+      $('canvas3d').toBlob((b) => downloadBlob(b, 'zz22skydrive_3d_render.png'));
+      addStreamLog('tag-action', 'EXPORT', '3D PBR 고해상도 PNG 다운로드 완료');
+      return;
+    }
+    const clone = $('stageSvg').cloneNode(true);
+    ['aiCursor', 'smartGuides', 'measureTip', 'loremBox'].forEach((id) => { const n = clone.querySelector('#' + id); if (n) n.remove(); });
+    const vb = (clone.getAttribute('viewBox') || '0 0 600 600').split(' ').map(Number);
+    const svgStr = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = vb[2] * 3; c.height = vb[3] * 3;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = state.mode === 'whiteboard' ? '#F8FAFC' : '#F3F3F3';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob((b) => downloadBlob(b, 'zz22skydrive_4k.png'));
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+    addStreamLog('tag-action', 'EXPORT', '고해상도 PNG 렌더링 및 다운로드 완료');
+  }
+
+  function export3DOBJ() {
+    const boxes = build3DPrimitives(state.archetype);
+    let obj = `# /zz22skydrive 3D Mesh Export (${state.sceneData.title})\n`;
+    let vOff = 1;
+    boxes.forEach((b, idx) => {
+      const hw = b.w / 200, hh = b.h / 200, hd = b.d / 200;
+      const cx = b.cx / 100, cy = b.cy / 100, cz = b.cz / 100;
+      obj += `o part_${idx + 1}\n`;
+      const vs = [
+        [cx - hw, cy - hh, cz - hd], [cx + hw, cy - hh, cz - hd], [cx + hw, cy + hh, cz - hd], [cx - hw, cy + hh, cz - hd],
+        [cx - hw, cy - hh, cz + hd], [cx + hw, cy - hh, cz + hd], [cx + hw, cy + hh, cz + hd], [cx - hw, cy + hh, cz + hd]
+      ];
+      vs.forEach(([x, y, z]) => { obj += `v ${x.toFixed(4)} ${y.toFixed(4)} ${z.toFixed(4)}\n`; });
+      [[0,1,2,3],[4,5,6,7],[0,4,7,3],[1,5,6,2],[3,2,6,7],[0,1,5,4]].forEach(([a,b2,c,d]) => {
+        obj += `f ${vOff+a} ${vOff+b2} ${vOff+c} ${vOff+d}\n`;
+      });
+      vOff += 8;
+    });
+    downloadBlob(new Blob([obj], { type: 'text/plain;charset=utf-8' }), 'zz22skydrive_model.obj');
+    addStreamLog('tag-action', 'EXPORT', '3D Wavefront .OBJ 메쉬 다운로드 완료 (Blender/Rhino 즉시 열기)');
+  }
+
+  function exportHTML() {
+    const clone = $('stageSvg').cloneNode(true);
+    ['aiCursor', 'smartGuides', 'measureTip', 'loremBox'].forEach((id) => { const n = clone.querySelector('#' + id); if (n) n.remove(); });
+    const snap = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${escapeHtml(state.sceneData.title)} — /zz22skydrive</title><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0F17;}svg{max-width:92vw;max-height:92vh;background:#F8FAFC;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);}</style></head><body>${new XMLSerializer().serializeToString(clone)}</body></html>`;
+    downloadBlob(new Blob([snap], { type: 'text/html;charset=utf-8' }), 'zz22skydrive_standalone.html');
+    addStreamLog('tag-action', 'EXPORT', '단독 실행 HTML 스냅샷 다운로드 완료');
+  }
+
+  // ==================== 10. EVENT BINDINGS ====================
+  function setSpeed(v) {
+    state.speed = v;
+    document.querySelectorAll('.speed-seg button').forEach((b) => b.classList.toggle('active', Number(b.dataset.speed) === v));
+    $('step3SpeedLabel').textContent = `${v}x · 120fps`;
+  }
+
+  $('inpKeywords').addEventListener('input', refreshLiveRoutePreview);
+  $('inpComment').addEventListener('input', refreshLiveRoutePreview);
+
+  document.querySelectorAll('#ideaGrid .idea-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      $('inpKeywords').value = chip.dataset.kw;
+      $('inpComment').value = chip.dataset.cm;
+      state.extraNodes = 0;
+      refreshLiveRoutePreview();
+      startGrillMe();
+    });
+  });
+
+  // Dropzone + Clipboard Paste (Ctrl+V anywhere)
+  const dz = $('dropzone');
+  dz.addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', (e) => processReferenceImage(e.target.files[0]));
+  dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('dragover'); processReferenceImage(e.dataTransfer.files[0]); });
+  window.addEventListener('paste', (e) => {
+    const items = (e.clipboardData || {}).items || [];
+    for (const it of items) {
+      if (it.type && it.type.startsWith('image/')) { processReferenceImage(it.getAsFile()); break; }
+    }
+  });
+
+  // Primary CTA
+  $('btnPrimaryCta').addEventListener('click', () => {
+    if (state.step === 1) startGrillMe();
+    else if (state.step === 2) commitGrillAnswer();
+    else executeLiveDrawing(state.mode);
+  });
+
+  $('stepPill1').addEventListener('click', () => setStepUI(1));
+  $('stepPill2').addEventListener('click', () => startGrillMe());
+  $('stepPill3').addEventListener('click', () => executeLiveDrawing());
+  $('btnEditStep1').addEventListener('click', () => setStepUI(1));
+  $('btnUndoState').addEventListener('click', restorePreviousState);
+  $('btnNewTopic').addEventListener('click', () => setStepUI(1));
+  $('btnSkipGrill').addEventListener('click', () => {
+    addStreamLog('tag-grill', '/GRILL-ME', '문답 건너뛰기 → AI 자동최적 모드로 즉시 작도');
+    executeLiveDrawing(state.aiPickedMode);
+  });
+  $('grillCustomInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') commitGrillAnswer(); });
+
+  // Mode Override Pills (still clickable anytime, while AI auto-selects by default!)
+  document.querySelectorAll('.mode-pill').forEach((p) => {
+    p.addEventListener('click', () => executeLiveDrawing(p.dataset.mode));
+  });
+
+  document.querySelectorAll('.speed-seg button').forEach((b) => {
+    b.addEventListener('click', () => setSpeed(Number(b.dataset.speed)));
+  });
+
+  $('btnReplay').addEventListener('click', () => executeLiveDrawing(state.mode));
+  $('btnExpSvg').addEventListener('click', exportSVG);
+  $('btnExpPng').addEventListener('click', exportPNG);
+  $('btnExp3d').addEventListener('click', export3DOBJ);
+  $('btnExpHtml').addEventListener('click', exportHTML);
+
+  function toggleFs(off = false) {
+    if (off) {
+      document.body.classList.remove('fs-mode');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return;
+    }
+    const next = !document.body.classList.contains('fs-mode');
+    document.body.classList.toggle('fs-mode', next);
+    if (next && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    else if (!next && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  $('btnFullscreen').addEventListener('click', () => toggleFs(false));
+  $('btnFsExit').addEventListener('click', () => toggleFs(true));
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs(false);
+    if (e.key === 'Escape') toggleFs(true);
+  });
+
+  // Steering bar & chips
+  $('btnSteerSend').addEventListener('click', () => {
+    const v = $('steerInput').value; $('steerInput').value = ''; handleSteering(v);
+  });
+  $('steerInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { const v = $('steerInput').value; $('steerInput').value = ''; handleSteering(v); }
+  });
+  document.querySelectorAll('.steer-chip').forEach((c) => {
+    c.addEventListener('click', () => handleSteering(c.dataset.steer));
+  });
+
+  // Web Speech API Voice Recognition ($0 built-in)
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btnMic = $('btnMic');
+  if (SpeechRec) {
+    const rec = new SpeechRec();
+    rec.lang = 'ko-KR';
+    rec.interimResults = false;
+    rec.onstart = () => { btnMic.classList.add('listening'); btnMic.textContent = '🔴 듣는 중...'; };
+    rec.onend = () => { btnMic.classList.remove('listening'); btnMic.textContent = '🎤 말로 지시'; };
+    rec.onresult = (e) => {
+      const spoken = e.results[0][0].transcript;
+      if (state.step === 1) {
+        $('inpKeywords').value = spoken;
+        $('inpComment').value = spoken;
+        refreshLiveRoutePreview();
+        startGrillMe();
+      } else {
+        $('steerInput').value = spoken;
+        handleSteering(spoken);
+      }
+    };
+    rec.onerror = () => { btnMic.classList.remove('listening'); btnMic.textContent = '🎤 말로 지시'; };
+    btnMic.addEventListener('click', () => { try { rec.start(); } catch (_) {} });
+  } else {
+    btnMic.addEventListener('click', () => setNarration('Edge/Chrome에서 음성 인식을 지원합니다', '아래 텍스트 입력창은 오프라인 100% 작동'));
+  }
+
+  // ==================== 11. BOOT (supports URL query demos too!) ====================
+  refreshLiveRoutePreview();
+  const params = new URLSearchParams(window.location.search);
+  const demo = params.get('demo');
+  if (demo === 'whiteboard') {
+    $('inpKeywords').value = 'AI 에이전트 아키텍처, 파이프라인';
+    $('inpComment').value = '음성 입력부터 비전 DNA, 추론, 실시간 작도까지 흐름도를 그려줘';
+    refreshLiveRoutePreview();
+    executeLiveDrawing();
+  } else if (demo === '3d') {
+    $('inpKeywords').value = '3D 피지컬AI 로봇, 입체 모델';
+    $('inpComment').value = '3D 스튜디오에서 회전 가능한 메탈릭 피지컬AI 로봇 입체 모델로 만들어줘';
+    refreshLiveRoutePreview();
+    executeLiveDrawing();
+  } else if (demo === 'clock_date') {
+    state.showSecondHand = true;
+    state.showDateWindow = true;
+    executeLiveDrawing('vector2d');
+  } else if (demo === 'grill') {
+    startGrillMe();
+    // Also show live clock preview on right right away
+    drawClock2D(state.runToken);
+  } else {
+    // Default clean boot: Step 1 Ready + Auto live preview of Sam Altman Clock on right artboard!
+    setStepUI(1);
+    drawClock2D(state.runToken);
+  }
+})();
+</script>
+
+<script>
+window.addEventListener("message", function(ev) {
+  const d = ev.data;
+  if (!d || d.type !== "ALL_MODU_INJECT") return;
+  try {
+    const newBtn = document.getElementById("btnNewTopic");
+    if (newBtn && document.getElementById("viewStep3") && !document.getElementById("viewStep3").classList.contains("hidden")) {
+      newBtn.click();
+    }
+    const kw = document.getElementById("inpKeywords");
+    const cm = document.getElementById("inpComment");
+    if (kw) {
+      kw.value = d.keywords || "";
+      kw.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (cm) {
+      cm.value = d.comment || "";
+      cm.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (d.style === "2d" && document.getElementById("pillVector2d")) document.getElementById("pillVector2d").click();
+    if (d.style === "wb" && document.getElementById("pillWhiteboard")) document.getElementById("pillWhiteboard").click();
+    if (d.style === "3d" && document.getElementById("pillStudio3d")) document.getElementById("pillStudio3d").click();
+
+    const cta = document.getElementById("btnPrimaryCta");
+    if (cta) {
+      setTimeout(() => {
+        cta.click();
+        if (d.autoSkipGrill) {
+          setTimeout(() => {
+            const skip = document.getElementById("btnSkipGrill");
+            if (skip) skip.click();
+          }, 260);
+        }
+      }, 150);
+    }
+  } catch (err) {
+    console.warn("ALL_MODU_INJECT error:", err);
+  }
+});
+</script>
+</body>
+</html>

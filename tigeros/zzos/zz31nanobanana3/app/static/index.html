@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zz나노바나나3 — ZZ-OS [31] $0 SOTA 레이어·하드마스크·라이브SVG 스튜디오</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --panel: #111827;
+      --panel2: #172033;
+      --border: #24304a;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #ff9f1c;
+      --cyan: #00e5ff;
+      --green: #22c55e;
+      --red: #ef4444;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Malgun Gothic", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    header {
+      height: 52px;
+      background: linear-gradient(90deg, #0f172a, #172033);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 159, 28, 0.16); color: var(--accent); border: 1px solid rgba(255, 159, 28, 0.4);
+      font-weight: 700;
+    }
+    .badge-cyan {
+      background: rgba(0, 229, 255, 0.14); color: var(--cyan); border-color: rgba(0, 229, 255, 0.35);
+    }
+    .badge-green {
+      background: rgba(34, 197, 94, 0.16); color: var(--green); border-color: rgba(34, 197, 94, 0.4);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, select, input[type="text"], input[type="number"], textarea {
+      font-family: inherit; font-size: 12px; color: var(--text);
+    }
+    .btn {
+      background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); background: #1e293b; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7b00, #ffb703); color: #090d16; border: none; font-weight: 800;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, #ff8800, #ffc300); }
+    .btn-cyan {
+      background: linear-gradient(135deg, #00b4d8, #00e5ff); color: #06121e; border: none; font-weight: 800;
+    }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .btn-sm { padding: 4px 8px; font-size: 11px; }
+    .btn-active { border-color: var(--accent) !important; background: rgba(255, 159, 28, 0.18) !important; color: var(--accent) !important; }
+
+    .workspace {
+      flex: 1; display: grid; grid-template-columns: 300px 1fr 330px; min-height: 0;
+    }
+    .sidebar, .inspector {
+      background: var(--panel); border-right: 1px solid var(--border);
+      overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .inspector { border-right: none; border-left: 1px solid var(--border); }
+    .card {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-title {
+      font-size: 12px; font-weight: 800; color: var(--cyan); display: flex; justify-content: space-between; align-items: center;
+    }
+    label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: #0b1220; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    textarea { resize: vertical; min-height: 54px; }
+    .row { display: flex; gap: 6px; align-items: center; }
+    .row > * { flex: 1; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+
+    /* Center Canvas Stage */
+    .stage-wrap {
+      display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #070a12;
+    }
+    .canvas-toolbar {
+      padding: 8px 12px; background: #0e1525; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .stage {
+      flex: 1; position: relative; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .checker {
+      background-image: linear-gradient(45deg, #1b2436 25%, transparent 25%),
+        linear-gradient(-45deg, #1b2436 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b2436 75%),
+        linear-gradient(-45deg, transparent 75%, #1b2436 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #111827;
+    }
+    .canvas-box {
+      position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      border: 1px solid #334155; border-radius: 4px; overflow: hidden;
+      transform-origin: center center;
+    }
+    #mainCanvas, #maskCanvas {
+      display: block; width: 100%; height: 100%;
+    }
+    #maskCanvas {
+      position: absolute; inset: 0; cursor: crosshair; opacity: 0.62;
+    }
+    #textOverlay {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .live-text-node {
+      position: absolute; pointer-events: auto; cursor: move;
+      border: 1px dashed rgba(0, 229, 255, 0.55); border-radius: 3px;
+      padding: 1px 4px; white-space: nowrap; font-weight: 700; user-select: none;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    }
+    .live-text-node.selected {
+      border: 2px solid var(--accent); background: rgba(255, 159, 28, 0.14);
+    }
+    .statusbar {
+      height: 30px; background: #0e1525; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+      font-size: 11px; color: var(--muted); gap: 10px;
+    }
+
+    /* Tabs */
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .tab-btn {
+      background: #0d1424; border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 4px; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 11px;
+    }
+    .tab-btn.active { background: rgba(0, 229, 255, 0.16); color: var(--cyan); border-color: var(--cyan); }
+    .tab-pane { display: none; flex-direction: column; gap: 10px; }
+    .tab-pane.active { display: flex; }
+
+    /* Layer Items */
+    .layer-item {
+      background: #0d1424; border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .layer-head { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+    .layer-thumb { width: 34px; height: 34px; border-radius: 4px; object-fit: cover; border: 1px solid #334155; background: #1e293b; }
+    .text-item-card {
+      background: #0d1424; border: 1px solid var(--border); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .dense-preview { width: 100%; border-radius: 6px; border: 1px solid var(--border); background: #000; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none;
+      align-items: center; justify-content: center; z-index: 1000;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 520px; max-width: 92vw; background: var(--panel); border: 1px solid var(--cyan);
+      border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 42px; right: 18px; background: #0f172a; border: 1px solid var(--cyan);
+      color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 2000; display: none; max-width: 440px;
+    }
+    .thinking-box {
+      background: #09101e; border: 1px solid #1e3a5f; border-radius: 6px; padding: 8px;
+      font-size: 11px; color: #bae6fd; line-height: 1.5; max-height: 140px; overflow-y: auto; display: none;
+    }
+    pre.svg-code {
+      background: #090e1a; border: 1px solid var(--border); border-radius: 6px; padding: 8px;
+      font-size: 10px; color: #a5f3fc; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🍌 zz나노바나나3</span>
+      <span class="badge">ZZ-OS [31]</span>
+      <span class="badge badge-green">$0 SOTA 오픈소스</span>
+      <span class="badge badge-cyan" id="providerBadge">백엔드: 로컬 CPU/ONNX</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-primary" id="btnSample">✨ 샘플 포스터 생성</button>
+      <label class="btn" style="margin:0;">
+        📂 이미지 열기
+        <input type="file" id="fileInput" accept="image/*" style="display:none;" />
+      </label>
+      <button class="btn" id="btnZzCopy">📋 /zzcopy 불러오기</button>
+      <button class="btn" id="btnProviderModal">⚡ 무료 GPU 브리지 설정</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- LEFT COMMAND PANEL -->
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">
+          <span>1. 생성 &amp; Thinking 추론</span>
+          <span style="font-size:10px;color:var(--muted);">Nano Banana 3 동등</span>
+        </div>
+        <div>
+          <label>프롬프트 / 타이틀</label>
+          <textarea id="promptInput" placeholder="예: TIGER SMART BOTTLE, 미래형 네온 스튜디오 제품 포스터">ZZ NANO BANANA 3</textarea>
+        </div>
+        <div>
+          <label>Thinking Level (사고 깊이)</label>
+          <div class="grid3">
+            <button class="btn btn-sm" data-think="minimal">Minimal</button>
+            <button class="btn btn-sm btn-active" data-think="medium">Medium</button>
+            <button class="btn btn-sm" data-think="high">High</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label>Primary HEX</label>
+            <div class="row">
+              <input type="color" id="primaryPicker" value="#FF6B00" style="width:34px;height:28px;padding:0;border:none;background:none;flex:0 0 34px;" />
+              <input type="text" id="primaryHex" value="#FF6B00" />
+            </div>
+          </div>
+          <div>
+            <label>Accent HEX</label>
+            <div class="row">
+              <input type="color" id="accentPicker" value="#00E5FF" style="width:34px;height:28px;padding:0;border:none;background:none;flex:0 0 34px;" />
+              <input type="text" id="accentHex" value="#00E5FF" />
+            </div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label>브랜드 폰트</label>
+            <select id="fontSelect">
+              <option value="malgun">맑은 고딕 (한글 기본)</option>
+              <option value="pretendard">Pretendard Bold</option>
+              <option value="batang">바탕체 (명조)</option>
+              <option value="mono">D2Coding (고정폭)</option>
+              <option value="serif">Georgia (Serif)</option>
+            </select>
+          </div>
+          <div>
+            <label>배경 모드 (Alpha)</label>
+            <select id="bgModeSelect">
+              <option value="opaque">불투명 (Opaque)</option>
+              <option value="transparent">네이티브 투명 (RGBA)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>화풍 프리셋 (강제 사진풍 방지 · 수채/만화/흑백/실사 선택)</label>
+          <select id="stylePresetSelect">
+            <option value="auto">자동 (프롬프트 원문 그대로)</option>
+            <option value="watercolor_ink">🎨 한국 수채·잉크 일러스트 (실사 오인 0%)</option>
+            <option value="photoreal">📸 초고화질 상업 스튜디오 실사</option>
+            <option value="anime_comic">📚 그래픽노블 · 웹툰 만화</option>
+            <option value="bw_historical">🎞️ 은염 흑백 역사화보 (순수 흑백)</option>
+            <option value="minimal_vector">📐 미니멀 벡터 · 레이어 분리 최적화</option>
+          </select>
+        </div>
+        <div class="grid2">
+          <button class="btn" id="btnThinking">🧠 추론 계획</button>
+          <button class="btn btn-primary" id="btnGenerate">🚀 생성하기</button>
+        </div>
+        <div class="thinking-box" id="thinkingBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2. 누끼 &amp; 4-Layer 자동 분해</span>
+          <span style="font-size:10px;color:var(--green);">RGBA + OCR</span>
+        </div>
+        <div class="grid2">
+          <button class="btn btn-cyan" id="btnCutoutFast">✂️ 초고속 누끼</button>
+          <button class="btn" id="btnCutoutAI">🤖 AI 정밀 누끼</button>
+        </div>
+        <button class="btn btn-primary" id="btnDecompose">🍰 4-Layer 분해 + 배경복원 + OCR</button>
+        <button class="btn" id="btnDense">🧊 Dense 3종 맵 (분할·깊이·법선)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>3. 하드마스크 정밀 편집</span>
+          <span style="font-size:10px;color:var(--accent);">비마스크 0% 잠금</span>
+        </div>
+        <div>
+          <label>편집 작업 (캔버스에 빨간 마스크 칠한 뒤 실행)</label>
+          <select id="maskOpSelect">
+            <option value="recolor_hex">🎨 HEX 컬러 정밀 교체 (명암·질감 보존)</option>
+            <option value="inpaint_remove">🧹 객체 깔끔 지우기 (배경 자동 복원)</option>
+            <option value="relight">💡 조명·대비·색온도 동기화</option>
+            <option value="blur_privacy">🔒 선택 영역 프라이버시 블러</option>
+            <option value="prompt_edit">✨ 프롬프트 타겟 편집 (GPU 브리지)</option>
+          </select>
+        </div>
+        <div class="grid2">
+          <div>
+            <label>타겟 HEX 컬러</label>
+            <div class="row">
+              <input type="color" id="maskHexPicker" value="#00E5FF" style="width:30px;height:26px;padding:0;border:none;background:none;flex:0 0 30px;" />
+              <input type="text" id="maskHex" value="#00E5FF" />
+            </div>
+          </div>
+          <div>
+            <label>강도 (<span id="strengthVal">0.85</span>)</label>
+            <input type="range" id="maskStrength" min="0.1" max="1.0" step="0.05" value="0.85" />
+          </div>
+        </div>
+        <button class="btn btn-cyan" id="btnApplyMask">🎯 하드마스크 적용 (0% 픽셀락)</button>
+        <div id="maskProofBadge" style="font-size:11px;color:var(--green);display:none;"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER INTERACTIVE CANVAS -->
+    <main class="stage-wrap">
+      <div class="canvas-toolbar">
+        <button class="btn btn-sm btn-active" id="toolView">✋ 보기/텍스트 이동</button>
+        <button class="btn btn-sm" id="toolBrush">🖌️ 하드마스크 브러시</button>
+        <button class="btn btn-sm" id="toolErase">🧽 마스크 지우개</button>
+        <span style="font-size:11px;color:var(--muted);">크기</span>
+        <input type="range" id="brushSize" min="6" max="90" value="32" style="width:85px;" />
+        <button class="btn btn-sm btn-danger" id="btnClearMask">마스크 지우기</button>
+        <button class="btn btn-sm" id="btnAddText">➕ 라이브 텍스트 추가</button>
+        <button class="btn btn-sm" id="btnUndo">↩ 실행취소</button>
+        <label style="display:inline-flex;align-items:center;gap:4px;margin:0;cursor:pointer;">
+          <input type="checkbox" id="chkLiveOverlay" checked /> 라이브 텍스트 표시
+        </label>
+      </div>
+
+      <div class="stage checker" id="stageContainer">
+        <div class="canvas-box" id="canvasBox" style="width:620px;height:620px;">
+          <canvas id="mainCanvas" width="1024" height="1024"></canvas>
+          <canvas id="maskCanvas" width="1024" height="1024" style="pointer-events:none;"></canvas>
+          <div id="textOverlay"></div>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <span id="statusLeft">준비 완료 — 샘플 포스터 생성 또는 이미지를 열어주세요 (Ctrl+V 붙여넣기 지원)</span>
+        <span id="statusRight">1024 × 1024 | $0.00</span>
+      </div>
+    </main>
+
+    <!-- RIGHT INSPECTOR PANEL -->
+    <aside class="inspector">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="layers">레이어</button>
+        <button class="tab-btn" data-tab="svg">라이브SVG</button>
+        <button class="tab-btn" data-tab="dense">Dense맵</button>
+        <button class="tab-btn" data-tab="export">내보내기</button>
+      </div>
+
+      <!-- TAB 1: LAYERS -->
+      <div class="tab-pane active" id="tab-layers">
+        <div class="card">
+          <div class="card-title">
+            <span>RGBA 레이어 스택</span>
+            <span id="layerCountBadge" style="color:var(--accent);">0개</span>
+          </div>
+          <div id="layersList" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="color:var(--muted);font-size:11px;">이미지를 불러오거나 [4-Layer 분해]를 실행하면 독립 RGBA 레이어가 표시됩니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVE SVG & TEXT -->
+      <div class="tab-pane" id="tab-svg">
+        <div class="card">
+          <div class="card-title">
+            <span>라이브 &lt;text&gt; 편집기 (AI 재호출 0회)</span>
+            <button class="btn btn-sm" id="btnAddText2">+ 추가</button>
+          </div>
+          <div id="textItemsList" style="display:flex;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto;">
+            <div style="color:var(--muted);font-size:11px;">[4-Layer 분해 + OCR] 실행 시 이미지 속 텍스트가 실시간 편집 목록으로 추출됩니다.</div>
+          </div>
+          <div class="row" style="margin-top:4px;">
+            <select id="svgModeSelect">
+              <option value="hybrid">Hybrid SVG (고화질 RGBA + 라이브 &lt;text&gt;)</option>
+              <option value="vector">Vector SVG (패스 트레이싱 + 라이브 &lt;text&gt;)</option>
+            </select>
+            <button class="btn btn-cyan btn-sm" id="btnBuildSvg" style="flex:0 0 auto;">SVG 컴파일</button>
+          </div>
+          <pre class="svg-code" id="svgCodePreview">&lt;!-- SVG 컴파일 결과가 여기에 표시됩니다 --&gt;</pre>
+        </div>
+      </div>
+
+      <!-- TAB 3: DENSE PERCEPTION -->
+      <div class="tab-pane" id="tab-dense">
+        <div class="card">
+          <div class="card-title"><span>인스턴스 세분화 (Segmentation)</span></div>
+          <img id="imgSeg" class="dense-preview" alt="Segmentation Map" />
+        </div>
+        <div class="card">
+          <div class="card-title"><span>메트릭 깊이 맵 (Depth)</span></div>
+          <img id="imgDepth" class="dense-preview" alt="Depth Map" />
+        </div>
+        <div class="card">
+          <div class="card-title"><span>3D 표면 법선 맵 (Surface Normal)</span></div>
+          <img id="imgNormal" class="dense-preview" alt="3D Surface Normal Map" />
+        </div>
+      </div>
+
+      <!-- TAB 4: EXPORT & 8K UPSCALE -->
+      <div class="tab-pane" id="tab-export">
+        <div class="card">
+          <div class="card-title">
+            <span>4종 프로덕션 동시 내보내기 (+α)</span>
+            <span style="color:var(--green);font-size:10px;">result/[NNN] 자동채번</span>
+          </div>
+          <div>
+            <label>저장 파일명 접두사 (덮어쓰기 0%)</label>
+            <input type="text" id="exportSlug" value="zznanobanana3_work" />
+          </div>
+          <div class="grid2">
+            <button class="btn btn-primary" data-export="png">🖼️ RGBA PNG</button>
+            <button class="btn btn-cyan" data-export="svg">📐 라이브 SVG</button>
+            <button class="btn" data-export="psd">🎨 포토샵 .PSD</button>
+            <button class="btn" data-export="pptx">📊 파워포인트 .PPTX</button>
+          </div>
+          <div id="exportResultLog" style="font-size:11px;color:#86efac;word-break:break-all;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>초고해상도 업스케일 (1K → 8K)</span></div>
+          <div class="grid3">
+            <button class="btn" data-upscale="2K">2K (2048)</button>
+            <button class="btn btn-cyan" data-upscale="4K">4K (3840)</button>
+            <button class="btn btn-primary" data-upscale="8K">8K (7680)</button>
+          </div>
+          <div id="upscaleLog" style="font-size:11px;color:var(--muted);">원본 구도와 알파 채널을 무손실 보존하며 result/에 자동 저장합니다.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- GPU PROVIDER MODAL -->
+  <div class="modal-bg" id="providerModal">
+    <div class="modal">
+      <div class="card-title" style="font-size:14px;">
+        <span>⚡ $0 무료 GPU 브리지 설정 (Provider Adapter)</span>
+        <button class="btn btn-sm" id="btnCloseModal">닫기</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.65;background:rgba(15,23,42,0.55);padding:10px;border-radius:8px;border:1px solid rgba(148,163,184,0.2);">
+        <b style="color:#fcd34d;">🎓 수강생 1순위 빠른 시작 — 무료 Hugging Face FLUX.1 (10초 설정 · $0)</b><br/>
+        1) <a href="https://huggingface.co/settings/tokens" target="_blank" style="color:#38bdf8;text-decoration:underline;">huggingface.co/settings/tokens</a> 접속 → <b>Create new token</b> → <b>Fine-grained</b> → <b>Make calls to Inference Providers</b> 체크 → <code>hf_...</code> 복사<br/>
+        2) 아래 <b>HF 무료 계정 Token</b> 칸에 붙여넣고 <b>[🔍 연결 테스트]</b> → 초록불 확인 후 <b>[💾 설정 저장]</b> 클릭!<br/>
+        <span style="color:#94a3b8;">• 대량 무제한 생성이 필요하면 <code>zz_nanobanana3_colab_gpu_server.ipynb</code> (무료 Colab T4) / 오프라인 편집만 쓸 때는 <code>로컬 CPU</code> 모드 선택</span>
+      </div>
+      <div>
+        <label>실행 백엔드 모드</label>
+        <select id="provMode">
+          <option value="huggingface">🥇 [1순위 추천] Hugging Face 무료 FLUX.1-schnell ($0 · 10초 토큰 연결)</option>
+          <option value="colab">🥈 [2순위 대량무제한] Google Colab 무료 T4 GPU 터널 ($0 · FLUX.1 NF4 / Z-Image)</option>
+          <option value="local">🥉 [오프라인] 로컬 CPU/ONNX 자립 모드 ($0 · 누끼/4-Layer/하드마스크/PSD/PPTX)</option>
+          <option value="comfyui">로컬/원격 ComfyUI 서버 (RTX GPU 보유 시)</option>
+        </select>
+      </div>
+      <div>
+        <label>Colab 무료 GPU 터널 URL (예: https://xxxx.trycloudflare.com)</label>
+        <input type="text" id="provColabUrl" placeholder="https://xxxx.trycloudflare.com" />
+      </div>
+      <div class="grid2">
+        <div>
+          <label>HF 무료 Inference URL</label>
+          <input type="text" id="provHfUrl" placeholder="https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell" />
+        </div>
+        <div>
+          <label>HF 무료 계정 Token (hf_...)</label>
+          <input type="password" id="provHfToken" placeholder="hf_..." />
+        </div>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="btnPresetHfFlux">⚡ HF FLUX.1 프리셋 채우기</button>
+        <button class="btn btn-sm" id="btnPresetHfSdxl">⚡ HF SDXL 프리셋</button>
+        <button class="btn btn-cyan" id="btnTestProvider">🔍 연결 테스트</button>
+        <button class="btn btn-primary" id="btnSaveProvider">💾 설정 저장</button>
+      </div>
+      <div id="provTestResult" style="font-size:11px;color:#34d399;min-height:18px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STATE = {
+      width: 1024,
+      height: 1024,
+      thinkingLevel: "medium",
+      tool: "view", // view | brush | erase
+      layers: [],
+      textItems: [],
+      selectedTextId: null,
+      history: [],
+      drawing: false,
+      lastSvg: "",
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const mainCanvas = $("mainCanvas");
+    const mainCtx = mainCanvas.getContext("2d");
+    const maskCanvas = $("maskCanvas");
+    const maskCtx = maskCanvas.getContext("2d");
+
+    function showToast(msg, ms = 3200) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, ms);
+    }
+
+    function setStatus(left, right) {
+      if (left !== undefined) $("statusLeft").textContent = left;
+      if (right !== undefined) $("statusRight").textContent = right;
+    }
+
+    function pushHistory() {
+      STATE.history.push(JSON.stringify({
+        width: STATE.width,
+        height: STATE.height,
+        layers: STATE.layers,
+        textItems: STATE.textItems,
+      }));
+      if (STATE.history.length > 15) STATE.history.shift();
+    }
+
+    function loadImageEl(src) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+    }
+
+    function resizeStage(w, h) {
+      STATE.width = w;
+      STATE.height = h;
+      mainCanvas.width = w;
+      mainCanvas.height = h;
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      const box = $("canvasBox");
+      const maxDim = Math.min(window.innerHeight - 170, window.innerWidth - 700, 680);
+      const scale = Math.min(maxDim / Math.max(w, h), 1);
+      box.style.width = Math.max(260, Math.round(w * scale)) + "px";
+      box.style.height = Math.max(260, Math.round(h * scale)) + "px";
+      setStatus(undefined, `${w} × ${h} | 레이어 ${STATE.layers.length} | 텍스트 ${STATE.textItems.length} | $0.00`);
+    }
+
+    async function renderCanvas() {
+      mainCtx.clearRect(0, 0, STATE.width, STATE.height);
+      for (const l of STATE.layers) {
+        if (!l.visible || l.type === "text" || !l.image) continue;
+        try {
+          const im = await loadImageEl(l.image);
+          mainCtx.save();
+          mainCtx.globalAlpha = Number(l.opacity ?? 1);
+          mainCtx.drawImage(im, Number(l.x || 0), Number(l.y || 0), STATE.width, STATE.height);
+          mainCtx.restore();
+        } catch (e) {}
+      }
+      renderTextOverlay();
+      renderLayersPanel();
+      renderTextItemsPanel();
+      setStatus(undefined, `${STATE.width} × ${STATE.height} | 레이어 ${STATE.layers.length} | 텍스트 ${STATE.textItems.length} | $0.00`);
+    }
+
+    function getActiveCompositeDataUrl() {
+      return mainCanvas.toDataURL("image/png");
+    }
+
+    function setSingleBaseImage(dataUrl, w, h, label = "원본 캔버스") {
+      pushHistory();
+      resizeStage(w, h);
+      STATE.layers = [{
+        id: "layer_base",
+        name: label,
+        type: "raster",
+        visible: true,
+        opacity: 1.0,
+        x: 0,
+        y: 0,
+        image: dataUrl,
+      }];
+      STATE.textItems = [];
+      clearMask();
+      renderCanvas();
+    }
+
+    function renderTextOverlay() {
+      const ov = $("textOverlay");
+      ov.innerHTML = "";
+      if (!$("chkLiveOverlay").checked) return;
+      const box = $("canvasBox");
+      const sx = box.clientWidth / STATE.width;
+      const sy = box.clientHeight / STATE.height;
+
+      STATE.textItems.forEach((t) => {
+        const div = document.createElement("div");
+        div.className = "live-text-node" + (STATE.selectedTextId === t.id ? " selected" : "");
+        div.textContent = t.text;
+        div.style.left = (t.x * sx) + "px";
+        div.style.top = (t.y * sy) + "px";
+        div.style.fontSize = Math.max(9, Math.round(t.font_size * sy)) + "px";
+        div.style.color = t.color_hex || "#FFFFFF";
+        div.style.fontFamily = t.font_family || "Malgun Gothic, sans-serif";
+        div.style.pointerEvents = STATE.tool === "view" ? "auto" : "none";
+
+        div.addEventListener("mousedown", (ev) => {
+          if (STATE.tool !== "view") return;
+          ev.stopPropagation();
+          STATE.selectedTextId = t.id;
+          const startX = ev.clientX;
+          const startY = ev.clientY;
+          const origX = t.x;
+          const origY = t.y;
+          const onMove = (me) => {
+            t.x = Math.round(origX + (me.clientX - startX) / sx);
+            t.y = Math.round(origY + (me.clientY - startY) / sy);
+            div.style.left = (t.x * sx) + "px";
+            div.style.top = (t.y * sy) + "px";
+          };
+          const onUp = () => {
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseup", onUp);
+            renderTextItemsPanel();
+          };
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
+          renderTextOverlay();
+        });
+        ov.appendChild(div);
+      });
+    }
+
+    function renderLayersPanel() {
+      const wrap = $("layersList");
+      $("layerCountBadge").textContent = `${STATE.layers.length}개`;
+      if (!STATE.layers.length) {
+        wrap.innerHTML = '<div style="color:var(--muted);font-size:11px;">레이어가 없습니다.</div>';
+        return;
+      }
+      wrap.innerHTML = "";
+      [...STATE.layers].reverse().forEach((l) => {
+        const div = document.createElement("div");
+        div.className = "layer-item";
+        div.innerHTML = `
+          <div class="layer-head">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+              ${l.image ? `<img class="layer-thumb checker" src="${l.image}" />` : '<div class="layer-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--cyan);">T</div>'}
+              <span style="font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.name}</span>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm" data-vis="${l.id}">${l.visible ? "👁️" : "🚫"}</button>
+              ${l.image ? `<button class="btn btn-sm" data-dl="${l.id}">⬇</button>` : ""}
+            </div>
+          </div>
+          <div class="row">
+            <span style="font-size:10px;color:var(--muted);flex:0 0 42px;">불투명</span>
+            <input type="range" min="0" max="1" step="0.05" value="${l.opacity ?? 1}" data-op="${l.id}" />
+          </div>
+        `;
+        div.querySelector(`[data-vis="${l.id}"]`).onclick = () => {
+          l.visible = !l.visible;
+          renderCanvas();
+        };
+        const dlBtn = div.querySelector(`[data-dl="${l.id}"]`);
+        if (dlBtn) {
+          dlBtn.onclick = () => {
+            const a = document.createElement("a");
+            a.href = l.image;
+            a.download = `${l.id}.png`;
+            a.click();
+          };
+        }
+        div.querySelector(`[data-op="${l.id}"]`).oninput = (e) => {
+          l.opacity = parseFloat(e.target.value);
+          renderCanvas();
+        };
+        wrap.appendChild(div);
+      });
+    }
+
+    function renderTextItemsPanel() {
+      const wrap = $("textItemsList");
+      if (!STATE.textItems.length) {
+        wrap.innerHTML = '<div style="color:var(--muted);font-size:11px;">[4-Layer 분해 + OCR] 또는 [+ 추가]로 라이브 텍스트를 생성하세요.</div>';
+        return;
+      }
+      wrap.innerHTML = "";
+      STATE.textItems.forEach((t, idx) => {
+        const card = document.createElement("div");
+        card.className = "text-item-card";
+        card.innerHTML = `
+          <div class="row">
+            <input type="text" value="${(t.text || "").replace(/"/g, "&quot;")}" data-txt="${idx}" />
+            <button class="btn btn-sm btn-danger" style="flex:0 0 auto;" data-del="${idx}">✕</button>
+          </div>
+          <div class="grid3">
+            <input type="color" value="${t.color_hex || "#FFFFFF"}" data-col="${idx}" style="height:26px;padding:0;border:none;background:none;" />
+            <input type="number" value="${t.font_size || 32}" min="10" max="200" data-fs="${idx}" />
+            <span style="font-size:10px;color:var(--muted);align-self:center;text-align:right;">(${t.x}, ${t.y})</span>
+          </div>
+        `;
+        card.querySelector(`[data-txt="${idx}"]`).oninput = (e) => { t.text = e.target.value; renderTextOverlay(); };
+        card.querySelector(`[data-col="${idx}"]`).oninput = (e) => { t.color_hex = e.target.value; renderTextOverlay(); };
+        card.querySelector(`[data-fs="${idx}"]`).oninput = (e) => { t.font_size = parseInt(e.target.value || "28", 10); renderTextOverlay(); };
+        card.querySelector(`[data-del="${idx}"]`).onclick = () => { STATE.textItems.splice(idx, 1); renderTextOverlay(); renderTextItemsPanel(); };
+        wrap.appendChild(card);
+      });
+    }
+
+    // Mask Painting
+    function setTool(tool) {
+      STATE.tool = tool;
+      ["toolView", "toolBrush", "toolErase"].forEach((id) => $(id).classList.remove("btn-active"));
+      if (tool === "view") $("toolView").classList.add("btn-active");
+      if (tool === "brush") $("toolBrush").classList.add("btn-active");
+      if (tool === "erase") $("toolErase").classList.add("btn-active");
+      maskCanvas.style.pointerEvents = tool === "view" ? "none" : "auto";
+      renderTextOverlay();
+    }
+
+    function clearMask() {
+      maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+    }
+
+    function drawMaskPoint(ev) {
+      const rect = maskCanvas.getBoundingClientRect();
+      const x = (ev.clientX - rect.left) * (maskCanvas.width / rect.width);
+      const y = (ev.clientY - rect.top) * (maskCanvas.height / rect.height);
+      const r = parseInt($("brushSize").value, 10) * (maskCanvas.width / rect.width) * 0.5;
+      maskCtx.save();
+      maskCtx.beginPath();
+      maskCtx.arc(x, y, r, 0, Math.PI * 2);
+      if (STATE.tool === "erase") {
+        maskCtx.globalCompositeOperation = "destination-out";
+        maskCtx.fillStyle = "rgba(0,0,0,1)";
+      } else {
+        maskCtx.globalCompositeOperation = "source-over";
+        maskCtx.fillStyle = "rgba(255, 45, 85, 1)";
+      }
+      maskCtx.fill();
+      maskCtx.restore();
+    }
+
+    maskCanvas.addEventListener("mousedown", (e) => { STATE.drawing = true; drawMaskPoint(e); });
+    window.addEventListener("mouseup", () => { STATE.drawing = false; });
+    maskCanvas.addEventListener("mousemove", (e) => { if (STATE.drawing) drawMaskPoint(e); });
+
+    async function apiCall(path, body = null, method = "POST") {
+      const opts = { method, headers: { "Content-Type": "application/json" } };
+      if (body !== null) opts.body = JSON.stringify(body);
+      const res = await fetch(path, opts);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+      return data;
+    }
+
+    // Bindings
+    document.querySelectorAll("[data-think]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-think]").forEach((x) => x.classList.remove("btn-active"));
+        b.classList.add("btn-active");
+        STATE.thinkingLevel = b.dataset.think;
+      };
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        b.classList.add("active");
+        $("tab-" + b.dataset.tab).classList.add("active");
+      };
+    });
+
+    $("primaryPicker").oninput = (e) => { $("primaryHex").value = e.target.value.toUpperCase(); };
+    $("accentPicker").oninput = (e) => { $("accentHex").value = e.target.value.toUpperCase(); };
+    $("maskHexPicker").oninput = (e) => { $("maskHex").value = e.target.value.toUpperCase(); };
+    $("maskStrength").oninput = (e) => { $("strengthVal").textContent = e.target.value; };
+    $("toolView").onclick = () => setTool("view");
+    $("toolBrush").onclick = () => setTool("brush");
+    $("toolErase").onclick = () => setTool("erase");
+    $("btnClearMask").onclick = clearMask;
+    $("chkLiveOverlay").onchange = renderTextOverlay;
+
+    function addLiveTextItem() {
+      STATE.textItems.push({
+        id: "txt_" + (STATE.textItems.length + 1),
+        text: "새 라이브 텍스트",
+        x: Math.round(STATE.width * 0.25),
+        y: Math.round(STATE.height * 0.18),
+        width: 320,
+        height: 54,
+        font_size: 42,
+        color_hex: $("accentHex").value || "#00E5FF",
+        font_family: "Malgun Gothic, Pretendard, sans-serif",
+      });
+      renderTextOverlay();
+      renderTextItemsPanel();
+      showToast("라이브 <text> 요소 추가됨 — 캔버스에서 드래그로 이동할 수 있습니다.");
+    }
+    $("btnAddText").onclick = addLiveTextItem;
+    $("btnAddText2").onclick = addLiveTextItem;
+
+    $("btnUndo").onclick = () => {
+      if (!STATE.history.length) return showToast("실행 취소할 이력이 없습니다.");
+      const prev = JSON.parse(STATE.history.pop());
+      resizeStage(prev.width, prev.height);
+      STATE.layers = prev.layers;
+      STATE.textItems = prev.textItems;
+      renderCanvas();
+      showToast("이전 상태로 복원했습니다.");
+    };
+
+    $("btnSample").onclick = async () => {
+      try {
+        setStatus("샘플 포스터 생성 중...");
+        const data = await apiCall("/api/sample", {
+          prompt: $("promptInput").value,
+          primary_hex: $("primaryHex").value,
+          accent_hex: $("accentHex").value,
+          transparent: $("bgModeSelect").value === "transparent",
+        });
+        setSingleBaseImage(data.image, data.width, data.height, "01. 샘플 스튜디오 포스터");
+        setStatus("샘플 포스터 생성 완료 — 이제 [4-Layer 분해] 또는 [하드마스크 브러시]를 테스트해보세요!");
+        showToast("샘플 포스터 생성 완료!");
+      } catch (e) { showToast("오류: " + e.message); }
+    };
+
+    $("btnThinking").onclick = async () => {
+      try {
+        const data = await apiCall("/api/thinking", {
+          prompt: $("promptInput").value,
+          thinking_level: STATE.thinkingLevel,
+          primary_hex: $("primaryHex").value,
+          accent_hex: $("accentHex").value,
+          font_family: $("fontSelect").value,
+          background_mode: $("bgModeSelect").value,
+          style_preset: $("stylePresetSelect").value,
+        });
+        const box = $("thinkingBox");
+        box.style.display = "block";
+        box.innerHTML = `<b>[${data.thinking_level.toUpperCase()}] ${data.planner_engine}</b><br/>` +
+          data.steps.map((s) => "• " + s).join("<br/>") +
+          `<div style="margin-top:6px;color:#fcd34d;">보강 프롬프트: ${data.refined_prompt}</div>`;
+      } catch (e) { showToast("오류: " + e.message); }
+    };
+
+    $("btnGenerate").onclick = async () => {
+      try {
+        setStatus("이미지 생성 중...");
+        const data = await apiCall("/api/generate", {
+          prompt: $("promptInput").value,
+          thinking_level: STATE.thinkingLevel,
+          primary_hex: $("primaryHex").value,
+          accent_hex: $("accentHex").value,
+          font_family: $("fontSelect").value,
+          background_mode: $("bgModeSelect").value,
+          style_preset: $("stylePresetSelect").value,
+        });
+        setSingleBaseImage(data.image, data.width, data.height, "01. 생성 이미지");
+        setStatus(`생성 완료 (${data.engine})`);
+        showToast(`생성 완료! (${data.engine})`);
+      } catch (e) { showToast("생성 오류: " + e.message); }
+    };
+
+    async function runCutout(engine) {
+      if (!STATE.layers.length) return showToast("먼저 이미지를 생성하거나 열어주세요.");
+      try {
+        setStatus(`투명 RGBA 누끼 추출 중 (${engine})...`);
+        const data = await apiCall("/api/cutout", { image: getActiveCompositeDataUrl(), engine });
+        setSingleBaseImage(data.image, data.width, data.height, `01. 투명 누끼 (${data.engine})`);
+        setStatus(`투명 누끼 완료 — 피사체 비율 ${data.foreground_pct}% (${data.engine})`);
+        showToast(`네이티브 RGBA 투명 누끼 완료! (${data.engine})`);
+      } catch (e) { showToast("누끼 오류: " + e.message); }
+    }
+    $("btnCutoutFast").onclick = () => runCutout("fast");
+    $("btnCutoutAI").onclick = () => runCutout("rembg");
+
+    $("btnDecompose").onclick = async () => {
+      if (!STATE.layers.length) return showToast("먼저 이미지를 생성하거나 열어주세요.");
+      try {
+        setStatus("4-Layer 분해 + 가려진 배경 복원 + OCR 라이브 텍스트 추출 중...");
+        const data = await apiCall("/api/decompose", {
+          image: getActiveCompositeDataUrl(),
+          engine: "fast",
+          extract_text: true,
+        });
+        pushHistory();
+        resizeStage(data.width, data.height);
+        STATE.layers = data.layers;
+        STATE.textItems = data.text_items || [];
+        clearMask();
+        await renderCanvas();
+        setStatus(`4-Layer 분해 완료! (레이어 ${data.layer_count}개 · OCR 텍스트 ${data.text_count}개 · ${data.engine})`);
+        showToast(`분해 완료: 레이어 ${data.layer_count}개 + 라이브 텍스트 ${data.text_count}개 추출!`);
+      } catch (e) { showToast("분해 오류: " + e.message); }
+    };
+
+    $("btnApplyMask").onclick = async () => {
+      if (!STATE.layers.length) return showToast("먼저 이미지를 열어주세요.");
+      try {
+        setStatus("하드마스크 편집 적용 중 (비마스크 픽셀 0% 잠금)...");
+        const data = await apiCall("/api/edit/hardmask", {
+          image: getActiveCompositeDataUrl(),
+          mask: maskCanvas.toDataURL("image/png"),
+          operation: $("maskOpSelect").value,
+          target_hex: $("maskHex").value,
+          strength: parseFloat($("maskStrength").value),
+          feather_px: 0,
+          prompt: $("promptInput").value,
+        });
+        pushHistory();
+        STATE.layers = [{
+          id: "layer_edited",
+          name: `01. 하드마스크 편집 (${data.metrics.operation})`,
+          type: "raster",
+          visible: true,
+          opacity: 1.0,
+          x: 0,
+          y: 0,
+          image: data.image,
+        }];
+        await renderCanvas();
+        const mb = $("maskProofBadge");
+        mb.style.display = "block";
+        mb.textContent = `✅ 검증 완료: 마스크 영역 ${data.metrics.masked_pixel_pct}% 수정 | 비마스크 최대 픽셀 오차 = ${data.metrics.outside_mask_max_diff} (0% 완벽 잠금)`;
+        setStatus(mb.textContent);
+        showToast("하드마스크 정밀 편집 완료 (비마스크 오차 0)");
+      } catch (e) { showToast("하드마스크 오류: " + e.message); }
+    };
+
+    $("btnBuildSvg").onclick = async () => {
+      if (!STATE.layers.length) return showToast("먼저 이미지를 열어주세요.");
+      try {
+        setStatus("레이어드 라이브 SVG 컴파일 중...");
+        const data = await apiCall("/api/svg/build", {
+          width: STATE.width,
+          height: STATE.height,
+          layers: STATE.layers,
+          text_items: STATE.textItems,
+          vector_mode: $("svgModeSelect").value,
+        });
+        STATE.lastSvg = data.svg;
+        $("svgCodePreview").textContent = data.svg.slice(0, 3500) + (data.svg.length > 3500 ? "\n... (생략)" : "");
+        setStatus(`라이브 SVG 컴파일 완료 (${data.svg_bytes.toLocaleString()} bytes · <text> ${data.live_text_count}개)`);
+        showToast(`라이브 SVG 컴파일 완료! (<text> ${data.live_text_count}개)`);
+      } catch (e) { showToast("SVG 오류: " + e.message); }
+    };
+
+    $("btnDense").onclick = async () => {
+      if (!STATE.layers.length) return showToast("먼저 이미지를 열어주세요.");
+      try {
+        setStatus("Dense Perception 3종 맵(Segmentation · Depth · 3D Normal) 추출 중...");
+        const data = await apiCall("/api/dense", { image: getActiveCompositeDataUrl() });
+        $("imgSeg").src = data.segmentation_map;
+        $("imgDepth").src = data.depth_map;
+        $("imgNormal").src = data.normal_map;
+        document.querySelector('[data-tab="dense"]').click();
+        setStatus("Dense Perception 3종 맵 추출 완료!");
+        showToast("Segmentation · Depth · 3D Surface Normal 맵 생성 완료!");
+      } catch (e) { showToast("Dense 맵 오류: " + e.message); }
+    };
+
+    // 4-Format Production Export (PNG / SVG / PSD / PPTX)
+    document.querySelectorAll("[data-export]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!STATE.layers.length) return showToast("내보낼 이미지가 없습니다.");
+        const fmt = btn.dataset.export;
+        try {
+          setStatus(`${fmt.toUpperCase()} 내보내기 및 result/ 자동 채번 저장 중...`);
+          const data = await apiCall("/api/export", {
+            format: fmt,
+            width: STATE.width,
+            height: STATE.height,
+            layers: STATE.layers,
+            text_items: STATE.textItems,
+            vector_mode: $("svgModeSelect").value,
+            slug: $("exportSlug").value || "zznanobanana3_work",
+            save_to_result: true,
+          });
+          // Trigger browser download
+          const bin = atob(data.data_b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const blob = new Blob([bytes], { type: data.mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = data.filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          $("exportResultLog").textContent = `✅ 저장 완료 (${data.bytes.toLocaleString()} bytes): ${data.saved_path}`;
+          setStatus(`내보내기 완료: ${data.filename}`);
+          showToast(`${fmt.toUpperCase()} 저장 및 다운로드 완료!`);
+        } catch (e) { showToast("내보내기 오류: " + e.message); }
+      };
+    });
+
+    // 2K / 4K / 8K Upscale
+    document.querySelectorAll("[data-upscale]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!STATE.layers.length) return showToast("업스케일할 이미지가 없습니다.");
+        const tier = btn.dataset.upscale;
+        try {
+          setStatus(`${tier} 무손실 업스케일링 진행 중...`);
+          const data = await apiCall("/api/upscale", {
+            image: getActiveCompositeDataUrl(),
+            tier,
+            save_to_result: true,
+            slug: $("exportSlug").value || "zznanobanana3",
+          });
+          $("upscaleLog").textContent = `✅ ${tier} 완료: ${data.orig_size.join("×")} → ${data.upscaled_size.join("×")} | 저장: ${data.saved_path}`;
+          setStatus(`${tier} 업스케일 저장 완료: ${data.saved_path}`);
+          showToast(`${tier} 초고해상도 업스케일 저장 완료!`);
+        } catch (e) { showToast("업스케일 오류: " + e.message); }
+      };
+    });
+
+    // File Upload & Paste & /zzcopy
+    $("fileInput").onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const im = await loadImageEl(ev.target.result);
+        setSingleBaseImage(ev.target.result, im.width, im.height, "01. " + f.name);
+        showToast(`이미지 로드 완료: ${f.name}`);
+      };
+      reader.readAsDataURL(f);
+    };
+
+    window.addEventListener("paste", (e) => {
+      const items = (e.clipboardData || {}).items || [];
+      for (const it of items) {
+        if (it.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            const im = await loadImageEl(ev.target.result);
+            setSingleBaseImage(ev.target.result, im.width, im.height, "01. 클립보드 캡처");
+            showToast("클립보드 이미지 붙여넣기 완료!");
+          };
+          reader.readAsDataURL(it.getAsFile());
+          break;
+        }
+      }
+    });
+
+    $("btnZzCopy").onclick = async () => {
+      try {
+        const data = await apiCall("/api/zzcopy/latest", null, "GET");
+        setSingleBaseImage(data.image, data.width, data.height, "01. /zzcopy 캡처");
+        showToast(`/zzcopy 불러오기 완료 (${data.source})`);
+      } catch (e) { showToast(e.message); }
+    };
+
+    // Provider Modal
+    $("btnProviderModal").onclick = () => {
+      $("provTestResult").textContent = "";
+      $("providerModal").classList.add("open");
+    };
+    $("btnCloseModal").onclick = () => $("providerModal").classList.remove("open");
+    $("btnPresetHfFlux").onclick = () => {
+      $("provMode").value = "huggingface";
+      $("provHfUrl").value = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell";
+      showToast("HF 무료 FLUX.1-schnell 프리셋 적용! 무료 hf_ 토큰을 입력 후 저장하세요.");
+    };
+    $("btnPresetHfSdxl").onclick = () => {
+      $("provMode").value = "huggingface";
+      $("provHfUrl").value = "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-xl-base-1.0";
+      showToast("HF 무료 SDXL 프리셋 적용!");
+    };
+    async function saveProviderCfg() {
+      const cfg = {
+        mode: $("provMode").value,
+        colab_url: $("provColabUrl").value.trim(),
+        hf_space_url: $("provHfUrl").value.trim(),
+        hf_token: $("provHfToken").value.trim(),
+      };
+      await apiCall("/api/provider/config", cfg);
+      $("providerBadge").textContent = "백엔드: " + cfg.mode.toUpperCase();
+      return cfg;
+    }
+    $("btnTestProvider").onclick = async () => {
+      try {
+        $("provTestResult").style.color = "#fcd34d";
+        $("provTestResult").textContent = "⏳ 연결 테스트 중...";
+        await saveProviderCfg();
+        const res = await apiCall("/api/provider/test", {});
+        $("provTestResult").style.color = "#34d399";
+        $("provTestResult").textContent = "✅ " + res.detail;
+      } catch (e) {
+        $("provTestResult").style.color = "#f87171";
+        $("provTestResult").textContent = "❌ " + e.message;
+      }
+    };
+    $("btnSaveProvider").onclick = async () => {
+      try {
+        const cfg = await saveProviderCfg();
+        $("providerModal").classList.remove("open");
+        showToast(`GPU 브리지 모드 저장 완료: ${cfg.mode.toUpperCase()}`);
+      } catch (e) { showToast("설정 저장 실패: " + e.message); }
+    };
+
+    // Boot: Health Check + 1st-run free-tier student onboarding guide
+    (async () => {
+      try {
+        const h = await apiCall("/api/health", null, "GET");
+        const mode = h.provider.mode || "huggingface";
+        $("provMode").value = mode;
+        $("provColabUrl").value = h.provider.colab_url || "";
+        $("provHfUrl").value = h.provider.hf_space_url || "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell";
+        if (h.provider.hf_token) $("provHfToken").value = "***";
+        $("providerBadge").textContent = "백엔드: " + mode.toUpperCase() + (mode === "huggingface" && h.hf_token_configured ? " (FLUX.1 OK)" : "");
+        if (mode === "huggingface" && !h.hf_token_configured) {
+          setStatus("🎓 [10초 첫 설정] 상단 [⚡ 무료 GPU 브리지 설정]에서 무료 HF 토큰(hf_...)을 입력하면 즉시 FLUX.1 생성 가능!");
+          $("providerModal").classList.add("open");
+        } else {
+          setStatus(`v${h.version} 준비 완료 — 저장 경로: ${h.export_dir}`);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

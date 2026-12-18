@@ -1,0 +1,428 @@
+{
+  "standard": "4조 1셋트 (/zz**os · /zzos · /zz오에스 · /zz오에스_적용기법) · #==/zzNN 엄격일치",
+  "count": 45,
+  "modules": [
+    {
+      "no": "01",
+      "primary": "zz01basecamp",
+      "en": "zzbasecamp",
+      "ko": "zz베이스캠프",
+      "tech": "zz베이스캠프_적용기법",
+      "sbom": "zz01basecamp/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "02",
+      "primary": "zz02start",
+      "en": "zzstart",
+      "ko": "zz시작",
+      "tech": "zz시작_적용기법",
+      "sbom": "zz02start/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "03",
+      "primary": "zz03twinteam",
+      "en": "zztwinteam",
+      "ko": "zz트윈팀",
+      "tech": "zz트윈팀_적용기법",
+      "sbom": "zz03twinteam/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "04",
+      "primary": "zz04uriteam",
+      "en": "zzuriteam",
+      "ko": "zz우리팀",
+      "tech": "zz우리팀_적용기법",
+      "sbom": "zz04uriteam/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "05",
+      "primary": "zz05swarm",
+      "en": "zzswarm",
+      "ko": "zz병렬작업",
+      "tech": "zz병렬작업_적용기법",
+      "sbom": "zz05swarm/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "06",
+      "primary": "zz06cmd",
+      "en": "zzcmd",
+      "ko": "zz커맨드",
+      "tech": "zz커맨드_적용기법",
+      "sbom": "zz06cmd/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "07",
+      "primary": "zz07copy",
+      "en": "zzcopy",
+      "ko": "zz복사",
+      "tech": "zz복사_적용기법",
+      "sbom": "zz07copy/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "08",
+      "primary": "zz08diet",
+      "en": "zzdiet",
+      "ko": "zz다이어트",
+      "tech": "zz다이어트_적용기법",
+      "sbom": "zz08diet/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "09",
+      "primary": "zz09restore",
+      "en": "zzrestore",
+      "ko": "zz복원",
+      "tech": "zz복원_적용기법",
+      "sbom": "zz09restore/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "10",
+      "primary": "zz10nightmode",
+      "en": "zznightmode",
+      "ko": "zz야간작업",
+      "tech": "zz야간작업_적용기법",
+      "sbom": "zz10nightmode/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "11",
+      "primary": "zz11sow",
+      "en": "zzsow",
+      "ko": "zz과업지시서",
+      "tech": "zz과업지시서_적용기법",
+      "sbom": "zz11sow/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "12",
+      "primary": "zz12dod",
+      "en": "zzdod",
+      "ko": "zz완료체크",
+      "tech": "zz완료체크_적용기법",
+      "sbom": "zz12dod/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "13",
+      "primary": "zz13xray",
+      "en": "zzxray",
+      "ko": "zz엑스레이",
+      "tech": "zz엑스레이_적용기법",
+      "sbom": "zz13xray/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "14",
+      "primary": "zz14assetization",
+      "en": "zzassetization",
+      "ko": "zz자산등록",
+      "tech": "zz자산등록_적용기법",
+      "sbom": "zz14assetization/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "15",
+      "primary": "zz15skills",
+      "en": "zzskills",
+      "ko": "zz스킬",
+      "tech": "zz스킬_적용기법",
+      "sbom": "zz15skills/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "16",
+      "primary": "zz16callup",
+      "en": "zzcallup",
+      "ko": "zz불러오기",
+      "tech": "zz불러오기_적용기법",
+      "sbom": "zz16callup/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "17",
+      "primary": "zz17wthangeul",
+      "en": "zzwthangeul",
+      "ko": "zz반뭉한글",
+      "tech": "zz반뭉한글_적용기법",
+      "sbom": "zz17wthangeul/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "18",
+      "primary": "zz18mdreader",
+      "en": "zzmdreader",
+      "ko": "zz엠디열기",
+      "tech": "zz엠디열기_적용기법",
+      "sbom": "zz18mdreader/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "19",
+      "primary": "zz19opensource",
+      "en": "zzopensource",
+      "ko": "zz오픈소스",
+      "tech": "zz오픈소스_적용기법",
+      "sbom": "zz19opensource/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "20",
+      "primary": "zz20diorama",
+      "en": "zzdiorama",
+      "ko": "zz디오라마",
+      "tech": "zz디오라마_적용기법",
+      "sbom": "zz20diorama/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "21",
+      "primary": "zz21panorama",
+      "en": "zzpanorama",
+      "ko": "zz파노라마",
+      "tech": "zz파노라마_적용기법",
+      "sbom": "zz21panorama/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "22",
+      "primary": "zz22hada",
+      "en": "zzhada",
+      "ko": "zz하다",
+      "tech": "zz하다_적용기법",
+      "sbom": "zz22hada/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "23",
+      "primary": "zz23direct(d)",
+      "en": "zzdirect(d)",
+      "ko": "zz다이렉트(d)",
+      "tech": "zz다이렉트(d)_적용기법",
+      "sbom": "zz23direct(d)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "24",
+      "primary": "zz24direct(v)",
+      "en": "zzdirect(v)",
+      "ko": "zz다이렉트(비)",
+      "tech": "zz다이렉트(비)_적용기법",
+      "sbom": "zz24direct(v)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "25",
+      "primary": "zz25direct(m)",
+      "en": "zzdirect(m)",
+      "ko": "zz다이렉트(m)",
+      "tech": "zz다이렉트(m)_적용기법",
+      "sbom": "zz25direct(m)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "26",
+      "primary": "zz26direct(webapp)",
+      "en": "zzdirect(webapp)",
+      "ko": "zz다이렉트(webapp)",
+      "tech": "zz다이렉트(webapp)_적용기법",
+      "sbom": "zz26direct(webapp)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "27",
+      "primary": "zz27direct(t)",
+      "en": "zzdirect(t)",
+      "ko": "zz다이렉트(t)",
+      "tech": "zz다이렉트(t)_적용기법",
+      "sbom": "zz27direct(t)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "28",
+      "primary": "zz28direct(ps)",
+      "en": "zzdirect(ps)",
+      "ko": "zz다이렉트(ps)",
+      "tech": "zz다이렉트(ps)_적용기법",
+      "sbom": "zz28direct(ps)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "29",
+      "primary": "zz29direct(mds)",
+      "en": "zzdirect(mds)",
+      "ko": "zz다이렉트(mds)",
+      "tech": "zz다이렉트(mds)_적용기법",
+      "sbom": "zz29direct(mds)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "30",
+      "primary": "zz30brainstorming",
+      "en": "zzbrainstorming",
+      "ko": "zz브레인스토밍",
+      "tech": "zz브레인스토밍_적용기법",
+      "sbom": "zz30brainstorming/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "31",
+      "primary": "zz31nanobanana3",
+      "en": "zznanobanana3",
+      "ko": "zz나노바나나3",
+      "tech": "zz나노바나나3_적용기법",
+      "sbom": "zz31nanobanana3/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "32",
+      "primary": "zz32modalzero",
+      "en": "zzmodalzero",
+      "ko": "zz모달제로",
+      "tech": "zz모달제로_적용기법",
+      "sbom": "zz32modalzero/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "33",
+      "primary": "zz33osli",
+      "en": "zzosli",
+      "ko": "zzos목록",
+      "tech": "zzos목록_적용기법",
+      "sbom": "zz33osli/APPLIED_TECH_SBOM.md",
+      "sota_shield": false,
+      "shield_exempt_reason": "단순조회(Read-only)"
+    },
+    {
+      "no": "34",
+      "primary": "zz34skillsli",
+      "en": "zzskillsli",
+      "ko": "zz스킬목록",
+      "tech": "zz스킬목록_적용기법",
+      "sbom": "zz34skillsli/APPLIED_TECH_SBOM.md",
+      "sota_shield": false,
+      "shield_exempt_reason": "단순조회(Read-only)"
+    },
+    {
+      "no": "35",
+      "primary": "zz35opensourceli",
+      "en": "zzopensourceli",
+      "ko": "zz오픈소스목록",
+      "tech": "zz오픈소스목록_적용기법",
+      "sbom": "zz35opensourceli/APPLIED_TECH_SBOM.md",
+      "sota_shield": false,
+      "shield_exempt_reason": "단순조회(Read-only)"
+    },
+    {
+      "no": "36",
+      "primary": "zz36sota",
+      "en": "zzsota",
+      "ko": "zz오픈탑",
+      "tech": "zz오픈탑_적용기법",
+      "sbom": "zz36sota/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "37",
+      "primary": "zz37craft(d)",
+      "en": "zzcraft(d)",
+      "ko": "zz장인정신(d)",
+      "tech": "zz장인정신(d)_적용기법",
+      "sbom": "zz37craft(d)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "38",
+      "primary": "zz38craft(v)",
+      "en": "zzcraft(v)",
+      "ko": "zz장인정신(v)",
+      "tech": "zz장인정신(v)_적용기법",
+      "sbom": "zz38craft(v)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "39",
+      "primary": "zz39craft(m)",
+      "en": "zzcraft(m)",
+      "ko": "zz장인정신(m)",
+      "tech": "zz장인정신(m)_적용기법",
+      "sbom": "zz39craft(m)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "40",
+      "primary": "zz40craft(webapp)",
+      "en": "zzcraft(webapp)",
+      "ko": "zz장인정신(webapp)",
+      "tech": "zz장인정신(webapp)_적용기법",
+      "sbom": "zz40craft(webapp)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "41",
+      "primary": "zz41craft(t)",
+      "en": "zzcraft(t)",
+      "ko": "zz장인정신(t)",
+      "tech": "zz장인정신(t)_적용기법",
+      "sbom": "zz41craft(t)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "42",
+      "primary": "zz42craft(ps)",
+      "en": "zzcraft(ps)",
+      "ko": "zz장인정신(ps)",
+      "tech": "zz장인정신(ps)_적용기법",
+      "sbom": "zz42craft(ps)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "43",
+      "primary": "zz43craft(mds)",
+      "en": "zzcraft(mds)",
+      "ko": "zz장인정신(mds)",
+      "tech": "zz장인정신(mds)_적용기법",
+      "sbom": "zz43craft(mds)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "44",
+      "primary": "zz44craft(d.pdf)",
+      "en": "zzcraft(d.pdf)",
+      "ko": "zz장인정신(d.pdf)",
+      "tech": "zz장인정신(d.pdf)_적용기법",
+      "sbom": "zz44craft(d.pdf)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "45",
+      "primary": "zz45craft(d.html)",
+      "en": "zzcraft(d.html)",
+      "ko": "zz장인정신(d.html)",
+      "tech": "zz장인정신(d.html)_적용기법",
+      "sbom": "zz45craft(d.html)/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    }
+  ],
+  "sota_shield_policy": {
+    "engines": [
+      "/zz36sota (/zzsota · /zz오픈탑)",
+      "/zz19opensource (/zzopensource · /zz오픈소스)"
+    ],
+    "shielded_count": 42,
+    "exempt_readonly_count": 3,
+    "exempt_modules": [
+      "zz33osli",
+      "zz34skillsli",
+      "zz35opensourceli"
+    ],
+    "quality_floor": "SOTA >= Parity (동등 및 동등 이상 유지 · 불법복제 논란 0%)"
+  }
+}

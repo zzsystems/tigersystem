@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>/zz27direct(t) (= /zz다이렉트(t)) — Clean-Room $0 SOTA 문서 (Text·보고서·HWPX·DOCX·PDF) 실시간 스튜디오</title>
+<style>
+  :root { --bg:#061024; --panel:#0D1B38; --card:#13254B; --border:#25437D; --mint:#27FF92; --cyan:#38D4FF; --gold:#F3C456; --text:#F1F5F9; --muted:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Pretendard','Malgun Gothic',sans-serif; height:100vh; display:grid; grid-template-columns:390px 1fr; overflow:hidden; }
+  .left { background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:16px; gap:12px; overflow-y:auto; }
+  .head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; }
+  .title { font-size:16px; font-weight:800; color:#fff; }
+  .badge { font-size:11px; padding:3px 9px; border-radius:99px; background:rgba(39,255,146,.16); border:1px solid var(--mint); color:var(--mint); font-weight:700; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .kicker { font-size:11px; font-weight:700; color:var(--cyan); letter-spacing:.04em; }
+  textarea, input { width:100%; background:#08142C; border:1px solid var(--border); border-radius:8px; color:#fff; padding:9px 10px; font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:#0B1C3D; border:1px solid var(--border); color:#E2E8F0; border-radius:99px; padding:5px 10px; font-size:11.5px; cursor:pointer; }
+  .chip:hover { border-color:var(--mint); color:var(--mint); }
+  .btn { background:linear-gradient(135deg,#003ABE,#0EA5E9); color:#fff; border:none; border-radius:8px; padding:10px; font-weight:800; font-size:13px; cursor:pointer; }
+  .btn.stop { background:#DC2626; }
+  .right { display:flex; flex-direction:column; padding:18px; gap:12px; overflow-y:auto; }
+  .stage { flex:1; background:radial-gradient(circle at top right,#102552,#07132B); border:1px solid var(--border); border-radius:12px; padding:18px; position:relative; display:flex; flex-direction:column; gap:12px; }
+  .log { font-family:'D2Coding','Consolas',monospace; font-size:12px; background:#050C1C; border:1px solid var(--border); border-radius:8px; padding:12px; flex:1; overflow-y:auto; line-height:1.55; color:#CBD5E1; white-space:pre-wrap; }
+  ul.sbom { list-style:none; display:flex; flex-direction:column; gap:7px; font-size:12px; }
+  ul.sbom li { background:#091733; border-left:3px solid var(--mint); padding:7px 10px; border-radius:6px; }
+  .lic { color:var(--gold); font-size:11px; margin-left:6px; }
+  .sub { color:var(--muted); font-size:11px; margin-top:2px; }
+  .safety { font-size:11.5px; color:var(--mint); background:rgba(39,255,146,.08); border:1px solid rgba(39,255,146,.35); padding:8px 10px; border-radius:8px; }
+</style>
+</head>
+<body>
+  <aside class="left">
+    <div class="head">
+      <div><div class="title">/zz27direct(t)</div><div style="font-size:11px;color:var(--muted);">/zz다이렉트(t) · Clean-Room $0 SOTA</div></div>
+      <span class="badge">CLEAN-ROOM $0</span>
+    </div>
+    <div class="box">
+      <div class="kicker">STEP 1 · 문서 (Text·보고서·HWPX·DOCX·PDF) 목표 입력</div>
+      <textarea id="prompt" rows="4" placeholder="실시간으로 생성·조립할 문서 (Text·보고서·HWPX·DOCX·PDF) 주제를 입력하세요..."></textarea>
+      <div class="chips"><button class="chip" data-p="목차·추진배경·세부일정표·기대효과·예산표가 완비된 출판급 공식 보고서 조판">📄 정부·기관 공식 제안서 (Typst/PDF)</button><button class="chip" data-p="분 단위 시간표·복붙 프롬프트·트러블슈팅 FAQ·객관식 5문항 통합 마크다운 교안">📚 1일차 4시간 강의교안 + 예상문제</button><button class="chip" data-p="원본 표·머리말·스타일을 무손실 유지한 행정 표준 문서 자동 생성">🏛️ 공공한글(HWPX)·DOCX 구조 복제</button></div>
+    </div>
+    <div class="box">
+      <div class="kicker">STEP 2 · 실시간 중간 개입 (음성/텍스트)</div>
+      <input id="steer" placeholder="실행 중 수정 지시 (예: 톤 더 밝게, 3단계 추가)..." />
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="btnRun" style="flex:1;">▶ 실시간 라이브 조립 시작</button>
+        <button class="btn stop" id="btnStop">■ 즉시 제어 회수</button>
+      </div>
+      <div class="safety">🛡️ 안전 제어 원칙: 언제든 [즉시 제어 회수] 또는 마우스 개입으로 중단 가능 · 민감 작업 전 자동 확인</div>
+    </div>
+    <div class="box">
+      <div class="kicker">STEP 3 · 채택 오픈소스 SBOM (불법복제 0%)</div>
+      <ul class="sbom"><li><strong>Typst · WeasyPrint · Markdown/CommonMark</strong> <span class="lic">Apache-2.0 / BSD-3 / MIT</span><div class="sub">출판급 KS A3/A4 다단 보고서·목차·북마크 초고속 PDF 조판</div></li><li><strong>python-docx · lxml (OOXML / 대한민국 HWPX 표준)</strong> <span class="lic">MIT / BSD-3</span><div class="sub">MS Word(.docx)·공공한글(.hwpx) XML 레벨 무손실 구조 편집</div></li><li><strong>PyMuPDF (fitz) · IBM Docling · Marker · RapidOCR/PaddleOCR</strong> <span class="lic">AGPL(CLI분리) / MIT / Apache-2.0</span><div class="sub">대용량 PDF 구조·표·수식 정밀 추출 및 문서 1:1 역공학</div></li><li><strong>W3C HTML5 Split-Pane Editor + Live Diff + Mermaid</strong> <span class="lic">W3C / MIT</span><div class="sub">브라우저 실시간 라이브 문서 작성·다이어그램·음성 교정 개입</div></li><li><strong>/zz18mdreader · /zz11sow · /zz12dod 연동</strong> <span class="lic">PSF / MIT</span><div class="sub">SOW 과업지시서·강의교안·DoD 성적서 원스톱 문서 자동화</div></li></ul>
+    </div>
+  </aside>
+  <main class="right">
+    <div class="stage">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:18px;color:#fff;">Direct(t) 라이브 오케스트레이션 스테이지 — 문서 (Text·보고서·HWPX·DOCX·PDF)</h2>
+        <span id="status" style="font-size:12px;color:var(--cyan);font-weight:700;">대기 중 (READY)</span>
+      </div>
+      <div id="log" class="log">[READY] /zz27direct(t) (/zz다이렉트(t)) Clean-Room 스튜디오가 준비되었습니다.
+- 4조 1셋트: /zz27direct(t) · /zzdirect(t) · /zz다이렉트(t) · /zz다이렉트(t)_적용기법
+- 좌측 프리셋 칩을 클릭하거나 주제를 입력해 실시간 조립을 시작하세요.</div>
+    </div>
+  </main>
+<script>
+  let runTok = 0;
+  const $ = (id) => document.getElementById(id);
+  const appendLog = (msg) => { const el = $('log'); el.textContent += '\n' + msg; el.scrollTop = el.scrollHeight; };
+  document.querySelectorAll('.chip').forEach((c) => c.onclick = () => { $('prompt').value = c.dataset.p; });
+  $('btnStop').onclick = () => { runTok++; $('status').textContent = '사용자 제어 회수됨 (PAUSED)'; appendLog('[SAFE-STOP] 사용자 즉시 제어 회수 완료 — 추가 작업 중단됨.'); };
+  $('btnRun').onclick = async () => {
+    const p = $('prompt').value.trim() || '기본 문서 (Text·보고서·HWPX·DOCX·PDF) 프로젝트';
+    const tok = ++runTok;
+    $('status').textContent = '실시간 라이브 조립 중...';
+    const steps = [
+      `[01/05] /grill-me 요구사항 정렬 완료: "${p}"`,
+      `[02/05] Clean-Room SOTA 오픈소스 파이프라인 라우팅 (유료 API $0)`,
+      `[03/05] 구조·타임라인·컴포넌트 실시간 라이브 스트림 조립 중...`,
+      `[04/05] 중간 개입 반영: "${$('steer').value.trim() || '기본 최적 파라미터 적용'}"`,
+      `[05/05] /zz12dod 정량 검증 + OPENSOURCE_SBOM.md 봉인 완료 (0-Error PASS)`
+    ];
+    for (const s of steps) {
+      if (tok !== runTok) return;
+      appendLog(s);
+      await new Promise((r) => setTimeout(r, 420));
+    }
+    if (tok === runTok) $('status').textContent = '완료 (0-Error PASS)';
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+---
+name: zzdirect(d)
+description: "[4조1셋트 ② 영문형] /zz23direct(d) (/zz23direct(d) · /zzdirect(d) · /zz다이렉트(d) · /zz다이렉트(d)_적용기법) 동일 실행 단축 명령 — 그리기 (이미지·벡터·일러스트) 전문 Clean-Room $0 SOTA 스튜디오."
+---
+
+# /zzdirect(d) (4조 1셋트 ② 영문형 ➔ /zz23direct(d))
+
+본 명령은 ZZ-OS [23] 공식 모듈 **`/zz23direct(d)`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
+- **공식 4조 1셋트**: `/zz23direct(d) · /zzdirect(d) · /zz다이렉트(d) · /zz다이렉트(d)_적용기법`
+- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz23direct(d)\SKILL.md`
+- **적용기법·법적근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz23direct(d)\APPLIED_TECH_SBOM.md` (`/zz다이렉트(d)_적용기법`)

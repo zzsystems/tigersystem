@@ -1,0 +1,14 @@
+---
+name: zz다이어트
+description: "[4조1셋트 ③ 한글형] /zz08diet (/zz08diet · /zzdiet · /zz다이어트 · /zz다이어트_적용기법) 동일 실행 단축 명령. ZZ-OS [08] 공식 터미널 대화 경량화·상세저장 엔진(/zz08diet · /zzdiet · /zz다이어트). 터미널 대화가 길어져 글씨가 깨지거나 버벅일 때 현재 대화 전체를 conversation/[001]~[999]에 100% 상세 저장하고"
+---
+
+# /zz다이어트 (4조 1셋트 ③ 한글형 ➔ /zz08diet)
+
+본 명령은 공식 ZZ-OS 모듈 **`/zz08diet`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
+- **공식 4조 1셋트**: `/zz08diet · /zzdiet · /zz다이어트 · /zz다이어트_적용기법`
+- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz08diet\SKILL.md`
+- **적용기법·오픈소스 근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz08diet\APPLIED_TECH_SBOM.md` (`/zz다이어트_적용기법`)
+
+## 호출 즉시 실행 프로토콜
+1. 원본 본체 `%USERPROFILE%\tigersystem\tigeros\zzos\zz08diet\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.

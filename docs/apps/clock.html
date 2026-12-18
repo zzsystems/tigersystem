@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>샘 알트만 시계 — OpenAI Skydive Illustrator Clock Studio</title>
+<style>
+  :root {
+    --bg-app: #262626;
+    --bg-panel: #323232;
+    --bg-panel-dark: #2a2a2a;
+    --bg-canvas: #4a4a4a;
+    --border: #444444;
+    --border-light: #555555;
+    --text-main: #e6e6e6;
+    --text-muted: #a3a3a3;
+    --accent: #3b82f6;
+    --accent-cyan: #22d3ee;
+    --magenta: #e040fb;
+    --green: #7cb342;
+    --artboard-bg: #f3f3f3;
+    --clock-ink: #0a0a0a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-app);
+    color: var(--text-main);
+    font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    user-select: none;
+  }
+
+  /* Top Adobe Illustrator-like Header Bar */
+  .topbar {
+    height: 46px;
+    background: #252525;
+    border-bottom: 1px solid #181818;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    gap: 10px;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ai-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    background: #330000;
+    border: 1.5px solid #ff9a00;
+    color: #ff9a00;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f2f2f2;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: #9ca3af;
+    background: #333;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .toolbar-center {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .btn {
+    background: #383838;
+    color: #e5e5e5;
+    border: 1px solid #4c4c4c;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover { background: #464646; border-color: #666; }
+  .btn.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+  .btn.primary:hover { background: #0369a1; }
+
+  .seg-group {
+    display: inline-flex;
+    background: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .seg-group button {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    padding: 5px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .seg-group button.active {
+    background: #3b82f6;
+    color: #fff;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .digital-pill {
+    font-family: 'Consolas', 'D2Coding', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #38bdf8;
+    background: #191f28;
+    border: 1px solid #2b3f57;
+    padding: 4px 10px;
+    border-radius: 5px;
+    letter-spacing: 0.6px;
+  }
+
+  /* Main Layout */
+  .workspace {
+    display: flex;
+    height: calc(100vh - 46px);
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Left Illustrator Tool Strip */
+  .tool-strip {
+    width: 44px;
+    background: #323232;
+    border-right: 1px solid #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .tool-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c7c7c7;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid transparent;
+    transition: all 0.12s;
+  }
+  .tool-icon:hover { background: #424242; color: #fff; }
+  .tool-icon.active {
+    background: #1e3a5f;
+    border-color: #3b82f6;
+    color: #60a5fa;
+  }
+  .tool-icon svg { width: 17px; height: 17px; }
+  .tool-sep {
+    width: 24px;
+    height: 1px;
+    background: #484848;
+    margin: 4px 0;
+  }
+
+  /* Center Canvas Column */
+  .canvas-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg-canvas);
+    position: relative;
+  }
+
+  .canvas-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+  }
+
+  .artboard-wrap {
+    position: relative;
+    width: min(64vh, 58vw, 560px);
+    height: min(64vh, 58vw, 560px);
+    background: var(--artboard-bg);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0,0,0,0.35);
+    transition: background 0.25s ease;
+  }
+
+  .artboard-wrap.dark-board {
+    background: #14171f;
+  }
+
+  #clockSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  /* Subtitle Toast (mirrors YouTube Shorts captions) */
+  .subtitle-overlay {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 15;
+    width: max-content;
+    max-width: 90%;
+  }
+
+  .sub-voice {
+    background: rgba(12, 12, 14, 0.88);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 7px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.12);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .sub-voice.show { opacity: 1; transform: translateY(0); }
+
+  .sub-action {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fde047;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+    background: rgba(0,0,0,0.52);
+    padding: 2px 10px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .sub-action.show { opacity: 1; }
+
+  /* Illustrator Bottom Hint Strip */
+  .status-strip {
+    height: 24px;
+    background: #3a3a3a;
+    border-top: 1px solid #2b2b2b;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #c2c2c2;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* Skydive Natural-Language Command Bar */
+  .cmd-bar {
+    background: #222222;
+    border-top: 1px solid #161616;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cmd-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mic-btn {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 7px;
+    border: 1px solid #444;
+    background: #303030;
+    color: #e5e5e5;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .mic-btn:hover { background: #3e3e3e; }
+  .mic-btn.listening {
+    background: #dc2626;
+    border-color: #f87171;
+    color: #fff;
+    animation: pulseMic 1.1s infinite;
+  }
+  @keyframes pulseMic {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+    50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  }
+
+  .cmd-input {
+    flex: 1;
+    height: 36px;
+    background: #161616;
+    border: 1px solid #3f3f46;
+    border-radius: 7px;
+    color: #f4f4f5;
+    padding: 0 12px;
+    font-size: 13px;
+    outline: none;
+  }
+  .cmd-input:focus { border-color: #38bdf8; }
+
+  .cmd-send {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 7px;
+    border: none;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cmd-send:hover { filter: brightness(1.1); }
+
+  .chip-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    background: #2e2e32;
+    border: 1px solid #44444a;
+    color: #d4d4d8;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .chip:hover { background: #3f3f46; color: #fff; border-color: #38bdf8; }
+
+  /* Right Inspector Panel (Adobe Illustrator Character + Skydive Principle) */
+  .inspector {
+    width: 325px;
+    background: var(--bg-panel);
+    border-left: 1px solid #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .panel-tabs {
+    display: flex;
+    background: #292929;
+    border-bottom: 1px solid #1f1f1f;
+  }
+  .panel-tab {
+    flex: 1;
+    padding: 9px 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-align: center;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .panel-tab.active {
+    color: #ffffff;
+    background: #323232;
+    border-bottom-color: #3b82f6;
+  }
+
+  .inspector-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: #2b2b2b;
+    border: 1px solid #3f3f3f;
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #93c5fd;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .prop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .prop-row:last-child { margin-bottom: 0; }
+  .prop-label { color: #b5b5b5; font-size: 11.5px; }
+
+  .prop-select, .prop-num {
+    background: #1f1f1f;
+    border: 1px solid #484848;
+    color: #f0f0f0;
+    border-radius: 4px;
+    padding: 4px 7px;
+    font-size: 12px;
+    outline: none;
+  }
+  .prop-select { width: 155px; }
+  .prop-num { width: 76px; text-align: right; font-family: 'Consolas', monospace; }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .toggle-row:last-child { margin-bottom: 0; }
+
+  /* Skydive 4-Stage Pipeline Lamps */
+  .pipe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .pipe-node {
+    background: #202024;
+    border: 1px solid #3c3c44;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .pipe-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #52525b;
+    flex-shrink: 0;
+  }
+  .pipe-node.active {
+    border-color: #38bdf8;
+    background: #13283c;
+    color: #e0f2fe;
+  }
+  .pipe-node.active .pipe-dot {
+    background: #22d3ee;
+    box-shadow: 0 0 8px #22d3ee;
+  }
+
+  /* Math Formula Box */
+  .math-box {
+    font-family: 'Consolas', 'D2Coding', monospace;
+    font-size: 11px;
+    line-height: 1.55;
+    background: #1a1d24;
+    border: 1px solid #2e3748;
+    border-radius: 5px;
+    padding: 8px;
+    color: #cbd5e1;
+  }
+  .math-hi { color: #38bdf8; font-weight: 700; }
+  .math-mg { color: #f0abfc; font-weight: 700; }
+
+  /* Action Stream Log */
+  .log-list {
+    max-height: 190px;
+    overflow-y: auto;
+    font-family: 'Consolas', 'D2Coding', monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    background: #18181b;
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .log-item { color: #d4d4d8; word-break: break-word; }
+  .log-ts { color: #71717a; margin-right: 4px; }
+  .log-tag { color: #38bdf8; font-weight: 700; margin-right: 4px; }
+
+  .principle-text {
+    font-size: 12px;
+    line-height: 1.65;
+    color: #d4d4d8;
+  }
+  .principle-text h4 {
+    color: #7dd3fc;
+    font-size: 12.5px;
+    margin: 8px 0 4px;
+  }
+  .principle-text h4:first-child { margin-top: 0; }
+  .principle-text ul { padding-left: 16px; }
+  .principle-text li { margin-bottom: 4px; }
+
+  /* Fullscreen Clean Clock Mode */
+  body.fs-clock .topbar,
+  body.fs-clock .tool-strip,
+  body.fs-clock .inspector,
+  body.fs-clock .cmd-bar,
+  body.fs-clock .status-strip {
+    display: none;
+  }
+  body.fs-clock .workspace { height: 100vh; }
+  body.fs-clock .artboard-wrap {
+    width: min(88vh, 88vw);
+    height: min(88vh, 88vw);
+  }
+  .fs-exit-hint {
+    display: none;
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 99;
+    background: rgba(20,20,24,0.82);
+    color: #e5e5e5;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  body.fs-clock .fs-exit-hint { display: block; }
+
+  @media (max-width: 960px) {
+    .inspector { width: 265px; }
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 760px) {
+    .inspector { display: none; }
+    .artboard-wrap { width: min(82vw, 56vh); height: min(82vw, 56vh); }
+  }
+</style>
+</head>
+<body>
+
+<button class="fs-exit-hint" id="btnExitFs">ESC / 작게하기 (F)</button>
+
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="brand">
+    <div class="ai-badge">Ai</div>
+    <span class="brand-title">샘 알트만 시계 — Skydive Clock Studio</span>
+    <span class="brand-sub">OpenAI Skydive · 1:1 재현 ($0 오픈소스)</span>
+  </div>
+
+  <div class="toolbar-center">
+    <button class="btn primary" id="btnReplay">▶ 시연 재생</button>
+    <button class="btn" id="btnLive">🕒 실시간 시계</button>
+    <div class="seg-group" title="작도 배속">
+      <button data-speed="1">1x</button>
+      <button data-speed="2" class="active">2x</button>
+      <button data-speed="4">4x</button>
+    </div>
+    <button class="btn" id="btnExportSvg">⬇ SVG</button>
+    <button class="btn" id="btnFullscreen" title="전체화면 (F)">⛶ 전체화면</button>
+  </div>
+
+  <div class="topbar-right">
+    <div class="digital-pill" id="digitalClock">--:--:--</div>
+  </div>
+</header>
+
+<!-- Main Workspace -->
+<main class="workspace">
+  <!-- Left Tool Strip -->
+  <aside class="tool-strip" aria-label="Illustrator Tools">
+    <div class="tool-icon" data-tool="select" title="Selection Tool (V)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-6.5 1.5L10 20z"/></svg>
+    </div>
+    <div class="tool-icon" data-tool="direct" title="Direct Selection Tool (A) — 앵커 드래그">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-6.5 1.5L10 20z"/></svg>
+    </div>
+    <div class="tool-sep"></div>
+    <div class="tool-icon" data-tool="ellipse" title="Ellipse Tool (L) — 시계 베젤">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
+    </div>
+    <div class="tool-icon" data-tool="type" title="Type Tool (T) — 1~12 숫자 입력">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 6h14M12 6v13M9 19h6"/></svg>
+    </div>
+    <div class="tool-icon" data-tool="line" title="Line Segment Tool (\) — 시침/분침 작도">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+    </div>
+  </aside>
+
+  <!-- Center Canvas & Command Column -->
+  <section class="canvas-col">
+    <div class="canvas-stage">
+      <div class="artboard-wrap" id="artboardWrap">
+        <svg id="clockSvg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+          <!-- Artboard Background (included in SVG export) -->
+          <rect id="svgBg" x="0" y="0" width="600" height="600" fill="#f3f3f3" />
+
+          <!-- Subtle Center Crosshair (visible during ellipse draw) -->
+          <g id="centerCross" opacity="0">
+            <line x1="296" y1="296" x2="304" y2="304" stroke="#6366f1" stroke-width="1.3" />
+            <line x1="304" y1="296" x2="296" y2="304" stroke="#6366f1" stroke-width="1.3" />
+          </g>
+
+          <!-- Outer Clock Bezel Circle (rotated -90deg so draw-in starts cleanly at 12 o'clock under cursor) -->
+          <circle id="bezelCircle" cx="300" cy="300" r="210" fill="none"
+                  transform="rotate(-90 300 300)"
+                  stroke="#0a0a0a" stroke-width="3.6"
+                  stroke-dasharray="1320" stroke-dashoffset="1320" />
+          <!-- Blue Vector Selection Path Overlay for Bezel -->
+          <circle id="bezelPathHi" cx="300" cy="300" r="210" fill="none"
+                  stroke="#3b82f6" stroke-width="1.2" opacity="0" />
+
+          <!-- Smart Guides Layer (Magenta anchor + Green glyphbound) -->
+          <g id="smartGuides" opacity="0">
+            <line id="guideMagenta" x1="200" y1="260" x2="300" y2="260" stroke="#e040fb" stroke-width="1.1" />
+            <text id="guideMagentaTxt" x="210" y="254" fill="#e040fb" font-size="11" font-family="Segoe UI, sans-serif">anchor</text>
+            <line id="guideGreen" x1="200" y1="260" x2="200" y2="455" stroke="#7cb342" stroke-width="1.1" />
+            <text id="guideGreenTxt" x="172" y="470" fill="#7cb342" font-size="11" font-family="Segoe UI, sans-serif">glyphbound</text>
+          </g>
+
+          <!-- Numbers Layer (12, 1..11) -->
+          <g id="numbersGroup"></g>
+
+          <!-- Lorem Ipsum Typing Box (appears momentarily just like Adobe Illustrator Type Tool) -->
+          <g id="loremBox" opacity="0">
+            <rect id="loremRect" x="262" y="122" width="76" height="24" fill="#1f1f1f" rx="1" />
+            <text id="loremTxt" x="300" y="139" fill="#ffffff" font-size="13" text-anchor="middle" font-family="Myriad Pro, Segoe UI, sans-serif">Lorem ipsum</text>
+          </g>
+
+          <!-- Clock Hands Layer -->
+          <g id="handsGroup">
+            <!-- Minute Hand -->
+            <line id="minuteHand" x1="300" y1="300" x2="300" y2="300"
+                  stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round" opacity="0" />
+            <!-- Hour Hand -->
+            <line id="hourHand" x1="300" y1="300" x2="300" y2="300"
+                  stroke="#0a0a0a" stroke-width="4.8" stroke-linecap="round" opacity="0" />
+            <!-- Optional Second Hand -->
+            <line id="secondHand" x1="300" y1="300" x2="300" y2="120"
+                  stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" opacity="0" />
+
+            <!-- Vector Selection Line & Anchor Handle Overlay -->
+            <line id="activePathHi" x1="300" y1="300" x2="300" y2="300"
+                  stroke="#3b82f6" stroke-width="1.4" opacity="0" />
+            <rect id="activeAnchor" x="-10" y="-10" width="7" height="7"
+                  fill="#ffffff" stroke="#2563eb" stroke-width="1.5" opacity="0" />
+
+            <!-- Center Hollow Ring Hub (faithful to video f_021.jpg) -->
+            <circle id="centerHub" cx="300" cy="300" r="7.5"
+                    fill="#f3f3f3" stroke="#0a0a0a" stroke-width="3.8" opacity="0" />
+
+            <!-- Interactive Invisible Drag Handles (so user can also drag hands directly!) -->
+            <circle id="dragMinuteHit" cx="300" cy="300" r="18" fill="transparent" style="cursor:grab" />
+            <circle id="dragHourHit" cx="300" cy="300" r="18" fill="transparent" style="cursor:grab" />
+          </g>
+
+          <!-- Floating Grey Illustrator Measurement Badge (X/Y pt or dX/dY pt) -->
+          <g id="measureBadge" opacity="0">
+            <rect x="0" y="0" width="96" height="34" rx="2" fill="#b4b4b4" fill-opacity="0.92" stroke="#8c8c8c" stroke-width="0.8" />
+            <text id="measureLine1" x="7" y="14" fill="#111111" font-size="10.5" font-family="Segoe UI, sans-serif">X: 300.00 pt</text>
+            <text id="measureLine2" x="7" y="27" fill="#111111" font-size="10.5" font-family="Segoe UI, sans-serif">Y: 300.00 pt</text>
+          </g>
+
+          <!-- Skydive Virtual OS Cursor -->
+          <g id="aiCursor" transform="translate(520, 520)" opacity="0">
+            <circle id="clickRipple" cx="2" cy="2" r="4" fill="none" stroke="#38bdf8" stroke-width="2.2" opacity="0" />
+            <path d="M0,0 L0,21 L5.8,16.2 L10.2,23.5 L13.4,21.7 L9.0,14.5 L15.8,14.2 Z"
+                  fill="#0a0a0a" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"
+                  filter="drop-shadow(0 2px 3px rgba(0,0,0,0.45))" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Subtitle Overlay (mirrors the YouTube video speech + action caption) -->
+      <div class="subtitle-overlay">
+        <div class="sub-voice" id="subVoice"></div>
+        <div class="sub-action" id="subAction"></div>
+      </div>
+    </div>
+
+    <!-- Illustrator Bottom Hint Strip -->
+    <div class="status-strip">
+      <span id="statusHint">Click to place text and edit it using the Character panel</span>
+      <span id="statusMode">Mode: Skydive 2x Replay · 600 × 600 pt</span>
+    </div>
+
+    <!-- Natural Language / Voice Computer-Use Command Bar -->
+    <div class="cmd-bar">
+      <div class="cmd-input-row">
+        <button class="mic-btn" id="btnMic" title="한국어/영어 음성으로 시계 조작 (Web Speech API)">🎤 말로 지시</button>
+        <input class="cmd-input" id="cmdInput" type="text"
+               placeholder='말하거나 입력하세요 — 예: "지금 시간으로 맞춰줘", "3시 25분으로 해줘", "시계 다시 그려줘", "초침 켜줘", "로마 숫자"' />
+        <button class="cmd-send" id="btnCmdSend">실행 ↵</button>
+      </div>
+      <div class="chip-row">
+        <span class="chip" data-cmd="시계 처음부터 다시 그려줘">🔄 시계 다시 그려줘</span>
+        <span class="chip" data-cmd="지금 시간으로 맞춰줘">🕒 지금 시간으로 맞춰줘</span>
+        <span class="chip" data-cmd="10시 10분으로 맞춰줘">⌚ 10시 10분</span>
+        <span class="chip" data-cmd="3시 25분으로 맞춰줘">🎯 3시 25분</span>
+        <span class="chip" data-cmd="초침 토글">🔴 초침 ON/OFF</span>
+        <span class="chip" data-cmd="로마 숫자 전환">🏛️ 로마숫자 전환</span>
+        <span class="chip" data-cmd="SVG로 저장">💾 SVG 저장</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right Inspector Panel -->
+  <aside class="inspector">
+    <div class="panel-tabs">
+      <div class="panel-tab active" data-tab="character">Character</div>
+      <div class="panel-tab" data-tab="skydive">Skydive HUD</div>
+      <div class="panel-tab" data-tab="principle">원리 요약</div>
+    </div>
+
+    <div class="inspector-body">
+      <!-- TAB 1: Character & Properties (matches video f_016.jpg) -->
+      <div id="tab-character">
+        <div class="card">
+          <div class="card-title">
+            <span>Character (Illustrator 1:1)</span>
+            <span style="color:#a3a3a3;font-weight:500;">OpenType</span>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Font</span>
+            <select class="prop-select" id="optFont">
+              <option value="'Myriad Pro', 'Segoe UI', sans-serif" selected>Myriad Pro</option>
+              <option value="'Segoe UI', sans-serif">Segoe UI</option>
+              <option value="Georgia, serif">Georgia Serif</option>
+              <option value="'Consolas', monospace">Consolas Mono</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Size (pt)</span>
+            <input class="prop-num" id="optFontSize" type="number" min="18" max="44" value="30" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Stroke (pt)</span>
+            <input class="prop-num" id="optStroke" type="number" min="1.5" max="8" step="0.2" value="3.6" />
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Numerals</span>
+            <select class="prop-select" id="optNumerals">
+              <option value="arabic" selected>Arabic (1 ~ 12)</option>
+              <option value="roman">Roman (I ~ XII)</option>
+              <option value="ticks">Minimal Ticks</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title"><span>Clock Options</span></div>
+          <div class="toggle-row">
+            <span class="prop-label">초침 표시 (Second Hand)</span>
+            <input type="checkbox" id="chkSecond" />
+          </div>
+          <div class="toggle-row">
+            <span class="prop-label">부드러운 초침 스윕 (60fps)</span>
+            <input type="checkbox" id="chkSweep" checked />
+          </div>
+          <div class="toggle-row">
+            <span class="prop-label">자막·스마트가이드 표시</span>
+            <input type="checkbox" id="chkGuides" checked />
+          </div>
+          <div class="toggle-row">
+            <span class="prop-label">다크 아트보드</span>
+            <input type="checkbox" id="chkDarkBoard" />
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title"><span>실시간 삼각함수 앵커 좌표</span></div>
+          <div class="math-box" id="mathBox">
+            θ_h = ((h%12) + m/60) × 30° - 90°<br/>
+            θ_m = (m + s/60) × 6° - 90°<br/>
+            <span class="math-hi">Hour   :</span> <span id="mathHour">--</span><br/>
+            <span class="math-mg">Minute :</span> <span id="mathMinute">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Skydive Pipeline HUD -->
+      <div id="tab-skydive" style="display:none;">
+        <div class="card">
+          <div class="card-title"><span>Skydive 4단계 병렬 파이프라인</span></div>
+          <div class="pipe-grid">
+            <div class="pipe-node" id="pipeVision"><span class="pipe-dot"></span>1. Vision 스트림</div>
+            <div class="pipe-node" id="pipeVoice"><span class="pipe-dot"></span>2. Voice/Intent</div>
+            <div class="pipe-node" id="pipeReason"><span class="pipe-dot"></span>3. 동시 추론</div>
+            <div class="pipe-node" id="pipeAction"><span class="pipe-dot"></span>4. 저지연 GUI</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:10px;">
+          <div class="card-title">
+            <span>Computer-Use 액션 로그</span>
+            <span id="logCount" style="color:#9ca3af;">0 ops</span>
+          </div>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Principle Summary -->
+      <div id="tab-principle" style="display:none;">
+        <div class="card principle-text">
+          <h4>1. 샘 알트만 시계의 정체</h4>
+          OpenAI <b>ChatGPT Skydive</b> 발표(2026.12.15) 첫 시연으로, AI가 코드를 짜서 시계를 띄우는 대신 <b>사람의 말만 듣고 실제 Adobe Illustrator 화면을 눈으로 보며 커서로 직접 그린 아날로그 시계</b>입니다.
+
+          <h4>2. 초고속 Computer-Use 원리</h4>
+          <ul>
+            <li><b>스트리밍 비전</b>: 정지 캡처 대기가 아니라 화면 변화를 연속 인지</li>
+            <li><b>동시 추론</b>: 음성 입력을 받는 순간 동시에 다음 앵커 좌표 추론</li>
+            <li><b>저지연 GUI 제어</b>: <code>Ellipse → Type(Myriad Pro 30pt) → Line → Direct Selection</code> 직접 실행</li>
+          </ul>
+
+          <h4>3. 시계 작도 수학 원리</h4>
+          <ul>
+            <li>숫자 <code>k</code> 위치: 반지름 <code>0.78R</code>, 각도 <code>30° × k - 90°</code></li>
+            <li>분침 각도: <code>(m + s/60) × 6° - 90°</code></li>
+            <li>시침 각도: <code>((h%12) + m/60) × 30° - 90°</code></li>
+            <li>손으로 바늘 끝 앵커를 직접 드래그해 볼 수도 있습니다!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const CX = 300, CY = 300, R = 210;
+  const R_NUM = 164;   // 0.781 * R (measured from video frames)
+  const L_MIN = 132;   // 0.629 * R
+  const L_HOUR = 94;   // 0.448 * R
+  const L_SEC = 148;
+  const ROMAN = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+
+  // DOM References
+  const $ = (id) => document.getElementById(id);
+  const svg = $('clockSvg');
+  const svgBg = $('svgBg');
+  const artboardWrap = $('artboardWrap');
+  const centerCross = $('centerCross');
+  const bezelCircle = $('bezelCircle');
+  const bezelPathHi = $('bezelPathHi');
+  const numbersGroup = $('numbersGroup');
+  const loremBox = $('loremBox');
+  const loremRect = $('loremRect');
+  const loremTxt = $('loremTxt');
+  const minuteHand = $('minuteHand');
+  const hourHand = $('hourHand');
+  const secondHand = $('secondHand');
+  const centerHub = $('centerHub');
+  const activePathHi = $('activePathHi');
+  const activeAnchor = $('activeAnchor');
+  const smartGuides = $('smartGuides');
+  const guideMagenta = $('guideMagenta');
+  const guideMagentaTxt = $('guideMagentaTxt');
+  const guideGreen = $('guideGreen');
+  const guideGreenTxt = $('guideGreenTxt');
+  const measureBadge = $('measureBadge');
+  const measureLine1 = $('measureLine1');
+  const measureLine2 = $('measureLine2');
+  const aiCursor = $('aiCursor');
+  const clickRipple = $('clickRipple');
+  const dragMinuteHit = $('dragMinuteHit');
+  const dragHourHit = $('dragHourHit');
+
+  const subVoice = $('subVoice');
+  const subAction = $('subAction');
+  const statusHint = $('statusHint');
+  const statusMode = $('statusMode');
+  const digitalClock = $('digitalClock');
+  const mathHour = $('mathHour');
+  const mathMinute = $('mathMinute');
+  const logList = $('logList');
+  const logCount = $('logCount');
+
+  // State
+  let speed = 2; // default 2x like the Shorts video
+  let mode = 'replay'; // 'replay' | 'live' | 'manual'
+  let runToken = 0; // cancels in-flight async animations cleanly
+  let cursorPos = { x: 520, y: 520 };
+  let curHourPos = { x: CX, y: CY };
+  let curMinPos = { x: CX, y: CY };
+  let customTime = null; // { h, m, s } when set manually
+  let liveRaf = null;
+  let opCounter = 0;
+  let showGuides = true;
+
+  // Helpers
+  const degToRad = (d) => (d * Math.PI) / 180;
+  const pad2 = (n) => String(Math.floor(n)).padStart(2, '0');
+
+  function getHandTarget(h, m, s = 0) {
+    const minDeg = (m + s / 60) * 6 - 90;
+    const hourDeg = ((h % 12) + m / 60 + s / 3600) * 30 - 90;
+    const secDeg = s * 6 - 90;
+    const mr = degToRad(minDeg);
+    const hr = degToRad(hourDeg);
+    const sr = degToRad(secDeg);
+    return {
+      minDeg, hourDeg, secDeg,
+      mx: CX + L_MIN * Math.cos(mr),
+      my: CY + L_MIN * Math.sin(mr),
+      hx: CX + L_HOUR * Math.cos(hr),
+      hy: CY + L_HOUR * Math.sin(hr),
+      sx: CX + L_SEC * Math.cos(sr),
+      sy: CY + L_SEC * Math.sin(sr)
+    };
+  }
+
+  function updateMathHUD(h, m, s = 0) {
+    const t = getHandTarget(h, m, s);
+    mathHour.textContent = `${t.hourDeg.toFixed(1)}° → (${t.hx.toFixed(1)}, ${t.hy.toFixed(1)}) pt`;
+    mathMinute.textContent = `${t.minDeg.toFixed(1)}° → (${t.mx.toFixed(1)}, ${t.my.toFixed(1)}) pt`;
+  }
+
+  function logOp(tag, msg) {
+    opCounter++;
+    logCount.textContent = `${opCounter} ops`;
+    const now = new Date();
+    const ts = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+    const div = document.createElement('div');
+    div.className = 'log-item';
+    div.innerHTML = `<span class="log-ts">${ts}</span><span class="log-tag">[${tag}]</span>${msg}`;
+    logList.prepend(div);
+    while (logList.children.length > 60) logList.removeChild(logList.lastChild);
+  }
+
+  function setPipe(vision, voice, reason, action) {
+    $('pipeVision').classList.toggle('active', !!vision);
+    $('pipeVoice').classList.toggle('active', !!voice);
+    $('pipeReason').classList.toggle('active', !!reason);
+    $('pipeAction').classList.toggle('active', !!action);
+  }
+
+  function setTool(toolName, hintText) {
+    document.querySelectorAll('.tool-icon').forEach((el) => {
+      el.classList.toggle('active', el.dataset.tool === toolName);
+    });
+    if (hintText) statusHint.textContent = hintText;
+  }
+
+  function setSubtitle(voiceText, actionText) {
+    if (!showGuides) {
+      subVoice.classList.remove('show');
+      subAction.classList.remove('show');
+      return;
+    }
+    if (voiceText) {
+      subVoice.textContent = voiceText;
+      subVoice.classList.add('show');
+    } else {
+      subVoice.classList.remove('show');
+    }
+    if (actionText) {
+      subAction.textContent = actionText;
+      subAction.classList.add('show');
+    } else {
+      subAction.classList.remove('show');
+    }
+  }
+
+  function sleep(ms, token) {
+    return new Promise((resolve) => {
+      setTimeout(() => resolve(token === runToken), Math.max(12, ms / speed));
+    });
+  }
+
+  function animateValue(durationMs, token, onFrame) {
+    return new Promise((resolve) => {
+      const dur = Math.max(25, durationMs / speed);
+      const t0 = performance.now();
+      function step(now) {
+        if (token !== runToken) return resolve(false);
+        const raw = Math.min(1, (now - t0) / dur);
+        // Smooth ease-in-out cubic
+        const p = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+        onFrame(p);
+        if (raw < 1) requestAnimationFrame(step);
+        else resolve(true);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function setCursor(x, y) {
+    cursorPos.x = x;
+    cursorPos.y = y;
+    aiCursor.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+  }
+
+  async function moveCursor(tx, ty, durationMs, token) {
+    const sx = cursorPos.x, sy = cursorPos.y;
+    aiCursor.setAttribute('opacity', '1');
+    return animateValue(durationMs, token, (p) => {
+      setCursor(sx + (tx - sx) * p, sy + (ty - sy) * p);
+    });
+  }
+
+  async function triggerClick(token) {
+    clickRipple.setAttribute('opacity', '0.9');
+    clickRipple.setAttribute('r', '4');
+    await animateValue(150, token, (p) => {
+      clickRipple.setAttribute('r', (4 + p * 14).toFixed(1));
+      clickRipple.setAttribute('opacity', (0.9 * (1 - p)).toFixed(2));
+    });
+    clickRipple.setAttribute('opacity', '0');
+  }
+
+  function showMeasurement(x, y, line1, line2) {
+    if (!showGuides) {
+      measureBadge.setAttribute('opacity', '0');
+      return;
+    }
+    const bx = Math.min(495, Math.max(10, x + 16));
+    const by = Math.min(556, Math.max(10, y - 16));
+    measureBadge.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+    measureLine1.textContent = line1;
+    measureLine2.textContent = line2;
+    measureBadge.setAttribute('opacity', '1');
+  }
+
+  function showSmartGuidesAt(x, y, labelMag = 'anchor', labelGrn = 'glyphbound') {
+    if (!showGuides) {
+      smartGuides.setAttribute('opacity', '0');
+      return;
+    }
+    guideMagenta.setAttribute('x1', x.toFixed(1));
+    guideMagenta.setAttribute('y1', y.toFixed(1));
+    guideMagenta.setAttribute('x2', CX);
+    guideMagenta.setAttribute('y2', y.toFixed(1));
+    guideMagentaTxt.setAttribute('x', (x + 8).toFixed(1));
+    guideMagentaTxt.setAttribute('y', (y - 5).toFixed(1));
+    guideMagentaTxt.textContent = labelMag;
+
+    guideGreen.setAttribute('x1', x.toFixed(1));
+    guideGreen.setAttribute('y1', y.toFixed(1));
+    guideGreen.setAttribute('x2', x.toFixed(1));
+    guideGreen.setAttribute('y2', '468');
+    guideGreenTxt.setAttribute('x', (x - 24).toFixed(1));
+    guideGreenTxt.setAttribute('y', '480');
+    guideGreenTxt.textContent = labelGrn;
+
+    smartGuides.setAttribute('opacity', '1');
+  }
+
+  function hideOverlays() {
+    smartGuides.setAttribute('opacity', '0');
+    measureBadge.setAttribute('opacity', '0');
+    activePathHi.setAttribute('opacity', '0');
+    activeAnchor.setAttribute('opacity', '0');
+    bezelPathHi.setAttribute('opacity', '0');
+    loremBox.setAttribute('opacity', '0');
+    centerCross.setAttribute('opacity', '0');
+  }
+
+  function getClockInk() {
+    return $('chkDarkBoard').checked ? '#f1f5f9' : '#0a0a0a';
+  }
+  function getBoardBg() {
+    return $('chkDarkBoard').checked ? '#14171f' : '#f3f3f3';
+  }
+
+  function createNumberNode(idx) {
+    // idx: 0 -> 12, 1 -> 1, ... 11 -> 11
+    const angle = degToRad(idx * 30 - 90);
+    const nx = CX + R_NUM * Math.cos(angle);
+    const ny = CY + R_NUM * Math.sin(angle);
+    const modeNum = $('optNumerals').value;
+    const fontFamily = $('optFont').value;
+    const fontSize = Number($('optFontSize').value) || 30;
+    const ink = getClockInk();
+
+    if (modeNum === 'ticks') {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      const r1 = idx % 3 === 0 ? R - 28 : R - 18;
+      const r2 = R - 8;
+      line.setAttribute('x1', (CX + r1 * Math.cos(angle)).toFixed(1));
+      line.setAttribute('y1', (CY + r1 * Math.sin(angle)).toFixed(1));
+      line.setAttribute('x2', (CX + r2 * Math.cos(angle)).toFixed(1));
+      line.setAttribute('y2', (CY + r2 * Math.sin(angle)).toFixed(1));
+      line.setAttribute('stroke', ink);
+      line.setAttribute('stroke-width', idx % 3 === 0 ? '3.5' : '2');
+      line.setAttribute('stroke-linecap', 'round');
+      line.dataset.idx = idx;
+      return { el: line, x: nx, y: ny, text: String(idx === 0 ? 12 : idx) };
+    }
+
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    const label = modeNum === 'roman' ? ROMAN[idx] : String(idx === 0 ? 12 : idx);
+    txt.setAttribute('x', nx.toFixed(1));
+    txt.setAttribute('y', ny.toFixed(1));
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('dominant-baseline', 'central');
+    txt.setAttribute('fill', ink);
+    txt.setAttribute('font-family', fontFamily);
+    txt.setAttribute('font-size', fontSize);
+    txt.setAttribute('font-weight', '400');
+    txt.textContent = label;
+    txt.dataset.idx = idx;
+    return { el: txt, x: nx, y: ny, text: label };
+  }
+
+  function rebuildAllNumbersInstant() {
+    numbersGroup.innerHTML = '';
+    for (let i = 0; i < 12; i++) {
+      numbersGroup.appendChild(createNumberNode(i).el);
+    }
+  }
+
+  function applyStyling() {
+    const ink = getClockInk();
+    const bg = getBoardBg();
+    const sw = Number($('optStroke').value) || 3.6;
+    artboardWrap.classList.toggle('dark-board', $('chkDarkBoard').checked);
+    svgBg.setAttribute('fill', bg);
+    bezelCircle.setAttribute('stroke', ink);
+    bezelCircle.setAttribute('stroke-width', sw);
+    minuteHand.setAttribute('stroke', ink);
+    minuteHand.setAttribute('stroke-width', (sw * 1.25).toFixed(1));
+    hourHand.setAttribute('stroke', ink);
+    hourHand.setAttribute('stroke-width', (sw * 1.32).toFixed(1));
+    centerHub.setAttribute('stroke', ink);
+    centerHub.setAttribute('fill', bg);
+    centerHub.setAttribute('stroke-width', sw);
+    secondHand.setAttribute('opacity', $('chkSecond').checked && mode !== 'replay' ? '1' : '0');
+    if (numbersGroup.children.length === 12) rebuildAllNumbersInstant();
+  }
+
+  function setHandsImmediate(h, m, s = 0) {
+    const t = getHandTarget(h, m, s);
+    curMinPos = { x: t.mx, y: t.my };
+    curHourPos = { x: t.hx, y: t.hy };
+
+    minuteHand.setAttribute('x2', t.mx.toFixed(2));
+    minuteHand.setAttribute('y2', t.my.toFixed(2));
+    minuteHand.setAttribute('opacity', '1');
+
+    hourHand.setAttribute('x2', t.hx.toFixed(2));
+    hourHand.setAttribute('y2', t.hy.toFixed(2));
+    hourHand.setAttribute('opacity', '1');
+
+    secondHand.setAttribute('x2', t.sx.toFixed(2));
+    secondHand.setAttribute('y2', t.sy.toFixed(2));
+    secondHand.setAttribute('opacity', $('chkSecond').checked ? '1' : '0');
+
+    centerHub.setAttribute('opacity', '1');
+    dragMinuteHit.setAttribute('cx', t.mx.toFixed(1));
+    dragMinuteHit.setAttribute('cy', t.my.toFixed(1));
+    dragHourHit.setAttribute('cx', t.hx.toFixed(1));
+    dragHourHit.setAttribute('cy', t.hy.toFixed(1));
+
+    updateMathHUD(h, m, s);
+  }
+
+  function stopLiveLoop() {
+    if (liveRaf) {
+      cancelAnimationFrame(liveRaf);
+      liveRaf = null;
+    }
+  }
+
+  function startLiveClock(ensureDrawn = true) {
+    runToken++;
+    stopLiveLoop();
+    mode = 'live';
+    customTime = null;
+    hideOverlays();
+    aiCursor.setAttribute('opacity', '0');
+    setSubtitle('', '');
+    setTool('select', 'Live Real-Time Analog Clock — 바늘 끝 앵커를 마우스로 드래그하거나 하단 명령창으로 제어하세요');
+    statusMode.textContent = 'Mode: Live Real-Time Clock · 60fps';
+    setPipe(true, false, false, false);
+    $('btnLive').classList.add('active');
+    $('btnReplay').classList.remove('active');
+
+    if (ensureDrawn) {
+      bezelCircle.setAttribute('stroke-dashoffset', '0');
+      rebuildAllNumbersInstant();
+    }
+    applyStyling();
+
+    function tick() {
+      if (mode !== 'live') return;
+      const now = new Date();
+      const s = $('chkSweep').checked ? now.getSeconds() + now.getMilliseconds() / 1000 : now.getSeconds();
+      setHandsImmediate(now.getHours(), now.getMinutes(), s);
+      liveRaf = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  // Smoothly drag both hands via Skydive Direct Selection Tool to target (h, m, s)
+  async function aiAdjustHandsTo(targetH, targetM, targetS, voiceLabel, token) {
+    const t = getHandTarget(targetH, targetM, targetS);
+    setTool('direct', 'Direct Selection Tool (A) — Drag anchor point to target time');
+    setSubtitle(voiceLabel, '앵커 포인트를 잡아 시침·분침을 목표 시각으로 정밀 이동 중');
+    setPipe(true, true, true, true);
+    logOp('REASON', `목표 시각 ${pad2(targetH)}:${pad2(targetM)} → 분침 ${t.minDeg.toFixed(1)}°, 시침 ${t.hourDeg.toFixed(1)}°`);
+
+    // 1) Drag Minute Hand Anchor
+    const startMx = curMinPos.x, startMy = curMinPos.y;
+    if (!(await moveCursor(startMx, startMy, 340, token))) return false;
+    await triggerClick(token);
+    activePathHi.setAttribute('opacity', '1');
+    activeAnchor.setAttribute('opacity', '1');
+
+    if (!(await animateValue(650, token, (p) => {
+      const nx = startMx + (t.mx - startMx) * p;
+      const ny = startMy + (t.my - startMy) * p;
+      curMinPos = { x: nx, y: ny };
+      minuteHand.setAttribute('x2', nx.toFixed(2));
+      minuteHand.setAttribute('y2', ny.toFixed(2));
+      activePathHi.setAttribute('x1', CX);
+      activePathHi.setAttribute('y1', CY);
+      activePathHi.setAttribute('x2', nx.toFixed(2));
+      activePathHi.setAttribute('y2', ny.toFixed(2));
+      activeAnchor.setAttribute('x', (nx - 3.5).toFixed(1));
+      activeAnchor.setAttribute('y', (ny - 3.5).toFixed(1));
+      setCursor(nx, ny);
+      showSmartGuidesAt(nx, ny, 'endpoint', 'glyphbound');
+      showMeasurement(nx, ny, `dX: ${(nx - startMx).toFixed(2)} pt`, `dY: ${(ny - startMy).toFixed(2)} pt`);
+    }))) return false;
+    logOp('ACTION', `분침 앵커 드래그 완료 → (${t.mx.toFixed(1)}, ${t.my.toFixed(1)}) pt`);
+
+    // 2) Drag Hour Hand Anchor
+    const startHx = curHourPos.x, startHy = curHourPos.y;
+    if (!(await moveCursor(startHx, startHy, 320, token))) return false;
+    await triggerClick(token);
+
+    if (!(await animateValue(650, token, (p) => {
+      const nx = startHx + (t.hx - startHx) * p;
+      const ny = startHy + (t.hy - startHy) * p;
+      curHourPos = { x: nx, y: ny };
+      hourHand.setAttribute('x2', nx.toFixed(2));
+      hourHand.setAttribute('y2', ny.toFixed(2));
+      activePathHi.setAttribute('x1', CX);
+      activePathHi.setAttribute('y1', CY);
+      activePathHi.setAttribute('x2', nx.toFixed(2));
+      activePathHi.setAttribute('y2', ny.toFixed(2));
+      activeAnchor.setAttribute('x', (nx - 3.5).toFixed(1));
+      activeAnchor.setAttribute('y', (ny - 3.5).toFixed(1));
+      setCursor(nx, ny);
+      showSmartGuidesAt(nx, ny, 'anchor', 'glyphbound');
+      showMeasurement(nx, ny, `X: ${nx.toFixed(2)} pt`, `Y: ${ny.toFixed(2)} pt`);
+    }))) return false;
+    logOp('ACTION', `시침 앵커 드래그 완료 → (${t.hx.toFixed(1)}, ${t.hy.toFixed(1)}) pt`);
+
+    dragMinuteHit.setAttribute('cx', t.mx.toFixed(1));
+    dragMinuteHit.setAttribute('cy', t.my.toFixed(1));
+    dragHourHit.setAttribute('cx', t.hx.toFixed(1));
+    dragHourHit.setAttribute('cy', t.hy.toFixed(1));
+    updateMathHUD(targetH, targetM, targetS);
+
+    // Move cursor aside cleanly like f_021.jpg
+    hideOverlays();
+    await moveCursor(530, 535, 360, token);
+    return true;
+  }
+
+  // Full 1:1 OpenAI Skydive Illustrator Clock Drawing Replay
+  async function runSkydiveReplay() {
+    runToken++;
+    const token = runToken;
+    stopLiveLoop();
+    mode = 'replay';
+    $('btnReplay').classList.add('active');
+    $('btnLive').classList.remove('active');
+    statusMode.textContent = `Mode: Skydive ${speed}x Replay · 600 × 600 pt`;
+
+    // Clear Artboard
+    hideOverlays();
+    numbersGroup.innerHTML = '';
+    bezelCircle.setAttribute('stroke-dashoffset', '1320');
+    minuteHand.setAttribute('opacity', '0');
+    hourHand.setAttribute('opacity', '0');
+    secondHand.setAttribute('opacity', '0');
+    centerHub.setAttribute('opacity', '0');
+    applyStyling();
+
+    logOp('SKYDIVE', `시연 시작 (${speed}x 배속 · Adobe Illustrator 1:1 재현)`);
+    setPipe(true, true, true, true);
+
+    // STEP 1: Ellipse Tool — Outer Bezel Circle
+    setTool('ellipse', 'Shift+Drag to create an ellipse');
+    setSubtitle('"일러스트레이터로 시계 그려 줘"', 'Ellipse Tool — 외곽 정원 베젤 작도 중');
+    centerCross.setAttribute('opacity', '1');
+    setCursor(90, 300);
+    if (!(await moveCursor(300, 90, 380, token))) return;
+    bezelPathHi.setAttribute('opacity', '0.85');
+    if (!(await animateValue(760, token, (p) => {
+      bezelCircle.setAttribute('stroke-dashoffset', (1320 * (1 - p)).toFixed(1));
+      const ang = -Math.PI / 2 + p * Math.PI * 2;
+      setCursor(CX + R * Math.cos(ang), CY + R * Math.sin(ang));
+    }))) return;
+    bezelPathHi.setAttribute('opacity', '0');
+    logOp('ELLIPSE', '외곽 정원 작도 완료 (cx=300, cy=300, r=210 pt)');
+
+    // STEP 2: Type Tool — Place 12 first with Lorem ipsum flash, then accelerate 1..11!
+    setTool('type', 'Click to place text and edit it using the Character panel');
+    setSubtitle('"네, 숫자를 생각했어요"', 'Type Tool (Myriad Pro 30 pt) — 12시 숫자 배치 중');
+
+    for (let i = 0; i < 12; i++) {
+      const node = createNumberNode(i);
+      const isFast = i >= 2;
+      if (i === 1) setSubtitle('"알아서 잘하겠지만요"', '말로만 하는데 컴퓨터 유즈로 직접 배치 중');
+      if (i === 2) setSubtitle('"숫자를 더 빨리 넣어 줘"', '동시 추론 가속 — 숫자 1~11 초고속 연속 배치 중');
+      if (i === 9) setSubtitle('"좋아요"', 'Character: Myriad Pro Regular 30 pt 정렬 완료');
+
+      const moveDur = isFast ? 115 : 320;
+      if (!(await moveCursor(node.x, node.y, moveDur, token))) return;
+      await triggerClick(token);
+
+      // Authentic Illustrator "Lorem ipsum" highlight flash (longer on 12 just like f_010.jpg)
+      loremRect.setAttribute('x', (node.x - 38).toFixed(1));
+      loremRect.setAttribute('y', (node.y - 12).toFixed(1));
+      loremTxt.setAttribute('x', node.x.toFixed(1));
+      loremTxt.setAttribute('y', (node.y + 4).toFixed(1));
+      loremBox.setAttribute('opacity', '1');
+      if (!(await sleep(isFast ? 65 : 340, token))) return;
+      loremBox.setAttribute('opacity', '0');
+
+      numbersGroup.appendChild(node.el);
+      if (i === 0 || i === 11) {
+        logOp('TYPE', `숫자 "${node.text}" 입력 @ (${node.x.toFixed(0)}, ${node.y.toFixed(0)}) pt`);
+      }
+    }
+    centerCross.setAttribute('opacity', '0');
+    logOp('TYPE', '12개 숫자 배치 완료 (반지름 0.78R · 30° 등간격)');
+
+    // STEP 3: Line Segment Tool — Initial 10:10 Hands + Center Hub Ring
+    setTool('line', 'Shift+Drag to draw a line');
+    setSubtitle('"시침이랑 분침도 넣고"', 'Line Segment Tool — 시침·분침 및 중심 링 작도 중');
+
+    const initPose = getHandTarget(10, 10, 0);
+    // Draw Minute Hand (pointing to 2 o'clock)
+    if (!(await moveCursor(CX, CY, 260, token))) return;
+    minuteHand.setAttribute('opacity', '1');
+    minuteHand.setAttribute('x2', CX);
+    minuteHand.setAttribute('y2', CY);
+    if (!(await animateValue(420, token, (p) => {
+      const nx = CX + (initPose.mx - CX) * p;
+      const ny = CY + (initPose.my - CY) * p;
+      curMinPos = { x: nx, y: ny };
+      minuteHand.setAttribute('x2', nx.toFixed(2));
+      minuteHand.setAttribute('y2', ny.toFixed(2));
+      setCursor(nx, ny);
+    }))) return;
+
+    // Draw Hour Hand (pointing to 10 o'clock)
+    if (!(await moveCursor(CX, CY, 240, token))) return;
+    hourHand.setAttribute('opacity', '1');
+    hourHand.setAttribute('x2', CX);
+    hourHand.setAttribute('y2', CY);
+    if (!(await animateValue(420, token, (p) => {
+      const nx = CX + (initPose.hx - CX) * p;
+      const ny = CY + (initPose.hy - CY) * p;
+      curHourPos = { x: nx, y: ny };
+      hourHand.setAttribute('x2', nx.toFixed(2));
+      hourHand.setAttribute('y2', ny.toFixed(2));
+      setCursor(nx, ny);
+      showSmartGuidesAt(nx, ny, 'anchor', 'glyphbound');
+    }))) return;
+    smartGuides.setAttribute('opacity', '0');
+
+    // Center Hub Ring
+    if (!(await moveCursor(CX, CY, 200, token))) return;
+    await triggerClick(token);
+    centerHub.setAttribute('opacity', '1');
+    logOp('LINE', '초기 10:10 시침·분침 + 중심 링(Hub) 작도 완료');
+    if (!(await sleep(320, token))) return;
+
+    // STEP 4: Direct Selection Tool — Adjust Hands to ACTUAL CURRENT TIME!
+    const now = new Date();
+    const ok = await aiAdjustHandsTo(
+      now.getHours(), now.getMinutes(), now.getSeconds(),
+      `"지금 시간으로 맞춰 줄래?" (${pad2(now.getHours())}:${pad2(now.getMinutes())})`,
+      token
+    );
+    if (!ok) return;
+
+    setSubtitle(`완성! 현재 시각 ${pad2(now.getHours())}:${pad2(now.getMinutes())} 실시간 시계 가동`, 'OpenAI Skydive 1:1 재현 완료 · 이제 실시간으로 동작합니다');
+    logOp('DONE', '작도 완료 → 실시간 아날로그 시계 모드 자동 전환');
+    if (!(await sleep(1600, token))) return;
+
+    startLiveClock(false);
+  }
+
+  // Natural Language Command Parser (Voice & Text)
+  async function handleCommand(rawText) {
+    const text = (rawText || '').trim();
+    if (!text) return;
+    logOp('VOICE', `"${text}"`);
+
+    // 1) Replay / redraw from scratch
+    if (/다시|처음|그려|시연|재생|replay|draw/i.test(text)) {
+      if (/빨리|4배|초고속/i.test(text)) setSpeed(4);
+      else if (/천천히|1배/i.test(text)) setSpeed(1);
+      else if (/2배/i.test(text)) setSpeed(2);
+      runSkydiveReplay();
+      return;
+    }
+
+    // 2) Speed adjustments
+    if (/더\s*빨리|빠르게|4배속/i.test(text)) {
+      setSpeed(4);
+      setSubtitle('"더 빨리!" → 4배속 가속', 'Skydive 추론·커서 속도 4x 설정');
+      return;
+    }
+    if (/천천히|느리게|1배속/i.test(text)) {
+      setSpeed(1);
+      setSubtitle('"천천히" → 1배속 설정', 'Skydive 커서 속도 1x 설정');
+      return;
+    }
+
+    // 3) Export SVG
+    if (/svg|저장|다운로드|내보내기/i.test(text)) {
+      exportSVG();
+      return;
+    }
+
+    // 4) Second hand toggle
+    if (/초침/i.test(text)) {
+      const chk = $('chkSecond');
+      if (/꺼|빼|숨겨|off/i.test(text)) chk.checked = false;
+      else if (/켜|넣어|보여|on/i.test(text)) chk.checked = true;
+      else chk.checked = !chk.checked;
+      applyStyling();
+      setSubtitle(chk.checked ? '"초침 넣어줘" → 초침 ON' : '"초침 빼줘" → 초침 OFF', '실시간 스타일 즉시 반영');
+      return;
+    }
+
+    // 5) Numerals style
+    if (/로마|roman/i.test(text)) {
+      const sel = $('optNumerals');
+      sel.value = sel.value === 'roman' ? 'arabic' : 'roman';
+      rebuildAllNumbersInstant();
+      setSubtitle(sel.value === 'roman' ? '로마 숫자 (I~XII) 적용' : '아라비아 숫자 (1~12) 적용', 'Type 레이어 일괄 변환');
+      return;
+    }
+    if (/눈금|미니멀|ticks/i.test(text)) {
+      $('optNumerals').value = 'ticks';
+      rebuildAllNumbersInstant();
+      setSubtitle('미니멀 눈금 인덱스 적용', '벡터 눈금 변환 완료');
+      return;
+    }
+
+    // 6) Dark/Light theme
+    if (/다크|어둡|블랙|dark/i.test(text)) {
+      $('chkDarkBoard').checked = true;
+      applyStyling();
+      setSubtitle('다크 아트보드 모드 전환', '스튜디오 다크 테마 적용');
+      return;
+    }
+    if (/화이트|밝게|라이트|light/i.test(text)) {
+      $('chkDarkBoard').checked = false;
+      applyStyling();
+      setSubtitle('화이트 아트보드 복원', 'Illustrator 원본 라이트 테마');
+      return;
+    }
+
+    // 7) Font size
+    if (/글꼴\s*크게|숫자\s*크게|크게/i.test(text)) {
+      const el = $('optFontSize');
+      el.value = Math.min(44, Number(el.value) + 4);
+      rebuildAllNumbersInstant();
+      setSubtitle(`숫자 크기 ${el.value} pt 확대`, 'Character 패널 업데이트');
+      return;
+    }
+    if (/글꼴\s*작게|숫자\s*작게|작게/i.test(text)) {
+      const el = $('optFontSize');
+      el.value = Math.max(18, Number(el.value) - 4);
+      rebuildAllNumbersInstant();
+      setSubtitle(`숫자 크기 ${el.value} pt 축소`, 'Character 패널 업데이트');
+      return;
+    }
+
+    // 8) Specific time: e.g. "3시 25분", "10시 10분", "14:30", "7시 반"
+    const mKo = text.match(/(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분|\s*(반))?/);
+    const mColon = text.match(/(\d{1,2})\s*:\s*(\d{1,2})/);
+    if (mKo || mColon) {
+      const h = parseInt((mKo || mColon)[1], 10);
+      let m = 0;
+      if (mKo) m = mKo[3] ? 30 : (mKo[2] ? parseInt(mKo[2], 10) : 0);
+      else m = parseInt(mColon[2], 10);
+      runToken++;
+      const token = runToken;
+      stopLiveLoop();
+      mode = 'manual';
+      customTime = { h, m, s: 0 };
+      bezelCircle.setAttribute('stroke-dashoffset', '0');
+      if (numbersGroup.children.length !== 12) rebuildAllNumbersInstant();
+      minuteHand.setAttribute('opacity', '1');
+      hourHand.setAttribute('opacity', '1');
+      centerHub.setAttribute('opacity', '1');
+      $('btnLive').classList.remove('active');
+      $('btnReplay').classList.remove('active');
+      statusMode.textContent = `Mode: Manual Target (${pad2(h)}:${pad2(m)})`;
+      await aiAdjustHandsTo(h, m, 0, `"${h}시 ${m}분으로 맞춰줘"`, token);
+      setSubtitle(`${pad2(h)}:${pad2(m)} 맞춤 완료`, '실시간 시계로 돌아가려면 "지금 시간" 입력');
+      return;
+    }
+
+    // 9) Now / current time
+    if (/지금|현재|실시간|now|live/i.test(text)) {
+      runToken++;
+      const token = runToken;
+      stopLiveLoop();
+      bezelCircle.setAttribute('stroke-dashoffset', '0');
+      if (numbersGroup.children.length !== 12) rebuildAllNumbersInstant();
+      minuteHand.setAttribute('opacity', '1');
+      hourHand.setAttribute('opacity', '1');
+      centerHub.setAttribute('opacity', '1');
+      const now = new Date();
+      const ok = await aiAdjustHandsTo(
+        now.getHours(), now.getMinutes(), now.getSeconds(),
+        `"지금 시간으로 맞춰 줄래?" (${pad2(now.getHours())}:${pad2(now.getMinutes())})`,
+        token
+      );
+      if (ok) startLiveClock(false);
+      return;
+    }
+
+    setSubtitle(`명령 인식: "${text}"`, '지원 예시: "시계 다시 그려줘", "지금 시간", "3시 25분", "초침 켜줘", "로마 숫자", "SVG 저장"');
+  }
+
+  // Export clean vector SVG (without overlays/cursor)
+  function exportSVG() {
+    const clone = svg.cloneNode(true);
+    ['aiCursor', 'smartGuides', 'measureBadge', 'activePathHi', 'activeAnchor', 'bezelPathHi', 'loremBox', 'centerCross', 'dragMinuteHit', 'dragHourHit'].forEach((id) => {
+      const node = clone.querySelector('#' + id);
+      if (node) node.remove();
+    });
+    const serializer = new XMLSerializer();
+    const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(clone);
+    const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sam_altman_skydive_clock.svg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    logOp('EXPORT', 'sam_altman_skydive_clock.svg 벡터 파일 다운로드 완료');
+    setSubtitle('SVG 벡터 파일 저장 완료', 'Adobe Illustrator에서 바로 열 수 있습니다');
+  }
+
+  // Direct Mouse Dragging on Clock Hand Anchors (Interactive Illustrator experience!)
+  let draggingHand = null;
+  function getSvgPoint(evt) {
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: ((evt.clientX - rect.left) / rect.width) * 600,
+      y: ((evt.clientY - rect.top) / rect.height) * 600
+    };
+  }
+
+  function startDragHand(which, evt) {
+    evt.preventDefault();
+    runToken++;
+    stopLiveLoop();
+    mode = 'manual';
+    draggingHand = which;
+    setTool('direct', 'Direct Selection Tool — 손으로 바늘 앵커를 직접 드래그 중');
+    $('btnLive').classList.remove('active');
+    $('btnReplay').classList.remove('active');
+  }
+
+  dragMinuteHit.addEventListener('pointerdown', (e) => startDragHand('minute', e));
+  dragHourHit.addEventListener('pointerdown', (e) => startDragHand('hour', e));
+
+  window.addEventListener('pointermove', (e) => {
+    if (!draggingHand) return;
+    const pt = getSvgPoint(e);
+    const ang = Math.atan2(pt.y - CY, pt.x - CX);
+    const len = draggingHand === 'minute' ? L_MIN : L_HOUR;
+    const nx = CX + len * Math.cos(ang);
+    const ny = CY + len * Math.sin(ang);
+
+    if (draggingHand === 'minute') {
+      curMinPos = { x: nx, y: ny };
+      minuteHand.setAttribute('x2', nx.toFixed(2));
+      minuteHand.setAttribute('y2', ny.toFixed(2));
+      dragMinuteHit.setAttribute('cx', nx.toFixed(1));
+      dragMinuteHit.setAttribute('cy', ny.toFixed(1));
+    } else {
+      curHourPos = { x: nx, y: ny };
+      hourHand.setAttribute('x2', nx.toFixed(2));
+      hourHand.setAttribute('y2', ny.toFixed(2));
+      dragHourHit.setAttribute('cx', nx.toFixed(1));
+      dragHourHit.setAttribute('cy', ny.toFixed(1));
+    }
+    activePathHi.setAttribute('x1', CX);
+    activePathHi.setAttribute('y1', CY);
+    activePathHi.setAttribute('x2', nx.toFixed(2));
+    activePathHi.setAttribute('y2', ny.toFixed(2));
+    activePathHi.setAttribute('opacity', '1');
+    activeAnchor.setAttribute('x', (nx - 3.5).toFixed(1));
+    activeAnchor.setAttribute('y', (ny - 3.5).toFixed(1));
+    activeAnchor.setAttribute('opacity', '1');
+    showSmartGuidesAt(nx, ny, 'anchor', 'glyphbound');
+    showMeasurement(nx, ny, `X: ${nx.toFixed(2)} pt`, `Y: ${ny.toFixed(2)} pt`);
+
+    const deg = ((ang * 180) / Math.PI + 90 + 360) % 360;
+    if (draggingHand === 'minute') {
+      const mVal = Math.round(deg / 6) % 60;
+      mathMinute.textContent = `${(deg - 90).toFixed(1)}° → (${nx.toFixed(1)}, ${ny.toFixed(1)}) pt (${mVal}분)`;
+    } else {
+      const hVal = Math.floor(deg / 30) || 12;
+      mathHour.textContent = `${(deg - 90).toFixed(1)}° → (${nx.toFixed(1)}, ${ny.toFixed(1)}) pt (${hVal}시)`;
+    }
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!draggingHand) return;
+    draggingHand = null;
+    hideOverlays();
+  });
+
+  // UI Bindings
+  function setSpeed(val) {
+    speed = val;
+    document.querySelectorAll('.seg-group button').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.speed) === val);
+    });
+    if (mode === 'replay') statusMode.textContent = `Mode: Skydive ${speed}x Replay · 600 × 600 pt`;
+  }
+
+  document.querySelectorAll('.seg-group button').forEach((btn) => {
+    btn.addEventListener('click', () => setSpeed(Number(btn.dataset.speed)));
+  });
+
+  $('btnReplay').addEventListener('click', () => runSkydiveReplay());
+  $('btnLive').addEventListener('click', () => startLiveClock(true));
+  $('btnExportSvg').addEventListener('click', exportSVG);
+
+  function toggleFullscreenMode(forceOff = false) {
+    if (forceOff) {
+      document.body.classList.remove('fs-clock');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return;
+    }
+    const next = !document.body.classList.contains('fs-clock');
+    document.body.classList.toggle('fs-clock', next);
+    if (next && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (!next && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+  $('btnFullscreen').addEventListener('click', () => toggleFullscreenMode(false));
+  $('btnExitFs').addEventListener('click', () => toggleFullscreenMode(true));
+  window.addEventListener('keydown', (e) => {
+    if (document.activeElement === $('cmdInput')) return;
+    if (e.key === 'f' || e.key === 'F') toggleFullscreenMode(false);
+    if (e.key === 'Escape') toggleFullscreenMode(true);
+  });
+
+  // Right Tabs
+  document.querySelectorAll('.panel-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.panel-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      ['character', 'skydive', 'principle'].forEach((name) => {
+        $('tab-' + name).style.display = tab.dataset.tab === name ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Property Inputs
+  ['optFont', 'optFontSize', 'optNumerals'].forEach((id) => {
+    $(id).addEventListener('change', () => {
+      if (numbersGroup.children.length > 0) rebuildAllNumbersInstant();
+    });
+  });
+  $('optStroke').addEventListener('change', applyStyling);
+  $('chkSecond').addEventListener('change', applyStyling);
+  $('chkDarkBoard').addEventListener('change', applyStyling);
+  $('chkGuides').addEventListener('change', () => {
+    showGuides = $('chkGuides').checked;
+    if (!showGuides) {
+      hideOverlays();
+      setSubtitle('', '');
+    }
+  });
+
+  // Command Bar
+  const cmdInput = $('cmdInput');
+  $('btnCmdSend').addEventListener('click', () => {
+    const v = cmdInput.value;
+    cmdInput.value = '';
+    handleCommand(v);
+  });
+  cmdInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const v = cmdInput.value;
+      cmdInput.value = '';
+      handleCommand(v);
+    }
+  });
+  document.querySelectorAll('.chip').forEach((chip) => {
+    chip.addEventListener('click', () => handleCommand(chip.dataset.cmd));
+  });
+
+  // Web Speech API (Voice Control — $0 browser built-in)
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btnMic = $('btnMic');
+  let recognition = null;
+  if (SpeechRec) {
+    recognition = new SpeechRec();
+    recognition.lang = 'ko-KR';
+    recognition.interimResults = false;
+    recognition.onstart = () => {
+      btnMic.classList.add('listening');
+      btnMic.textContent = '🔴 듣는 중...';
+      setPipe(true, true, false, false);
+    };
+    recognition.onend = () => {
+      btnMic.classList.remove('listening');
+      btnMic.textContent = '🎤 말로 지시';
+    };
+    recognition.onresult = (e) => {
+      const spoken = e.results[0][0].transcript;
+      cmdInput.value = spoken;
+      handleCommand(spoken);
+    };
+    recognition.onerror = () => {
+      btnMic.classList.remove('listening');
+      btnMic.textContent = '🎤 말로 지시';
+      setSubtitle('음성 인식 권한 또는 마이크를 확인하세요', '텍스트 명령창은 오프라인에서도 100% 작동합니다');
+    };
+    btnMic.addEventListener('click', () => {
+      try { recognition.start(); } catch (_) {}
+    });
+  } else {
+    btnMic.title = '이 브라우저는 Web Speech API를 지원하지 않습니다 (Edge/Chrome 권장)';
+    btnMic.addEventListener('click', () => {
+      setSubtitle('Edge/Chrome에서 음성 인식을 지원합니다', '아래 텍스트 명령창에 바로 입력해 주세요');
+    });
+  }
+
+  // Digital Clock Top Header Updater
+  function updateDigitalHeader() {
+    const now = new Date();
+    digitalClock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+  }
+  updateDigitalHeader();
+  setInterval(updateDigitalHeader, 500);
+
+  // Auto-Start Skydive 2x Replay on Launch (or ?mode=live for instant live clock)
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') === 'live') {
+    startLiveClock(true);
+  } else {
+    runSkydiveReplay();
+  }
+})();
+</script>
+</body>
+</html>

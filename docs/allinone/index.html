@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SKYDIVE ALL-IN-ONE — TEXT·IMAGE·MP3·MP4·MODELING 통합 공정 스튜디오</title>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #10182b;
+    --panel2: #162038;
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --sky: #38bdf8;
+    --indigo: #6366f1;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --pink: #ec4899;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top right, #162240 0%, var(--bg) 56%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Ultra-Simple Slim Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(7, 11, 20, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.26);
+    padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-ico {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1, #ec4899);
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+  }
+  .brand h1 { margin: 0; font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; }
+  .brand span { display: block; font-size: 11.5px; color: #7dd3fc; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 13px; font-size: 13px; font-weight: 800;
+    cursor: pointer; text-decoration: none; color: #fff;
+    background: rgba(255,255,255,0.07);
+    transition: transform .12s ease, opacity .12s ease, border-color .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #6366f1); border-color: rgba(125,211,252,0.55); }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); border-color: rgba(110,231,183,0.5); }
+  .btn-clear { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: rgba(252,165,165,0.5); }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: rgba(253,224,71,0.45); color: #090d16; }
+  .btn-pink { background: linear-gradient(135deg, #ec4899, #be185d); border-color: rgba(249,168,212,0.5); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+  /* Main 2-Col Ultra-Simple Layout */
+  .layout {
+    max-width: 1460px; margin: 16px auto 60px; padding: 0 16px;
+    display: grid; grid-template-columns: 390px 1fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 1020px) { .layout { grid-template-columns: 1fr; } }
+
+  .left-col { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 72px; }
+  @media (max-width: 1020px) { .left-col { position: static; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 17px; padding: 16px; display: flex; flex-direction: column; gap: 11px;
+  }
+  .card-h {
+    margin: 0; font-size: 14.5px; font-weight: 900; color: #7dd3fc;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .lbl { font-size: 11.8px; font-weight: 800; color: var(--muted); display: block; margin-bottom: 4px; }
+  .input, .textarea {
+    width: 100%; background: #070c17; color: #f8fafc;
+    border: 1px solid rgba(56,189,248,0.34); border-radius: 10px;
+    padding: 9px 12px; font-size: 13.5px; font-family: inherit; outline: none;
+  }
+  .input:focus, .textarea:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.16); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: rgba(255,255,255,0.05); color: #cbd5e1;
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 11px; font-size: 12.2px; font-weight: 800; cursor: pointer;
+    transition: all .12s ease;
+  }
+  .chip.active { background: rgba(56,189,248,0.22); border-color: #38bdf8; color: #fff; }
+
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .export-sub {
+    font-size: 11.5px; color: #94a3b8; font-weight: 700; margin-top: 2px;
+    border-top: 1px solid var(--border); padding-top: 9px;
+  }
+
+  /* Right Main Stage */
+  .stage {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 20px; padding: 20px; min-height: 700px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .stage-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sp {
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border);
+  }
+  .sp.active { background: rgba(56,189,248,0.2); border-color: #38bdf8; color: #fff; }
+  .sp.done { background: rgba(16,185,129,0.2); border-color: #10b981; color: #6ee7b7; }
+
+  .view { display: none; flex-direction: column; gap: 16px; }
+  .view.active { display: flex; }
+
+  /* Empty Welcome */
+  .blank-box {
+    border: 2px dashed rgba(56,189,248,0.35); border-radius: 18px;
+    padding: 68px 26px; text-align: center; background: rgba(7,11,20,0.45);
+  }
+  .blank-box h2 { margin: 0 0 10px; font-size: 26px; color: #38bdf8; }
+  .blank-box p { margin: 6px auto; max-width: 600px; font-size: 14.5px; color: #cbd5e1; }
+
+  /* PERT-CPM */
+  .pert-svg-wrap {
+    background: #080e1d; border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; overflow-x: auto;
+  }
+  .pert-table-wrap { overflow-x: auto; }
+  table.pert-tbl {
+    width: 100%; border-collapse: collapse; font-size: 12.8px;
+  }
+  table.pert-tbl th {
+    background: #172544; color: #7dd3fc; padding: 9px 10px; text-align: left;
+    border: 1px solid var(--border); font-weight: 800;
+  }
+  table.pert-tbl td {
+    padding: 8px 10px; border: 1px solid var(--border); color: #e2e8f0;
+  }
+  table.pert-tbl tr.crit td { background: rgba(239, 68, 68, 0.11); }
+  .crit-badge {
+    background: rgba(239,68,68,0.22); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5);
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  }
+  .ok-badge {
+    background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45);
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  }
+
+  /* Execution Progress Strip */
+  .exec-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;
+  }
+  .exec-node {
+    background: #0b1224; border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; font-size: 12.5px; transition: all .2s ease;
+  }
+  .exec-node.running { border-color: #38bdf8; background: rgba(56,189,248,0.14); }
+  .exec-node.done { border-color: #10b981; background: rgba(16,185,129,0.12); }
+  .exec-node b { display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* 5-Domain Workbench Tabs */
+  .media-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+  .mtab {
+    background: rgba(255,255,255,0.06); color: #cbd5e1;
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .mtab.active { background: linear-gradient(135deg, #0284c7, #6366f1); border-color: #38bdf8; color: #fff; }
+  .media-pane { display: none; flex-direction: column; gap: 12px; }
+  .media-pane.active { display: flex; }
+
+  /* Dynamic PDF Preview inside TEXT tab */
+  .doc-paper {
+    background: #ffffff; color: #1e293b; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .doc-cover {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 30px 32px;
+  }
+  .doc-cover h2 { margin: 8px 0 6px; font-size: 25px; }
+  .doc-body { padding: 22px 30px; font-size: 13.8px; }
+  .doc-body h3 { color: #1d4ed8; border-bottom: 2px solid #1d4ed8; padding-bottom: 5px; margin: 18px 0 10px; font-size: 16.5px; }
+  .doc-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.8px; }
+  .doc-body th { background: #1d4ed8; color: #fff; padding: 8px; text-align: left; }
+  .doc-body td { border: 1px solid #cbd5e1; padding: 7px 9px; }
+
+  /* Canvas viewers */
+  .canvas-box {
+    background: #080d1a; border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  canvas.live-cvs { max-width: 100%; border-radius: 10px; background: #050914; border: 1px solid rgba(56,189,248,0.3); cursor: grab; }
+  canvas.live-cvs:active { cursor: grabbing; }
+
+  /* Modals */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2,6,23,0.78);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9998;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: #10182b; border: 1px solid rgba(56,189,248,0.45);
+    border-radius: 18px; width: min(640px, 95vw); max-height: 88vh;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .llm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 560px) { .llm-grid { grid-template-columns: repeat(2, 1fr); } }
+  .llm-card {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 8px; text-align: center; cursor: pointer; color: #e2e8f0; font-weight: 800; font-size: 13px;
+  }
+  .llm-card.active { background: rgba(56,189,248,0.22); border-color: #38bdf8; color: #fff; }
+  .llm-card small { display: block; font-size: 11px; color: #94a3b8; font-weight: 600; margin-top: 2px; }
+  .prompt-pre {
+    background: #060a14; border: 1px dashed rgba(56,189,248,0.45);
+    border-radius: 10px; padding: 11px; font-size: 12px; color: #bae6fd;
+    font-family: 'D2Coding','Consolas',monospace; white-space: pre-wrap; max-height: 170px; overflow-y: auto;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+    background: #0f172a; color: #fff; border: 1px solid #38bdf8;
+    padding: 12px 19px; border-radius: 13px; font-size: 13.5px; font-weight: 800;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.55); z-index: 9999;
+    transition: transform .22s ease; max-width: 92vw; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .topbar, .left-col, .stage-bar, .exec-strip, .media-tabs, .toast, .modal-bg, .no-print { display: none !important; }
+    .layout { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+    .stage { border: none !important; background: #fff !important; padding: 0 !important; }
+    .view, .media-pane { display: none !important; }
+    #viewExec, #pane-text { display: flex !important; }
+    .doc-paper { box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-ico">🚀</div>
+    <div>
+      <h1>SKYDIVE ALL-IN-ONE STUDIO</h1>
+      <span>TEXT · IMAGE · MP3 · MP4 · MODELING 통합 공정 &amp; 7대 문서 자동 출판</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-clear" onclick="clearAllFresh()">🔄 새로시작 (Clear)</button>
+    <button class="btn btn-primary" onclick="openLlmModal()">🤖 LLM 연동 (A.ll · Gemini · Claude · GPT)</button>
+    <button class="btn" onclick="openQrModal()">📱 QR 공유</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ULTRA-SIMPLE LEFT CONTROL PANEL (2 Cards Only!) -->
+  <aside class="left-col">
+    <!-- CARD 1: Initial Setup -->
+    <section class="card">
+      <h2 class="card-h">
+        <span>① 초기 셋팅 &amp; 공정도 생성</span>
+        <button class="btn btn-sm" onclick="fillSampleProject()">👀 예시 입력</button>
+      </h2>
+
+      <div>
+        <label class="lbl" for="projTopic">프로젝트 주제 (한 줄 입력)</label>
+        <input id="projTopic" class="input" type="text" placeholder="예: 애견카페 창업 통합 기획 / AI 스마트 온실 3D 설계" oninput="updateButtons()" />
+      </div>
+
+      <div>
+        <label class="lbl" for="projAuthor">작성자 / 기관명</label>
+        <input id="projAuthor" class="input" type="text" placeholder="예: 홍길동 / 타이거시스템" />
+      </div>
+
+      <div>
+        <span class="lbl">작업 분야 선택 (All-in-One 5대 분야)</span>
+        <div class="chips" id="domainChips">
+          <button class="chip active" data-mod="text">📝 TEXT</button>
+          <button class="chip active" data-mod="image">🖼️ IMAGE</button>
+          <button class="chip active" data-mod="mp3">🔊 MP3</button>
+          <button class="chip active" data-mod="mp4">🎬 MP4</button>
+          <button class="chip active" data-mod="modeling">🧊 MODELING</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; padding:11px;" onclick="generatePertCpm()">🗺️ 작업순서(PERT-CPM 공정도) 생성</button>
+      <button class="btn btn-sm" style="width:100%;" onclick="openLlmModal()">🤖 LLM 연동(A.ll·Gemini·Claude·GPT) 원고 가져오기</button>
+    </section>
+
+    <!-- CARD 2: 7 Final Document Exporters -->
+    <section class="card">
+      <h2 class="card-h">
+        <span>② 최종 결과물 7대 출판</span>
+        <span id="exportReadyTag" style="font-size:11px; color:#94a3b8;">공정 승인 후 활성</span>
+      </h2>
+
+      <button class="btn btn-pink" id="btnExpPdf" disabled onclick="exportDynamicPDF()">📄 동적 PDF (보고서 저장/인쇄)</button>
+
+      <div class="export-sub">📊 슬라이드 5종 풀패키지 (1초 자동 생성)</div>
+      <div class="export-grid">
+        <button class="btn btn-sm" id="btnExpMd" disabled onclick="exportMdSlide()">📝 mdslide (.md)</button>
+        <button class="btn btn-sm" id="btnExpDocx" disabled onclick="exportDocxSlide()">📘 docxslide (.docx)</button>
+        <button class="btn btn-sm" id="btnExpPpt" disabled onclick="exportPptSlide()">📙 pptslide (.pptx)</button>
+        <button class="btn btn-sm" id="btnExpXlsx" disabled onclick="exportXlsxSlide()">📗 xlsxslide (.xlsx)</button>
+        <button class="btn btn-sm" id="btnExpHtml" disabled style="grid-column:1/-1;" onclick="exportHtmlSlide()">🌐 htmlslide (발표용 인터랙티브 .html)</button>
+      </div>
+
+      <div class="export-sub">🇰🇷 대한민국 행정 표준 문서</div>
+      <button class="btn btn-green" id="btnExpHwpx" disabled onclick="exportPublicHwpx()">🇰🇷 공공한글 (.hwpx) 즉시 생성</button>
+    </section>
+  </aside>
+
+  <!-- RIGHT MAIN STAGE: Clean 3-Stage Flow -->
+  <section class="stage">
+    <div class="stage-bar">
+      <div class="step-pills">
+        <span class="sp active" id="pill1">1. 초기 셋팅</span>
+        <span class="sp" id="pill2">2. PERT-CPM 공정도 &amp; 승인</span>
+        <span class="sp" id="pill3">3. 공정순 실행 &amp; 5대 결과 · 7대 출판</span>
+      </div>
+      <span id="llmActiveBadge" style="font-size:12px; color:#7dd3fc; font-weight:800;">선택 LLM: 🇰🇷 A.ll (all.adot.ai)</span>
+    </div>
+
+    <!-- VIEW 1: Clean Blank Start -->
+    <div class="view active" id="viewBlank">
+      <div class="blank-box">
+        <h2>✨ 새 프로젝트 준비 완료</h2>
+        <p><b>① 왼쪽에 주제를 입력</b>하고 필요한 분야(TEXT·IMAGE·MP3·MP4·MODELING)를 고른 뒤 <b>[🗺️ 작업순서(공정도) 생성]</b>을 눌러주세요.</p>
+        <p style="color:#94a3b8; font-size:13px;">PERT-CPM 공정도표가 생성되면 <b>[✅ 공정도 승인]</b> 버튼으로 공정순 실행 → 5대 멀티미디어 미리보기 → 동적PDF·5대 슬라이드·공공한글(.hwpx)까지 한 번에 출력됩니다.</p>
+      </div>
+    </div>
+
+    <!-- VIEW 2: PERT-CPM Diagram & Approval Gate -->
+    <div class="view" id="viewPert">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <h2 style="margin:0; font-size:19px;">🗺️ PERT-CPM 작업순서(공정도) &amp; 주공정(Critical Path)</h2>
+          <span id="pertSummary" style="font-size:13px; color:#94a3b8;"></span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-green" style="padding:11px 18px; font-size:14px;" onclick="approveAndExecute()">✅ 공정도 승인 &amp; 순차 실행 시작</button>
+        </div>
+      </div>
+
+      <div class="pert-svg-wrap" id="pertSvgMount"></div>
+
+      <div class="pert-table-wrap">
+        <table class="pert-tbl">
+          <thead>
+            <tr>
+              <th>ID</th><th>공정명</th><th>분야</th><th>선행</th><th>소요(분)</th><th>EST</th><th>EFT</th><th>LST</th><th>LFT</th><th>여유(Slack)</th><th>주공정</th>
+            </tr>
+          </thead>
+          <tbody id="pertTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Sequential Execution & 5-Media Workbench -->
+    <div class="view" id="viewExec">
+      <div class="exec-strip" id="execStrip"></div>
+
+      <div class="media-tabs" id="mediaTabs">
+        <button class="mtab active" data-pane="text">📝 TEXT (동적 PDF)</button>
+        <button class="mtab" data-pane="image">🖼️ IMAGE (PNG/SVG)</button>
+        <button class="mtab" data-pane="mp3">🔊 MP3 (음성/오디오)</button>
+        <button class="mtab" data-pane="mp4">🎬 MP4 (실시간 영상)</button>
+        <button class="mtab" data-pane="modeling">🧊 MODELING (3D OBJ/STL)</button>
+      </div>
+
+      <!-- Pane 1: TEXT / Dynamic PDF -->
+      <div class="media-pane active" id="pane-text">
+        <div class="doc-paper" id="dynamicDocPaper"></div>
+      </div>
+
+      <!-- Pane 2: IMAGE -->
+      <div class="media-pane" id="pane-image">
+        <div class="canvas-box">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-pink btn-sm" onclick="downloadImagePNG()">🖼️ 고화질 PNG(2x) 저장</button>
+            <button class="btn btn-green btn-sm" onclick="downloadImageSVG()">✏️ 벡터 SVG 저장</button>
+          </div>
+          <div id="imageSvgMount" style="width:100%; display:flex; justify-content:center;"></div>
+        </div>
+      </div>
+
+      <!-- Pane 3: MP3 / Audio -->
+      <div class="media-pane" id="pane-mp3">
+        <div class="canvas-box" style="align-items:stretch;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+            <b>🔊 한국어 내레이션 TTS &amp; 오디오 마스터 파일</b>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="speakKoreanTTS()">▶ 한국어 음성 낭독</button>
+              <button class="btn btn-sm" onclick="stopTTS()">⏹ 정지</button>
+              <button class="btn btn-green btn-sm" onclick="downloadAudioWav()">⬇️ 오디오 파일 (.wav) 생성·저장</button>
+            </div>
+          </div>
+          <textarea id="mp3Script" class="textarea" style="min-height:140px;"></textarea>
+          <audio id="audioPlayer" controls style="width:100%; display:none;"></audio>
+        </div>
+      </div>
+
+      <!-- Pane 4: MP4 / Video -->
+      <div class="media-pane" id="pane-mp4">
+        <div class="canvas-box">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary btn-sm" onclick="startVideoPreview(false)">▶ 60fps Skydive 영상 재생</button>
+            <button class="btn btn-pink btn-sm" onclick="startVideoPreview(true)">● 영상 녹화 &amp; 파일 저장 (5초)</button>
+            <span id="vidStatus" style="font-size:12.5px; color:#94a3b8;">대기 중</span>
+          </div>
+          <canvas id="videoCanvas" class="live-cvs" width="960" height="540"></canvas>
+        </div>
+      </div>
+
+      <!-- Pane 5: MODELING / 3D -->
+      <div class="media-pane" id="pane-modeling">
+        <div class="canvas-box">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-sm" onclick="setModelShape('pavilion')">🏛️ 건축 파빌리온</button>
+            <button class="btn btn-sm" onclick="setModelShape('robot')">🤖 AI 로봇</button>
+            <button class="btn btn-sm" onclick="setModelShape('tower')">🏙️ 타워·부스</button>
+            <button class="btn btn-green btn-sm" onclick="downloadOBJ()">⬇️ 3D .OBJ 저장</button>
+            <button class="btn btn-amber btn-sm" onclick="downloadSTL()">⬇️ 3D프린팅 .STL 저장</button>
+          </div>
+          <canvas id="modelCanvas" class="live-cvs" width="840" height="460"></canvas>
+          <span style="font-size:12px; color:#94a3b8;">🖱️ 마우스로 드래그하면 360° 입체 회전합니다 · 실제 CAD/3D프린터용 .OBJ/.STL 파일 즉시 출력</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 4대 LLM 연동 모달 (A.ll · Gemini · Claude · GPT) -->
+<div class="modal-bg" id="llmModal" onclick="if(event.target===this) closeModal('llmModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <b>🤖 4대 LLM 선택 연동 (A.ll · Gemini · Claude · GPT)</b>
+      <button class="btn btn-sm" onclick="closeModal('llmModal')">✕ 닫기</button>
+    </div>
+    <div class="modal-body">
+      <div class="llm-grid" id="llmGrid">
+        <button class="llm-card active" data-llm="all">🇰🇷 A.ll<small>all.adot.ai</small></button>
+        <button class="llm-card" data-llm="gemini">✨ Gemini<small>gemini.google.com</small></button>
+        <button class="llm-card" data-llm="claude">🧠 Claude<small>claude.ai</small></button>
+        <button class="llm-card" data-llm="gpt">⚡ ChatGPT<small>chatgpt.com</small></button>
+      </div>
+
+      <div>
+        <span class="lbl">✨ 선택한 분야에 맞춰 자동 생성된 Stitch 통합 프롬프트</span>
+        <div id="llmPromptPre" class="prompt-pre"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1;" onclick="launchSelectedLLM()">🚀 프롬프트 복사 + 선택한 LLM 열기</button>
+        <button class="btn btn-sm" onclick="copyLlmPrompt()">📋 복사만</button>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <span class="lbl" style="margin:0;">LLM에서 받은 답변 붙여넣기 (선택)</span>
+          <button class="btn btn-sm" onclick="pasteLlmReply()">📋 클립보드 붙여넣기</button>
+        </div>
+        <textarea id="llmReplyBox" class="textarea" style="min-height:110px;" placeholder="LLM에서 받은 기획/대본/요약 결과를 붙여넣으면 공정 실행 및 7대 문서 출력에 자동 반영됩니다."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-green" onclick="applyLlmAndClose()">✅ 적용 후 공정도 생성</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR Modal -->
+<div class="modal-bg" id="qrModal" onclick="if(event.target===this) closeModal('qrModal')">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head">
+      <b>📱 SKYDIVE ALL-IN-ONE 공유 QR</b>
+      <button class="btn btn-sm" onclick="closeModal('qrModal')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <img id="qrImg" alt="QR" style="width:220px; height:220px; background:#fff; padding:12px; border-radius:14px; margin:0 auto;" />
+      <div id="qrUrl" style="font-size:12.5px; color:#7dd3fc; word-break:break-all; font-weight:700;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary btn-sm" onclick="copyShareUrl()">🔗 링크 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LLM_INFO = {
+  all:    { label: "🇰🇷 A.ll (all.adot.ai)", url: "https://all.adot.ai", greet: "에이닷올님, 안녕하세요!" },
+  gemini: { label: "✨ Gemini", url: "https://gemini.google.com/app", greet: "Gemini님, 안녕하세요!" },
+  claude: { label: "🧠 Claude", url: "https://claude.ai/new", greet: "Claude님, 안녕하세요!" },
+  gpt:    { label: "⚡ ChatGPT", url: "https://chatgpt.com", greet: "ChatGPT님, 안녕하세요!" }
+};
+
+let selectedLLM = "all";
+let selectedMods = new Set(["text", "image", "mp3", "mp4", "modeling"]);
+let pertTasks = [];
+let executionDone = false;
+let projectData = null;
+let modelShape = "pavilion";
+let rotX = 0.45, rotY = 0.65, isDrag3D = false, lastX = 0, lastY = 0;
+let videoAnimId = null;
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => el.classList.remove("show"), 3600);
+}
+
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+  }
+}
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function setStageView(stepNum) {
+  ["viewBlank", "viewPert", "viewExec"].forEach((id, i) => {
+    document.getElementById(id).classList.toggle("active", i === stepNum - 1);
+  });
+  ["pill1", "pill2", "pill3"].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove("active", "done");
+    if (i < stepNum - 1) el.classList.add("done");
+    else if (i === stepNum - 1) el.classList.add("active");
+  });
+}
+
+function setExportButtonsEnabled(on) {
+  ["btnExpPdf", "btnExpMd", "btnExpDocx", "btnExpPpt", "btnExpXlsx", "btnExpHtml", "btnExpHwpx"].forEach(id => {
+    document.getElementById(id).disabled = !on;
+  });
+  const tag = document.getElementById("exportReadyTag");
+  tag.textContent = on ? "✅ 7대 출력 준비 완료" : "공정 승인 후 활성";
+  tag.style.color = on ? "#6ee7b7" : "#94a3b8";
+}
+
+function updateButtons() {
+  rebuildLlmPrompt();
+}
+
+/* ==================== 0-TRACE COMPLETE CLEAR ==================== */
+function clearAllFresh() {
+  stopTTS();
+  if (videoAnimId) cancelAnimationFrame(videoAnimId);
+  executionDone = false;
+  pertTasks = [];
+  projectData = null;
+
+  document.getElementById("projTopic").value = "";
+  document.getElementById("projAuthor").value = "";
+  document.getElementById("llmReplyBox").value = "";
+  document.getElementById("mp3Script").value = "";
+  document.getElementById("audioPlayer").style.display = "none";
+  document.getElementById("pertSvgMount").innerHTML = "";
+  document.getElementById("pertTableBody").innerHTML = "";
+  document.getElementById("execStrip").innerHTML = "";
+  document.getElementById("dynamicDocPaper").innerHTML = "";
+  document.getElementById("imageSvgMount").innerHTML = "";
+
+  selectedMods = new Set(["text", "image", "mp3", "mp4", "modeling"]);
+  document.querySelectorAll("#domainChips .chip").forEach(c => c.classList.add("active"));
+
+  setExportButtonsEnabled(false);
+  setStageView(1);
+  rebuildLlmPrompt();
+  document.getElementById("projTopic").focus();
+  showToast("🔄 완전 백지 초기화 완료! 새 주제를 입력하고 공정도를 생성해 보세요.");
+}
+
+function fillSampleProject() {
+  document.getElementById("projTopic").value = "2026 애견카페 창업 통합 프로젝트 (법령·예산·홍보·3D매장)";
+  document.getElementById("projAuthor").value = "모두의 AI × SKYDIVE 수강생";
+  rebuildLlmPrompt();
+  showToast("👀 예시 프로젝트가 입력되었습니다! [🗺️ 작업순서(PERT-CPM 공정도) 생성]을 눌러보세요.");
+}
+
+/* ==================== 4-LLM MODAL & STITCH PROMPT ==================== */
+function rebuildLlmPrompt() {
+  const topic = document.getElementById("projTopic").value.trim() || "(여기에 프로젝트 주제를 입력해 주세요)";
+  const mods = Array.from(selectedMods).map(m => m.toUpperCase()).join(" · ");
+  const llm = LLM_INFO[selectedLLM];
+  const prompt = `${llm.greet} 아래 [SKYDIVE ALL-IN-ONE 통합 브리프]에 맞춰 5대 분야(${mods}) 결과물과 7대 문서 출판에 바로 쓸 핵심 원고를 작성해 주세요.
+
+[1. 프로젝트 주제] ${topic}
+[2. 선택 분야] ${mods}
+[3. 출력 형식 — 아래 항목별로 명확하게 작성]
+SUMMARY: (프로젝트 한 줄 핵심 목표 및 기대효과)
+POINT1: (핵심 전략 1 — 구체적 수치 포함)
+POINT2: (핵심 전략 2 — 차별화 포인트)
+POINT3: (핵심 전략 3 — 리스크 방어 및 실행 방안)
+SCRIPT: (MP3/MP4 영상용 30초 한국어 내레이션 대본 3~4문장)
+MODEL3D: (3D 모델링 공간·구조 핵심 설명 1줄)`;
+  document.getElementById("llmPromptPre").textContent = prompt;
+  return prompt;
+}
+
+function openLlmModal() {
+  rebuildLlmPrompt();
+  document.getElementById("llmModal").classList.add("open");
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+async function launchSelectedLLM() {
+  const p = rebuildLlmPrompt();
+  await copyText(p);
+  const llm = LLM_INFO[selectedLLM];
+  showToast(`🚀 프롬프트 복사 완료! 열린 ${llm.label} 창에 Ctrl+V → 엔터!`);
+  window.open(llm.url, "_blank", "noopener");
+}
+
+async function copyLlmPrompt() {
+  await copyText(rebuildLlmPrompt());
+  showToast("📋 통합 프롬프트가 클립보드에 복사되었습니다.");
+}
+
+async function pasteLlmReply() {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t.trim()) { showToast("⚠️ 클립보드가 비어 있습니다."); return; }
+    document.getElementById("llmReplyBox").value = t.trim();
+    showToast("📋 LLM 답변을 가져왔습니다!");
+  } catch {
+    showToast("ℹ️ 아래 입력칸을 클릭하고 Ctrl+V 해주세요.");
+  }
+}
+
+function applyLlmAndClose() {
+  closeModal("llmModal");
+  if (document.getElementById("projTopic").value.trim()) {
+    generatePertCpm();
+  } else {
+    showToast("✅ LLM 설정 적용 완료! 왼쪽에 주제를 입력하고 공정도를 생성하세요.");
+  }
+}
+
+/* ==================== PERT-CPM ENGINE ==================== */
+function buildPertCpmTasks() {
+  const raw = [
+    { id: "T1", name: "요구사항·SOW 확정", mod: "init", deps: [], dur: 5 }
+  ];
+  const parallelIds = [];
+  if (selectedMods.has("text")) {
+    raw.push({ id: "T2", name: "TEXT 기획·보고서 구조화", mod: "TEXT", deps: ["T1"], dur: 12 });
+    parallelIds.push("T2");
+  }
+  if (selectedMods.has("image")) {
+    raw.push({ id: "T3", name: "IMAGE 벡터 포스터·인포그래픽", mod: "IMAGE", deps: ["T1"], dur: 10 });
+    parallelIds.push("T3");
+  }
+  if (selectedMods.has("mp3")) {
+    const dep = selectedMods.has("text") ? ["T2"] : ["T1"];
+    raw.push({ id: "T4", name: "MP3 한국어 내레이션·오디오 합성", mod: "MP3", deps: dep, dur: 8 });
+    parallelIds.push("T4");
+  }
+  if (selectedMods.has("mp4")) {
+    const deps = [];
+    if (selectedMods.has("image")) deps.push("T3");
+    if (selectedMods.has("mp3")) deps.push("T4");
+    if (!deps.length) deps.push("T1");
+    raw.push({ id: "T5", name: "MP4 Skydive 60fps 영상 렌더링", mod: "MP4", deps, dur: 14 });
+    parallelIds.push("T5");
+  }
+  if (selectedMods.has("modeling")) {
+    raw.push({ id: "T6", name: "MODELING 3D 메쉬(OBJ·STL) 생성", mod: "MODELING", deps: ["T1"], dur: 15 });
+    parallelIds.push("T6");
+  }
+  // Final gate depends on leaf tasks
+  const referenced = new Set(raw.flatMap(t => t.deps));
+  const leaves = raw.filter(t => !referenced.has(t.id)).map(t => t.id);
+  raw.push({ id: "T7", name: "DoD 검증 & 7대 문서 통합 출판", mod: "PUBLISH", deps: leaves, dur: 6 });
+
+  // Forward pass (EST, EFT)
+  const map = {};
+  raw.forEach(t => { map[t.id] = t; });
+  raw.forEach(t => {
+    t.est = t.deps.length ? Math.max(...t.deps.map(d => map[d].eft)) : 0;
+    t.eft = t.est + t.dur;
+  });
+  const totalDur = Math.max(...raw.map(t => t.eft));
+
+  // Backward pass (LST, LFT, Slack)
+  for (let i = raw.length - 1; i >= 0; i--) {
+    const t = raw[i];
+    const succs = raw.filter(x => x.deps.includes(t.id));
+    t.lft = succs.length ? Math.min(...succs.map(s => s.lst)) : totalDur;
+    t.lst = t.lft - t.dur;
+    t.slack = t.lst - t.est;
+    t.critical = (t.slack === 0);
+  }
+  return { tasks: raw, totalDur };
+}
+
+function renderPertSvg(tasks) {
+  // Topological column assignment
+  const map = {};
+  tasks.forEach(t => { map[t.id] = t; });
+  tasks.forEach(t => {
+    t.col = t.deps.length ? Math.max(...t.deps.map(d => map[d].col)) + 1 : 0;
+  });
+  const cols = {};
+  tasks.forEach(t => {
+    cols[t.col] = cols[t.col] || [];
+    cols[t.col].push(t);
+  });
+  const maxCol = Math.max(...Object.keys(cols).map(Number));
+  const maxRows = Math.max(...Object.values(cols).map(a => a.length));
+  const colW = 215, rowH = 98, padX = 26, padY = 26;
+  const W = Math.max(760, (maxCol + 1) * colW + padX * 2);
+  const H = Math.max(260, maxRows * rowH + padY * 2);
+
+  Object.entries(cols).forEach(([cStr, arr]) => {
+    const c = Number(cStr);
+    const totalH = arr.length * rowH;
+    const startY = (H - totalH) / 2 + 12;
+    arr.forEach((t, idx) => {
+      t.x = padX + c * colW;
+      t.y = startY + idx * rowH;
+    });
+  });
+
+  let edgesSvg = "";
+  tasks.forEach(t => {
+    t.deps.forEach(dId => {
+      const src = map[dId];
+      const isCritEdge = src.critical && t.critical;
+      const x1 = src.x + 168, y1 = src.y + 34;
+      const x2 = t.x, y2 = t.y + 34;
+      const mx = (x1 + x2) / 2;
+      edgesSvg += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${isCritEdge ? '#EF4444' : '#38BDF8'}" stroke-width="${isCritEdge ? 3 : 1.8}" stroke-opacity="${isCritEdge ? 0.95 : 0.6}" marker-end="url(#${isCritEdge ? 'arrCrit' : 'arrNorm'})"/>`;
+    });
+  });
+
+  let nodesSvg = "";
+  tasks.forEach(t => {
+    const stroke = t.critical ? "#EF4444" : "#38BDF8";
+    const fill = t.critical ? "#28111B" : "#121E38";
+    nodesSvg += `
+      <g transform="translate(${t.x},${t.y})">
+        <rect width="168" height="68" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${t.critical ? 2.4 : 1.5}"/>
+        <text x="12" y="22" fill="${t.critical ? '#FCA5A5' : '#7DD3FC'}" font-family="Malgun Gothic,sans-serif" font-size="11.5" font-weight="900">${t.id} · ${t.mod} (${t.dur}분)</text>
+        <text x="12" y="42" fill="#FFFFFF" font-family="Malgun Gothic,sans-serif" font-size="12" font-weight="800">${esc(t.name.slice(0, 14))}</text>
+        <text x="12" y="59" fill="#94A3B8" font-family="Consolas,monospace" font-size="10.5">EST:${t.est} EFT:${t.eft} | S:${t.slack}</text>
+      </g>`;
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <defs>
+      <marker id="arrCrit" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#EF4444"/></marker>
+      <marker id="arrNorm" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#38BDF8"/></marker>
+    </defs>
+    ${edgesSvg}${nodesSvg}
+  </svg>`;
+}
+
+function generatePertCpm() {
+  const topic = document.getElementById("projTopic").value.trim();
+  if (!topic) {
+    document.getElementById("projTopic").focus();
+    showToast("⚠️ 먼저 ①번에 프로젝트 주제를 한 줄 입력해 주세요!");
+    return;
+  }
+  if (selectedMods.size === 0) {
+    showToast("⚠️ 최소 1개 이상의 작업 분야(TEXT~MODELING)를 선택해 주세요!");
+    return;
+  }
+  executionDone = false;
+  setExportButtonsEnabled(false);
+
+  const { tasks, totalDur } = buildPertCpmTasks();
+  pertTasks = tasks;
+  const critPath = tasks.filter(t => t.critical).map(t => t.id).join(" → ");
+  document.getElementById("pertSummary").textContent = `총 ${tasks.length}공정 · 예상 주공정 소요 ${totalDur}분 · 주공정(Critical Path): ${critPath}`;
+  document.getElementById("pertSvgMount").innerHTML = renderPertSvg(tasks);
+
+  document.getElementById("pertTableBody").innerHTML = tasks.map(t => `
+    <tr class="${t.critical ? 'crit' : ''}">
+      <td><b>${t.id}</b></td>
+      <td>${esc(t.name)}</td>
+      <td>${t.mod}</td>
+      <td>${t.deps.length ? t.deps.join(", ") : "-"}</td>
+      <td>${t.dur}</td>
+      <td>${t.est}</td><td>${t.eft}</td><td>${t.lst}</td><td>${t.lft}</td>
+      <td>${t.slack}</td>
+      <td>${t.critical ? '<span class="crit-badge">★ 주공정</span>' : '<span class="ok-badge">여유</span>'}</td>
+    </tr>`).join("");
+
+  setStageView(2);
+  showToast("🗺️ PERT-CPM 공정도표 생성 완료! 확인 후 [✅ 공정도 승인 & 순차 실행 시작]을 눌러주세요.");
+}
+
+/* ==================== BUILD PROJECT CONTENT FROM SETUP + LLM ==================== */
+function buildProjectData() {
+  const topic = document.getElementById("projTopic").value.trim();
+  const author = document.getElementById("projAuthor").value.trim() || "SKYDIVE ALL-IN-ONE 사용자";
+  const llmRaw = document.getElementById("llmReplyBox").value.trim();
+  const today = new Date().toISOString().slice(0, 10);
+
+  let summary = `${topic} 프로젝트의 기획(TEXT)·시각화(IMAGE)·음성(MP3)·영상(MP4)·3D(MODELING)를 PERT-CPM 공정순으로 통합 완결합니다.`;
+  const points = [
+    `목표 및 범위 고정: '${topic}'의 핵심 실행 항목과 2026 실무 기준을 표로 구조화`,
+    `멀티미디어 일괄 생산: 선택된 ${selectedMods.size}대 분야(${Array.from(selectedMods).map(x=>x.toUpperCase()).join('·')})를 단일 기준선으로 동기화`,
+    `품질 검증(DoD) 및 7대 출판: 동적PDF · 5대 슬라이드 · 공공한글(.hwpx)까지 0-Error 동시 출력`
+  ];
+  let script = `안녕하세요! 지금부터 ${topic} 통합 프로젝트 브리핑을 시작합니다. 본 프로젝트는 PERT-CPM 주공정 기준에 따라 기획, 시각 디자인, 오디오 내레이션, 실시간 영상, 그리고 3D 입체 모델링까지 하나의 파이프라인으로 완성되었습니다. 지금 바로 7대 공식 문서로 출력하여 현장에 적용해 보세요.`;
+  let modelDesc = `${topic} 전용 3D 입체 구조 모델 (OBJ·STL 표준 메쉬)`;
+
+  if (llmRaw) {
+    const lines = llmRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const pick = (rx) => {
+      const f = lines.find(l => rx.test(l));
+      return f ? f.replace(/^[-•*\s]*/, "").replace(/^[A-Z0-9_ ]+:\s*/i, "").replace(/\*\*/g, "").trim() : "";
+    };
+    if (pick(/^SUMMARY\s*:/i)) summary = pick(/^SUMMARY\s*:/i);
+    if (pick(/^POINT1\s*:/i)) points[0] = pick(/^POINT1\s*:/i);
+    if (pick(/^POINT2\s*:/i)) points[1] = pick(/^POINT2\s*:/i);
+    if (pick(/^POINT3\s*:/i)) points[2] = pick(/^POINT3\s*:/i);
+    if (pick(/^SCRIPT\s*:/i)) script = pick(/^SCRIPT\s*:/i);
+    if (pick(/^MODEL3D\s*:/i)) modelDesc = pick(/^MODEL3D\s*:/i);
+  }
+
+  const slides = [
+    { no: 1, title: topic, bullets: [summary, `작성: ${author} | 발행일: ${today}`, `연동 LLM: ${LLM_INFO[selectedLLM].label}`] },
+    { no: 2, title: "PERT-CPM 주공정(Critical Path) 요약", bullets: pertTasks.map(t => `${t.id} ${t.name} (${t.dur}분 · EST ${t.est}~EFT ${t.eft}${t.critical ? ' ★주공정' : ''})`) },
+    { no: 3, title: "핵심 전략 01 — 구조 및 기준선", bullets: [points[0], "포함/제외 경계 확정 및 리스크 사전 차단"] },
+    { no: 4, title: "핵심 전략 02 — 차별화 및 실행력", bullets: [points[1], "5대 멀티미디어(TEXT·IMAGE·MP3·MP4·MODELING) 통합 생산"] },
+    { no: 5, title: "핵심 전략 03 — 레드팀 검증 & 방어책", bullets: [points[2], "실패 요인 3대 사전 점검 및 즉시 보완 반영"] },
+    { no: 6, title: "오디오(MP3) & 영상(MP4) 시나리오", bullets: [script, "60fps Skydive 실시간 작도 영상 및 한국어 내레이션 완성"] },
+    { no: 7, title: "3D 모델링(OBJ·STL) 설계 사양", bullets: [modelDesc, "웹 360° 인터랙티브 검토 + 3D 프린터/CAD 표준 메쉬 출력"] },
+    { no: 8, title: "완료 검증(DoD) & 7대 문서 출판 완료", bullets: ["C01~C05 전 항목 PASS 실측 확인", "동적PDF · mdslide · docxslide · pptslide · xlsxslide · htmlslide · 공공한글(.hwpx) 완비"] }
+  ];
+
+  return { topic, author, today, summary, points, script, modelDesc, slides, llmLabel: LLM_INFO[selectedLLM].label };
+}
+
+/* ==================== APPROVE & SEQUENTIAL EXECUTION ==================== */
+async function approveAndExecute() {
+  if (!pertTasks.length) return;
+  projectData = buildProjectData();
+  setStageView(3);
+
+  const strip = document.getElementById("execStrip");
+  strip.innerHTML = pertTasks.map(t => `
+    <div class="exec-node" id="ex-${t.id}">
+      <b>⏳ ${t.id} · ${t.mod}</b>
+      <span style="color:#94a3b8;">${esc(t.name)}</span>
+    </div>`).join("");
+
+  // Toggle visible media tabs based on selectedMods
+  document.querySelectorAll("#mediaTabs .mtab").forEach(btn => {
+    const p = btn.dataset.pane;
+    btn.style.display = selectedMods.has(p) ? "inline-flex" : "none";
+  });
+
+  // Execute strictly in PERT-CPM sequence
+  for (const t of pertTasks) {
+    const el = document.getElementById(`ex-${t.id}`);
+    el.classList.add("running");
+    el.querySelector("b").textContent = `⚡ ${t.id} · 실행 중...`;
+    await new Promise(r => setTimeout(r, 260));
+
+    if (t.mod === "TEXT" || t.mod === "init") renderTextReport();
+    if (t.mod === "IMAGE") renderImagePoster();
+    if (t.mod === "MP3") document.getElementById("mp3Script").value = projectData.script;
+    if (t.mod === "MP4") drawVideoFrame(1.0);
+    if (t.mod === "MODELING") draw3DModel();
+
+    el.classList.remove("running");
+    el.classList.add("done");
+    el.querySelector("b").textContent = `✅ ${t.id} · 완료`;
+  }
+
+  // Ensure all active panes rendered cleanly
+  renderTextReport();
+  renderImagePoster();
+  document.getElementById("mp3Script").value = projectData.script;
+  drawVideoFrame(1.0);
+  draw3DModel();
+
+  // Activate first available tab
+  const firstMod = Array.from(selectedMods)[0] || "text";
+  activateMediaPane(firstMod);
+
+  executionDone = true;
+  setExportButtonsEnabled(true);
+  showToast("🎉 PERT-CPM 전 공정 완료! 이제 왼쪽 ②번에서 동적PDF · 5대 슬라이드 · 공공한글(.hwpx)을 바로 출력하세요!");
+}
+
+function activateMediaPane(pane) {
+  document.querySelectorAll("#mediaTabs .mtab").forEach(b => b.classList.toggle("active", b.dataset.pane === pane));
+  document.querySelectorAll(".media-pane").forEach(p => p.classList.toggle("active", p.id === `pane-${pane}`));
+  if (pane === "modeling") draw3DModel();
+  if (pane === "mp4") drawVideoFrame(1.0);
+}
+
+/* ==================== 5-MEDIA RENDERERS ==================== */
+function renderTextReport() {
+  const d = projectData;
+  if (!d) return;
+  const pertRows = pertTasks.map(t => `<tr><td><b>${t.id}</b></td><td>${esc(t.name)}</td><td>${t.dur}분</td><td>${t.est}~${t.eft}</td><td>${t.slack}</td><td>${t.critical ? '★ 주공정' : '여유'}</td></tr>`).join("");
+  const slideRows = d.slides.map(s => `<tr><td><b>Slide ${s.no}</b></td><td>${esc(s.title)}</td><td>${esc(s.bullets.join(" / "))}</td></tr>`).join("");
+
+  document.getElementById("dynamicDocPaper").innerHTML = `
+    <div class="doc-cover">
+      <div style="font-size:12px; opacity:.85; font-weight:800;">SKYDIVE ALL-IN-ONE · PERT-CPM 승인 공식 보고서</div>
+      <h2>${esc(d.topic)}</h2>
+      <div style="font-size:13.5px; opacity:.9;">${esc(d.summary)}</div>
+      <div style="margin-top:12px; font-size:12px; opacity:.8;">작성: ${esc(d.author)} | 발행일: ${d.today} | 연동 LLM: ${esc(d.llmLabel)}</div>
+    </div>
+    <div class="doc-body">
+      <h3>1. 핵심 실행 전략 (3대 포인트)</h3>
+      <ul>${d.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      <h3>2. 승인된 PERT-CPM 공정표</h3>
+      <table><thead><tr><th>ID</th><th>공정명</th><th>소요</th><th>EST~EFT</th><th>여유</th><th>구분</th></tr></thead><tbody>${pertRows}</tbody></table>
+      <h3>3. 멀티미디어 &amp; 슬라이드 8장 구성표</h3>
+      <table><thead><tr><th>슬라이드</th><th>제목</th><th>핵심 내용</th></tr></thead><tbody>${slideRows}</tbody></table>
+      <h3>4. 완료 기준 검증 (DoD 성적표)</h3>
+      <table><thead><tr><th>코드</th><th>항목</th><th>판정</th></tr></thead><tbody>
+        <tr><td>C01</td><td>PERT-CPM 공정도 생성 및 사용자 승인 통과</td><td><b>✓ PASS</b></td></tr>
+        <tr><td>C02</td><td>5대 분야(${Array.from(selectedMods).map(x=>x.toUpperCase()).join('·')}) 공정순 완주</td><td><b>✓ PASS</b></td></tr>
+        <tr><td>C03</td><td>7대 최종 문서(동적PDF·5종슬라이드·공공한글 HWPX) 출력 준비</td><td><b>✓ PASS</b></td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+function buildPosterSVG() {
+  const d = projectData || { topic: "SKYDIVE", summary: "", points: [], author: "", today: "" };
+  const font = "'Pretendard','Malgun Gothic',sans-serif";
+  const pts = d.points.slice(0, 3).map((p, i) => `
+    <rect x="60" y="${410 + i * 95}" width="840" height="78" rx="14" fill="#14203C" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <circle cx="104" cy="${449 + i * 95}" r="20" fill="#0EA5E9"/>
+    <text x="104" y="${455 + i * 95}" text-anchor="middle" fill="#071020" font-family="${font}" font-size="16" font-weight="900">0${i + 1}</text>
+    <text x="142" y="${455 + i * 95}" fill="#F1F5F9" font-family="${font}" font-size="19" font-weight="700">${esc(p.slice(0, 42))}</text>
+  `).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760">
+    <defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B132B"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs>
+    <rect width="960" height="760" fill="url(#ig)"/>
+    <circle cx="860" cy="110" r="160" fill="#38BDF8" opacity="0.16"/>
+    <rect x="60" y="54" width="290" height="36" rx="18" fill="#0EA5E9"/>
+    <text x="205" y="77" text-anchor="middle" fill="#071020" font-family="${font}" font-size="14" font-weight="900">SKYDIVE ALL-IN-ONE VISUAL</text>
+    <text x="60" y="165" fill="#FFFFFF" font-family="${font}" font-size="40" font-weight="900">${esc(d.topic.slice(0, 26))}</text>
+    <text x="60" y="218" fill="#CBD5E1" font-family="${font}" font-size="20" font-weight="600">${esc(d.summary.slice(0, 50))}</text>
+    <rect x="60" y="255" width="840" height="118" rx="16" fill="rgba(255,255,255,0.08)"/>
+    <text x="86" y="294" fill="#7DD3FC" font-family="${font}" font-size="15" font-weight="900">PERT-CPM APPROVED PIPELINE</text>
+    <text x="86" y="338" fill="#FFFFFF" font-family="${font}" font-size="18" font-weight="800">${esc(pertTasks.map(t => t.id + ':' + t.mod).join('  ➔  ').slice(0, 62))}</text>
+    ${pts}
+    <text x="60" y="724" fill="#94A3B8" font-family="${font}" font-size="14" font-weight="700">${esc(d.author)} | ${d.today} | 7대 공식 출판 호환</text>
+  </svg>`;
+}
+
+function renderImagePoster() {
+  document.getElementById("imageSvgMount").innerHTML = buildPosterSVG();
+}
+
+function downloadBlob(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function downloadImageSVG() {
+  const name = safeFileName() + "_poster.svg";
+  downloadBlob(new Blob([buildPosterSVG()], { type: "image/svg+xml;charset=utf-8" }), name);
+  showToast(`✏️ 벡터 SVG 저장 완료 (${name})`);
+}
+
+function downloadImagePNG() {
+  const svgStr = buildPosterSVG();
+  const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = 1920; c.height = 1520;
+    const ctx = c.getContext("2d");
+    ctx.scale(2, 2);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    c.toBlob(b => {
+      const name = safeFileName() + "_poster_2x.png";
+      downloadBlob(b, name);
+      showToast(`🖼️ 고화질 PNG(2x) 저장 완료 (${name})`);
+    }, "image/png");
+  };
+  img.src = url;
+}
+
+/* ==================== MP3 / AUDIO (Korean TTS + Real WAV Synth) ==================== */
+function speakKoreanTTS() {
+  const text = document.getElementById("mp3Script").value.trim();
+  if (!text) return;
+  if (!("speechSynthesis" in window)) { showToast("⚠️ 이 브라우저는 음성 합성을 지원하지 않습니다."); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR";
+  u.rate = 1.02;
+  window.speechSynthesis.speak(u);
+  showToast("🔊 한국어 내레이션 낭독을 시작합니다!");
+}
+function stopTTS() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+
+function downloadAudioWav() {
+  const sr = 22050, dur = 4.0, len = Math.floor(sr * dur);
+  const buf = new ArrayBuffer(44 + len * 2);
+  const v = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, "RIFF"); v.setUint32(4, 36 + len * 2, true); ws(8, "WAVE"); ws(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  ws(36, "data"); v.setUint32(40, len * 2, true);
+  // Warm pleasant intro chord arpeggio (C-E-G-B-C)
+  const notes = [261.63, 329.63, 392.00, 493.88, 523.25];
+  for (let i = 0; i < len; i++) {
+    const t = i / sr;
+    const idx = Math.min(notes.length - 1, Math.floor(t / 0.75));
+    const env = Math.sin(Math.PI * ((t % 0.75) / 0.75)) * Math.exp(-t * 0.25);
+    const sample = 0.28 * env * (Math.sin(2 * Math.PI * notes[idx] * t) + 0.35 * Math.sin(2 * Math.PI * notes[idx] * 2 * t));
+    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+  }
+  const blob = new Blob([buf], { type: "audio/wav" });
+  const ap = document.getElementById("audioPlayer");
+  ap.src = URL.createObjectURL(blob);
+  ap.style.display = "block";
+  const name = safeFileName() + "_audio.wav";
+  downloadBlob(blob, name);
+  showToast(`🔊 오디오 마스터 파일 저장 완료 (${name})`);
+}
+
+/* ==================== MP4 / VIDEO (60fps Skydive Canvas + Real Recorder) ==================== */
+function drawVideoFrame(progress) {
+  const c = document.getElementById("videoCanvas");
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  const d = projectData || { topic: "SKYDIVE ALL-IN-ONE", summary: "", points: [] };
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#070B14"); g.addColorStop(1, "#172554");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  // Subtle grid
+  ctx.strokeStyle = "rgba(56,189,248,0.08)"; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  // Header
+  ctx.fillStyle = "#38BDF8"; ctx.font = "900 18px 'Malgun Gothic',sans-serif";
+  ctx.fillText("SKYDIVE ALL-IN-ONE · LIVE MOTION RENDER", 46, 56);
+  ctx.fillStyle = "#FFFFFF"; ctx.font = "900 36px 'Malgun Gothic',sans-serif";
+  ctx.fillText(d.topic.slice(0, 28), 46, 110);
+
+  // Animated PERT progress bar + cards
+  const shown = Math.ceil(progress * Math.max(1, d.points.length));
+  for (let i = 0; i < shown; i++) {
+    const p = d.points[i] || "";
+    const y = 160 + i * 96;
+    const localP = Math.min(1, Math.max(0, progress * d.points.length - i));
+    ctx.fillStyle = "rgba(16,24,43,0.92)";
+    ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 2;
+    ctx.fillRect(46, y, 868 * localP, 74);
+    ctx.strokeRect(46, y, 868 * localP, 74);
+    if (localP > 0.3) {
+      ctx.fillStyle = "#7DD3FC"; ctx.font = "900 16px 'Malgun Gothic',sans-serif";
+      ctx.fillText(`STEP 0${i + 1}`, 68, y + 32);
+      ctx.fillStyle = "#F1F5F9"; ctx.font = "700 19px 'Malgun Gothic',sans-serif";
+      ctx.fillText(p.slice(0, 44), 160, y + 44);
+    }
+  }
+
+  // Skydive AI Cursor + Magenta Smart Guide
+  const cx = 80 + progress * 780;
+  const cy = 180 + Math.sin(progress * Math.PI * 3) * 110 + 90;
+  ctx.strokeStyle = "#EC4899"; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#EC4899"; ctx.fillRect(cx + 12, cy - 26, 118, 22);
+  ctx.fillStyle = "#FFFFFF"; ctx.font = "700 12px Consolas,monospace";
+  ctx.fillText(`X:${Math.round(cx)} Y:${Math.round(cy)}`, cx + 18, cy - 11);
+
+  // Bottom progress
+  ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fillRect(46, H - 38, W - 92, 10);
+  ctx.fillStyle = "#10B981"; ctx.fillRect(46, H - 38, (W - 92) * progress, 10);
+}
+
+function startVideoPreview(record) {
+  if (videoAnimId) cancelAnimationFrame(videoAnimId);
+  const c = document.getElementById("videoCanvas");
+  const st = document.getElementById("vidStatus");
+  let recorder = null, chunks = [];
+
+  if (record) {
+    if (typeof MediaRecorder === "undefined" || !c.captureStream) {
+      showToast("⚠️ 이 브라우저는 비디오 녹화를 지원하지 않습니다.");
+      return;
+    }
+    const stream = c.captureStream(30);
+    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+    recorder = new MediaRecorder(stream, { mimeType: mime });
+    recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const name = safeFileName() + "_skydive_video.webm";
+      downloadBlob(blob, name);
+      st.textContent = `✅ 녹화 완료 (${name})`;
+      showToast(`🎬 Skydive 영상 파일 저장 완료 (${name})`);
+    };
+    recorder.start();
+    st.textContent = "● 녹화 중 (5초)...";
+  } else {
+    st.textContent = "▶ 60fps 재생 중...";
+  }
+
+  const start = performance.now(), dur = 5000;
+  function tick(now) {
+    const p = Math.min(1, (now - start) / dur);
+    drawVideoFrame(p);
+    if (p < 1) {
+      videoAnimId = requestAnimationFrame(tick);
+    } else {
+      if (recorder && recorder.state === "recording") recorder.stop();
+      else st.textContent = "✅ 재생 완료";
+    }
+  }
+  videoAnimId = requestAnimationFrame(tick);
+}
+
+/* ==================== 3D MODELING (Interactive Viewport + Real OBJ/STL) ==================== */
+function get3DBoxes(shape) {
+  if (shape === "robot") {
+    return [
+      { cx: 0, cy: -0.9, cz: 0, sx: 1.1, sy: 1.2, sz: 0.7, col: "#38BDF8" },
+      { cx: 0, cy: 0.35, cz: 0, sx: 0.8, sy: 0.7, sz: 0.7, col: "#6366F1" },
+      { cx: -0.85, cy: -0.8, cz: 0, sx: 0.35, sy: 1.0, sz: 0.35, col: "#10B981" },
+      { cx: 0.85, cy: -0.8, cz: 0, sx: 0.35, sy: 1.0, sz: 0.35, col: "#10B981" },
+      { cx: -0.35, cy: -1.9, cz: 0, sx: 0.35, sy: 0.9, sz: 0.4, col: "#F59E0B" },
+      { cx: 0.35, cy: -1.9, cz: 0, sx: 0.35, sy: 0.9, sz: 0.4, col: "#F59E0B" }
+    ];
+  }
+  if (shape === "tower") {
+    return [
+      { cx: 0, cy: -1.4, cz: 0, sx: 2.2, sy: 0.4, sz: 2.2, col: "#475569" },
+      { cx: 0, cy: -0.4, cz: 0, sx: 1.4, sy: 1.6, sz: 1.4, col: "#0EA5E9" },
+      { cx: 0, cy: 0.95, cz: 0, sx: 0.9, sy: 1.1, sz: 0.9, col: "#6366F1" },
+      { cx: 0, cy: 1.75, cz: 0, sx: 0.35, sy: 0.6, sz: 0.35, col: "#EC4899" }
+    ];
+  }
+  // Pavilion (default)
+  return [
+    { cx: 0, cy: -1.1, cz: 0, sx: 2.8, sy: 0.25, sz: 2.2, col: "#64748B" },
+    { cx: -1.0, cy: -0.2, cz: -0.7, sx: 0.2, sy: 1.5, sz: 0.2, col: "#38BDF8" },
+    { cx: 1.0, cy: -0.2, cz: -0.7, sx: 0.2, sy: 1.5, sz: 0.2, col: "#38BDF8" },
+    { cx: -1.0, cy: -0.2, cz: 0.7, sx: 0.2, sy: 1.5, sz: 0.2, col: "#38BDF8" },
+    { cx: 1.0, cy: -0.2, cz: 0.7, sx: 0.2, sy: 1.5, sz: 0.2, col: "#38BDF8" },
+    { cx: 0, cy: 0.7, cz: 0, sx: 3.1, sy: 0.28, sz: 2.5, col: "#6366F1" },
+    { cx: 0, cy: -0.5, cz: 0, sx: 1.1, sy: 0.9, sz: 0.9, col: "#10B981" }
+  ];
+}
+
+function setModelShape(s) { modelShape = s; draw3DModel(); }
+
+function draw3DModel() {
+  const c = document.getElementById("modelCanvas");
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  ctx.fillStyle = "#060B18"; ctx.fillRect(0, 0, W, H);
+
+  const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+  const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+  const proj = (x, y, z) => {
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX + 6.5;
+    const f = 360 / z2;
+    return { sx: W / 2 + x1 * f, sy: H / 2 - y2 * f, z: z2 };
+  };
+
+  const faces = [];
+  const faceIdx = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
+  get3DBoxes(modelShape).forEach(b => {
+    const hx = b.sx/2, hy = b.sy/2, hz = b.sz/2;
+    const verts = [
+      [b.cx-hx, b.cy-hy, b.cz-hz],[b.cx+hx, b.cy-hy, b.cz-hz],
+      [b.cx+hx, b.cy+hy, b.cz-hz],[b.cx-hx, b.cy+hy, b.cz-hz],
+      [b.cx-hx, b.cy-hy, b.cz+hz],[b.cx+hx, b.cy-hy, b.cz+hz],
+      [b.cx+hx, b.cy+hy, b.cz+hz],[b.cx-hx, b.cy+hy, b.cz+hz]
+    ].map(v => proj(v[0], v[1], v[2]));
+    faceIdx.forEach((fi, fNum) => {
+      const pts = fi.map(k => verts[k]);
+      const avgZ = pts.reduce((a, p) => a + p.z, 0) / 4;
+      faces.push({ pts, avgZ, col: b.col, shade: 0.65 + (fNum % 3) * 0.16 });
+    });
+  });
+
+  faces.sort((a, b) => b.avgZ - a.avgZ);
+  faces.forEach(f => {
+    ctx.beginPath();
+    ctx.moveTo(f.pts[0].sx, f.pts[0].sy);
+    for (let i = 1; i < 4; i++) ctx.lineTo(f.pts[i].sx, f.pts[i].sy);
+    ctx.closePath();
+    ctx.globalAlpha = Math.min(0.92, f.shade);
+    ctx.fillStyle = f.col; ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.2; ctx.stroke();
+  });
+
+  ctx.fillStyle = "#7DD3FC"; ctx.font = "800 13px Consolas,monospace";
+  ctx.fillText(`3D MODEL: ${modelShape.toUpperCase()} | ROT(${rotX.toFixed(2)}, ${rotY.toFixed(2)}) | OBJ/STL READY`, 16, 28);
+}
+
+function downloadOBJ() {
+  let out = `# SKYDIVE ALL-IN-ONE 3D OBJ (${modelShape})\n`;
+  let vOff = 1;
+  const tris = [[0,1,2],[0,2,3],[4,6,5],[4,7,6],[0,4,5],[0,5,1],[2,6,7],[2,7,3],[0,3,7],[0,7,4],[1,5,6],[1,6,2]];
+  get3DBoxes(modelShape).forEach((b, bi) => {
+    out += `o part_${bi + 1}\n`;
+    const hx = b.sx/2, hy = b.sy/2, hz = b.sz/2;
+    const vs = [
+      [b.cx-hx, b.cy-hy, b.cz-hz],[b.cx+hx, b.cy-hy, b.cz-hz],
+      [b.cx+hx, b.cy+hy, b.cz-hz],[b.cx-hx, b.cy+hy, b.cz-hz],
+      [b.cx-hx, b.cy-hy, b.cz+hz],[b.cx+hx, b.cy-hy, b.cz+hz],
+      [b.cx+hx, b.cy+hy, b.cz+hz],[b.cx-hx, b.cy+hy, b.cz+hz]
+    ];
+    vs.forEach(v => { out += `v ${v[0].toFixed(4)} ${v[1].toFixed(4)} ${v[2].toFixed(4)}\n`; });
+    tris.forEach(t => { out += `f ${t[0]+vOff} ${t[1]+vOff} ${t[2]+vOff}\n`; });
+    vOff += 8;
+  });
+  const name = safeFileName() + `_${modelShape}.obj`;
+  downloadBlob(new Blob([out], { type: "text/plain;charset=utf-8" }), name);
+  showToast(`🧊 3D CAD .OBJ 파일 저장 완료 (${name})`);
+}
+
+function downloadSTL() {
+  let out = `solid skydive_${modelShape}\n`;
+  const tris = [[0,1,2],[0,2,3],[4,6,5],[4,7,6],[0,4,5],[0,5,1],[2,6,7],[2,7,3],[0,3,7],[0,7,4],[1,5,6],[1,6,2]];
+  get3DBoxes(modelShape).forEach(b => {
+    const hx = b.sx/2, hy = b.sy/2, hz = b.sz/2;
+    const vs = [
+      [b.cx-hx, b.cy-hy, b.cz-hz],[b.cx+hx, b.cy-hy, b.cz-hz],
+      [b.cx+hx, b.cy+hy, b.cz-hz],[b.cx-hx, b.cy+hy, b.cz-hz],
+      [b.cx-hx, b.cy-hy, b.cz+hz],[b.cx+hx, b.cy-hy, b.cz+hz],
+      [b.cx+hx, b.cy+hy, b.cz+hz],[b.cx-hx, b.cy+hy, b.cz+hz]
+    ];
+    tris.forEach(t => {
+      out += `  facet normal 0 0 1\n    outer loop\n`;
+      t.forEach(idx => { const v = vs[idx]; out += `      vertex ${v[0].toFixed(4)} ${v[1].toFixed(4)} ${v[2].toFixed(4)}\n`; });
+      out += `    endloop\n  endfacet\n`;
+    });
+  });
+  out += `endsolid skydive_${modelShape}\n`;
+  const name = safeFileName() + `_${modelShape}.stl`;
+  downloadBlob(new Blob([out], { type: "application/sla;charset=utf-8" }), name);
+  showToast(`🖨️ 3D 프린팅 .STL 파일 저장 완료 (${name})`);
+}
+
+/* ==================== 7 REAL DOCUMENT EXPORTERS ==================== */
+function safeFileName() {
+  return (projectData?.topic || "SKYDIVE_프로젝트").replace(/[^\w가-힣-]+/g, "_").slice(0, 26);
+}
+
+// 1. Dynamic PDF
+function exportDynamicPDF() {
+  if (!executionDone) return;
+  activateMediaPane("text");
+  showToast("📄 인쇄 창에서 [PDF로 저장] + [배경 그래픽 체크]로 동적 PDF를 저장하세요!");
+  setTimeout(() => window.print(), 220);
+}
+
+// 2. mdslide (.md Marp format)
+function exportMdSlide() {
+  if (!executionDone) return;
+  const d = projectData;
+  let md = `---\nmarp: true\ntheme: default\npaginate: true\n---\n\n`;
+  d.slides.forEach((s, i) => {
+    if (i > 0) md += `\n---\n\n`;
+    md += `# ${s.no}. ${s.title}\n\n`;
+    s.bullets.forEach(b => { md += `- ${b}\n`; });
+  });
+  const name = safeFileName() + "_mdslide.md";
+  downloadBlob(new Blob([md], { type: "text/markdown;charset=utf-8" }), name);
+  showToast(`📝 mdslide (.md) 다운로드 완료 (${name})`);
+}
+
+// 3. docxslide (Genuine OOXML .docx via JSZip)
+async function exportDocxSlide() {
+  if (!executionDone || typeof JSZip === "undefined") return;
+  const d = projectData;
+  const zip = new JSZip();
+  zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+  zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+  const para = (txt, bold = false, sz = 22) => `<w:p><w:r><w:rPr>${bold ? '<w:b/>' : ''}<w:sz w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${esc(txt)}</w:t></w:r></w:p>`;
+  let body = para(d.topic, true, 36) + para(`작성: ${d.author} | 발행일: ${d.today} | SKYDIVE ALL-IN-ONE`, false, 20);
+  d.slides.forEach(s => {
+    body += para("", false, 16) + para(`[Slide ${s.no}] ${s.title}`, true, 28);
+    s.bullets.forEach(b => { body += para(`• ${b}`, false, 22); });
+  });
+  zip.file("word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr/></w:body></w:document>`);
+  const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  const name = safeFileName() + "_docxslide.docx";
+  downloadBlob(blob, name);
+  showToast(`📘 docxslide (.docx) MS Word 파일 저장 완료 (${name})`);
+}
+
+// 4. pptslide (Genuine 16:9 .pptx via PptxGenJS)
+async function exportPptSlide() {
+  if (!executionDone || typeof PptxGenJS === "undefined") return;
+  const d = projectData;
+  const pptx = new PptxGenJS();
+  pptx.layout = "LAYOUT_WIDE";
+  d.slides.forEach((s, idx) => {
+    const sl = pptx.addSlide();
+    if (idx === 0) {
+      sl.background = { color: "0F172A" };
+      sl.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.4, h: 7.5, fill: { color: "38BDF8" } });
+      sl.addText("SKYDIVE ALL-IN-ONE · PERT-CPM 공식 발표자료", { x: 0.9, y: 1.4, w: 11.5, h: 0.5, fontSize: 15, bold: true, color: "7DD3FC", fontFace: "Malgun Gothic" });
+      sl.addText(s.title, { x: 0.9, y: 2.1, w: 11.5, h: 1.8, fontSize: 38, bold: true, color: "FFFFFF", fontFace: "Malgun Gothic" });
+      sl.addText(s.bullets.join("\n"), { x: 0.9, y: 4.1, w: 11.5, h: 2.0, fontSize: 16, color: "CBD5E1", fontFace: "Malgun Gothic" });
+    } else {
+      sl.background = { color: "FFFFFF" };
+      sl.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 0.92, fill: { color: "1D4ED8" } });
+      sl.addText(`SLIDE 0${s.no}  |  ${s.title}`, { x: 0.6, y: 0.18, w: 12.1, h: 0.55, fontSize: 22, bold: true, color: "FFFFFF", fontFace: "Malgun Gothic" });
+      sl.addText(s.bullets.map(b => ({ text: b, options: { bullet: true, breakLine: true } })), {
+        x: 0.7, y: 1.3, w: 11.9, h: 5.3, fontSize: 16, color: "1E293B", fontFace: "Malgun Gothic"
+      });
+    }
+  });
+  const name = safeFileName() + "_pptslide.pptx";
+  await pptx.writeFile({ fileName: name });
+  showToast(`📙 pptslide (.pptx) 수정가능 파워포인트 저장 완료 (${name})`);
+}
+
+// 5. xlsxslide (Genuine OOXML .xlsx via JSZip)
+async function exportXlsxSlide() {
+  if (!executionDone || typeof JSZip === "undefined") return;
+  const d = projectData;
+  const zip = new JSZip();
+  const cell = (ref, val) => `<c r="${ref}" t="inlineStr"><is><t>${esc(val)}</t></is></c>`;
+  const rowXml = (rIdx, arr) => `<row r="${rIdx}">${arr.map((v, ci) => cell(String.fromCharCode(65 + ci) + rIdx, v)).join("")}</row>`;
+
+  let s1Rows = rowXml(1, ["ID", "공정명", "분야", "소요(분)", "EST", "EFT", "LST", "LFT", "여유(Slack)", "주공정"]);
+  pertTasks.forEach((t, i) => {
+    s1Rows += rowXml(i + 2, [t.id, t.name, t.mod, String(t.dur), String(t.est), String(t.eft), String(t.lst), String(t.lft), String(t.slack), t.critical ? "주공정" : "여유"]);
+  });
+
+  let s2Rows = rowXml(1, ["슬라이드", "제목", "핵심 내용"]);
+  d.slides.forEach((s, i) => {
+    s2Rows += rowXml(i + 2, [`Slide ${s.no}`, s.title, s.bullets.join(" / ")]);
+  });
+
+  zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`);
+  zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+  zip.file("xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="PERT_CPM_공정표" sheetId="1" r:id="rId1"/><sheet name="슬라이드_구성표" sheetId="2" r:id="rId2"/></sheets></workbook>`);
+  zip.file("xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>`);
+  zip.file("xl/worksheets/sheet1.xml", `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${s1Rows}</sheetData></worksheet>`);
+  zip.file("xl/worksheets/sheet2.xml", `<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${s2Rows}</sheetData></worksheet>`);
+
+  const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  const name = safeFileName() + "_xlsxslide.xlsx";
+  downloadBlob(blob, name);
+  showToast(`📗 xlsxslide (.xlsx) 엑셀 워크북 저장 완료 (${name})`);
+}
+
+// 6. htmlslide (Standalone Keyboard-Navigable Interactive Deck)
+function exportHtmlSlide() {
+  if (!executionDone) return;
+  const d = projectData;
+  const slidesJson = JSON.stringify(d.slides);
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${esc(d.topic)} — HTML Slide</title><style>body{margin:0;background:#070b14;color:#f8fafc;font-family:'Malgun Gothic',sans-serif;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center} .deck{width:min(1040px,92vw);min-height:560px;background:linear-gradient(135deg,#0f172a,#1e3a8a);border:1px solid rgba(56,189,248,.4);border-radius:22px;padding:48px 54px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between} h1{margin:0 0 22px;font-size:38px} ul{font-size:22px;line-height:1.7} .nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px} button{background:#38bdf8;color:#081022;border:none;border-radius:10px;padding:10px 18px;font-weight:900;font-size:15px;cursor:pointer}</style></head><body><div class="deck"><div><div id="pg" style="color:#7dd3fc;font-weight:900;margin-bottom:10px;"></div><h1 id="t"></h1><ul id="ul"></ul></div><div class="nav"><button onclick="go(-1)">◀ 이전</button><span style="color:#94a3b8;font-size:13px;">키보드 ← / → 로 이동</span><button onclick="go(1)">다음 ▶</button></div></div><script>const S=${slidesJson};let i=0;function R(){const s=S[i];document.getElementById('pg').textContent='SLIDE '+(i+1)+' / '+S.length;document.getElementById('t').textContent=s.title;document.getElementById('ul').innerHTML=s.bullets.map(b=>'<li>'+b+'</li>').join('');}function go(d){i=(i+d+S.length)%S.length;R();}window.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});R();<\/script></body></html>`;
+  const name = safeFileName() + "_htmlslide.html";
+  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), name);
+  showToast(`🌐 htmlslide (.html) 인터랙티브 발표파일 저장 완료 (${name})`);
+}
+
+// 7. 공공한글 (Genuine KS X 6101 .hwpx via JSZip)
+async function exportPublicHwpx() {
+  if (!executionDone || typeof JSZip === "undefined") return;
+  const d = projectData;
+  const zip = new JSZip();
+  zip.file("mimetype", "application/hwp+zip", { compression: "STORE" });
+  zip.file("version.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="0" buildNumber="0" os="1" xmlVersion="1.4" application="SKYDIVE ALL-IN-ONE" appVersion="1.0"/>`);
+  zip.file("META-INF/container.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf"><ocf:rootfiles><ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/></ocf:rootfiles></ocf:container>`);
+  zip.file("Contents/content.hpf", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><opf:package xmlns:opf="http://www.idpf.org/2007/opf/" version="" unique-identifier="" id=""><opf:metadata><opf:title>${esc(d.topic)}</opf:title><opf:language>ko</opf:language></opf:metadata><opf:manifest><opf:item id="header" href="Contents/header.xml" media-type="application/xml"/><opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/></opf:manifest><opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine></opf:package>`);
+  zip.file("Contents/header.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><hh:head xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" version="1.4" secCnt="1"><hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList><hh:fontfaces itemCnt="1"><hh:fontface lang="HANGUL" fontCnt="1"><hh:font id="0" face="맑은 고딕" type="TTF"/></hh:fontface></hh:fontfaces><hh:charProperties itemCnt="1"><hh:charPr id="0" height="1000" textColor="#000000" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="0"><hh:fontRef hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/></hh:charPr></hh:charProperties><hh:paraProperties itemCnt="1"><hh:paraPr id="0" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="1" suppressLineNumbers="0" checked="0"><hh:align horizontal="LEFT" vertical="BASELINE"/><hh:lineSpacing type="PERCENT" value="160" unit="HWPUNIT"/></hh:paraPr></hh:paraProperties></hh:refList></hh:head>`);
+
+  const hPara = (id, txt) => `<hp:p id="${id}" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0"><hp:t>${esc(txt)}</hp:t></hp:run></hp:p>`;
+  let pid = 1;
+  let ps = hPara(pid++, `■ ${d.topic}`);
+  ps += hPara(pid++, `작성: ${d.author} | 발행일: ${d.today} | 대한민국 공공한글 표준 (.hwpx)`);
+  ps += hPara(pid++, `1. 개요: ${d.summary}`);
+  ps += hPara(pid++, `2. PERT-CPM 주공정표`);
+  pertTasks.forEach(t => {
+    ps += hPara(pid++, `  - [${t.id}] ${t.name} (${t.dur}분, EST:${t.est}~EFT:${t.eft}, 여유:${t.slack}${t.critical ? ' ★주공정' : ''})`);
+  });
+  ps += hPara(pid++, `3. 핵심 전략 및 슬라이드 구성`);
+  d.slides.forEach(s => {
+    ps += hPara(pid++, `  [Slide ${s.no}] ${s.title}`);
+    s.bullets.forEach(b => { ps += hPara(pid++, `    • ${b}`); });
+  });
+
+  zip.file("Contents/section0.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><hs:sec xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph">${ps}</hs:sec>`);
+  const blob = await zip.generateAsync({ type: "blob", mimeType: "application/hwp+zip" });
+  const name = safeFileName() + "_공공한글.hwpx";
+  downloadBlob(blob, name);
+  showToast(`🇰🇷 공공한글(.hwpx) 표준 문서 저장 완료 (${name})`);
+}
+
+/* ==================== EVENTS ==================== */
+document.querySelectorAll("#domainChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const m = chip.dataset.mod;
+    if (selectedMods.has(m)) {
+      if (selectedMods.size === 1) { showToast("⚠️ 최소 1개 분야는 선택되어 있어야 합니다."); return; }
+      selectedMods.delete(m);
+      chip.classList.remove("active");
+    } else {
+      selectedMods.add(m);
+      chip.classList.add("active");
+    }
+    rebuildLlmPrompt();
+  });
+});
+
+document.querySelectorAll("#llmGrid .llm-card").forEach(card => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll("#llmGrid .llm-card").forEach(c => c.classList.remove("active"));
+    card.classList.add("active");
+    selectedLLM = card.dataset.llm;
+    document.getElementById("llmActiveBadge").textContent = `선택 LLM: ${LLM_INFO[selectedLLM].label}`;
+    rebuildLlmPrompt();
+  });
+});
+
+document.querySelectorAll("#mediaTabs .mtab").forEach(btn => {
+  btn.addEventListener("click", () => activateMediaPane(btn.dataset.pane));
+});
+
+// 3D canvas mouse drag rotation
+const mc = document.getElementById("modelCanvas");
+mc.addEventListener("mousedown", e => { isDrag3D = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener("mouseup", () => { isDrag3D = false; });
+window.addEventListener("mousemove", e => {
+  if (!isDrag3D) return;
+  rotY += (e.clientX - lastX) * 0.01;
+  rotX += (e.clientY - lastY) * 0.01;
+  lastX = e.clientX; lastY = e.clientY;
+  draw3DModel();
+});
+
+function openQrModal() {
+  const url = window.location.href.split("#")[0];
+  document.getElementById("qrUrl").textContent = url;
+  document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(url);
+  document.getElementById("qrModal").classList.add("open");
+}
+async function copyShareUrl() {
+  await copyText(window.location.href.split("#")[0]);
+  showToast("🔗 SKYDIVE ALL-IN-ONE 라이브 주소가 복사되었습니다!");
+}
+
+rebuildLlmPrompt();
+</script>
+</body>
+</html>

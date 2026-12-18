@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A.ll × Skydive Studio — 모두의 AI 실시간 작도 · 무한창작 스튜디오</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bar: #0d1323;
+    --panel: #11192e;
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --sky: #38bdf8;
+    --indigo: #6366f1;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .app-shell {
+    display: flex; flex-direction: column; width: 100%; height: 100vh;
+  }
+  .topbar {
+    min-height: 56px;
+    background: linear-gradient(90deg, #0b1120 0%, #111c36 50%, #0b1120 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 6px 14px; flex-wrap: wrap; z-index: 50;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 9px; white-space: nowrap;
+  }
+  .brand-logo {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; box-shadow: 0 4px 14px rgba(14,165,233,0.4);
+  }
+  .brand-title { font-weight: 900; font-size: 15px; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 11px; color: #7dd3fc; display: block; margin-top: -2px; }
+
+  .mode-tabs {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.05);
+    color: #cbd5e1;
+    border-radius: 10px; padding: 7px 12px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all .14s ease; white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(56,189,248,0.14); color: #fff; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(14,165,233,0.28), rgba(99,102,241,0.32));
+    border-color: #38bdf8; color: #fff;
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.25);
+  }
+
+  .actions {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 12px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none; color: var(--text);
+    background: rgba(255,255,255,0.06); white-space: nowrap;
+    transition: transform .12s ease, opacity .12s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+  .btn-all {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    border-color: rgba(125,211,252,0.55); color: #fff;
+    box-shadow: 0 4px 16px rgba(14,165,233,0.35);
+  }
+  .btn-green {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: rgba(110,231,183,0.45); color: #fff;
+  }
+  .btn-hada {
+    background: rgba(245,158,11,0.14);
+    border-color: rgba(245,158,11,0.42); color: #fde68a;
+  }
+
+  .stage-wrap {
+    flex: 1; position: relative; width: 100%; height: 100%; background: #050811;
+  }
+  .stage-frame {
+    width: 100%; height: 100%; border: none; display: block; background: #050811;
+  }
+
+  /* A.ll Slide-Over Drawer */
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(4px); z-index: 90; display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; width: min(460px, 95vw); height: 100vh;
+    background: #0d1528; border-left: 1px solid rgba(56,189,248,0.4);
+    box-shadow: -20px 0 60px rgba(0,0,0,0.65);
+    z-index: 100; transform: translateX(102%);
+    transition: transform .22s cubic-bezier(.22,.61,.36,1);
+    display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    padding: 16px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(99,102,241,0.14));
+  }
+  .drawer-body {
+    flex: 1; overflow-y: auto; padding: 16px 18px 28px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .step-card {
+    background: #121d36; border: 1px solid var(--border);
+    border-radius: 15px; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .step-card h3 {
+    margin: 0; font-size: 14.5px; color: #7dd3fc; display: flex; align-items: center; gap: 7px;
+  }
+  .step-card p { margin: 0; font-size: 12.8px; color: #cbd5e1; line-height: 1.5; }
+  .field-label { font-size: 12px; font-weight: 700; color: #94a3b8; }
+  .input, .textarea, .select {
+    width: 100%; background: #080d1a; color: var(--text);
+    border: 1px solid rgba(56,189,248,0.32); border-radius: 10px;
+    padding: 10px 12px; font-size: 13.5px; font-family: inherit; outline: none;
+  }
+  .input:focus, .textarea:focus, .select:focus {
+    border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
+  }
+  .textarea { min-height: 112px; resize: vertical; line-height: 1.48; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset-chip {
+    background: rgba(56,189,248,0.11); color: #bae6fd;
+    border: 1px solid rgba(56,189,248,0.3); border-radius: 999px;
+    padding: 5px 10px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+  }
+  .preset-chip:hover { background: rgba(56,189,248,0.25); color: #fff; }
+  .row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .row-btns .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+  .hint-box {
+    background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.32);
+    border-radius: 11px; padding: 10px 12px; font-size: 12.3px; color: #a7f3d0; line-height: 1.5;
+  }
+
+  /* QR & Guide Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2,6,23,0.78);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: #10182b; border: 1px solid rgba(56,189,248,0.45);
+    border-radius: 18px; width: min(460px, 94vw); overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  .modal-head {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-body { padding: 18px; text-align: center; }
+  .modal-foot {
+    padding: 12px 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+    background: #0f172a; color: #fff; border: 1px solid #38bdf8;
+    padding: 12px 18px; border-radius: 13px; font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.55); z-index: 200;
+    transition: transform .22s ease; max-width: 92vw; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 920px) {
+    .brand-sub { display: none; }
+    .topbar { padding: 6px 10px; }
+    .tab-btn, .btn { padding: 6px 9px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🚀</div>
+      <div>
+        <span class="brand-title">A.ll × Skydive Studio</span>
+        <span class="brand-sub">대한민국 모두의 AI × 실시간 AI 커서 작도 · 설치 0초</span>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" id="modeTabs">
+      <button class="tab-btn active" data-app="skydive">✨ Skydive 실시간 작도</button>
+      <button class="tab-btn" data-app="clock">⌚ 알트만 시계 1:1</button>
+      <button class="tab-btn" data-app="direct">🎨 /zzdirect 5대 창작</button>
+      <button class="tab-btn" data-app="brainstorming">🧠 브레인스토밍</button>
+    </nav>
+
+    <div class="actions">
+      <button class="btn btn-all" onclick="openAllDrawer()">🇰🇷 A.ll(모두의 AI) 두뇌 연결</button>
+      <button class="btn" onclick="openQrModal()">📱 QR 공유</button>
+      <a class="btn btn-hada" href="https://zz-hada.vercel.app" target="_blank" rel="noopener" title="Windows PC까지 음성으로 제어하는 고급 확장 런처">🪂 /zz하다 PC확장</a>
+      <a class="btn" href="https://github.com/zzsystems/tigersystem" target="_blank" rel="noopener">📦 GitHub</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <iframe id="stageFrame" class="stage-frame" src="./apps/skydive.html" allow="microphone; clipboard-read; clipboard-write; fullscreen"></iframe>
+  </main>
+</div>
+
+<!-- A.ll (모두의 AI) 양방향 두뇌 연결 서랍 -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeAllDrawer()"></div>
+<aside class="drawer" id="allDrawer">
+  <div class="drawer-head">
+    <div>
+      <div style="font-weight:900; font-size:16px;">🇰🇷 A.ll(모두의 AI) 양방향 두뇌 연결</div>
+      <div style="font-size:12px; color:#94a3b8;">무료 국민 AI(all.adot.ai)가 설계 → Skydive AI 커서가 실시간 작도!</div>
+    </div>
+    <button class="btn" onclick="closeAllDrawer()">✕ 닫기</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="step-card">
+      <h3>① A.ll(모두의 AI)에게 작도·기획 설계 맡기기</h3>
+      <p>주제를 고르고 버튼을 누르면 <b>Skydive 전용 설계 프롬프트가 자동 복사</b>되며 <b>all.adot.ai</b>가 바로 열립니다. 채팅창에 <b>Ctrl+V → 엔터</b>만 치세요!</p>
+      <div class="presets">
+        <button class="preset-chip" onclick="pickPreset('카시오 빈티지 전자시계', '2d')">⌚ 카시오 전자시계</button>
+        <button class="preset-chip" onclick="pickPreset('전주 한옥마을 AI 관광 홍보 마인드맵', 'wb')">🗺️ 전주 한옥마을 마인드맵</button>
+        <button class="preset-chip" onclick="pickPreset('미래형 자율주행 드론 택시 3D 모형', '3d')">🚁 3D 드론 택시</button>
+        <button class="preset-chip" onclick="pickPreset('소상공인 카페 매출 올리기 5단계 전략도', 'wb')">☕ 카페 매출 전략도</button>
+        <button class="preset-chip" onclick="pickPreset('초등학생용 태양계 3D 체험 교구', '3d')">🪐 3D 태양계 교구</button>
+        <button class="preset-chip" onclick="pickPreset('대한민국 전통 한옥 건축 일러스트', '2d')">🏯 한옥 일러스트</button>
+      </div>
+      <label class="field-label" for="allTopic">만들고 싶은 주제</label>
+      <input id="allTopic" class="input" type="text" placeholder="예: 전주 한옥마을 홍보 마인드맵 / 카시오 시계 / 3D 우주정거장" />
+
+      <label class="field-label" for="allStyle">원하는 작도 모드</label>
+      <select id="allStyle" class="select">
+        <option value="auto">🤖 AI 자동 최적 (2D 벡터 · 화이트보드 · 3D 자동 선택)</option>
+        <option value="2d">✏️ 2D 일러스트레이터 벡터 작도 (시계·로고·아이콘·건축)</option>
+        <option value="wb">⊞ 무한 도트 화이트보드 (마인드맵·순서도·기획 전략도)</option>
+        <option value="3d">🧊 3D PBR 스튜디오 (입체 모형·제품·우주·건축물)</option>
+        <option value="direct">🎨 /zzdirect 5대 무한창작 (이미지·전개도·비디오·그래프)</option>
+      </select>
+
+      <div class="row-btns">
+        <button class="btn btn-all" onclick="launchAllDesign()">🚀 프롬프트 복사 + A.ll(all.adot.ai) 열기</button>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h3>② A.ll 답변 붙여넣기 → Skydive 실시간 작도!</h3>
+      <p><b>all.adot.ai</b>에서 받은 답변을 아래 칸에 그대로 붙여넣고 버튼을 누르면, <b>AI 커서가 스마트가이드를 띄우며 눈앞에서 바로 그리기 시작</b>합니다.</p>
+      <textarea id="allReply" class="textarea" placeholder="모두의 AI(all.adot.ai)에서 복사한 설계 답변을 여기에 붙여넣으세요... (비워두면 위 주제만으로 즉시 작도합니다)"></textarea>
+      <div class="row-btns">
+        <button class="btn btn-green" onclick="sendToStudio(true)">⚡ 바로 Skydive 커서로 작도 시작!</button>
+        <button class="btn" onclick="sendToStudio(false)">💬 /grill-me 문답부터</button>
+      </div>
+    </div>
+
+    <div class="hint-box">
+      <b>💡 수강생 초간단 팁</b><br/>
+      • <b>음성으로 말하기</b>: 왼쪽 패널 하단 <b>[🎤 말로 지시]</b>를 누르고 <i>"더 빨리", "색 바꿔줘", "3D로 입체화"</i>라고 말하면 실시간 반응합니다.<br/>
+      • <b>내 PC 앱까지 말로 제어</b>하고 싶다면 상단 <b>[🪂 /zz하다 PC확장]</b>을 이용해 보세요.
+    </div>
+  </div>
+</aside>
+
+<!-- QR 공유 모달 -->
+<div class="modal-bg" id="qrModal" onclick="if(event.target===this) closeQrModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <b>📱 수강생 공유용 라이브 링크 & QR코드</b>
+      <button class="btn" onclick="closeQrModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; font-size:13.5px; color:#cbd5e1;">강의실 화면에 띄워주시면 수강생이 <b>설치 0초</b>로 스마트폰·PC에서 바로 실행합니다.</p>
+      <img id="qrImg" alt="QR Code" style="width:230px; height:230px; background:#fff; padding:12px; border-radius:14px;" />
+      <div id="shareUrlBox" style="margin-top:12px; font-size:13px; color:#7dd3fc; word-break:break-all; font-weight:700;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-all" onclick="copyCurrentUrl()">🔗 링크 복사하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const APP_MAP = {
+  skydive: "./apps/skydive.html",
+  clock: "./apps/clock.html",
+  direct: "./apps/direct.html",
+  brainstorming: "./apps/brainstorming.html"
+};
+const MODU_URL = "https://all.adot.ai";
+let activeApp = "skydive";
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => el.classList.remove("show"), 3600);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+}
+
+function switchApp(appKey) {
+  if (!APP_MAP[appKey]) return;
+  activeApp = appKey;
+  document.querySelectorAll("#modeTabs .tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.app === appKey);
+  });
+  const frame = document.getElementById("stageFrame");
+  if (!frame.src.endsWith(APP_MAP[appKey].replace("./", ""))) {
+    frame.src = APP_MAP[appKey];
+  }
+}
+
+document.querySelectorAll("#modeTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchApp(btn.dataset.app));
+});
+
+function openAllDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("open");
+  document.getElementById("allDrawer").classList.add("open");
+}
+function closeAllDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("open");
+  document.getElementById("allDrawer").classList.remove("open");
+}
+
+function pickPreset(topic, style) {
+  document.getElementById("allTopic").value = topic;
+  document.getElementById("allStyle").value = style;
+  showToast(`✨ 프리셋 선택: "${topic}"`);
+}
+
+async function launchAllDesign() {
+  const topic = document.getElementById("allTopic").value.trim() || "전주 한옥마을 홍보 마인드맵";
+  const style = document.getElementById("allStyle").value;
+  const styleLabel = {
+    auto: "AI 자동최적(2D 벡터/화이트보드/3D)",
+    "2d": "2D 일러스트레이터 벡터 작도",
+    wb: "무한 도트 화이트보드 다이어그램/마인드맵",
+    "3d": "3D PBR 입체 모형",
+    direct: "/zzdirect 5대 무한창작(이미지·전개도·비디오·그래프)"
+  }[style];
+
+  const prompt = `[역할] 당신은 'A.ll × Skydive 실시간 작도 스튜디오'의 수석 크리에이티브 디렉터입니다.
+[주제] ${topic}
+[목표 모드] ${styleLabel}
+[요청] 내가 Skydive 스튜디오에 바로 붙여넣어 실시간 작도할 수 있도록 아래 4가지를 10줄 이내로 명확하게 설계해 주세요.
+1) 핵심 키워드 5개 (쉼표로 구분)
+2) 화면 구성 & 핵심 요소 4~6단계 (순서대로 그릴 내용)
+3) 추천 색상 3가지와 분위기 (예: 딥블루, 골드, 미니멀)
+4) 화면 안에 들어갈 짧은 핵심 제목/라벨 문구 3개`;
+
+  await copyText(prompt);
+  showToast("📋 A.ll 전용 설계 프롬프트 복사 완료! 열린 all.adot.ai 창에 Ctrl+V → 엔터!");
+  window.open(MODU_URL, "_blank", "noopener");
+}
+
+function sendToStudio(autoSkipGrill) {
+  const topic = document.getElementById("allTopic").value.trim();
+  const reply = document.getElementById("allReply").value.trim();
+  const style = document.getElementById("allStyle").value;
+
+  if (!topic && !reply) {
+    showToast("⚠️ 위 ①번에 주제를 적거나 ②번에 A.ll 답변을 붙여넣어 주세요!");
+    return;
+  }
+
+  const targetApp = (style === "direct") ? "direct" : "skydive";
+  const keywords = topic || reply.split(/\n|\./)[0].slice(0, 42);
+  const comment = reply || `${topic} — A.ll(모두의 AI) 연계 실시간 Skydive 작도`;
+
+  const payload = {
+    type: "ALL_MODU_INJECT",
+    keywords,
+    comment,
+    style,
+    autoSkipGrill
+  };
+
+  const frame = document.getElementById("stageFrame");
+  const dispatch = () => {
+    try {
+      frame.contentWindow.postMessage(payload, "*");
+      closeAllDrawer();
+      showToast(autoSkipGrill
+        ? `⚡ A.ll 설계 전송 완료! Skydive AI 커서가 실시간 작도를 시작합니다.`
+        : `💬 A.ll 설계 전송 완료! 좌측 /grill-me 1문1답에서 스타일을 선택하세요.`);
+    } catch (e) {
+      showToast("스튜디오 로딩 중입니다. 1초 뒤 다시 눌러주세요.");
+    }
+  };
+
+  if (activeApp !== targetApp) {
+    switchApp(targetApp);
+    frame.onload = () => {
+      setTimeout(dispatch, 350);
+      frame.onload = null;
+    };
+  } else {
+    dispatch();
+  }
+}
+
+function openQrModal() {
+  const url = window.location.href.split("#")[0];
+  document.getElementById("shareUrlBox").textContent = url;
+  document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(url);
+  document.getElementById("qrModal").classList.add("open");
+}
+function closeQrModal() {
+  document.getElementById("qrModal").classList.remove("open");
+}
+async function copyCurrentUrl() {
+  const url = window.location.href.split("#")[0];
+  await copyText(url);
+  showToast("🔗 라이브 링크가 복사되었습니다! 수강생 카톡방에 바로 붙여넣으세요.");
+}
+</script>
+</body>
+</html>
