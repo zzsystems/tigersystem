@@ -7,7 +7,7 @@
 
 ## 1. 한눈에 보기 (Overview & 4조 1셋트 호출표)
 
-- **위키 항목 ID**: **`/zzwiki.46.wiki`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`1건`**
+- **위키 항목 ID**: **`/zzwiki.46.wiki`** · **현재 진화 버전**: **`v1.1`** · **누적 실전 사례**: **`1건`**
 - **소속 카테고리**: 5) 살아있는 백과사전 · 차세대 확장 (`46 ~`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
 - **핵심 요약**: ZZ-OS [46] 공식 살아있는 백과사전·사례누적·스킬고도화 진화 위키 엔진(/zz46wiki · /zzwiki · /zz위키 · /zz위키_적용기법). /zzwiki.01.basecamp ~ /zzwiki.46.wiki 전 모듈의 내용·활용법·오픈소스 SBOM을 누구나 읽을 수 있는 README 백과사전으로 자동 구축·동기화하고, 실전 사례 누적(add-case)과 스킬 고도화 진화 이력(add-evolution)을 무손실 영구 축적한다.
@@ -83,9 +83,10 @@ tigeros/zzos/zzwiki_encyclopedia/
 # 1) 전체 ZZ-OS(01~NN) 백과사전 README + 총목차 자동 생성/동기화 (누적 사례·진화 이력 100% 무손실 보존)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" build
 
-# 2) 특정 항목 백과사전 즉시 조회 (번호, 슬래시명, zzwiki.NN.slug 모두 인식)
+# 2) 특정 항목 백과사전 즉시 조회 (터미널 CP949 안전 출력 / --open 시 /zz18mdreader 전용 뷰어 직결)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show 01
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show "zzwiki.45.craft(d.html)"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show "zzwiki.45.craft(d.html)" --open
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" open
 
 # 3) 실전 사례 누적 등록 (해당 모듈 README & 총목차 자동 반영)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" add-case `
@@ -140,6 +141,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py
 | 버전 | 일자 | 고도화·진화 내용 | 근거 사례 |
 | :---: | :---: | :--- | :---: |
 | **`v1.0`** | 2026-12-18 | ZZ-OS [46] `/zz46wiki` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립) | `BASELINE` |
+| **`v1.1`** | 2026-12-18 | show --open 및 open 명령(/zz18mdreader 전용 뷰어 직결) + Windows CP949 PowerShell 기호 무손실 자동 치환 출력(safe_print) 탑재 | `CASE-46-001` |
 <!-- WIKI_EVOLUTION_LOG_END -->
 
 > **고도화 기록 추가 명령**:

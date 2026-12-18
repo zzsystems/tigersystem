@@ -49,9 +49,10 @@ tigeros/zzos/zzwiki_encyclopedia/
 # 1) 전체 ZZ-OS(01~NN) 백과사전 README + 총목차 자동 생성/동기화 (누적 사례·진화 이력 100% 무손실 보존)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" build
 
-# 2) 특정 항목 백과사전 즉시 조회 (번호, 슬래시명, zzwiki.NN.slug 모두 인식)
+# 2) 특정 항목 백과사전 즉시 조회 (터미널 CP949 안전 출력 / --open 시 /zz18mdreader 전용 뷰어 직결)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show 01
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show "zzwiki.45.craft(d.html)"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show "zzwiki.45.craft(d.html)" --open
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" open
 
 # 3) 실전 사례 누적 등록 (해당 모듈 README & 총목차 자동 반영)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" add-case `

@@ -1,7 +1,7 @@
 # 📚 TigerSYSTEM ZZ-OS 살아있는 백과사전 (`/zzwiki`)
 
 > **공식 관리 엔진**: `ZZ-OS [46]` **`/zz46wiki`** (`= /zzwiki` · `/zz위키` · `/zz위키_적용기법`)  
-> **최근 동기화**: `2026-12-18` · **수록 모듈**: **`46권` (`01 ~ 46`)** · **이중 방어막**: **`43/46`** · **누적 실전 사례**: **`2건`** · **진화 기록**: **`47건`**  
+> **최근 동기화**: `2026-12-18` · **수록 모듈**: **`46권` (`01 ~ 46`)** · **이중 방어막**: **`43/46`** · **누적 실전 사례**: **`2건`** · **진화 기록**: **`48건`**  
 > **공개/비공개 원칙**: 본 백과사전은 누구나 열람·활용할 수 있는 공개 `tigeros/zzos` 전용 지식베이스입니다 *(개인 작업 금고 `zzskills`는 완전 비공개 격리)*.
 
 ---
@@ -23,6 +23,7 @@
 - `2026-12-18` **[사례]** [`/zzwiki.36.sota`](./zzwiki.36.sota/README.md) — `CASE-36-001` ZZ-OS 전 모듈 이중 방어막 일괄 탑재 및 43/43 Clean-Room 감사
 - `2026-12-18` **[고도화 v1.1]** [`/zzwiki.36.sota`](./zzwiki.36.sota/README.md) — 전체 ZZ-OS 방어막 일괄 실측 명령(audit-zzos) 추가 및 /zz19opensource 쌍방향 연동 완성
 - `2026-12-18` **[사례]** [`/zzwiki.46.wiki`](./zzwiki.46.wiki/README.md) — `CASE-46-001` ZZ-OS 01~46 살아있는 백과사전 최초 전권 편찬 및 공개 배포
+- `2026-12-18` **[고도화 v1.1]** [`/zzwiki.46.wiki`](./zzwiki.46.wiki/README.md) — show --open 및 open 명령(/zz18mdreader 전용 뷰어 직결) + Windows CP949 PowerShell 기호 무손실 자동 치환 출력(safe_print) 탑재
 
 ---
 
@@ -97,7 +98,7 @@
 
 | # | 백과사전 항목 (클릭 열람) | 4조 1셋트 호출 (영문 · 한글) | 버전 | 누적사례 | 핵심 요약 |
 | :-: | :--- | :--- | :---: | :---: | :--- |
-| `46` | [`/zzwiki.46.wiki`](./zzwiki.46.wiki/README.md) | `/zzwiki` · `/zz위키` | `v1.0` | `1건` | ZZ-OS [46] 공식 살아있는 백과사전·사례누적·스킬고도화 진화 위키 엔진(/zz46wiki · /zzwiki ·... |
+| `46` | [`/zzwiki.46.wiki`](./zzwiki.46.wiki/README.md) | `/zzwiki` · `/zz위키` | `v1.1` | `1건` | ZZ-OS [46] 공식 살아있는 백과사전·사례누적·스킬고도화 진화 위키 엔진(/zz46wiki · /zzwiki ·... |
 
 ---
 
@@ -107,8 +108,10 @@
 # 1) 전권 README 백과사전 동기화 (누적 사례·고도화 진화 이력 100% 보존)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" build
 
-# 2) 특정 모듈 백과사전 즉시 열람
+# 2) 특정 모듈 백과사전 즉시 열람 (터미널 CP949 안전 출력 / --open 시 /zz18mdreader 전용 뷰어 직결)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show 01
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" show 45 --open
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" open
 
 # 3) 실전 사례 누적 & 스킬 고도화 진화 기록
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" add-case --module 37 --title "<제목>" --summary "<내용>" --outcome "<결과>" --lesson "<교훈>"

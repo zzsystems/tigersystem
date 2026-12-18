@@ -10,19 +10,64 @@ import argparse
 import datetime
 import importlib.util
 import json
+import os
 import pathlib
 import re
+import subprocess
 import sys
 import urllib.parse
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ZZOS_DIR = pathlib.Path.home() / "tigersystem" / "tigeros" / "zzos"
 REG_PATH = ZZOS_DIR / "zzos_4set_registry.json"
 WIKI_ROOT = ZZOS_DIR / "zzwiki_encyclopedia"
 EVO_DB_PATH = WIKI_ROOT / "WIKI_EVOLUTION_LOG.json"
 SOTA_ENGINE_PATH = ZZOS_DIR / "zz36sota" / "scripts" / "zzsota_engine.py"
+MDREADER_VBS = ZZOS_DIR / "zz18mdreader" / "zzmdreader_launch.vbs"
+
+CONSOLE_REPLACEMENTS = [
+    ("·", " / "),
+    ("—", " - "),
+    ("–", " - "),
+    ("★", "[*]"),
+    ("📖", "[WIKI]"),
+    ("📚", "[INDEX]"),
+    ("🛡️", "[SHIELD]"),
+    ("🛡", "[SHIELD]"),
+    ("🔍", "[LOOKUP]"),
+    ("🔥", "[HOT]"),
+    ("🌱", "[LIVE]"),
+    ("⚡", "[CLI]"),
+    ("◀", "<"),
+    ("▶", ">"),
+    ("➔", "->"),
+    ("──▶", "-->"),
+    ("◀──", "<--"),
+    ("≥", ">="),
+    ("≤", "<="),
+    ("&nbsp;", " "),
+]
+
+
+def safe_print(text: str):
+    """Print cleanly on both UTF-8 terminals and default Windows CP949 PowerShell."""
+    enc = (getattr(sys.stdout, "encoding", None) or "utf-8").lower()
+    out = text
+    if "utf" not in enc:
+        for src, dst in CONSOLE_REPLACEMENTS:
+            out = out.replace(src, dst)
+        out = out.encode(enc, errors="replace").decode(enc, errors="replace")
+    print(out)
+
+
+def launch_in_mdreader(target_path: pathlib.Path):
+    if MDREADER_VBS.exists() and os.name == "nt":
+        subprocess.Popen(["wscript.exe", str(MDREADER_VBS), str(target_path)])
+        safe_print(f"[ZZ-OS 46 /zz46wiki OPEN] /zz18mdreader 전용 뷰어로 열었습니다: {target_path}")
+    elif os.name == "nt" and hasattr(os, "startfile"):
+        os.startfile(str(target_path))
+        safe_print(f"[ZZ-OS 46 /zz46wiki OPEN] 기본 앱으로 열었습니다: {target_path}")
+    else:
+        safe_print(f"[INFO] 파일 경로: {target_path}")
 
 
 def sanitize_public_paths(text: str) -> str:
@@ -375,8 +420,10 @@ def render_master_index(modules: list[dict], db: dict) -> str:
 # 1) 전권 README 백과사전 동기화 (누적 사례·고도화 진화 이력 100% 보존)
 python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz46wiki\\scripts\\zzwiki_engine.py" build
 
-# 2) 특정 모듈 백과사전 즉시 열람
+# 2) 특정 모듈 백과사전 즉시 열람 (터미널 CP949 안전 출력 / --open 시 /zz18mdreader 전용 뷰어 직결)
 python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz46wiki\\scripts\\zzwiki_engine.py" show 01
+python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz46wiki\\scripts\\zzwiki_engine.py" show 45 --open
+python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz46wiki\\scripts\\zzwiki_engine.py" open
 
 # 3) 실전 사례 누적 & 스킬 고도화 진화 기록
 python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz46wiki\\scripts\\zzwiki_engine.py" add-case --module 37 --title "<제목>" --summary "<내용>" --outcome "<결과>" --lesson "<교훈>"
@@ -436,15 +483,33 @@ def cmd_build(_args):
 
 def cmd_show(args):
     modules = load_registry()
+    if not args.target or args.target.strip().lower() in {"index", "all", "toc"}:
+        p = WIKI_ROOT / "README.md"
+        if not p.exists():
+            cmd_build(argparse.Namespace())
+        if getattr(args, "open", False):
+            launch_in_mdreader(WIKI_ROOT)
+            return
+        safe_print(p.read_text(encoding="utf-8"))
+        return
+
     m = resolve_module(modules, args.target)
     if not m:
-        print(f"[ERROR] 일치하는 ZZ-OS 모듈을 찾을 수 없습니다: {args.target}")
+        safe_print(f"[ERROR] 일치하는 ZZ-OS 모듈을 찾을 수 없습니다: {args.target}")
         sys.exit(1)
     wid = wiki_id_for_module(m)
     p = WIKI_ROOT / wid / "README.md"
     if not p.exists():
         cmd_build(argparse.Namespace())
-    print(p.read_text(encoding="utf-8"))
+    if getattr(args, "open", False):
+        launch_in_mdreader(p)
+        return
+    safe_print(p.read_text(encoding="utf-8"))
+
+
+def cmd_open(args):
+    args.open = True
+    cmd_show(args)
 
 
 def cmd_add_case(args):
@@ -504,9 +569,9 @@ def cmd_search(args):
             cnt = txt.lower().count(q)
             hits.append((cnt, p.parent.name, first))
     hits.sort(key=lambda x: x[0], reverse=True)
-    print(f"[ZZ-OS 46 /zz46wiki SEARCH] query='{args.query}' -> {len(hits)}권 매칭")
+    safe_print(f"[ZZ-OS 46 /zz46wiki SEARCH] query='{args.query}' -> {len(hits)}권 매칭")
     for cnt, wid, title in hits[:25]:
-        print(f"  ({cnt:2d}회) /{wid:<26} | {title}")
+        safe_print(f"  ({cnt:2d}회) /{wid:<26} | {title}")
 
 
 def cmd_audit(_args):
@@ -549,8 +614,12 @@ def main():
 
     sub.add_parser("build", help="Build/sync all zzwiki.NN.<slug>/README.md & master index (lossless)")
 
-    p_show = sub.add_parser("show", help="Display a module encyclopedia README")
-    p_show.add_argument("target", help="Module number (01), slug (basecamp), or zzwiki.01.basecamp")
+    p_show = sub.add_parser("show", help="Display a module encyclopedia README (or open in /zz18mdreader)")
+    p_show.add_argument("target", nargs="?", default="index", help="Module number (01), slug (basecamp), zzwiki.01.basecamp, or 'index'")
+    p_show.add_argument("--open", "-o", action="store_true", help="Open directly in /zz18mdreader dedicated viewer window")
+
+    p_open = sub.add_parser("open", help="Open encyclopedia folder or module README directly in /zz18mdreader")
+    p_open.add_argument("target", nargs="?", default="index", help="Module number/name or 'index' (default: whole encyclopedia)")
 
     p_case = sub.add_parser("add-case", help="Append a real-world field case to a module wiki")
     p_case.add_argument("--module", required=True, help="Module number or name (e.g., 37 or craft(d))")
@@ -575,6 +644,8 @@ def main():
         cmd_build(args)
     elif args.cmd == "show":
         cmd_show(args)
+    elif args.cmd == "open":
+        cmd_open(args)
     elif args.cmd == "add-case":
         cmd_add_case(args)
     elif args.cmd == "add-evolution":
