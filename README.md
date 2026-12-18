@@ -1,8 +1,9 @@
-# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 45` · 4조 1셋트 180명령) 통합 배포팩
+# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 46` · 4조 1셋트 184명령) & 살아있는 백과사전 (`/zzwiki`)
 
-> **초경량 · 원클릭 1줄 설치 · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 45` 전 45모듈 · 4조 1셋트 180명령 · `/zz36sota` + `/zz19opensource` Clean-Room `$0` 이중 방어막 완비)**  
+> **초경량 · 원클릭 1줄 설치 · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 46` 전 46모듈 · 4조 1셋트 184명령 · `/zz36sota` + `/zz19opensource` Clean-Room `$0` 이중 방어막 완비 · 전권 백과사전 `/zzwiki` 수록)**  
 > 공식 공개 저장소: `https://github.com/zzsystems/tigersystem`  
-> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치할 수 있는 **`tigeros/zzos` (01~45)** 전용 공개 배포팩입니다. 개인 작업 결과물 금고(`zzskills`)는 비공개로 완전히 분리되어 본 저장소에 포함되지 않습니다.
+> **📚 ZZ-OS 살아있는 백과사전 바로가기**: **[`zzwiki.01.basecamp` ~ `zzwiki.46.wiki` 전권 총목차 열기](./tigeros/zzos/zzwiki_encyclopedia/README.md)**  
+> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치·열람할 수 있는 **`tigeros/zzos` (`01~46` + 백과사전)** 전용 공개 배포팩입니다. 개인 작업 결과물 금고(`zzskills`)는 비공개로 완전히 분리되어 본 저장소에 포함되지 않습니다.
 
 ---
 
@@ -38,23 +39,24 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 ---
 
-## 📦 공개 배포 구성 (`tigeros/zzos` 01~45 · 4조 1셋트 180명령)
+## 📦 공개 배포 구성 (`tigeros/zzos` 01~46 · 4조 1셋트 184명령 + 백과사전 46권)
 
 ```text
 tigersystem/
 ├── install.ps1          # 1줄 원클릭 자동 설치기 (Python 자동점검 + skills.json 4조1셋트 등록 + 한글뭉침방어 + 탐색기 .md 연결)
 ├── uninstall.ps1        # 깔끔한 원복/제거기
 └── tigeros/
-    ├── zzos/            # ★ 공개 ZZ-OS 01~45 (45모듈 · 4조 1셋트 180명령 · SBOM 45/45 · /zzsota & /zzopensource 이중 방어막 42/42)
+    ├── zzos/            # ★ 공개 ZZ-OS 01~46 (46모듈 · 4조 1셋트 184명령 · SBOM 46/46 · 이중 방어막 43/43)
+    │   └── zzwiki_encyclopedia/  # ★ 살아있는 백과사전 (zzwiki.01.basecamp ~ zzwiki.46.wiki 전권 README + 진화DB)
     └── zzos.ps1         # 통합 CLI 진입점
     # (개인 비공개 작업 결과물 zzskills/는 .gitignore 및 배포 스크립트에서 영구 제외)
 ```
 
 ---
 
-## 📋 공식 `ZZ-OS 01 ~ 45` 전체 모듈 일람 (4조 1셋트 표준)
+## 📋 공식 `ZZ-OS 01 ~ 46` 전체 모듈 일람 (4조 1셋트 표준)
 
-모든 모듈은 **`① 번호형(본체) · ② 영문형 · ③ 한글형 · ④ 적용기법(SBOM·Clean-Room 법적근거)`** 4조 1셋트로 통일되어 있으며, 단순조회 3종(`33~35`)을 제외한 **42개 전 모듈에 `/zz36sota` + `/zz19opensource` 이중 방어막**이 기본 탑재되어 있습니다.
+모든 모듈은 **`① 번호형(본체) · ② 영문형 · ③ 한글형 · ④ 적용기법(SBOM·Clean-Room 법적근거)`** 4조 1셋트로 통일되어 있으며, 단순조회 3종(`33~35`)을 제외한 **43개 전 모듈에 `/zz36sota` + `/zz19opensource` 이중 방어막**이 기본 탑재되어 있습니다. 각 모듈의 상세 내용·활용법·누적 사례·고도화 진화 이력은 **[📚 ZZ-OS 백과사전 총목차](./tigeros/zzos/zzwiki_encyclopedia/README.md)**에서 바로 열람할 수 있습니다.
 
 ### 1) 코어 인프라 · 작업 오케스트레이션 · 관제 (`01 ~ 21`)
 | # | 번호형 (본체) | 영문형 | 한글형 | 핵심 기능 |
@@ -112,6 +114,7 @@ tigersystem/
 | `43` | `/zz43craft(mds)` | `/zzcraft(mds)` | `/zz장인정신(mds)` | 전통 장인 — 마크다운 슬라이드(Marp·StackEdit MD Slide) 마스터 |
 | `44` | `/zz44craft(d.pdf)` | `/zzcraft(d.pdf)` | `/zz장인정신(d.pdf)` | 전통 장인 — 동적 PDF(버튼 클릭 이동·AcroForm 위젯) 마스터 |
 | `45` | `/zz45craft(d.html)` | `/zzcraft(d.html)` | `/zz장인정신(d.html)` | 전통 장인 — 동적 HTML(버튼 클릭·선택적 Supabase DB 고급화) 마스터 |
+| `46` | **`/zz46wiki`** | **`/zzwiki`** | **`/zz위키`** | **살아있는 백과사전 (`/zzwiki.01.basecamp` ~ `/zzwiki.46.wiki` README · 사례누적 · 스킬 고도화 진화)** |
 
 ---
 

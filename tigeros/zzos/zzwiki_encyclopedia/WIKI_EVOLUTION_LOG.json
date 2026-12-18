@@ -1,0 +1,721 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-18T15:18:54",
+  "description": "ZZ-OS 살아있는 백과사전 — 실전 사례 누적 및 스킬 고도화 진화 영구 DB",
+  "modules": {
+    "zzwiki.01.basecamp": {
+      "no": "01",
+      "wiki_id": "zzwiki.01.basecamp",
+      "primary": "zz01basecamp",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [01] `/zz01basecamp` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.02.start": {
+      "no": "02",
+      "wiki_id": "zzwiki.02.start",
+      "primary": "zz02start",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [02] `/zz02start` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.03.twinteam": {
+      "no": "03",
+      "wiki_id": "zzwiki.03.twinteam",
+      "primary": "zz03twinteam",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [03] `/zz03twinteam` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.04.uriteam": {
+      "no": "04",
+      "wiki_id": "zzwiki.04.uriteam",
+      "primary": "zz04uriteam",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [04] `/zz04uriteam` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.05.swarm": {
+      "no": "05",
+      "wiki_id": "zzwiki.05.swarm",
+      "primary": "zz05swarm",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [05] `/zz05swarm` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.06.cmd": {
+      "no": "06",
+      "wiki_id": "zzwiki.06.cmd",
+      "primary": "zz06cmd",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [06] `/zz06cmd` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.07.copy": {
+      "no": "07",
+      "wiki_id": "zzwiki.07.copy",
+      "primary": "zz07copy",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [07] `/zz07copy` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.08.diet": {
+      "no": "08",
+      "wiki_id": "zzwiki.08.diet",
+      "primary": "zz08diet",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [08] `/zz08diet` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.09.restore": {
+      "no": "09",
+      "wiki_id": "zzwiki.09.restore",
+      "primary": "zz09restore",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [09] `/zz09restore` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.10.nightmode": {
+      "no": "10",
+      "wiki_id": "zzwiki.10.nightmode",
+      "primary": "zz10nightmode",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [10] `/zz10nightmode` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.11.sow": {
+      "no": "11",
+      "wiki_id": "zzwiki.11.sow",
+      "primary": "zz11sow",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [11] `/zz11sow` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.12.dod": {
+      "no": "12",
+      "wiki_id": "zzwiki.12.dod",
+      "primary": "zz12dod",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [12] `/zz12dod` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.13.xray": {
+      "no": "13",
+      "wiki_id": "zzwiki.13.xray",
+      "primary": "zz13xray",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [13] `/zz13xray` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.14.assetization": {
+      "no": "14",
+      "wiki_id": "zzwiki.14.assetization",
+      "primary": "zz14assetization",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [14] `/zz14assetization` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.15.skills": {
+      "no": "15",
+      "wiki_id": "zzwiki.15.skills",
+      "primary": "zz15skills",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [15] `/zz15skills` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.16.callup": {
+      "no": "16",
+      "wiki_id": "zzwiki.16.callup",
+      "primary": "zz16callup",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [16] `/zz16callup` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.17.wthangeul": {
+      "no": "17",
+      "wiki_id": "zzwiki.17.wthangeul",
+      "primary": "zz17wthangeul",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [17] `/zz17wthangeul` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.18.mdreader": {
+      "no": "18",
+      "wiki_id": "zzwiki.18.mdreader",
+      "primary": "zz18mdreader",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [18] `/zz18mdreader` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.19.opensource": {
+      "no": "19",
+      "wiki_id": "zzwiki.19.opensource",
+      "primary": "zz19opensource",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [19] `/zz19opensource` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.20.diorama": {
+      "no": "20",
+      "wiki_id": "zzwiki.20.diorama",
+      "primary": "zz20diorama",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [20] `/zz20diorama` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.21.panorama": {
+      "no": "21",
+      "wiki_id": "zzwiki.21.panorama",
+      "primary": "zz21panorama",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [21] `/zz21panorama` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.22.hada": {
+      "no": "22",
+      "wiki_id": "zzwiki.22.hada",
+      "primary": "zz22hada",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [22] `/zz22hada` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.23.direct(d)": {
+      "no": "23",
+      "wiki_id": "zzwiki.23.direct(d)",
+      "primary": "zz23direct(d)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [23] `/zz23direct(d)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.24.direct(v)": {
+      "no": "24",
+      "wiki_id": "zzwiki.24.direct(v)",
+      "primary": "zz24direct(v)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [24] `/zz24direct(v)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.25.direct(m)": {
+      "no": "25",
+      "wiki_id": "zzwiki.25.direct(m)",
+      "primary": "zz25direct(m)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [25] `/zz25direct(m)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.26.direct(webapp)": {
+      "no": "26",
+      "wiki_id": "zzwiki.26.direct(webapp)",
+      "primary": "zz26direct(webapp)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [26] `/zz26direct(webapp)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.27.direct(t)": {
+      "no": "27",
+      "wiki_id": "zzwiki.27.direct(t)",
+      "primary": "zz27direct(t)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [27] `/zz27direct(t)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.28.direct(ps)": {
+      "no": "28",
+      "wiki_id": "zzwiki.28.direct(ps)",
+      "primary": "zz28direct(ps)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [28] `/zz28direct(ps)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.29.direct(mds)": {
+      "no": "29",
+      "wiki_id": "zzwiki.29.direct(mds)",
+      "primary": "zz29direct(mds)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [29] `/zz29direct(mds)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.30.brainstorming": {
+      "no": "30",
+      "wiki_id": "zzwiki.30.brainstorming",
+      "primary": "zz30brainstorming",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [30] `/zz30brainstorming` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.31.nanobanana3": {
+      "no": "31",
+      "wiki_id": "zzwiki.31.nanobanana3",
+      "primary": "zz31nanobanana3",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [31] `/zz31nanobanana3` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.32.modalzero": {
+      "no": "32",
+      "wiki_id": "zzwiki.32.modalzero",
+      "primary": "zz32modalzero",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [32] `/zz32modalzero` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.33.osli": {
+      "no": "33",
+      "wiki_id": "zzwiki.33.osli",
+      "primary": "zz33osli",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [33] `/zz33osli` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.34.skillsli": {
+      "no": "34",
+      "wiki_id": "zzwiki.34.skillsli",
+      "primary": "zz34skillsli",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [34] `/zz34skillsli` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.35.opensourceli": {
+      "no": "35",
+      "wiki_id": "zzwiki.35.opensourceli",
+      "primary": "zz35opensourceli",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [35] `/zz35opensourceli` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.36.sota": {
+      "no": "36",
+      "wiki_id": "zzwiki.36.sota",
+      "primary": "zz36sota",
+      "current_version": "v1.1",
+      "cases": [
+        {
+          "id": "CASE-36-001",
+          "date": "2026-12-18",
+          "title": "ZZ-OS 전 모듈 이중 방어막 일괄 탑재 및 43/43 Clean-Room 감사",
+          "summary": "단순조회 3종(33~35)을 제외한 전체 ZZ-OS 모듈에 /zz36sota + /zz19opensource 이중 방어막과 audit-zzos 전수 감사 탑재",
+          "outcome": "이중방어막 탑재 43/43 · Clean-Room+ 무결성 43/43 · GPL/NC/유료API 락인 0건 PASS",
+          "lesson": "방어막은 문서 선언에 그치지 않고 audit-zzos 원커맨드 정량 검증으로 상시 증명해야 완전하다"
+        }
+      ],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [36] `/zz36sota` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        },
+        {
+          "version": "v1.1",
+          "date": "2026-12-18",
+          "change": "전체 ZZ-OS 방어막 일괄 실측 명령(audit-zzos) 추가 및 /zz19opensource 쌍방향 연동 완성",
+          "from_case": "CASE-36-001"
+        }
+      ]
+    },
+    "zzwiki.37.craft(d)": {
+      "no": "37",
+      "wiki_id": "zzwiki.37.craft(d)",
+      "primary": "zz37craft(d)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [37] `/zz37craft(d)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.38.craft(v)": {
+      "no": "38",
+      "wiki_id": "zzwiki.38.craft(v)",
+      "primary": "zz38craft(v)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [38] `/zz38craft(v)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.39.craft(m)": {
+      "no": "39",
+      "wiki_id": "zzwiki.39.craft(m)",
+      "primary": "zz39craft(m)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [39] `/zz39craft(m)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.40.craft(webapp)": {
+      "no": "40",
+      "wiki_id": "zzwiki.40.craft(webapp)",
+      "primary": "zz40craft(webapp)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [40] `/zz40craft(webapp)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.41.craft(t)": {
+      "no": "41",
+      "wiki_id": "zzwiki.41.craft(t)",
+      "primary": "zz41craft(t)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [41] `/zz41craft(t)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.42.craft(ps)": {
+      "no": "42",
+      "wiki_id": "zzwiki.42.craft(ps)",
+      "primary": "zz42craft(ps)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [42] `/zz42craft(ps)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.43.craft(mds)": {
+      "no": "43",
+      "wiki_id": "zzwiki.43.craft(mds)",
+      "primary": "zz43craft(mds)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [43] `/zz43craft(mds)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.44.craft(d.pdf)": {
+      "no": "44",
+      "wiki_id": "zzwiki.44.craft(d.pdf)",
+      "primary": "zz44craft(d.pdf)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [44] `/zz44craft(d.pdf)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.45.craft(d.html)": {
+      "no": "45",
+      "wiki_id": "zzwiki.45.craft(d.html)",
+      "primary": "zz45craft(d.html)",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [45] `/zz45craft(d.html)` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    },
+    "zzwiki.46.wiki": {
+      "no": "46",
+      "wiki_id": "zzwiki.46.wiki",
+      "primary": "zz46wiki",
+      "current_version": "v1.0",
+      "cases": [
+        {
+          "id": "CASE-46-001",
+          "date": "2026-12-18",
+          "title": "ZZ-OS 01~46 살아있는 백과사전 최초 전권 편찬 및 공개 배포",
+          "summary": "zzos_4set_registry.json 단일 원천에서 zzwiki.01.basecamp ~ zzwiki.46.wiki 전권 README 자동 생성 및 WIKI_EVOLUTION_LOG.json 무손실 축적 체계 가동",
+          "outcome": "46/46권 README 완비 · 개인경로 0건 · 재빌드 후 누적사례/진화이력 100% 보존 확인",
+          "lesson": "정적 매뉴얼과 동적 사례DB(WIKI_EVOLUTION_LOG.json)를 분리해야 새 모듈 추가·재빌드 시에도 누적 지식이 1바이트도 유실되지 않는다"
+        }
+      ],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-18",
+          "change": "ZZ-OS [46] `/zz46wiki` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
+        }
+      ]
+    }
+  }
+}

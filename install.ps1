@@ -1,4 +1,4 @@
-﻿# TigerSYSTEM (Public ZZ-OS 01~45 · 4-Set 180 Commands) 1-Line Installer & Updater
+﻿# TigerSYSTEM (Public ZZ-OS 01~46 · 4-Set 184 Commands + Living Wiki) 1-Line Installer & Updater
 # 100% Pure ASCII for universal Windows PowerShell 5.1 & PowerShell 7 compatibility (irm | iex & -File)
 # Note: Only public tigeros/zzos is distributed. Any local private tigeros/zzskills folder is preserved untouched.
 param(
@@ -38,7 +38,7 @@ function Find-RealPython {
 
 Write-Host ""
 Write-Host "================================================================" -ForegroundColor Cyan
-Write-Host "  TigerSYSTEM (Public ZZ-OS 01~45 · 4-Set) 1-Line Installer" -ForegroundColor Cyan
+Write-Host "  TigerSYSTEM (Public ZZ-OS 01~46 · 4-Set) 1-Line Installer" -ForegroundColor Cyan
 Write-Host "================================================================" -ForegroundColor Cyan
 
 $InstallBase   = Join-Path $TargetHome "tigersystem"
@@ -260,7 +260,7 @@ if ($TmpDir -and (Test-Path -LiteralPath $TmpDir)) {
 
 Write-Host ""
 Write-Host "================================================================" -ForegroundColor Green
-Write-Host "  [PASS] TigerSYSTEM Public ZZ-OS (01~45) Ready!" -ForegroundColor Green
+Write-Host "  [PASS] TigerSYSTEM Public ZZ-OS (01~46) Ready!" -ForegroundColor Green
 Write-Host "================================================================" -ForegroundColor Green
 Write-Host "  - Installed : $InstallOS\zzos"
 Write-Host "  - Config    : $GlobalJson & $WsAgentsJson"

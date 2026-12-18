@@ -1,6 +1,6 @@
 {
   "standard": "4조 1셋트 (/zz**os · /zzos · /zz오에스 · /zz오에스_적용기법) · #==/zzNN 엄격일치",
-  "count": 45,
+  "count": 46,
   "modules": [
     {
       "no": "01",
@@ -409,6 +409,15 @@
       "tech": "zz장인정신(d.html)_적용기법",
       "sbom": "zz45craft(d.html)/APPLIED_TECH_SBOM.md",
       "sota_shield": true
+    },
+    {
+      "no": "46",
+      "primary": "zz46wiki",
+      "en": "zzwiki",
+      "ko": "zz위키",
+      "tech": "zz위키_적용기법",
+      "sbom": "zz46wiki/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
     }
   ],
   "sota_shield_policy": {
@@ -416,7 +425,7 @@
       "/zz36sota (/zzsota · /zz오픈탑)",
       "/zz19opensource (/zzopensource · /zz오픈소스)"
     ],
-    "shielded_count": 42,
+    "shielded_count": 43,
     "exempt_readonly_count": 3,
     "exempt_modules": [
       "zz33osli",
