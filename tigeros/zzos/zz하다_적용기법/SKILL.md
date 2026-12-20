@@ -7,5 +7,5 @@ description: "[4조1셋트 ④ 적용기법·오픈소스 법적근거] /zz22had
 
 본 명령은 ZZ-OS [22] 올인원 마스터 모듈 **`/zz22hada`** (`22~29` 전체 통합)의 **④ 적용기법·오픈소스 법적 근거 조회 명령**이다.
 - **공식 4조 1셋트**: `/zz22hada · /zzhada · /zz하다 · /zz하다_적용기법`
-- **원본 통합 근거 문서**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\APPLIED_TECH_SBOM.md`
-- **전 8개 모듈 일괄 IP 감사**: `python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" audit`
+- **원본 통합 근거 문서**: `C:\Users\note\tigersystem\tigeros\zzos\zz22hada\APPLIED_TECH_SBOM.md`
+- **전 8개 모듈 일괄 IP 감사**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" audit`

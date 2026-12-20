@@ -1,6 +1,6 @@
 ---
 name: zz33osli
-description: "ZZ-OS [33] 공식 등록 모듈 일람 조회·4조1셋트 감사 엔진(/zz33osli · /zzosli · /zzos목록 · /zzos목록_적용기법). %USERPROFILE%\\tigersystem\\tigeros\\zzos에 등록된 모든 ZZ-OS 스킬의 번호(#==/zzNN 일치 검증)·4조1셋트·SBOM 완비 여부를 즉시 리스트업한다. [4조1셋트: /zz33osli · /zzosli · /zzos목록 · /zzos목록_적용기법]"
+description: "ZZ-OS [33] 공식 등록 모듈 일람 조회·4조1셋트 감사 엔진(/zz33osli · /zzosli · /zzos목록 · /zzos목록_적용기법). C:\\Users\\note\\tigersystem\\tigeros\\zzos에 등록된 모든 ZZ-OS 스킬의 번호(#==/zzNN 일치 검증)·4조1셋트·SBOM 완비 여부를 즉시 리스트업한다. [4조1셋트: /zz33osli · /zzosli · /zzos목록 · /zzos목록_적용기법]"
 ---
 
 # /zz33osli (= /zzosli · /zzos목록 · /zzos목록_적용기법) — `/zzos` 등록 스킬 전체 리스트업 & 감사 엔진 (`v2.1`)
@@ -18,13 +18,13 @@ description: "ZZ-OS [33] 공식 등록 모듈 일람 조회·4조1셋트 감사 
 
 ```powershell
 # 1) /zzos 등록 활성 스킬 4조 1셋트 일람 및 #==/zzNN 무결성 검증
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py"
 
 # 2) 미등록(래퍼/보관) 폴더까지 전체 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py" --all
+python "C:\Users\note\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py" --all
 
 # 3) 키워드 필터 검색
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py" --filter "오픈소스"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py" --filter "오픈소스"
 ```
 
 ---

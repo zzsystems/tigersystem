@@ -63,7 +63,7 @@ SOTA_DRAWING_STACK = [
         "layer": "06. 제로토큰 · 제로발열 실행 인프라 연동",
         "tools": [
             ("/zz31nanobanana3 (로컬 CPU/ONNX + HF/Colab)", "Apache-2.0 / MIT — 무료 요금제 쿼터 0%"),
-            ("/zz32modalzero (Modal 월 $30 무료 L4/T4 GPU)", "Scale-to-Zero — 로컬 PC 발열 0% · 토큰 0%"),
+            ("/zz32modal (Modal 월 $30 무료 L4/T4 GPU)", "Scale-to-Zero — 로컬 PC 발열 0% · 토큰 0%"),
         ],
     },
 ]
@@ -181,7 +181,7 @@ def cmd_info(_args):
             print(f"  {lbl}: [MISSING] {p}")
     print("  호출 표준  : /zz23direct(d) · /zzdirect(d) · /zz다이렉트(d) (구 호환: /zz즉석그림)")
     print("  IP 방어    : 100% Clean-Room 독자 구현 · Permissive 오픈소스(Apache-2.0/MIT/BSD-3) 전용")
-    print("  연동 모듈  : /zz19opensource · /zz31nanobanana3 · /zz32modalzero (Modal 제로발열 GPU)")
+    print("  연동 모듈  : /zz19opensource · /zz31nanobanana3 · /zz32modal (Modal 제로발열 GPU)")
     print("=" * 90)
 
 

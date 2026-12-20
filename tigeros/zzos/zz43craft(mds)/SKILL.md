@@ -63,23 +63,23 @@ description: "ZZ-OS [43] 공식 전통 장인 방식 최고급 마크다운 슬�
 
 ```powershell
 # 1) 전통 장인 7단계 마크다운 슬라이드(MD Slide) 마스터 공정 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA Permissive 오픈소스 마크다운 슬라이드 풀스택 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" stack
 
 # 3) 작업 목표 -> Marp/StackEdit 호환 장인 마크다운 슬라이드 초안(.md) + 명세서(.json) 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" plan `
   --task "2026 AI 최신트렌드 마크다운 슬라이드 강의 덱" `
   --preset "marp_lecture" `
   --slides 12 `
   --dir "<대상폴더>"
 
 # 4) 산출물 폴더 정량 QA 실측 (Marp 프론트매터·슬라이드 장수·과밀경고·깨진 로컬 이미지 0건·Mermaid 짝·0-Tofu)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" qa --dir "<산출물폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" qa --dir "<산출물폴더>"
 
 # 5) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_mds_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -95,7 +95,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz43craft(mds)\scripts\zzcraft_md
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz43craft(mds)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz43craft(mds)" --with-opensource
      ```
 
 ---

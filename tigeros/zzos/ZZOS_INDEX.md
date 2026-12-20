@@ -1,6 +1,6 @@
 # ZZ-OS 표준 모듈 공식 아카이브 (`tigeros/zzos`)
 
-- **저장 경로**: `%USERPROFILE%\tigersystem\tigeros\zzos\`
+- **저장 경로**: `C:\Users\note\tigersystem\tigeros\zzos\`
 - **갱신일**: `2026-12-12`
 - **명명 원칙**: 전 모듈 **3벌식 영구 고정 (`번호형` · `영문형` · `한글형`)**
 - **실행 원칙**: 전 엔진 Python 3 표준 라이브러리 전용 (외부 패키지 0개 · 유료 API `$0.00` · 100% 자립 실행)
@@ -36,5 +36,5 @@
 ---
 
 ## 실시간 배포 동기화 위치
-- Antigravity CLI 활성 스킬 경로: `%USERPROFILE%\.gemini\config\skills\`
-- `zz04uriteam` 실시간 독립 장부: `%USERPROFILE%\.gemini\zzos\uriteam_desk.json` *(등록 1호: `[A001]` 완주로컬푸드 매일 06:00 전일 판매실적 → 최근 1년 누적 PPT·HTML 갱신)*
+- Antigravity CLI 활성 스킬 경로: `C:\Users\note\.gemini\config\skills\`
+- `zz04uriteam` 실시간 독립 장부: `C:\Users\note\.gemini\zzos\uriteam_desk.json` *(등록 1호: `[A001]` 완주로컬푸드 매일 06:00 전일 판매실적 → 최근 1년 누적 PPT·HTML 갱신)*

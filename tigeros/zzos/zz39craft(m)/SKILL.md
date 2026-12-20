@@ -25,7 +25,7 @@ description: "ZZ-OS [39] 공식 전통 장인 방식 최고급 음악·스템·M
     │
 [Stage 2] 가사·화성진행·악기편성·큐시트 설계 — 섹션별 Chord·가사 음절·악기 편성·영상 타임코드 큐 ARRANGEMENT.json 고정
     │
-[Stage 3] Tier-1 $0 SOTA AI 작곡·보컬 생성 (Suno·FlowMusic 동등·초월) — ACE-Step · YuE · DiffRhythm (+ Colab T4 / /zz32modalzero GPU)
+[Stage 3] Tier-1 $0 SOTA AI 작곡·보컬 생성 (Suno·FlowMusic 동등·초월) — ACE-Step · YuE · DiffRhythm (+ Colab T4 / /zz32modal GPU)
     │
 [Stage 4] 정밀 4/6-Stem 분리 & Audio-to-MIDI 전사 — Meta Demucs(htdemucs_6s) · Spotify Basic Pitch(.mid) · music21/mido 정밀 악보·편곡
     │
@@ -42,7 +42,7 @@ description: "ZZ-OS [39] 공식 전통 장인 방식 최고급 음악·스템·M
 
 | 영역 | 장인 품질 기준 | 채택 `$0` SOTA Permissive 오픈소스 스택 | 라이선스 |
 | :--- | :--- | :--- | :---: |
-| **1. AI 풀트랙 작곡·보컬송** | Suno · FlowMusic 동등·초월 보컬·반주 생성 | `ACE-Step` · `YuE` · `DiffRhythm` (+ 무료 Colab T4 / `/zz32modalzero` GPU) | **Apache-2.0** |
+| **1. AI 풀트랙 작곡·보컬송** | Suno · FlowMusic 동등·초월 보컬·반주 생성 | `ACE-Step` · `YuE` · `DiffRhythm` (+ 무료 Colab T4 / `/zz32modal` GPU) | **Apache-2.0** |
 | **2. 4/6-Stem 정밀 음원분리** | Vocals·Drums·Bass·Guitar·Piano·Other 분리 | `Meta Demucs (htdemucs / htdemucs_6s)` (`-30.8 dB` BGM 완전 소거 · 음성 99.7% 보존) | **MIT** |
 | **3. Audio-to-MIDI · 코드 편곡** | 다성부 정밀 MIDI 전사 & DAW 수정 호환 | `Spotify Basic Pitch` · `mido` · `pretty_midi` · `music21` | **Apache-2.0 / MIT / BSD-3** |
 | **4. 신스·SoundFont·절차적 SFX** | 100% 결정론 악기 렌더 & 영상 동기 SFX | `Tone.js` · `FluidSynth CLI`(격리) + `FluidR3_GM`/`GeneralUser GS` SF2 · `Python DSP` | **MIT / Permissive / CLI격리** |
@@ -66,13 +66,13 @@ description: "ZZ-OS [39] 공식 전통 장인 방식 최고급 음악·스템·M
 
 ```powershell
 # 1) 전통 장인 7단계 음악·스템·MIDI 마스터 공정 및 /zz25direct(m) 2-Track 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA Permissive 오픈소스 음악 풀스택 & 라이선스 매트릭스 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" stack
 
 # 3) 작업 목표 -> 7단계 장인 음악 설계 명세서(MUSIC_SPEC.json + 송폼 큐시트) 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" plan `
   --task "AI 트렌드 오프닝 시네마틱 OST + 6-Stem + MIDI 제작" `
   --genre "cinematic_ost" `
   --bpm 112 `
@@ -81,10 +81,10 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_en
   --dir "<대상폴더>"
 
 # 4) 산출물 폴더 정량 QA 실측 (WAV 피크 dBFS·클리핑 0건·MIDI MThd/MTrk·MP3/FLAC 실측)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" qa --dir "<산출물폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" qa --dir "<산출물폴더>"
 
 # 5) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -100,7 +100,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_en
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)" --with-opensource
      ```
 
 ---

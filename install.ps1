@@ -1,4 +1,4 @@
-﻿# TigerSYSTEM (Public ZZ-OS 01~46 · 4-Set 184 Commands + Living Wiki) 1-Line Installer & Updater
+﻿# TigerSYSTEM (Public ZZ-OS 01~47 · 4-Set 188 Commands + Living Wiki) 1-Line Installer & Updater
 # 100% Pure ASCII for universal Windows PowerShell 5.1 & PowerShell 7 compatibility (irm | iex & -File)
 # Note: Only public tigeros/zzos is distributed. Any local private tigeros/zzskills folder is preserved untouched.
 param(
@@ -38,7 +38,7 @@ function Find-RealPython {
 
 Write-Host ""
 Write-Host "================================================================" -ForegroundColor Cyan
-Write-Host "  TigerSYSTEM (Public ZZ-OS 01~46 · 4-Set) 1-Line Installer" -ForegroundColor Cyan
+Write-Host "  TigerSYSTEM (Public ZZ-OS 01~47 · 4-Set) 1-Line Installer" -ForegroundColor Cyan
 Write-Host "================================================================" -ForegroundColor Cyan
 
 $InstallBase   = Join-Path $TargetHome "tigersystem"
@@ -87,7 +87,7 @@ if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "tigeros
     $LocalSource = Join-Path $PSScriptRoot "tigeros"
     Write-Host "[2/6] Local package detected: $LocalSource" -ForegroundColor Green
 } else {
-    Write-Host "[2/6] Downloading latest TigerSYSTEM ZZ-OS (01~45) from GitHub..." -ForegroundColor Yellow
+    Write-Host "[2/6] Downloading latest TigerSYSTEM ZZ-OS (01~47) from GitHub..." -ForegroundColor Yellow
     $TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("tigersystem_install_" + [Guid]::NewGuid().ToString("N").Substring(0,8))
     New-Item -ItemType Directory -Path $TmpDir -Force | Out-Null
     $ZipUrl  = "$RepoUrl/archive/refs/heads/$Branch.zip"
@@ -134,7 +134,7 @@ $zzosAll    = New-Object System.Collections.Generic.List[string]
 $moduleCnt  = 0
 
 if (-not $SkipSkillsRegister) {
-    Write-Host "[4/6] Configuring Antigravity skills.json (ZZ-OS 01~45 4-Set)..." -ForegroundColor Yellow
+    Write-Host "[4/6] Configuring Antigravity skills.json (ZZ-OS 01~47 4-Set)..." -ForegroundColor Yellow
     New-Item -ItemType Directory -Path $GeminiCfgDir -Force | Out-Null
     New-Item -ItemType Directory -Path (Split-Path $WsAgentsJson -Parent) -Force | Out-Null
 
@@ -260,7 +260,7 @@ if ($TmpDir -and (Test-Path -LiteralPath $TmpDir)) {
 
 Write-Host ""
 Write-Host "================================================================" -ForegroundColor Green
-Write-Host "  [PASS] TigerSYSTEM Public ZZ-OS (01~46) Ready!" -ForegroundColor Green
+Write-Host "  [PASS] TigerSYSTEM Public ZZ-OS (01~47) Ready!" -ForegroundColor Green
 Write-Host "================================================================" -ForegroundColor Green
 Write-Host "  - Installed : $InstallOS\zzos"
 Write-Host "  - Config    : $GlobalJson & $WsAgentsJson"

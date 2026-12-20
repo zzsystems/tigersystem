@@ -1,38 +1,38 @@
-# 📖 `/zzwiki.32.modalzero` — ZZ-OS `[32]` `/zz32modalzero` 백과사전
+# 📖 `/zzwiki.32.modal` — ZZ-OS `[32]` `/zz32modal` 백과사전
 
 > [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.31.nanobanana3`](../zzwiki.31.nanobanana3/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.33.osli`](../zzwiki.33.osli/README.md)  
-> [원본 SKILL.md](../../zz32modalzero/SKILL.md) &nbsp;|&nbsp; [법적근거 SBOM](../../zz32modalzero/APPLIED_TECH_SBOM.md)
+> [원본 SKILL.md](../../zz32modal/SKILL.md) &nbsp;|&nbsp; [법적근거 SBOM](../../zz32modal/APPLIED_TECH_SBOM.md)
 
 ---
 
 ## 1. 한눈에 보기 (Overview & 4조 1셋트 호출표)
 
-- **위키 항목 ID**: **`/zzwiki.32.modalzero`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
+- **위키 항목 ID**: **`/zzwiki.32.modal`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 3) 특화 스튜디오 · 감사 · SOTA 방어막 (`30 ~ 36`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
-- **핵심 요약**: ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발열 서버리스 클라우드 GPU 오프로드 엔진(/zz32modalzero · /zzmodalzero · /zz모달제로). 무료 월 $30 크레딧·Scale-to-Zero·초당 과금 Modal 클라우드 GPU(T4·L4·A10G·A100)로 이미지생성(FLUX.1·/zz나노바나나3 브리지)·Whisper·Demucs·TTS·vLLM·병렬배치를 100% 오프로드해 로컬 PC 발열 0%·LLM 토큰 소모 0%를 실현한다.
+- **핵심 요약**: ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발열 서버리스 클라우드 GPU 오프로드 엔진(/zz32modal · /zzmodal · /zz모달). 무료 월 $30 크레딧·Scale-to-Zero·초당 과금 Modal 클라우드 GPU(T4·L4·A10G·A100)로 이미지생성(FLUX.1·/zz나노바나나3 브리지)·Whisper·Demucs·TTS·vLLM·병렬배치를 100% 오프로드해 로컬 PC 발열 0%·LLM 토큰 소모 0%를 실현한다.
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
-| ① 번호형 (원본 본체) | **`/zz32modalzero`** | 공식 번호 고정 본체 실행 |
-| ② 영문형 (단축) | **`/zzmodalzero`** | 빠른 영문 호출 |
-| ③ 한글형 (단축) | **`/zz모달제로`** | 직관적 한글 호출 |
-| ④ 적용기법·법적근거 | **`/zz모달제로_적용기법`** | 채택 오픈소스 SBOM & Clean-Room 불법복제 `0%` 근거 즉시 보고 |
+| ① 번호형 (원본 본체) | **`/zz32modal`** | 공식 번호 고정 본체 실행 |
+| ② 영문형 (단축) | **`/zzmodal`** | 빠른 영문 호출 |
+| ③ 한글형 (단축) | **`/zz모달`** | 직관적 한글 호출 |
+| ④ 적용기법·법적근거 | **`/zz모달_적용기법`** | 채택 오픈소스 SBOM & Clean-Room 불법복제 `0%` 근거 즉시 보고 |
 
 ---
 
 ## 2. 빠른 활용 가이드 (Quick Start)
 
 1. **대화창 즉시 호출**:
-   - 단독 실행: `/zzmodalzero <원하는 작업 내용>` 또는 `/zz모달제로 <원하는 작업 내용>`
-   - 장인·안전 풀조합 추천: `/zzsow + /zzmodalzero + /zzsota + /zzopensource + /zzdod`
+   - 단독 실행: `/zzmodal <원하는 작업 내용>` 또는 `/zz모달 <원하는 작업 내용>`
+   - 장인·안전 풀조합 추천: `/zzsow + /zzmodal + /zzsota + /zzopensource + /zzdod`
 2. **CLI 자립 엔진 직접 실행**:
    ```powershell
-   python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py"
+   python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py"
    ```
 3. **실시간 Clean-Room 무결성 검증**:
    ```powershell
-   python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero" --with-opensource
+   python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modal" --with-opensource
    ```
 
 ---
@@ -40,11 +40,11 @@
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
 > **공식 3벌식 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz32modalzero`**
-> - **영문형**: **`/zzmodalzero`**
-> - **한글형**: **`/zz모달제로`**
+> - **번호형 (원본 본체)**: **`/zz32modal`**
+> - **영문형**: **`/zzmodal`**
+> - **한글형**: **`/zz모달`**
 > - **시너지 연동**: **`/zz19opensource`** (`$0` SOTA 스택) · **`/zz31nanobanana3`** (Colab 대신 Modal Scale-to-Zero GPU 엔드포인트 직결)
-> - **자립 실행 엔진**: `./scripts/zzmodalzero_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
+> - **자립 실행 엔진**: `./scripts/zzmodal_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
 
 ---
 
@@ -75,16 +75,16 @@
 
 ```powershell
 # 1) 로컬 Modal CLI 설치·인증 상태 및 제로발열 준비도 0.5초 진단
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" status
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" status
 
 # 2) 6대 제로토큰·제로발열 GPU 템플릿 카탈로그 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" catalog
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" catalog
 
-# 3) 대상 폴더 result/[NNN]_modalzero_<템플릿>/에 즉시 실행 가능한 Modal 앱 자동 생성 (덮어쓰기 0%)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" scaffold --template flux --dir "<현재_작업폴더>"
+# 3) 대상 폴더 result/[NNN]_modal_<템플릿>/에 즉시 실행 가능한 Modal 앱 자동 생성 (덮어쓰기 0%)
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" scaffold --template flux --dir "<현재_작업폴더>"
 
 # 4) GPU별 예상 크레딧 소모 및 월 $30 무료 한도 사전 시뮬레이션
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" estimate --gpu L4 --minutes 30
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" estimate --gpu L4 --minutes 30
 ```
 
 ---
@@ -99,6 +99,7 @@ modal setup
 ## 5. 절대 준수 원칙
 - 기존 `result/[001]~[999]` 번호를 절대 덮어쓰지 않는다.
 - 장시간 상시 실행(무한 루프/유휴 컨테이너 고정)을 금지하고 반드시 **Scale-to-Zero (`scaledown_window=60`~`120`초)**와 **`timeout` 상한**을 명시해 무료 `$30` 크레딧 낭비를 `0%` 차단한다.
+- **[필수 무중단 이중화 원칙 · Modal ≡ Hugging Face 병행]**: 앞으로 Modal 서비스를 활용하는 모든 앱은 **반드시 Hugging Face(Inference Router / 오픈웨이트)와 Tier 1 동급 병행(`balanced` / `hf_first` / `modal_first` + 상호 자동 페일오버)** 구조를 기본 탑재한다. Modal 월 무료 한도(`$29`/`$30`) 소진 또는 타 프로젝트와 크레딧 경합 시에도 **중단 없이(0-Downtime)** Hugging Face(및 후순위 무료 Colab T4)로 자동 전환되도록 설계하며, 외부 배포 시에는 본부장님 개인 Modal URL/키를 절대 하드코딩하지 않고 인증 잠금 또는 `BYO-Key` 구조를 적용한다.
 
 ---
 
@@ -110,7 +111,7 @@ modal setup
 | `FLUX.1-schnell · faster-whisper · Demucs · Qwen2.5 · edge-tts` | **Apache-2.0 / MIT / LGPL** | 6대 제로토큰·제로발열 GPU 템플릿(flux·whisper·demucs·tts·llm·batch) |
 | `Python 3 표준 라이브러리` | **PSF License (Permissive)** | 환경 진단·비용 시뮬레이터·무덮어쓰기 스캐폴딩 엔진 |
 
-> 상세 5대 법적 소명 및 Clean-Room 체크리스트는 [`/zz모달제로_적용기법` (APPLIED_TECH_SBOM.md)](../../zz32modalzero/APPLIED_TECH_SBOM.md)에서 확인할 수 있습니다.
+> 상세 5대 법적 소명 및 Clean-Room 체크리스트는 [`/zz모달_적용기법` (APPLIED_TECH_SBOM.md)](../../zz32modal/APPLIED_TECH_SBOM.md)에서 확인할 수 있습니다.
 
 ---
 
@@ -130,7 +131,7 @@ modal setup
 <!-- WIKI_EVOLUTION_LOG_START -->
 | 버전 | 일자 | 고도화·진화 내용 | 근거 사례 |
 | :---: | :---: | :--- | :---: |
-| **`v1.0`** | 2026-12-18 | ZZ-OS [32] `/zz32modalzero` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립) | `BASELINE` |
+| **`v1.0`** | 2026-12-18 | ZZ-OS [32] `/zz32modal` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립) | `BASELINE` |
 <!-- WIKI_EVOLUTION_LOG_END -->
 
 > **고도화 기록 추가 명령**:

@@ -20,17 +20,17 @@ description: "ZZ-OS [25] 공식 Clean-Room $0 SOTA 음악 (Music·작곡·편곡
 
 ```powershell
 # 1) 대상 폴더에 Clean-Room 음악 (Music·작곡·편곡·보컬분리) 스튜디오 + 오픈소스 SBOM 고지서 생성 (Zero-Overwrite)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" generate --dir "<대상폴더>" --title "zz25direct_m"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" generate --dir "<대상폴더>" --title "zz25direct_m"
 
 # 2) 음악 (Music·작곡·편곡·보컬분리) 최고급 $0 SOTA 오픈소스 풀스택 & 라이선스 표 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" stack
 
 # 3) Clean-Room IP & 상표권 무결성 자동 감사 (타사 상표·복제 시비 패턴 0건 검증)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" audit
+python "C:\Users\note\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" audit
 
 # 4) 봉인 템플릿 무결성(SHA-256) / 오픈소스 SBOM 고지서 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" info
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" sbom
+python "C:\Users\note\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" info
+python "C:\Users\note\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_engine.py" sbom
 ```
 
 ---
@@ -46,7 +46,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)\scripts\zzdirect_m_
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz25direct(m)" --with-opensource
      ```
 
 ---

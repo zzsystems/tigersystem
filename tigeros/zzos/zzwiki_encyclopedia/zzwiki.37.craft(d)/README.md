@@ -77,7 +77,7 @@
 
 | 영역 | 벤치마크 대상 수준 | 채택 `$0` SOTA Permissive 오픈소스 스택 | 라이선스 |
 | :--- | :--- | :--- | :---: |
-| **1. AI 실사·아트·일러스트 생성** | Flow · ImageFX · Nano Banana 3 | `FLUX.1-schnell` · `Tongyi-MAI/Z-Image-Turbo` · `SDXL-Turbo` · `diffusers`+`bitsandbytes(NF4)` (+ `/zz31nanobanana3` · `/zz32modalzero` GPU) | **Apache-2.0 / MIT** |
+| **1. AI 실사·아트·일러스트 생성** | Flow · ImageFX · Nano Banana 3 | `FLUX.1-schnell` · `Tongyi-MAI/Z-Image-Turbo` · `SDXL-Turbo` · `diffusers`+`bitsandbytes(NF4)` (+ `/zz31nanobanana3` · `/zz32modal` GPU) | **Apache-2.0 / MIT** |
 | **2. 구도·캐릭터 100% 일관 제어** | 멀티컷 캐릭터·포즈·화풍 고정 | `ControlNet` (Canny·Depth·Lineart·Pose) · `IP-Adapter` · 정본 레퍼런스 시드/프롬프트 고정 | **Apache-2.0 / MIT** |
 | **3. 정밀 누끼·4-Layer·픽셀 외과편집** | Photoshop 고급 레이어·마스크 | `SAM 2` · `BiRefNet`/`rembg` · `LaMa`/`OpenCV Inpaint` · **하드마스크 0% 픽셀락** · CIE-Lab/HSV 휘도보존 리컬러 · 물리 접지 2중 그림자 | **Apache-2.0 / MIT** |
 | **4. 초해상도·색보정·마스터링** | 상업 인쇄 300-DPI · 4K/8K | `Real-ESRGAN` · `SwinIR` · `Pillow`/`OpenCV` 국소 환경조명 색온도 조화(`Ambient Grading`) | **BSD-3 / Apache-2.0** |

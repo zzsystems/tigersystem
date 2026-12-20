@@ -11,7 +11,7 @@ description: "ZZ-OS [04] 공식 우리팀(/zz04uriteam · /zzuriteam · /zz우�
 > - **한글형**: **`/zz우리팀`**
 >
 > **본질 (트윈팀과 완전히 다른 성격)**:  
-> 본부장님이 지금 Antigravity CLI에서 진행 중인 문답 작업과는 **완전히 무관하게**, **미리 정한 복수의 업무를 정해진 규칙에 맞게 독립적으로 수행·정리·보고**하는 상시 고정업무 전담팀이다. (독립 장부: `%USERPROFILE%\.gemini\zzos\uriteam_desk.json`)  
+> 본부장님이 지금 Antigravity CLI에서 진행 중인 문답 작업과는 **완전히 무관하게**, **미리 정한 복수의 업무를 정해진 규칙에 맞게 독립적으로 수행·정리·보고**하는 상시 고정업무 전담팀이다. (독립 장부: `C:\Users\note\.gemini\zzos\uriteam_desk.json`)  
 > *(※ 지금 CLI 문답 과정에서 방향 이탈·이해 난해·시각적 확인 미비를 막아주는 '현재 업무 지원 디지털트윈 팀'은 **`/zz03twinteam` (`=/zztwinteam` · `/zz트윈팀`)**이다.)*  
 > **자립 실행 엔진**: `./scripts/zzuriteam_desk.py` *(Python 표준 라이브러리 전용 · 외부 패키지 0개)*
 
@@ -55,7 +55,7 @@ python "<본_스킬폴더>\scripts\zzuriteam_desk.py" archive --id I001
 ---
 
 ## 3. 운영 원칙 및 자동 스케줄 연동
-1. **작업 공간 비간섭 원칙**: 현재 작업 중인 폴더(`mvp_test` 등)에 임시 파일을 섞지 않고, 전용 독립 장부(`%USERPROFILE%\.gemini\zzos\uriteam_desk.json`)에서 분리 관리한다.
+1. **작업 공간 비간섭 원칙**: 현재 작업 중인 폴더(`mvp_test` 등)에 임시 파일을 섞지 않고, 전용 독립 장부(`C:\Users\note\.gemini\zzos\uriteam_desk.json`)에서 분리 관리한다.
 2. **무허위(Zero-Fabrication) 보고 원칙**: 등록되거나 실제 실행된 내역만 사실 기반으로 보고하며, 미등록 영역은 빈 상태 그대로 투명하게 알린다.
 3. **정기 자동 알림 확장**: 본부장님이 원하시면 Antigravity CLI의 `/schedule` (cron 데몬)과 연동해 매일 아침(예: `08:30`) `(1) 아침 브리핑`, 매일 저녁(예: `18:30`) `(2) 저녁 결산`, 주기적 `(3) 외부 API` 점검을 자동 알림으로 상설 가동할 수 있다.
 
@@ -72,7 +72,7 @@ python "<본_스킬폴더>\scripts\zzuriteam_desk.py" archive --id I001
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz04uriteam" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz04uriteam" --with-opensource
      ```
 
 ---

@@ -17,7 +17,7 @@ ZZ-OS Module 04: /zz04uriteam (= /zzuriteam · /zz우리팀)
   (5) event    : 기타 각종 행사, 연락, 이벤트 등등 알려주기
 
 Zero external dependencies (Python 3 standard library only · 100% portable).
-Default independent store: %USERPROFILE%\\.gemini\\zzos\\uriteam_desk.json
+Default independent store: C:\\Users\\note\\.gemini\\zzos\\uriteam_desk.json
 ===============================================================================
 """
 from __future__ import annotations

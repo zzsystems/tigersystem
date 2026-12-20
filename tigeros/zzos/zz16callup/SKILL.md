@@ -11,7 +11,7 @@ description: "ZZ-OS [16] 공식 영구 스킬 불러오기(소환) 출구 엔진
 > - **한글형**: **`/zz불러오기`** *(구 애칭 `/zz우렁각시` · 구 `/zzrecall` 영구 하위호환)*
 > - **3단 금고 파이프라인**: **`[14]` `/zz14assetization`(등록) ➔ `[15]` `/zz15skills`(스킬 금고) ➔ `[16]` `/zz16callup`(불러오기)**
 >
-> **금고 본진**: `%USERPROFILE%\tigersystem\zzassetization_zzrecall` (`engine/zz_vault.py` 직결)  
+> **금고 본진**: `C:\Users\note\tigersystem\zzassetization_zzrecall` (`engine/zz_vault.py` 직결)  
 > **자립 브리지 엔진**: `./scripts/zzcallup_bridge.py` *(Python 표준 라이브러리 전용 · 외부 패키지 0개)*
 
 ---
@@ -44,7 +44,7 @@ description: "ZZ-OS [16] 공식 영구 스킬 불러오기(소환) 출구 엔진
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz16callup" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz16callup" --with-opensource
      ```
 
 ---

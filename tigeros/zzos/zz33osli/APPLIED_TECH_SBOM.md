@@ -6,7 +6,7 @@
 > 3. **한글형**: **`/zzos목록`**
 > 4. **적용기법·법적근거형**: **`/zzos목록_적용기법`**
 >
-> **모듈 요약**: ZZ-OS 공식 등록 모듈 일람 조회 엔진(/zzosli · /zzoslist · /zzos목록). %USERPROFILE%\\tigersystem\\tigeros\\zzos에 등록된 모든 ZZ-OS 스킬의 번호·슬래시 명령어·skills.json
+> **모듈 요약**: ZZ-OS 공식 등록 모듈 일람 조회 엔진(/zzosli · /zzoslist · /zzos목록). C:\\Users\\note\\tigersystem\\tigeros\\zzos에 등록된 모든 ZZ-OS 스킬의 번호·슬래시 명령어·skills.json
 
 ---
 

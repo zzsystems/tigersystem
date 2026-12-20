@@ -19,7 +19,7 @@
 | `Wan2.1/2.2 · MuseTalk 1.5 · LivePortrait (+ Colab/Modal GPU)` | **Apache-2.0 / MIT** | T2V/I2V AI 비디오 클립·정밀 립싱크·안면 모션 합성 |
 | `FFmpeg CLI · OpenCV · Remotion (MIT/Apache)` | **LGPL/Apache-2.0** | WebM→방송표준 H.264/AAC MP4 마스터링·색보정·모션그래픽 |
 | `faster-whisper (Whisper large-v3-turbo) · edge-tts · Kokoro` | **MIT / Apache-2.0** | 0.00ms 자동 자막 정렬 및 다중 성우 나레이션 합성 |
-| `/zz32modalzero (Modal T4/L4 GPU 오프로드)` | **Apache-2.0 SDK** | 고부하 영상 렌더링·음원분리 로컬 발열 0% 클라우드 오프로드 |
+| `/zz32modal (Modal T4/L4 GPU 오프로드)` | **Apache-2.0 SDK** | 고부하 영상 렌더링·음원분리 로컬 발열 0% 클라우드 오프로드 |
 
 ---
 
@@ -41,5 +41,5 @@
   4. **동등·초월 SOTA 성능 기준선 (`≥100% Parity`)**: 오픈소스 기반이면서도 타협 없는 Tier-1 SOTA 엔진·정량 자동 검증 하네스·오프라인 자립 실행으로 상용 도구 대비 동등 이상 품질 유지.
   5. **상시 실측 감사 가능**: `/zz다이렉트(비)_적용기법` 조회 및 아래 명령으로 Clean-Room + `$0` 유료 락인 무결성을 언제든 재검증 가능:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)" --with-opensource
      ```

@@ -59,7 +59,7 @@
     │
 [Stage 2] 가사·화성진행·악기편성·큐시트 설계 — 섹션별 Chord·가사 음절·악기 편성·영상 타임코드 큐 ARRANGEMENT.json 고정
     │
-[Stage 3] Tier-1 $0 SOTA AI 작곡·보컬 생성 (Suno·FlowMusic 동등·초월) — ACE-Step · YuE · DiffRhythm (+ Colab T4 / /zz32modalzero GPU)
+[Stage 3] Tier-1 $0 SOTA AI 작곡·보컬 생성 (Suno·FlowMusic 동등·초월) — ACE-Step · YuE · DiffRhythm (+ Colab T4 / /zz32modal GPU)
     │
 [Stage 4] 정밀 4/6-Stem 분리 & Audio-to-MIDI 전사 — Meta Demucs(htdemucs_6s) · Spotify Basic Pitch(.mid) · music21/mido 정밀 악보·편곡
     │
@@ -76,7 +76,7 @@
 
 | 영역 | 장인 품질 기준 | 채택 `$0` SOTA Permissive 오픈소스 스택 | 라이선스 |
 | :--- | :--- | :--- | :---: |
-| **1. AI 풀트랙 작곡·보컬송** | Suno · FlowMusic 동등·초월 보컬·반주 생성 | `ACE-Step` · `YuE` · `DiffRhythm` (+ 무료 Colab T4 / `/zz32modalzero` GPU) | **Apache-2.0** |
+| **1. AI 풀트랙 작곡·보컬송** | Suno · FlowMusic 동등·초월 보컬·반주 생성 | `ACE-Step` · `YuE` · `DiffRhythm` (+ 무료 Colab T4 / `/zz32modal` GPU) | **Apache-2.0** |
 | **2. 4/6-Stem 정밀 음원분리** | Vocals·Drums·Bass·Guitar·Piano·Other 분리 | `Meta Demucs (htdemucs / htdemucs_6s)` (`-30.8 dB` BGM 완전 소거 · 음성 99.7% 보존) | **MIT** |
 | **3. Audio-to-MIDI · 코드 편곡** | 다성부 정밀 MIDI 전사 & DAW 수정 호환 | `Spotify Basic Pitch` · `mido` · `pretty_midi` · `music21` | **Apache-2.0 / MIT / BSD-3** |
 | **4. 신스·SoundFont·절차적 SFX** | 100% 결정론 악기 렌더 & 영상 동기 SFX | `Tone.js` · `FluidSynth CLI`(격리) + `FluidR3_GM`/`GeneralUser GS` SF2 · `Python DSP` | **MIT / Permissive / CLI격리** |

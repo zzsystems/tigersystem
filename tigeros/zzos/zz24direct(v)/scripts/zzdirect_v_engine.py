@@ -39,7 +39,7 @@ STACK = [
         "0.00ms 자동 자막 정렬 및 다중 성우 나레이션 합성"
     ],
     [
-        "/zz32modalzero (Modal T4/L4 GPU 오프로드)",
+        "/zz32modal (Modal T4/L4 GPU 오프로드)",
         "Apache-2.0 SDK",
         "고부하 영상 렌더링·음원분리 로컬 발열 0% 클라우드 오프로드"
     ]

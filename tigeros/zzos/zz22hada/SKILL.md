@@ -29,7 +29,7 @@ description: "ZZ-OS [22] 공식 올인원 실시간 창작·제어 최상위 마
 | **28** | `/zz28direct(ps)` | **PPT 슬라이드 (`ps`)** | `python-pptx` 100% 수정가능 네이티브 PPTX · `Matplotlib 300-DPI` 차트 · `[0026]` `DESIGN.md`/`BUSINESS_DNA.md` · 전수 육안 QA |
 | **29** | `/zz29direct(mds)` | **종합 (`mds`)** | 위 6대 전문 분야 동시 복합 프로젝트 오케스트레이션 + 기존 무한창작 5대 모드(이미지·전개도·비디오·화이트보드·그래프) 완전 계승 |
 
-- **GPU·오픈소스 부스터 연동**: `/zz19opensource` (11대 SOTA) · `/zz31nanobanana3` (무료 HF/Colab/ONNX) · `/zz32modalzero` (Modal 월 `$30` 무료 제로발열 GPU)
+- **GPU·오픈소스 부스터 연동**: `/zz19opensource` (11대 SOTA) · `/zz31nanobanana3` (무료 HF/Colab/ONNX) · `/zz32modal` (Modal 월 `$30` 무료 제로발열 GPU)
 
 ---
 
@@ -37,18 +37,18 @@ description: "ZZ-OS [22] 공식 올인원 실시간 창작·제어 최상위 마
 
 ```powershell
 # 1) 자연어 요청 -> 22~29 중 최적 전문/복합 엔진 자동 라우팅 판정
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" route --task "<사용자 요청>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" route --task "<사용자 요청>"
 
 # 2) /zz하다 하나로 23~29 중 원하는 분야(d|v|m|webapp|t|ps|mds|all) 직접 생성·조회·감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" run --domain d --action stack
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" generate --dir "<대상폴더>" --domain mds --title "zz22hada_프로젝트"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" run --domain d --action stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" generate --dir "<대상폴더>" --domain mds --title "zz22hada_프로젝트"
 
 # 3) 22~29 전 8개 모듈 Clean-Room IP 일괄 감사 (타사 상표·복제 0건 실측 증명)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" audit
+python "C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" audit
 
 # 4) 통합 마스터 금고 상태 / 통합 SBOM 오픈소스 법적 근거 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" info
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" sbom
+python "C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" info
+python "C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py" sbom
 ```
 
 ---
@@ -64,7 +64,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz22hada" --with-opensource
      ```
 
 ---

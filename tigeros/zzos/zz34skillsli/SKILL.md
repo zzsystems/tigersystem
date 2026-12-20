@@ -1,6 +1,6 @@
 ---
 name: zz34skillsli
-description: "ZZ-OS [34] 공식 ZZ-SKILLS 영구 스킬 금고 일람 조회 엔진(/zz34skillsli · /zzskillsli · /zz스킬목록 · /zz스킬목록_적용기법). %USERPROFILE%\\tigersystem\\tigeros\\zzskills에 등록된 모든 영구 스킬([0001]~[9999])의 번호·슬래시 명령어·핵심 기능을 즉시 리스트업한다. [4조1셋트: /zz34skillsli · /zzskillsli · /zz스킬목록 · /zz스킬목록_적용기법]"
+description: "ZZ-OS [34] 공식 ZZ-SKILLS 영구 스킬 금고 일람 조회 엔진(/zz34skillsli · /zzskillsli · /zz스킬목록 · /zz스킬목록_적용기법). C:\\Users\\note\\tigersystem\\tigeros\\zzskills에 등록된 모든 영구 스킬([0001]~[9999])의 번호·슬래시 명령어·핵심 기능을 즉시 리스트업한다. [4조1셋트: /zz34skillsli · /zzskillsli · /zz스킬목록 · /zz스킬목록_적용기법]"
 ---
 
 # /zz34skillsli (= /zzskillsli · /zz스킬목록 · /zz스킬목록_적용기법) — `/zzskills` 영구 스킬 금고 전체 리스트업 엔진 (`v2.0`)
@@ -18,10 +18,10 @@ description: "ZZ-OS [34] 공식 ZZ-SKILLS 영구 스킬 금고 일람 조회 엔
 
 ```powershell
 # 1) /zzskills 등록 전체 영구 스킬 리스트업 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz34skillsli\scripts\zzskillsli_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz34skillsli\scripts\zzskillsli_engine.py"
 
 # 2) 키워드 필터 검색
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz34skillsli\scripts\zzskillsli_engine.py" --filter "로봇"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz34skillsli\scripts\zzskillsli_engine.py" --filter "로봇"
 ```
 
 ---

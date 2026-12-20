@@ -6,7 +6,7 @@
 > 3. **한글형**: **`/zz스킬목록`**
 > 4. **적용기법·법적근거형**: **`/zz스킬목록_적용기법`**
 >
-> **모듈 요약**: ZZ-SKILLS 영구 스킬 금고 일람 조회 엔진(/zzskillsli · /zzskillslist · /zz스킬목록). %USERPROFILE%\\tigersystem\\tigeros\\zzskills에 등록된 모든 영구 스킬([0001]~[99
+> **모듈 요약**: ZZ-SKILLS 영구 스킬 금고 일람 조회 엔진(/zzskillsli · /zzskillslist · /zz스킬목록). C:\\Users\\note\\tigersystem\\tigeros\\zzskills에 등록된 모든 영구 스킬([0001]~[99
 
 ---
 

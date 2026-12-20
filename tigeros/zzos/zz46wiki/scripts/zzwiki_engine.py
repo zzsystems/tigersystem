@@ -71,10 +71,10 @@ def launch_in_mdreader(target_path: pathlib.Path):
 
 
 def sanitize_public_paths(text: str) -> str:
-    text = re.sub(r"file:///~", "file:///~", text, flags=re.I)
+    text = re.sub(r"file:///C:/Users/note", "file:///~", text, flags=re.I)
     text = re.sub(r"C:\\\\Users\\\\note", "%USERPROFILE%", text, flags=re.I)
-    text = re.sub(r"%USERPROFILE%", "%USERPROFILE%", text, flags=re.I)
-    text = re.sub(r"~", "~", text, flags=re.I)
+    text = re.sub(r"C:\\Users\\note", "%USERPROFILE%", text, flags=re.I)
+    text = re.sub(r"C:/Users/note", "~", text, flags=re.I)
     return text
 
 

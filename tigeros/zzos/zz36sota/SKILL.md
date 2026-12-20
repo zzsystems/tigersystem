@@ -51,22 +51,22 @@ description: "ZZ-OS [36] 공식 최고급 SOTA 오픈소스·Clean-Room 나만�
 
 ```powershell
 # 1) /zz36sota 3대 실행 모드 & 5대 Clean-Room SOTA 게이트 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py"
 
 # 2) [/zzsota 단독] 작업 목표 기반 최고급 SOTA 오픈소스 + Clean-Room 나만의 스킬 설계
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" craft --task "고품질 AI 영상·문서 자동화 스킬 구축"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" craft --task "고품질 AI 영상·문서 자동화 스킬 구축"
 
 # 3) [/zzsota + /zzopensource 합동] 11대 분야 $0 토큰 오프로드 + 최정상 SOTA Clean-Room 통합 설계
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" craft --task "3D VR 시뮬레이션과 다중성우 음성 안내 구축" --with-opensource
+python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" craft --task "3D VR 시뮬레이션과 다중성우 음성 안내 구축" --with-opensource
 
 # 4) 대상 프로젝트 Clean-Room·라이선스 무결성 검증 (+ --with-opensource 시 유료 API 감사 동시 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "<대상폴더>" --with-opensource
+python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "<대상폴더>" --with-opensource
 
 # 5) 나만의 스킬·프로젝트용 Clean-Room SBOM 법적 근거서 초안 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" sbom --name "나만의_SOTA_스킬" --domains "01,05,11"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" sbom --name "나만의_SOTA_스킬" --domains "01,05,11"
 
 # 6) 전체 ZZ-OS 방어막 대상(단순조회 제외 전 모듈) /zzsota & /zzopensource 이중 방어막 일괄 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" audit-zzos
+python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" audit-zzos
 ```
 
 ---
@@ -82,7 +82,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz36sota" --with-opensource
      ```
 
 ---

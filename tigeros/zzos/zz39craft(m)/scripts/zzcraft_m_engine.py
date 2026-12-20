@@ -29,7 +29,7 @@ SOTA_ENGINE_PATH = ZZOS_DIR / "zz36sota" / "scripts" / "zzsota_engine.py"
 STAGES = [
     ("Stage 1", "음악 기획·장르·송폼·SOW 고정 (/zz11sow)", "장르·BPM·Key·박자·송폼·목표 LUFS(-14/-16) MUSIC_SPEC.json 확정"),
     ("Stage 2", "가사·화성진행·악기편성·큐시트 설계", "섹션별 Chord·가사 음절·악기 편성·영상 타임코드 큐 ARRANGEMENT.json 고정"),
-    ("Stage 3", "Tier-1 $0 SOTA AI 작곡·보컬 생성", "ACE-Step · YuE · DiffRhythm (+ 무료 Colab T4 / /zz32modalzero GPU · Apache-2.0)"),
+    ("Stage 3", "Tier-1 $0 SOTA AI 작곡·보컬 생성", "ACE-Step · YuE · DiffRhythm (+ 무료 Colab T4 / /zz32modal GPU · Apache-2.0)"),
     ("Stage 4", "정밀 4/6-Stem 분리 & Audio-to-MIDI 전사", "Meta Demucs(htdemucs_6s) · Spotify Basic Pitch(.mid) · music21/mido 정밀 악보·편곡"),
     ("Stage 5", "결정론 신스·SoundFont·멀티트랙 편곡 & SFX", "FluidSynth(CLI 격리)+Permissive SF2 · Tone.js · Python DSP 스테레오 SFX"),
     ("Stage 6", "스튜디오 믹싱 & 방송·스트리밍 표준 마스터링", "트랙 EQ·컴프·나레이션 자동 덕킹(-12dB) · FFmpeg 2-Pass EBU R128(-14/-16 LUFS, TP -1.0dBTP)"),
@@ -37,7 +37,7 @@ STAGES = [
 ]
 
 SOTA_STACK = [
-    ("01. AI 풀트랙 작곡·보컬송", "ACE-Step · YuE · DiffRhythm (+ Colab T4 / /zz32modalzero GPU)", "Apache-2.0", "상업 허용 $0 보컬·반주 풀트랙 생성 (NC 가중치 자동 배제)"),
+    ("01. AI 풀트랙 작곡·보컬송", "ACE-Step · YuE · DiffRhythm (+ Colab T4 / /zz32modal GPU)", "Apache-2.0", "상업 허용 $0 보컬·반주 풀트랙 생성 (NC 가중치 자동 배제)"),
     ("02. 4/6-Stem 정밀 음원분리", "Meta Demucs (htdemucs / htdemucs_6s)", "MIT", "Vocals·Drums·Bass·Guitar·Piano·Other 6-Stem 분리 (-30.8 dB)"),
     ("03. Audio-to-MIDI · 코드 편곡", "Spotify Basic Pitch · mido · pretty_midi · music21", "Apache-2.0 / MIT / BSD-3", "다성부 정밀 .mid 전사 및 DAW 호환 악보·화성 편집"),
     ("04. 신스·SoundFont·절차적 SFX", "Tone.js · FluidSynth CLI(격리) + FluidR3_GM/GeneralUser SF2 · Python DSP", "MIT / Permissive / CLI격리", "결정론 악기 렌더 및 영상 0.00초 동기화 스테레오 SFX"),

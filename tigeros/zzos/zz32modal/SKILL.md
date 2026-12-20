@@ -1,16 +1,16 @@
 ---
-name: zz32modalzero
-description: "ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발열 서버리스 클라우드 GPU 오프로드 엔진(/zz32modalzero · /zzmodalzero · /zz모달제로). 무료 월 $30 크레딧·Scale-to-Zero·초당 과금 Modal 클라우드 GPU(T4·L4·A10G·A100)로 이미지생성(FLUX.1·/zz나노바나나3 브리지)·Whisper·Demucs·TTS·vLLM·병렬배치를 100% 오프로드해 로컬 PC 발열 0%·LLM 토큰 소모 0%를 실현한다. [4조1셋트: /zz32modalzero · /zzmodalzero · /zz모달제로 · /zz모달제로_적용기법]"
+name: zz32modal
+description: "ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발열 서버리스 클라우드 GPU 오프로드 엔진(/zz32modal · /zzmodal · /zz모달). 무료 월 $30 크레딧·Scale-to-Zero·초당 과금 Modal 클라우드 GPU(T4·L4·A10G·A100)로 이미지생성(FLUX.1·/zz나노바나나3 브리지)·Whisper·Demucs·TTS·vLLM·병렬배치를 100% 오프로드해 로컬 PC 발열 0%·LLM 토큰 소모 0%를 실현한다. [4조1셋트: /zz32modal · /zzmodal · /zz모달 · /zz모달_적용기법]"
 ---
 
-# /zz32modalzero (= /zzmodalzero · /zz모달제로) — Modal 기반 제로토큰 · 제로발열 서버리스 GPU 엔진 (`v1.0`)
+# /zz32modal (= /zzmodal · /zz모달) — Modal 기반 제로토큰 · 제로발열 서버리스 GPU 엔진 (`v1.0`)
 
 > **공식 3벌식 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz32modalzero`**
-> - **영문형**: **`/zzmodalzero`**
-> - **한글형**: **`/zz모달제로`**
+> - **번호형 (원본 본체)**: **`/zz32modal`**
+> - **영문형**: **`/zzmodal`**
+> - **한글형**: **`/zz모달`**
 > - **시너지 연동**: **`/zz19opensource`** (`$0` SOTA 스택) · **`/zz31nanobanana3`** (Colab 대신 Modal Scale-to-Zero GPU 엔드포인트 직결)
-> - **자립 실행 엔진**: `./scripts/zzmodalzero_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
+> - **자립 실행 엔진**: `./scripts/zzmodal_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
 
 ---
 
@@ -41,16 +41,16 @@ description: "ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발�
 
 ```powershell
 # 1) 로컬 Modal CLI 설치·인증 상태 및 제로발열 준비도 0.5초 진단
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" status
+python "C:\Users\note\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" status
 
 # 2) 6대 제로토큰·제로발열 GPU 템플릿 카탈로그 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" catalog
+python "C:\Users\note\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" catalog
 
-# 3) 대상 폴더 result/[NNN]_modalzero_<템플릿>/에 즉시 실행 가능한 Modal 앱 자동 생성 (덮어쓰기 0%)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" scaffold --template flux --dir "<현재_작업폴더>"
+# 3) 대상 폴더 result/[NNN]_modal_<템플릿>/에 즉시 실행 가능한 Modal 앱 자동 생성 (덮어쓰기 0%)
+python "C:\Users\note\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" scaffold --template flux --dir "<현재_작업폴더>"
 
 # 4) GPU별 예상 크레딧 소모 및 월 $30 무료 한도 사전 시뮬레이션
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero\scripts\zzmodalzero_engine.py" estimate --gpu L4 --minutes 30
+python "C:\Users\note\tigersystem\tigeros\zzos\zz32modal\scripts\zzmodal_engine.py" estimate --gpu L4 --minutes 30
 ```
 
 ---
@@ -65,6 +65,7 @@ modal setup
 ## 5. 절대 준수 원칙
 - 기존 `result/[001]~[999]` 번호를 절대 덮어쓰지 않는다.
 - 장시간 상시 실행(무한 루프/유휴 컨테이너 고정)을 금지하고 반드시 **Scale-to-Zero (`scaledown_window=60`~`120`초)**와 **`timeout` 상한**을 명시해 무료 `$30` 크레딧 낭비를 `0%` 차단한다.
+- **[필수 무중단 이중화 원칙 · Modal ≡ Hugging Face 병행]**: 앞으로 Modal 서비스를 활용하는 모든 앱은 **반드시 Hugging Face(Inference Router / 오픈웨이트)와 Tier 1 동급 병행(`balanced` / `hf_first` / `modal_first` + 상호 자동 페일오버)** 구조를 기본 탑재한다. Modal 월 무료 한도(`$29`/`$30`) 소진 또는 타 프로젝트와 크레딧 경합 시에도 **중단 없이(0-Downtime)** Hugging Face(및 후순위 무료 Colab T4)로 자동 전환되도록 설계하며, 외부 배포 시에는 본부장님 개인 Modal URL/키를 절대 하드코딩하지 않고 인증 잠금 또는 `BYO-Key` 구조를 적용한다.
 
 ---
 
@@ -79,12 +80,12 @@ modal setup
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz32modalzero" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz32modal" --with-opensource
      ```
 
 ---
 
 ## [4조 1셋트 표준] 적용기법 · 오픈소스 법적 근거
-- **공식 4조 1셋트**: **`/zz32modalzero`** (번호형) · **`/zzmodalzero`** (영문형) · **`/zz모달제로`** (한글형) · **`/zz모달제로_적용기법`** (적용기법·법적근거형)
+- **공식 4조 1셋트**: **`/zz32modal`** (번호형) · **`/zzmodal`** (영문형) · **`/zz모달`** (한글형) · **`/zz모달_적용기법`** (적용기법·법적근거형)
 - **오픈소스·Clean-Room 근거 명세서**: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
-- **`/zz모달제로_적용기법` 호출 시 동작**: 본 모듈에 채택된 오픈소스 라이선스(SBOM)와 타사 불법복제·도용 0% Clean-Room 독자 구현 근거를 즉시 보고한다.
+- **`/zz모달_적용기법` 호출 시 동작**: 본 모듈에 채택된 오픈소스 라이선스(SBOM)와 타사 불법복제·도용 0% Clean-Room 독자 구현 근거를 즉시 보고한다.

@@ -76,7 +76,7 @@
 
 | 영역 | 장인 품질 기준 | 채택 `$0` SOTA Permissive 오픈소스 스택 | 라이선스 |
 | :--- | :--- | :--- | :---: |
-| **1. T2V · I2V AI 비디오 생성** | 차세대 AI 실사·시네마 컷 생성 | `Wan2.1 / Wan2.2` · `HunyuanVideo` · `LTX-Video` (+ 무료 Colab T4 / `/zz32modalzero` GPU) | **Apache-2.0 / Community** |
+| **1. T2V · I2V AI 비디오 생성** | 차세대 AI 실사·시네마 컷 생성 | `Wan2.1 / Wan2.2` · `HunyuanVideo` · `LTX-Video` (+ 무료 Colab T4 / `/zz32modal` GPU) | **Apache-2.0 / Community** |
 | **2. 정본 캐릭터·씬 100% 일관성** | 100장면·장편 외형 붕괴 `0%` | `/zz37craft(d)` 정본 컷아웃·HSV 휘도보존(Method A)·물리 접지 2중 그림자·국소 색온도 조화 | **Apache-2.0 / MIT** |
 | **3. 립싱크·안면 모션·다중성우** | `0.00초` 무드리프트 음소 동기화 | `MuseTalk 1.5` · `LivePortrait` · `edge-tts` · `F5-TTS` · `CosyVoice 2` · `Kokoro` · `faster-whisper`/`WhisperX` | **MIT / Apache-2.0** |
 | **4. 코드 모션그래픽·3D·VFX** | 1픽셀·1프레임 결정론 정밀 제어 | `Remotion (React/TSX)` · `Python/OpenCV` · `Pillow` · `Three.js` · `Blender CLI` (외부 프로세스 격리) | **MIT / Apache-2.0 / CLI격리** |

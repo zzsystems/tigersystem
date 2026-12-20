@@ -7,5 +7,5 @@ description: "[4조1셋트 ③ 한글형] /zz27direct(t) (/zz27direct(t) · /zzd
 
 본 명령은 ZZ-OS [27] 공식 모듈 **`/zz27direct(t)`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
 - **공식 4조 1셋트**: `/zz27direct(t) · /zzdirect(t) · /zz다이렉트(t) · /zz다이렉트(t)_적용기법`
-- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz27direct(t)\SKILL.md`
-- **적용기법·법적근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz27direct(t)\APPLIED_TECH_SBOM.md` (`/zz다이렉트(t)_적용기법`)
+- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz27direct(t)\SKILL.md`
+- **적용기법·법적근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz27direct(t)\APPLIED_TECH_SBOM.md` (`/zz다이렉트(t)_적용기법`)

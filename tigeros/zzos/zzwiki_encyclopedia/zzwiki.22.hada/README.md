@@ -63,7 +63,7 @@
 | **28** | `/zz28direct(ps)` | **PPT 슬라이드 (`ps`)** | `python-pptx` 100% 수정가능 네이티브 PPTX · `Matplotlib 300-DPI` 차트 · `[0026]` `DESIGN.md`/`BUSINESS_DNA.md` · 전수 육안 QA |
 | **29** | `/zz29direct(mds)` | **종합 (`mds`)** | 위 6대 전문 분야 동시 복합 프로젝트 오케스트레이션 + 기존 무한창작 5대 모드(이미지·전개도·비디오·화이트보드·그래프) 완전 계승 |
 
-- **GPU·오픈소스 부스터 연동**: `/zz19opensource` (11대 SOTA) · `/zz31nanobanana3` (무료 HF/Colab/ONNX) · `/zz32modalzero` (Modal 월 `$30` 무료 제로발열 GPU)
+- **GPU·오픈소스 부스터 연동**: `/zz19opensource` (11대 SOTA) · `/zz31nanobanana3` (무료 HF/Colab/ONNX) · `/zz32modal` (Modal 월 `$30` 무료 제로발열 GPU)
 
 ---
 

@@ -19,7 +19,7 @@
 | `Meta Demucs (htdemucs 4-stem/2-stem)` | **MIT License** | 보컬·드럼·베이스·반주 정밀 분리 및 BGM -30dB 소거 |
 | `Web Audio API · Tone.js · FluidSynth · Basic Pitch (Spotify)` | **W3C / MIT / Apache-2.0** | 브라우저 실시간 신시사이저·피아노롤 DAW·오디오→MIDI 변환 |
 | `FFmpeg loudnorm (EBU R128 -14/-16 LUFS) · pedalboard` | **LGPL / GPL CLI · Apache-2.0** | 방송·유튜브 표준 음압 마스터링 및 공간감 이펙트 처리 |
-| `/zz32modalzero (Modal T4/L4 GPU 오프로드)` | **Apache-2.0 SDK** | ACE-Step·MusicGen·Demucs 로컬 발열 0% 서버리스 GPU 실행 |
+| `/zz32modal (Modal T4/L4 GPU 오프로드)` | **Apache-2.0 SDK** | ACE-Step·MusicGen·Demucs 로컬 발열 0% 서버리스 GPU 실행 |
 
 ---
 
@@ -41,5 +41,5 @@
   4. **동등·초월 SOTA 성능 기준선 (`≥100% Parity`)**: 오픈소스 기반이면서도 타협 없는 Tier-1 SOTA 엔진·정량 자동 검증 하네스·오프라인 자립 실행으로 상용 도구 대비 동등 이상 품질 유지.
   5. **상시 실측 감사 가능**: `/zz다이렉트(m)_적용기법` 조회 및 아래 명령으로 Clean-Room + `$0` 유료 락인 무결성을 언제든 재검증 가능:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz25direct(m)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz25direct(m)" --with-opensource
      ```

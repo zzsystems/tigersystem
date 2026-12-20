@@ -7,8 +7,8 @@ description: "[4조1셋트 ③ 한글형] /zz15skills (/zz15skills · /zzskills 
 
 본 명령은 공식 ZZ-OS 모듈 **`/zz15skills`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
 - **공식 4조 1셋트**: `/zz15skills · /zzskills · /zz스킬 · /zz스킬_적용기법`
-- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz15skills\SKILL.md`
-- **적용기법·오픈소스 근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz15skills\APPLIED_TECH_SBOM.md` (`/zz스킬_적용기법`)
+- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz15skills\SKILL.md`
+- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz15skills\APPLIED_TECH_SBOM.md` (`/zz스킬_적용기법`)
 
 ## 호출 즉시 실행 프로토콜
-1. 원본 본체 `%USERPROFILE%\tigersystem\tigeros\zzos\zz15skills\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz15skills\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.

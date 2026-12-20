@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-/zzskillsli — %USERPROFILE%\tigersystem\tigeros\zzskills 등록 영구 스킬 전체 리스트업 엔진 (v1.0)
+/zzskillsli — C:\Users\note\tigersystem\tigeros\zzskills 등록 영구 스킬 전체 리스트업 엔진 (v1.0)
 Pure Python 3 stdlib only.
 """
 import argparse

@@ -1,6 +1,6 @@
 # 📖 `/zzwiki.31.nanobanana3` — ZZ-OS `[31]` `/zz31nanobanana3` 백과사전
 
-> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.30.brainstorming`](../zzwiki.30.brainstorming/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.32.modalzero`](../zzwiki.32.modalzero/README.md)  
+> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.30.brainstorming`](../zzwiki.30.brainstorming/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.32.modal`](../zzwiki.32.modal/README.md)  
 > [원본 SKILL.md](../../zz31nanobanana3/SKILL.md) &nbsp;|&nbsp; [법적근거 SBOM](../../zz31nanobanana3/APPLIED_TECH_SBOM.md)
 
 ---

@@ -65,23 +65,23 @@ description: "ZZ-OS [44] 공식 전통 장인 방식 최고급 동적 PDF(Dynami
 
 ```powershell
 # 1) 전통 장인 7단계 동적 PDF(Dynamic PDF) 마스터 공정 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA Permissive 오픈소스 동적 PDF 풀스택 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" stack
 
 # 3) 작업 목표 -> 동적 PDF 설계 명세서(DPDF_SPEC.json) + 양방향 버튼 그래프(NAV_GRAPH.json) 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" plan `
   --task "2026 AI 최신트렌드 클릭 네비게이션 동적 PDF 인터랙티브 교재 제작" `
   --type "interactive_catalog_pdf" `
   --pages 24 `
   --dir "<대상폴더>"
 
 # 4) 산출물 폴더 정량 QA 실측 (PDF /Link·/GoTo·/URI·/AcroForm·/Widget·/Outlines + NAV_GRAPH 0결함 검증)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" qa --dir "<산출물폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" qa --dir "<산출물폴더>"
 
 # 5) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -97,7 +97,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)" --with-opensource
      ```
 
 ---

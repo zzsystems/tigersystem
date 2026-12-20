@@ -7,5 +7,5 @@ description: "[4조1셋트 ④ 적용기법·오픈소스 법적근거] /zz29dir
 
 본 명령은 ZZ-OS [29] 공식 모듈 **`/zz29direct(mds)`**의 **④ 적용기법·오픈소스 법적 근거 조회 명령**이다.
 - **공식 4조 1셋트**: `/zz29direct(mds) · /zzdirect(mds) · /zz다이렉트(mds) · /zz다이렉트(mds)_적용기법`
-- **원본 근거 문서**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\APPLIED_TECH_SBOM.md`
-- **자동 감사 실행**: `python "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_mds_engine.py" audit`
+- **원본 근거 문서**: `C:\Users\note\tigersystem\tigeros\zzos\zz29direct(mds)\APPLIED_TECH_SBOM.md`
+- **자동 감사 실행**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_mds_engine.py" audit`

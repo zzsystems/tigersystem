@@ -10,8 +10,8 @@ description: "ZZ-OS [18] 공식 로컬 전용 StackEdit + Marp 마크다운 리�
 > - **영문형**: **`/zzmdreader`**
 > - **한글형**: **`/zz엠디열기`**
 >
-> **엔진 경로**: `./zzmdreader.py` (`%USERPROFILE%\tigersystem\tigeros\zzos\zz18mdreader\zzmdreader.py`)  
-> **무창 런처**: `./zzmdreader_launch.vbs` (`%USERPROFILE%\tigersystem\tigeros\zzos\zz18mdreader\zzmdreader_launch.vbs`)
+> **엔진 경로**: `./zzmdreader.py` (`C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader\zzmdreader.py`)  
+> **무창 런처**: `./zzmdreader_launch.vbs` (`C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader\zzmdreader_launch.vbs`)
 
 ---
 
@@ -47,7 +47,7 @@ description: "ZZ-OS [18] 공식 로컬 전용 StackEdit + Marp 마크다운 리�
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz18mdreader" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader" --with-opensource
      ```
 
 ---

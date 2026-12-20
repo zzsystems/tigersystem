@@ -34,7 +34,7 @@ STACK = [
         "실시간 커서 스트림·음성/텍스트 중간개입·즉시 제어회수·민감작업 확인"
     ],
     [
-        "/zz19opensource · /zz31nanobanana3 · /zz32modalzero",
+        "/zz19opensource · /zz31nanobanana3 · /zz32modal",
         "Apache-2.0 / MIT",
         "11대 분야 $0 SOTA + 무료 HF/Colab + Modal 제로발열 GPU 풀스택"
     ],

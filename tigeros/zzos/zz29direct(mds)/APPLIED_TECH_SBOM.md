@@ -18,7 +18,7 @@
 | `Direct 6대 전문 모듈 직결 (d·v·m·webapp·t·ps)` | **Clean-Room 독자 통합** | 단일 프롬프트→자동 라우팅→그림·영상·음악·웹앱·문서·PPT 일괄 생산 |
 | `기존 무한창작 5대 통합 스튜디오 (zz25direct 100% 계승)` | **W3C Standard / PSF** | 이미지·도형전개도·시네마비디오·화이트보드 6종·그래프 즉시 실행 |
 | `Skydive 4대 실시간 제어 원칙 (m5GuiCd_dhU 내재화)` | **Clean-Room UX 표준** | 실시간 커서 스트림·음성/텍스트 중간개입·즉시 제어회수·민감작업 확인 |
-| `/zz19opensource · /zz31nanobanana3 · /zz32modalzero` | **Apache-2.0 / MIT** | 11대 분야 $0 SOTA + 무료 HF/Colab + Modal 제로발열 GPU 풀스택 |
+| `/zz19opensource · /zz31nanobanana3 · /zz32modal` | **Apache-2.0 / MIT** | 11대 분야 $0 SOTA + 무료 HF/Colab + Modal 제로발열 GPU 풀스택 |
 | `/zz11sow · /zz12dod · Clean-Room IP Audit 통합 게이트` | **PSF License** | 과업지시서→병렬제작→0-Violation IP감사→DoD 성적서 원스톱 완결 |
 
 ---
@@ -41,5 +41,5 @@
   4. **동등·초월 SOTA 성능 기준선 (`≥100% Parity`)**: 오픈소스 기반이면서도 타협 없는 Tier-1 SOTA 엔진·정량 자동 검증 하네스·오프라인 자립 실행으로 상용 도구 대비 동등 이상 품질 유지.
   5. **상시 실측 감사 가능**: `/zz다이렉트(mds)_적용기법` 조회 및 아래 명령으로 Clean-Room + `$0` 유료 락인 무결성을 언제든 재검증 가능:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz29direct(mds)" --with-opensource
      ```

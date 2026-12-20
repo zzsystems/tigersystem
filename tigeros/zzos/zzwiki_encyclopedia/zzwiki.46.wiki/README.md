@@ -1,6 +1,6 @@
 # 📖 `/zzwiki.46.wiki` — ZZ-OS `[46]` `/zz46wiki` 백과사전
 
-> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.45.craft(d.html)`](../zzwiki.45.craft%28d.html%29/README.md) &nbsp;|&nbsp; ▶ 다음 없음  
+> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.45.craft(d.html)`](../zzwiki.45.craft%28d.html%29/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.47.storybook`](../zzwiki.47.storybook/README.md)  
 > [원본 SKILL.md](../../zz46wiki/SKILL.md) &nbsp;|&nbsp; [법적근거 SBOM](../../zz46wiki/APPLIED_TECH_SBOM.md)
 
 ---

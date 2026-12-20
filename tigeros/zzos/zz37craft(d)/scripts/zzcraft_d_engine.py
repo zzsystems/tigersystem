@@ -26,7 +26,7 @@ SOTA_ENGINE_PATH = ZZOS_DIR / "zz36sota" / "scripts" / "zzsota_engine.py"
 STAGES = [
     ("Stage 1", "기획·아트디렉션·SOW 고정 (/zz11sow)", "용도·해상도(2K/4K/8K·300DPI)·6대 화풍·금지선 DESIGN_SPEC.json 확정"),
     ("Stage 2", "구도·그리드·정본 캐릭터/팔레트 설계", "황금비/타이포 그리드·HEX 팔레트·ControlNet(Canny/Depth/Pose) 가이드 고정"),
-    ("Stage 3", "Tier-1 $0 SOTA 생성", "FLUX.1-schnell·Z-Image-Turbo·SDXL-Turbo·IP-Adapter (+ /zz31nanobanana3·/zz32modalzero)"),
+    ("Stage 3", "Tier-1 $0 SOTA 생성", "FLUX.1-schnell·Z-Image-Turbo·SDXL-Turbo·IP-Adapter (+ /zz31nanobanana3·/zz32modal)"),
     ("Stage 4", "정밀 픽셀·레이어 외과 편집", "SAM 2/BiRefNet RGBA 누끼·4-Layer 배경복원·하드마스크 0% 픽셀락·CIE-Lab/HSV 리컬러·2중 접지 그림자·4K/8K 업스케일"),
     ("Stage 5", "정밀 벡터·타이포·인포그래픽 작도", "코드 SVG·VTracer 다색 벡터화·Rough.js·RapidOCR 라이브 <text>·OFL 한글 폰트(0-Tofu)"),
     ("Stage 6", "5종 무손실 프로덕션 멀티포맷 출고", "RGBA PNG(300DPI) · Layered SVG · 네이티브 .PSD · 수정가능 .PPTX · 벡터 PDF (Zero-Overwrite)"),
@@ -34,7 +34,7 @@ STAGES = [
 ]
 
 SOTA_STACK = [
-    ("01. AI 실사·아트·일러스트 생성", "FLUX.1-schnell · Z-Image-Turbo · SDXL-Turbo · diffusers+NF4", "Apache-2.0 / MIT", "무료 Colab T4 / HF / /zz32modalzero GPU · 유료 API $0"),
+    ("01. AI 실사·아트·일러스트 생성", "FLUX.1-schnell · Z-Image-Turbo · SDXL-Turbo · diffusers+NF4", "Apache-2.0 / MIT", "무료 Colab T4 / HF / /zz32modal GPU · 유료 API $0"),
     ("02. 구도·캐릭터 일관성 제어", "ControlNet (Canny·Depth·Lineart·Pose) · IP-Adapter", "Apache-2.0 / MIT", "멀티컷 캐릭터 외형·구도·화풍 100% 고정"),
     ("03. 정밀 누끼·4-Layer·픽셀 외과", "SAM 2 · BiRefNet/rembg · LaMa · OpenCV · Pillow", "Apache-2.0 / MIT", "RGBA 투명 누끼 · 배경복원 · 하드마스크 0% 픽셀락 · 휘도보존 리컬러"),
     ("04. 초해상도·색보정·조명 조화", "Real-ESRGAN · SwinIR · OpenCV Ambient Grading", "BSD-3 / Apache-2.0", "2K/4K/8K 업스케일 · 물리 접지 2중 그림자 · 환경 색온도 동조"),

@@ -1,6 +1,6 @@
 # 📖 `/zzwiki.33.osli` — ZZ-OS `[33]` `/zz33osli` 백과사전
 
-> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.32.modalzero`](../zzwiki.32.modalzero/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.34.skillsli`](../zzwiki.34.skillsli/README.md)  
+> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.32.modal`](../zzwiki.32.modal/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.34.skillsli`](../zzwiki.34.skillsli/README.md)  
 > [원본 SKILL.md](../../zz33osli/SKILL.md) &nbsp;|&nbsp; [법적근거 SBOM](../../zz33osli/APPLIED_TECH_SBOM.md)
 
 ---

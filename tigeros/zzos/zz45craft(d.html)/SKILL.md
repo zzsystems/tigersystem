@@ -76,29 +76,29 @@ description: "ZZ-OS [45] 공식 전통 장인 방식 최고급 동적 HTML(Dynam
 
 ```powershell
 # 1) 전통 장인 7단계 동적 HTML(Dynamic HTML) 마스터 공정 & 2-Tier(Supabase) 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA Permissive 오픈소스 동적 HTML + Supabase 풀스택 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" stack
 
 # 3) [Tier 1 오프라인] 작업 목표 -> 동적 HTML 설계 명세서(DHTML_SPEC.json) 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" plan `
   --task "8-Part 공학·강의 통합 버튼클릭 동적 HTML 마스터 허브" `
   --type "offline_master_hub" `
   --dir "<대상폴더>"
 
 # 4) [Tier 2 Supabase 고급화] 동적 HTML 설계 명세서 + RLS 보안 적용 Supabase schema.sql 동시 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" plan `
   --task "다중사용자 실시간 QC·강의 포털 동적 HTML 허브 (Supabase DB 연동)" `
   --type "supabase_realtime_hub" `
   --with-supabase `
   --dir "<대상폴더>"
 
 # 5) 산출물 폴더 정량·보안 QA 실측 (클릭버튼 > 0·JS node --check·외부CDN·service_role 유출 0건·Supabase RLS)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" qa --dir "<산출물폴더>" --offline
+python "C:\Users\note\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" qa --dir "<산출물폴더>" --offline
 
 # 6) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft_dhtml_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -114,7 +114,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)\scripts\zzcraft
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz45craft(d.html)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz45craft(d.html)" --with-opensource
      ```
 
 ---

@@ -42,7 +42,7 @@ description: "ZZ-OS [38] 공식 전통 장인 방식 최고급 비디오·쇼츠
 
 | 영역 | 장인 품질 기준 | 채택 `$0` SOTA Permissive 오픈소스 스택 | 라이선스 |
 | :--- | :--- | :--- | :---: |
-| **1. T2V · I2V AI 비디오 생성** | 차세대 AI 실사·시네마 컷 생성 | `Wan2.1 / Wan2.2` · `HunyuanVideo` · `LTX-Video` (+ 무료 Colab T4 / `/zz32modalzero` GPU) | **Apache-2.0 / Community** |
+| **1. T2V · I2V AI 비디오 생성** | 차세대 AI 실사·시네마 컷 생성 | `Wan2.1 / Wan2.2` · `HunyuanVideo` · `LTX-Video` (+ 무료 Colab T4 / `/zz32modal` GPU) | **Apache-2.0 / Community** |
 | **2. 정본 캐릭터·씬 100% 일관성** | 100장면·장편 외형 붕괴 `0%` | `/zz37craft(d)` 정본 컷아웃·HSV 휘도보존(Method A)·물리 접지 2중 그림자·국소 색온도 조화 | **Apache-2.0 / MIT** |
 | **3. 립싱크·안면 모션·다중성우** | `0.00초` 무드리프트 음소 동기화 | `MuseTalk 1.5` · `LivePortrait` · `edge-tts` · `F5-TTS` · `CosyVoice 2` · `Kokoro` · `faster-whisper`/`WhisperX` | **MIT / Apache-2.0** |
 | **4. 코드 모션그래픽·3D·VFX** | 1픽셀·1프레임 결정론 정밀 제어 | `Remotion (React/TSX)` · `Python/OpenCV` · `Pillow` · `Three.js` · `Blender CLI` (외부 프로세스 격리) | **MIT / Apache-2.0 / CLI격리** |
@@ -66,13 +66,13 @@ description: "ZZ-OS [38] 공식 전통 장인 방식 최고급 비디오·쇼츠
 
 ```powershell
 # 1) 전통 장인 7단계 비디오·시네마 마스터 공정 및 /zz24direct(v) 2-Track 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA 오픈소스 비디오 풀스택 & 라이선스 매트릭스 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" stack
 
 # 3) 작업 목표 -> 7단계 장인 비디오 설계 명세서(VIDEO_SPEC.json + STORYBOARD 스켈레톤) 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" plan `
   --task "AI 최신트렌드 3분 브리핑 마스터 영상 + 9:16 쇼츠 컷다운 제작" `
   --format "video_16x9" `
   --duration 180 `
@@ -80,10 +80,10 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_en
   --dir "<대상폴더>"
 
 # 4) 산출물 폴더 정량 QA 실측 (MP4/MOV 코덱·해상도·박스무결성 · WAV 실측 · SRT 타임코드/0-Tofu 검사)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" qa --dir "<산출물폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" qa --dir "<산출물폴더>"
 
 # 5) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -99,7 +99,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_en
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)" --with-opensource
      ```
 
 ---

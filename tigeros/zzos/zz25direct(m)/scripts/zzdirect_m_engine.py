@@ -39,7 +39,7 @@ STACK = [
         "방송·유튜브 표준 음압 마스터링 및 공간감 이펙트 처리"
     ],
     [
-        "/zz32modalzero (Modal T4/L4 GPU 오프로드)",
+        "/zz32modal (Modal T4/L4 GPU 오프로드)",
         "Apache-2.0 SDK",
         "ACE-Step·MusicGen·Demucs 로컬 발열 0% 서버리스 GPU 실행"
     ]

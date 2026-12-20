@@ -134,7 +134,7 @@ def cmd_route(args):
         print(f"  직결 명령   : zzhada_engine.py run --domain {k} --action generate --dir <대상폴더>")
     else:
         print("  판정 모드   : 범용 종합 -> [29] /zz29direct(mds) + [22] /zz22hada 멀티아트보드")
-    print("  GPU/오픈소스: /zz19opensource ($0 SOTA) · /zz31nanobanana3 · /zz32modalzero (제로발열)")
+    print("  GPU/오픈소스: /zz19opensource ($0 SOTA) · /zz31nanobanana3 · /zz32modal (제로발열)")
     print("=" * 96)
 
 

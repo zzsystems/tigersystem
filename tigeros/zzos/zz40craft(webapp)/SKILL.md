@@ -65,23 +65,23 @@ description: "ZZ-OS [40] 공식 전통 장인 방식 최고급 웹·앱·HTML슬
 
 ```powershell
 # 1) 전통 장인 7단계 웹·앱·동적HTML 마스터 공정 및 /zz26direct(webapp) 2-Track 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA Permissive 오픈소스 웹앱 풀스택 & 라이선스 매트릭스 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" stack
 
 # 3) 작업 목표 -> 7단계 장인 웹앱 설계 명세서(WEBAPP_SPEC.json) 자동 생성 (Zero-Overwrite)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" plan `
   --task "오프라인 자립형 AI 강의 동적 HTML 허브 + 인터랙티브 HTML 슬라이드 구축" `
   --type "dynamic_html_hub" `
   --offline `
   --dir "<대상폴더>"
 
 # 4) 산출물 폴더 정량 QA 실측 (HTML 구조·외부 CDN 0건·인라인 JS node --check·JSON·0-Tofu·보안 패턴)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" qa --dir "<산출물폴더>" --offline
+python "C:\Users\note\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" qa --dir "<산출물폴더>" --offline
 
 # 5) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft_webapp_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -97,7 +97,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz40craft(webapp)\scripts\zzcraft
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz40craft(webapp)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz40craft(webapp)" --with-opensource
      ```
 
 ---

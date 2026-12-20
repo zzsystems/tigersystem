@@ -7,8 +7,8 @@ description: "[4조1셋트 ③ 한글형] /zz18mdreader (/zz18mdreader · /zzmdr
 
 본 명령은 공식 ZZ-OS 모듈 **`/zz18mdreader`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
 - **공식 4조 1셋트**: `/zz18mdreader · /zzmdreader · /zz엠디열기 · /zz엠디열기_적용기법`
-- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz18mdreader\SKILL.md`
-- **적용기법·오픈소스 근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz18mdreader\APPLIED_TECH_SBOM.md` (`/zz엠디열기_적용기법`)
+- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader\SKILL.md`
+- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader\APPLIED_TECH_SBOM.md` (`/zz엠디열기_적용기법`)
 
 ## 호출 즉시 실행 프로토콜
-1. 원본 본체 `%USERPROFILE%\tigersystem\tigeros\zzos\zz18mdreader\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz18mdreader\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.

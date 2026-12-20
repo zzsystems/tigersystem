@@ -43,7 +43,7 @@ description: "ZZ-OS [37] 공식 전통 장인 방식 최고급 디자인·드로
 
 | 영역 | 벤치마크 대상 수준 | 채택 `$0` SOTA Permissive 오픈소스 스택 | 라이선스 |
 | :--- | :--- | :--- | :---: |
-| **1. AI 실사·아트·일러스트 생성** | Flow · ImageFX · Nano Banana 3 | `FLUX.1-schnell` · `Tongyi-MAI/Z-Image-Turbo` · `SDXL-Turbo` · `diffusers`+`bitsandbytes(NF4)` (+ `/zz31nanobanana3` · `/zz32modalzero` GPU) | **Apache-2.0 / MIT** |
+| **1. AI 실사·아트·일러스트 생성** | Flow · ImageFX · Nano Banana 3 | `FLUX.1-schnell` · `Tongyi-MAI/Z-Image-Turbo` · `SDXL-Turbo` · `diffusers`+`bitsandbytes(NF4)` (+ `/zz31nanobanana3` · `/zz32modal` GPU) | **Apache-2.0 / MIT** |
 | **2. 구도·캐릭터 100% 일관 제어** | 멀티컷 캐릭터·포즈·화풍 고정 | `ControlNet` (Canny·Depth·Lineart·Pose) · `IP-Adapter` · 정본 레퍼런스 시드/프롬프트 고정 | **Apache-2.0 / MIT** |
 | **3. 정밀 누끼·4-Layer·픽셀 외과편집** | Photoshop 고급 레이어·마스크 | `SAM 2` · `BiRefNet`/`rembg` · `LaMa`/`OpenCV Inpaint` · **하드마스크 0% 픽셀락** · CIE-Lab/HSV 휘도보존 리컬러 · 물리 접지 2중 그림자 | **Apache-2.0 / MIT** |
 | **4. 초해상도·색보정·마스터링** | 상업 인쇄 300-DPI · 4K/8K | `Real-ESRGAN` · `SwinIR` · `Pillow`/`OpenCV` 국소 환경조명 색온도 조화(`Ambient Grading`) | **BSD-3 / Apache-2.0** |
@@ -66,23 +66,23 @@ description: "ZZ-OS [37] 공식 전통 장인 방식 최고급 디자인·드로
 
 ```powershell
 # 1) 전통 장인 7단계 디자인·드로잉 마스터 공정 및 /zz23direct(d) 대비 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA 오픈소스 풀스택 & 라이선스 매트릭스 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" stack
 
 # 3) 작업 목표 -> 7단계 장인 설계 명세서(DESIGN_SPEC.json) 자동 생성 (Zero-Overwrite)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" plan `
   --task "4K 상업 포스터 및 레이어 분리 PSD·SVG 제작" `
   --style "editorial_illustration" `
   --formats "png,svg,psd,pptx" `
   --dir "<대상폴더>"
 
 # 4) 산출물 폴더 정량 QA 실측 (PNG 실제 해상도·RGBA 채널·SVG viewBox/<text>·PSD 8BPS·PPTX 무결성)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" qa --dir "<산출물폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" qa --dir "<산출물폴더>"
 
 # 5) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -98,7 +98,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_en
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)" --with-opensource
      ```
 
 ---

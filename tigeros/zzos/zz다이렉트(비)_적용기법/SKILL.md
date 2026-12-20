@@ -7,5 +7,5 @@ description: "[4조1셋트 ④ 적용기법·오픈소스 법적근거] /zz24dir
 
 본 명령은 ZZ-OS [24] 공식 모듈 **`/zz24direct(v)`**의 **④ 적용기법·오픈소스 법적 근거 조회 명령**이다.
 - **공식 4조 1셋트**: `/zz24direct(v) · /zzdirect(v) · /zz다이렉트(비) · /zz다이렉트(비)_적용기법`
-- **원본 근거 문서**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\APPLIED_TECH_SBOM.md`
-- **자동 감사 실행**: `python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" audit`
+- **원본 근거 문서**: `C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)\APPLIED_TECH_SBOM.md`
+- **자동 감사 실행**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" audit`

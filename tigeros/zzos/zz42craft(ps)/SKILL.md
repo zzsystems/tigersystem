@@ -65,13 +65,13 @@ description: "ZZ-OS [42] 공식 전통 장인 방식 최고급 PPT 슬라이드�
 
 ```powershell
 # 1) 전통 장인 7단계 PPT 슬라이드 마스터 공정 및 /zz28direct(ps) 2-Track 안내 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py"
 
 # 2) 6대 영역 최고급 $0 SOTA Permissive 오픈소스 슬라이드 풀스택 & 라이선스 매트릭스 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" stack
+python "C:\Users\note\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" stack
 
 # 3) 작업 목표 -> 7단계 장인 슬라이드 설계 명세서(SLIDE_SPEC.json + 슬라이드 목차 스켈레톤) 생성
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" plan `
+python "C:\Users\note\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" plan `
   --task "2026 AI 최신트렌드 30장 강의 마스터 PPT + PDF/HTML 슬라이드 제작" `
   --type "lecture_textbook" `
   --slides 30 `
@@ -79,10 +79,10 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_
   --dir "<대상폴더>"
 
 # 4) 산출물 폴더 정량 QA 실측 (PPTX 16:9 규격·슬라이드 XML·발표자노트·과밀도·0-Tofu + PDF/HTML/DOCX 검증)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" qa --dir "<산출물폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" qa --dir "<산출물폴더>"
 
 # 5) /zz36sota & /zz19opensource 이중 방어막 Clean-Room + $0 무결성 감사
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" audit --dir "<대상폴더>"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_engine.py" audit --dir "<대상폴더>"
 ```
 
 ---
@@ -98,7 +98,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)\scripts\zzcraft_ps_
   4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
   5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz42craft(ps)" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz42craft(ps)" --with-opensource
      ```
 
 ---

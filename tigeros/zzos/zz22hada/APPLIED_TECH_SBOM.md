@@ -21,7 +21,7 @@
 | **26. 웹앱 (`webapp`)** | `Vite` · `React` · `Tailwind CSS` · `DuckDB-WASM` · `ECharts`/`Plotly` · `FastAPI` · `Playwright` · `Vercel Hobby $0` | **MIT / Apache-2.0** | 실시간 UI 조립 · 서버리스 SQL/차트 대시보드 · 자동 QA · 무료 배포 |
 | **27. 문서 (`t`)** | `Typst` · `WeasyPrint` · `python-docx` · `lxml(OOXML/HWPX)` · `Docling` · `PyMuPDF` · `Markdown` | **Apache-2.0 / MIT / BSD-3** | 출판급 KS A3/A4 PDF · 공공한글(`HWPX`) · DOCX 무손실 조판 |
 | **28. PPT (`ps`)** | `python-pptx` · `Matplotlib 300-DPI` · `Marp` · `Reveal.js` · `[0026]` `DESIGN.md`/`BUSINESS_DNA.md` | **MIT / PSF / Clean-Room** | 100% 수정가능 네이티브 PPTX · 300-DPI 차트 · 전 슬라이드 육안 QA |
-| **29. 종합 (`mds`) & GPU** | `zz29direct(mds)` + `/zz19opensource` + `/zz31nanobanana3` + `/zz32modalzero` (`Modal` 월 `$30` 무료) | **Apache-2.0 / MIT / PSF** | 6대 복합 일괄 오케스트레이션 + 로컬 발열 `0%`·토큰 `0%` GPU 오프로드 |
+| **29. 종합 (`mds`) & GPU** | `zz29direct(mds)` + `/zz19opensource` + `/zz31nanobanana3` + `/zz32modal` (`Modal` 월 `$30` 무료) | **Apache-2.0 / MIT / PSF** | 6대 복합 일괄 오케스트레이션 + 로컬 발열 `0%`·토큰 `0%` GPU 오프로드 |
 
 ---
 
@@ -40,5 +40,5 @@
   4. **동등·초월 SOTA 성능 기준선 (`≥100% Parity`)**: 오픈소스 기반이면서도 타협 없는 Tier-1 SOTA 엔진·정량 자동 검증 하네스·오프라인 자립 실행으로 상용 도구 대비 동등 이상 품질 유지.
   5. **상시 실측 감사 가능**: `/zz하다_적용기법` 조회 및 아래 명령으로 Clean-Room + `$0` 유료 락인 무결성을 언제든 재검증 가능:
      ```powershell
-     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada" --with-opensource
+     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz22hada" --with-opensource
      ```

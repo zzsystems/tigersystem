@@ -10,7 +10,7 @@ description: "ZZ-OS [35] 공식 ZZ-OPENSOURCE 오픈소스 기술 일람 조회 
 > - **영문형**: **`/zzopensourceli`** *(통용: `/zzopensourcelist`)*
 > - **한글형**: **`/zz오픈소스목록`**
 > - **적용기법·법적근거형**: **`/zz오픈소스목록_적용기법`**
-> - **연동 원천**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\scripts\zzopensource_engine.py`
+> - **연동 원천**: `C:\Users\note\tigersystem\tigeros\zzos\zz19opensource\scripts\zzopensource_engine.py`
 > - **자립 실행 엔진**: `./scripts/zzopensourceli_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
 
 ---
@@ -19,13 +19,13 @@ description: "ZZ-OS [35] 공식 ZZ-OPENSOURCE 오픈소스 기술 일람 조회 
 
 ```powershell
 # 1) /zzopensource 등록 전체 오픈소스 기술 일람 출력 (기본 실행)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py"
 
 # 2) 특정 분야 번호 상세 조회 (예: 11번 나노바나나3)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --domain 11
+python "C:\Users\note\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --domain 11
 
 # 3) 키워드 필터 검색
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --filter "flux"
+python "C:\Users\note\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --filter "flux"
 ```
 
 ---

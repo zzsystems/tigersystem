@@ -17,6 +17,7 @@ desktop.ini
 *.key
 *secret*
 *credential*
+bridge_config.json
 
 # Heavy media / workspace outputs (keep repo < 5MB!)
 *.mp4

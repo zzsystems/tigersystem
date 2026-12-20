@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-18T15:28:58",
+  "updated_at": "2026-12-21T06:50:46",
   "description": "ZZ-OS 살아있는 백과사전 — 실전 사례 누적 및 스킬 고도화 진화 영구 DB",
   "modules": {
     "zzwiki.01.basecamp": {
@@ -468,17 +468,17 @@
         }
       ]
     },
-    "zzwiki.32.modalzero": {
+    "zzwiki.32.modal": {
       "no": "32",
-      "wiki_id": "zzwiki.32.modalzero",
-      "primary": "zz32modalzero",
+      "wiki_id": "zzwiki.32.modal",
+      "primary": "zz32modal",
       "current_version": "v1.0",
       "cases": [],
       "evolutions": [
         {
           "version": "v1.0",
           "date": "2026-12-18",
-          "change": "ZZ-OS [32] `/zz32modalzero` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "change": "ZZ-OS [32] `/zz32modal` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
           "from_case": "BASELINE"
         }
       ]
@@ -720,6 +720,21 @@
           "date": "2026-12-18",
           "change": "show --open 및 open 명령(/zz18mdreader 전용 뷰어 직결) + Windows CP949 PowerShell 기호 무손실 자동 치환 출력(safe_print) 탑재",
           "from_case": "CASE-46-001"
+        }
+      ]
+    },
+    "zzwiki.47.storybook": {
+      "no": "47",
+      "wiki_id": "zzwiki.47.storybook",
+      "primary": "zz47storybook",
+      "current_version": "v1.0",
+      "cases": [],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-21",
+          "change": "ZZ-OS [47] `/zz47storybook` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
         }
       ]
     }

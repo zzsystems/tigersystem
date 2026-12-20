@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-ZZ-OS [32] /zz32modalzero (= /zzmodalzero · /zz모달제로)
+ZZ-OS [32] /zz32modal (= /zzmodal · /zz모달)
 Modal (modal.com) Serverless Cloud GPU Zero-Token & Zero-Heat Offload Engine (v1.0)
 Pure Python 3 standard library only (0 external packages).
 """
@@ -35,7 +35,7 @@ import io
 import modal
 from pydantic import BaseModel
 
-app = modal.App("zz28-modalzero-flux")
+app = modal.App("zz28-modal-flux")
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -107,7 +107,7 @@ class FluxWorker:
         "code": '''import pathlib
 import modal
 
-app = modal.App("zz28-modalzero-whisper")
+app = modal.App("zz28-modal-whisper")
 image = modal.Image.debian_slim(python_version="3.11").pip_install("faster-whisper")
 
 
@@ -140,7 +140,7 @@ def main(audio_path: str):
         "code": '''import pathlib
 import modal
 
-app = modal.App("zz28-modalzero-demucs")
+app = modal.App("zz28-modal-demucs")
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg")
@@ -179,7 +179,7 @@ def main(audio_path: str, out_wav: str = "vocals_only.wav"):
         "code": '''import pathlib
 import modal
 
-app = modal.App("zz28-modalzero-tts")
+app = modal.App("zz28-modal-tts")
 image = modal.Image.debian_slim(python_version="3.11").pip_install("edge-tts")
 
 
@@ -208,7 +208,7 @@ def main(text: str = "안녕하세요. 모달 제로토큰 제로발열 테스�
         "desc": "수백~수천 건 문서 분류·요약·추출을 에이전트 LLM 토큰 0 소모로 Modal GPU에서 일괄 처리",
         "code": '''import modal
 
-app = modal.App("zz28-modalzero-llm")
+app = modal.App("zz28-modal-llm")
 image = modal.Image.debian_slim(python_version="3.11").pip_install(
     "torch", "transformers", "accelerate"
 )
@@ -247,7 +247,7 @@ def main():
         "desc": "대규모 작업을 Modal 컨테이너 여러 대에 동시 분산 실행 후 Scale-to-Zero 자동 종료",
         "code": '''import modal
 
-app = modal.App("zz28-modalzero-batch")
+app = modal.App("zz28-modal-batch")
 image = modal.Image.debian_slim(python_version="3.11").pip_install("torch")
 
 
@@ -301,7 +301,7 @@ def cmd_status(_args):
         pass
 
     print("=" * 88)
-    print("  [ZZ-OS 32] /zz32modalzero (= /zzmodalzero · /zz모달제로) — 환경 진단")
+    print("  [ZZ-OS 32] /zz32modal (= /zzmodal · /zz모달) — 환경 진단")
     print("=" * 88)
     print(f"  Python 버전     : {py_ver}")
     print(f"  modal 패키지    : {mod_ver}")
@@ -320,7 +320,7 @@ def cmd_status(_args):
 
 def cmd_catalog(_args):
     print("=" * 92)
-    print("  [ZZ-OS 32] /zz32modalzero — 6대 제로토큰 · 제로발열 Modal GPU 템플릿 카탈로그")
+    print("  [ZZ-OS 32] /zz32modal — 6대 제로토큰 · 제로발열 Modal GPU 템플릿 카탈로그")
     print("=" * 92)
     for key, info in TEMPLATES.items():
         rate = GPU_RATES_HR.get(info["gpu"], 0.80)
@@ -339,7 +339,7 @@ def cmd_estimate(args):
     cost = rate_hr * (args.minutes / 60.0)
     max_runs = int(FREE_CREDIT_USD / cost) if cost > 0 else 999999
     print("=" * 84)
-    print(f"  [ZZ-OS 32 /zz32modalzero] Modal 서버리스 비용 시뮬레이터 (Scale-to-Zero 기준)")
+    print(f"  [ZZ-OS 32 /zz32modal] Modal 서버리스 비용 시뮬레이터 (Scale-to-Zero 기준)")
     print("=" * 84)
     print(f"  선택 GPU        : {gpu} (참고 단가 ~${rate_hr:.2f}/시간 · 초당 과금)")
     print(f"  작업 실행 시간  : {args.minutes:.1f} 분")
@@ -358,7 +358,7 @@ def cmd_scaffold(args):
     result_dir = base_dir / "result"
     result_dir.mkdir(parents=True, exist_ok=True)
     num = next_result_num(result_dir)
-    out_dir = result_dir / f"[{num:03d}]_modalzero_{tpl_key}"
+    out_dir = result_dir / f"[{num:03d}]_modal_{tpl_key}"
     out_dir.mkdir(parents=True, exist_ok=False)
 
     app_py = out_dir / "modal_app.py"
@@ -380,7 +380,7 @@ def cmd_scaffold(args):
     )
 
     print("=" * 88)
-    print(f"  [ZZ-OS 32 /zz32modalzero] 제로토큰·제로발열 Modal 앱 생성 완료 (덮어쓰기 0%)")
+    print(f"  [ZZ-OS 32 /zz32modal] 제로토큰·제로발열 Modal 앱 생성 완료 (덮어쓰기 0%)")
     print("=" * 88)
     print(f"  템플릿   : {tpl_key} — {info['title']}")
     print(f"  생성경로 : {out_dir}")
@@ -390,7 +390,7 @@ def cmd_scaffold(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="ZZ-OS [32] /zz32modalzero — Modal Zero-Token & Zero-Heat Engine")
+    ap = argparse.ArgumentParser(description="ZZ-OS [32] /zz32modal — Modal Zero-Token & Zero-Heat Engine")
     sub = ap.add_subparsers(dest="cmd")
 
     sub.add_parser("status", help="로컬 Modal CLI 설치·인증 상태 진단")
@@ -400,7 +400,7 @@ def main():
     p_est.add_argument("--gpu", default="L4", help="T4, L4, A10G, L40S, A100, H100")
     p_est.add_argument("--minutes", type=float, default=30.0, help="실행 시간(분)")
 
-    p_sc = sub.add_parser("scaffold", help="result/[NNN]_modalzero_<tpl>/ 앱 자동 생성")
+    p_sc = sub.add_parser("scaffold", help="result/[NNN]_modal_<tpl>/ 앱 자동 생성")
     p_sc.add_argument("--template", required=True, choices=list(TEMPLATES.keys()))
     p_sc.add_argument("--dir", default=".", help="대상 프로젝트 폴더")
 
