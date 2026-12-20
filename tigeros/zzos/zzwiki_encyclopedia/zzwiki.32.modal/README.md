@@ -7,7 +7,7 @@
 
 ## 1. 한눈에 보기 (Overview & 4조 1셋트 호출표)
 
-- **위키 항목 ID**: **`/zzwiki.32.modal`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
+- **위키 항목 ID**: **`/zzwiki.32.modal`** · **현재 진화 버전**: **`v2.0`** · **누적 실전 사례**: **`1건`**
 - **소속 카테고리**: 3) 특화 스튜디오 · 감사 · SOTA 방어막 (`30 ~ 36`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
 - **핵심 요약**: ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발열 서버리스 클라우드 GPU 오프로드 엔진(/zz32modal · /zzmodal · /zz모달). 무료 월 $30 크레딧·Scale-to-Zero·초당 과금 Modal 클라우드 GPU(T4·L4·A10G·A100)로 이미지생성(FLUX.1·/zz나노바나나3 브리지)·Whisper·Demucs·TTS·vLLM·병렬배치를 100% 오프로드해 로컬 PC 발열 0%·LLM 토큰 소모 0%를 실현한다.
@@ -118,10 +118,10 @@ modal setup
 ## 5. ★ 실전 누적 사례 (Accumulated Field Cases — 살아있는 지식)
 
 <!-- WIKI_DYNAMIC_CASES_START -->
-> 아직 누적된 실전 사례가 없습니다. 실전 적용 후 아래 명령으로 첫 사례를 기록하면 본 백과사전과 총목차에 즉시 누적되어 스킬 고도화의 밑거름이 됩니다.
-> ```powershell
-> python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" add-case --module 32 --title "<사례 제목>" --summary "<적용 내용>" --outcome "<실측 결과>" --lesson "<개선 교훈>"
-> ```
+### `CASE-32-001` — ZZ-OS [32] /zz32modal 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·$29 무료 한도 잠금 실전 적용 (2026-12-21)
+- **적용 상황·방법**: Modal Starter 무료 $30 크레딧 해제 후 Usage limit $29 잠금($0 실결제) + L4 GPU 60% 절감 + 비공개 내부 GPU 격리 + Hugging Face Tier 1 동급 병행 표준 확립
+- **실측 결과**: 최초 볼륨 캐싱·원화 13장 $0.47 완주, 3회 체험 게이트·일일 60회 퓨즈 실측 통과, ZZ-OS 47/47 전수 감사 PASS
+- **핵심 교훈(고도화 포인트)**: 공개 서비스용 Modal GPU는 비인증 공개 URL을 제거하고 CPU 게이트웨이 내부 호출로 격리하며, 반드시 Hugging Face와 동급 병행(BYO-Key)으로 무중단·무과금 운영
 <!-- WIKI_DYNAMIC_CASES_END -->
 
 ---
@@ -132,6 +132,7 @@ modal setup
 | 버전 | 일자 | 고도화·진화 내용 | 근거 사례 |
 | :---: | :---: | :--- | :---: |
 | **`v1.0`** | 2026-12-18 | ZZ-OS [32] `/zz32modal` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립) | `BASELINE` |
+| **`v2.0`** | 2026-12-21 | 실전 사례 반영: /zz32modal·/zzmodal·/zz모달 4조1셋트 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·Usage limit $29 안전 잠금 원칙 명문화 | `CASE-32-001` |
 <!-- WIKI_EVOLUTION_LOG_END -->
 
 > **고도화 기록 추가 명령**:

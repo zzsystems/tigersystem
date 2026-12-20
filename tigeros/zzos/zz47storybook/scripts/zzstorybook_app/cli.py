@@ -134,6 +134,10 @@ def create_storybook_e2e(
         export_print_pdf(book, book_dir, coloring=True)
     if "mp4" in fmts:
         export_narrated_mp4(book, book_dir, lang="ko" if language_mode != "en" else "en")
+    if "mp4_en" in fmts or ("mp4_all" in fmts and language_mode == "bilingual"):
+        export_narrated_mp4(book, book_dir, lang="en")
+    if "mp4_all" in fmts and language_mode == "bilingual" and "mp4" not in fmts:
+        export_narrated_mp4(book, book_dir, lang="ko")
 
     save_book_manifest(book, book_dir)
     return book, book_dir
@@ -326,6 +330,10 @@ def main(argv: list[str] | None = None) -> int:
             export_print_pdf(book, book_dir, coloring=True)
         if "mp4" in fmts:
             export_narrated_mp4(book, book_dir, lang="ko" if book.language_mode != "en" else "en")
+        if "mp4_en" in fmts or ("mp4_all" in fmts and book.language_mode == "bilingual"):
+            export_narrated_mp4(book, book_dir, lang="en")
+        if "mp4_all" in fmts and book.language_mode == "bilingual" and "mp4" not in fmts:
+            export_narrated_mp4(book, book_dir, lang="ko")
         save_book_manifest(book, book_dir)
         print(json.dumps(book.exports, ensure_ascii=False, indent=2))
         return 0

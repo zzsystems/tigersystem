@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T06:50:46",
+  "updated_at": "2026-12-21T07:38:24",
   "description": "ZZ-OS 살아있는 백과사전 — 실전 사례 누적 및 스킬 고도화 진화 영구 DB",
   "modules": {
     "zzwiki.01.basecamp": {
@@ -472,14 +472,29 @@
       "no": "32",
       "wiki_id": "zzwiki.32.modal",
       "primary": "zz32modal",
-      "current_version": "v1.0",
-      "cases": [],
+      "current_version": "v2.0",
+      "cases": [
+        {
+          "id": "CASE-32-001",
+          "date": "2026-12-21",
+          "title": "ZZ-OS [32] /zz32modal 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·$29 무료 한도 잠금 실전 적용",
+          "summary": "Modal Starter 무료 $30 크레딧 해제 후 Usage limit $29 잠금($0 실결제) + L4 GPU 60% 절감 + 비공개 내부 GPU 격리 + Hugging Face Tier 1 동급 병행 표준 확립",
+          "outcome": "최초 볼륨 캐싱·원화 13장 $0.47 완주, 3회 체험 게이트·일일 60회 퓨즈 실측 통과, ZZ-OS 47/47 전수 감사 PASS",
+          "lesson": "공개 서비스용 Modal GPU는 비인증 공개 URL을 제거하고 CPU 게이트웨이 내부 호출로 격리하며, 반드시 Hugging Face와 동급 병행(BYO-Key)으로 무중단·무과금 운영"
+        }
+      ],
       "evolutions": [
         {
           "version": "v1.0",
           "date": "2026-12-18",
           "change": "ZZ-OS [32] `/zz32modal` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
           "from_case": "BASELINE"
+        },
+        {
+          "version": "v2.0",
+          "date": "2026-12-21",
+          "change": "실전 사례 반영: /zz32modal·/zzmodal·/zz모달 4조1셋트 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·Usage limit $29 안전 잠금 원칙 명문화",
+          "from_case": "CASE-32-001"
         }
       ]
     },
@@ -727,14 +742,29 @@
       "no": "47",
       "wiki_id": "zzwiki.47.storybook",
       "primary": "zz47storybook",
-      "current_version": "v1.0",
-      "cases": [],
+      "current_version": "v3.0",
+      "cases": [
+        {
+          "id": "CASE-47-001",
+          "date": "2026-12-21",
+          "title": "무인(Zero-Human) 자동차 엔진오일 교환 OEM 전문 스토리북(PDF·1080p 한/영 영상) 및 3회 제한 AWS·모두아이 복제 도우미 웹앱 구축",
+          "summary": "Modal L4/L40S Apache-2.0 Tongyi-MAI/Z-Image-Turbo + Typst 300DPI PDF + 1920x1080 HD MP4 + 비공개 GPU 격리 3회 체험 가드 + BYO-Key·복제ZIP·모두아이 1턴 등록 패키지 완결",
+          "outcome": "11장 전수 육안 검수 사람·깨진글자 0건, 1080p 한/영 MP4·16.8MB PDF, AWS(www.zzarchive.kr/apps/004-zzstorybook/) HTTPS 200 및 4회차 429 차단 실측, DoD 100% PASS",
+          "lesson": "순수 무텍스트 정경(Wordless Scenic) + Zero-Human 하드 제약으로 AI 깨진 글자·인물을 0% 차단하고, 공개 웹앱은 비공개 GPU 격리 + 서버측 3회 제한 + 복제 도우미로 호스트 크레딧 100% 보호"
+        }
+      ],
       "evolutions": [
         {
           "version": "v1.0",
           "date": "2026-12-21",
           "change": "ZZ-OS [47] `/zz47storybook` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
           "from_case": "BASELINE"
+        },
+        {
+          "version": "v3.0",
+          "date": "2026-12-21",
+          "change": "실전 사례 반영: 무인 테크니컬 스튜디오 화풍(technical_studio)·1080p HD 방송급 MP4·비공개 L4 GPU 3회 체험 가드·나만의 웹앱 복제 도우미(BYO-Key+복제ZIP+모두아이 프롬프트 생성기) 탑재",
+          "from_case": "CASE-47-001"
         }
       ]
     }

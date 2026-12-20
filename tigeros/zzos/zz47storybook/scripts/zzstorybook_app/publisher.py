@@ -662,13 +662,152 @@ def export_print_pdf(book: StoryBook, book_dir: Path, coloring: bool = False) ->
     return out_pdf
 
 
+def _render_hd_video_slide(
+    book: StoryBook,
+    page: Any,
+    img_abs: Path,
+    lang: str,
+    out_png: Path,
+) -> Path:
+    """
+    Compose a broadcast-grade 1920x1080 Full-HD editorial slide frame (Pillow) for MP4 video:
+    - Left 1140px: crisp full-bleed SOTA illustration with subtle bevel border
+    - Right 780px: dark luxury slate editorial panel with step kicker, crisp Korean/English title,
+      wrapped body prose, and golden Key Technical Spec / Safety Callout box!
+    """
+    from PIL import ImageDraw, ImageFont
+
+    W, H = 1920, 1080
+    canvas = Image.new("RGB", (W, H), (18, 24, 34))
+    draw = ImageDraw.Draw(canvas)
+
+    # Subtle top gold hairline & right editorial panel gradient backdrop
+    draw.rectangle([0, 0, W, 6], fill=(212, 154, 58))
+    draw.rectangle([1140, 6, W, H], fill=(23, 31, 44))
+    draw.rectangle([1140, 6, 1144, H], fill=(212, 154, 58))
+
+    # Left full-bleed illustration (1140 x 1074, center-cropped neatly)
+    art = Image.open(img_abs).convert("RGB")
+    target_w, target_h = 1140, 1074
+    scale = max(target_w / art.width, target_h / art.height)
+    nw, nh = int(round(art.width * scale)), int(round(art.height * scale))
+    art_r = art.resize((nw, nh), Image.Resampling.LANCZOS)
+    x0 = (nw - target_w) // 2
+    y0 = (nh - target_h) // 2
+    art_crop = art_r.crop((x0, y0, x0 + target_w, y0 + target_h))
+    canvas.paste(art_crop, (0, 6))
+
+    def load_font(sz: int, bold: bool = False):
+        cands = [
+            r"C:\Windows\Fonts\malgunbd.ttf" if bold else r"C:\Windows\Fonts\malgun.ttf",
+            r"C:\Windows\Fonts\NanumGothicBold.ttf" if bold else r"C:\Windows\Fonts\NanumGothic.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf" if bold else r"C:\Windows\Fonts\arial.ttf",
+        ]
+        for c in cands:
+            if Path(c).is_file():
+                try:
+                    return ImageFont.truetype(c, sz)
+                except Exception:
+                    continue
+        return ImageFont.load_default()
+
+    def wrap_text(text: str, font: Any, max_px: int) -> list[str]:
+        lines: list[str] = []
+        cur = ""
+        for ch in text:
+            test = cur + ch
+            if draw.textlength(test, font=font) > max_px and cur:
+                # Try breaking on space for cleaner English wrapping
+                if " " in cur and not ("\uac00" <= ch <= "\ud7a3"):
+                    sp = cur.rfind(" ")
+                    if sp > len(cur) // 2:
+                        lines.append(cur[:sp].strip())
+                        cur = cur[sp + 1:] + ch
+                        continue
+                lines.append(cur.strip())
+                cur = ch
+            else:
+                cur = test
+        if cur.strip():
+            lines.append(cur.strip())
+        return lines
+
+    f_kicker = load_font(22, bold=True)
+    f_title = load_font(42, bold=True)
+    f_sub = load_font(24, bold=False)
+    f_body = load_font(28, bold=False)
+    f_key_hdr = load_font(21, bold=True)
+    f_key = load_font(22, bold=False)
+    f_foot = load_font(19, bold=False)
+
+    px = 1192
+    max_w = W - px - 52
+
+    # Kicker pill
+    kicker = "GLOBAL TECHNICAL EDITION · COVER" if page.page_number == 0 else f"STEP {page.page_number:02d} OF {book.page_count:02d}  ·  /zzstorybook"
+    draw.text((px, 64), kicker, fill=(228, 174, 82), font=f_kicker)
+
+    # Primary & secondary titles
+    main_title = page.title_ko if lang == "ko" else page.title_en
+    sub_title = page.title_en if lang == "ko" else page.title_ko
+    y = 114
+    for ln in wrap_text(main_title, f_title, max_w)[:3]:
+        draw.text((px, y), ln, fill=(248, 250, 252), font=f_title)
+        y += 56
+    y += 6
+    for ln in wrap_text(sub_title, f_sub, max_w)[:2]:
+        draw.text((px, y), ln, fill=(156, 173, 196), font=f_sub)
+        y += 34
+
+    # Divider line
+    y += 18
+    draw.rectangle([px, y, W - 52, y + 2], fill=(56, 74, 98))
+    y += 30
+
+    # Body prose
+    body_txt = page.text_ko if lang == "ko" else page.text_en
+    for ln in wrap_text(body_txt, f_body, max_w)[:9]:
+        draw.text((px, y), ln, fill=(228, 234, 242), font=f_body)
+        y += 44
+
+    # Golden Key Technical Callout Card pinned near bottom
+    card_top = 770
+    card_bot = 964
+    draw.rounded_rectangle([px, card_top, W - 52, card_bot], radius=16, fill=(32, 44, 62), outline=(212, 154, 58), width=2)
+    draw.rectangle([px, card_top + 14, px + 6, card_bot - 14], fill=(212, 154, 58))
+    key_txt = page.key_concept_ko if lang == "ko" else page.key_concept_en
+    key_sub = page.key_concept_en if lang == "ko" else page.key_concept_ko
+    ky = card_top + 22
+    for ln in wrap_text(key_txt, f_key_hdr, max_w - 40)[:2]:
+        draw.text((px + 22, ky), ln, fill=(248, 214, 134), font=f_key_hdr)
+        ky += 32
+    ky += 8
+    for ln in wrap_text(key_sub, f_key, max_w - 40)[:2]:
+        draw.text((px + 22, ky), ln, fill=(185, 198, 216), font=f_key)
+        ky += 30
+
+    # Progress bar & footer
+    prog = (page.page_number + 1) / float(max(1, len(book.pages)))
+    draw.rectangle([px, 1004, W - 52, 1012], fill=(42, 54, 72))
+    draw.rectangle([px, 1004, px + int((W - 52 - px) * prog), 1012], fill=(212, 154, 58))
+    foot_l = f"{book.title_ko}  |  OEM / ASE Global Standard" if lang == "ko" else f"{book.title_en}  |  OEM / ASE Standard"
+    draw.text((px, 1026), foot_l[:54], fill=(138, 154, 176), font=f_foot)
+
+    canvas.save(out_png, format="PNG")
+    return out_png
+
+
 def export_narrated_mp4(book: StoryBook, book_dir: Path, lang: str = "ko") -> Path | None:
+    """
+    Assemble broadcast-grade 1920x1080 Full-HD narrated MP4 video via external FFmpeg CLI subprocess.
+    Each slide renders crisp editorial typography + full-bleed SOTA artwork + audio narration.
+    """
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return None
     exp_dir = book_dir / "exports"
     exp_dir.mkdir(parents=True, exist_ok=True)
-    tmp_dir = exp_dir / "_mp4_segments"
+    tmp_dir = exp_dir / f"_mp4_segments_{lang}"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     out_mp4 = exp_dir / f"storybook_video_{lang}.mp4"
     seg_files: list[Path] = []
@@ -679,14 +818,15 @@ def export_narrated_mp4(book: StoryBook, book_dir: Path, lang: str = "ko") -> Pa
             aud_abs = book_dir / aud_rel if aud_rel else None
             if not img_abs.is_file() or not aud_abs or not aud_abs.is_file():
                 continue
+            slide_png = tmp_dir / f"slide_{p.page_number:02d}.png"
+            _render_hd_video_slide(book, p, img_abs, lang, slide_png)
             seg = tmp_dir / f"seg_{p.page_number:02d}.mp4"
             cmd = [
-                ffmpeg, "-y", "-loop", "1", "-i", str(img_abs), "-i", str(aud_abs),
-                "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p",
-                "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=#1B1815",
-                "-c:a", "aac", "-b:a", "128k", "-shortest", str(seg),
+                ffmpeg, "-y", "-loop", "1", "-framerate", "24", "-i", str(slide_png), "-i", str(aud_abs),
+                "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-tune", "stillimage", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", str(seg),
             ]
-            proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False)
+            proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False)
             if proc.returncode == 0 and seg.is_file():
                 seg_files.append(seg)
         if not seg_files:
@@ -695,7 +835,7 @@ def export_narrated_mp4(book: StoryBook, book_dir: Path, lang: str = "ko") -> Pa
         concat_txt.write_text("\n".join(f"file '{s.resolve().as_posix()}'" for s in seg_files), encoding="utf-8")
         proc = subprocess.run(
             [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(out_mp4)],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45, check=False,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60, check=False,
         )
         if proc.returncode == 0 and out_mp4.is_file() and out_mp4.stat().st_size > 2000:
             book.exports[f"video_{lang}_mp4"] = f"exports/{out_mp4.name}"

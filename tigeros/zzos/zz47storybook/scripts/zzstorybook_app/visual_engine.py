@@ -190,6 +190,12 @@ STYLE_MASTER_DIRECTIVES: dict[str, str] = {
         "Dreamy velvety soft chalk pastel picture book illustration, gentle starry bokeh, luminous twilight gradients, "
         "soothing bedtime warmth, delicate soft edges, zero text"
     ),
+    "technical_studio": (
+        "Museum-grade luxury automotive industrial design illustration in ultra-crisp studio lighting, "
+        "inspired by Porsche Design and classic technical cutaway artbooks, spotless architectural minimalist European workshop bay, "
+        "precision brushed aluminum, satin chrome tools, luminous golden amber synthetic motor oil, hyper-detailed photorealistic gouache-studio finish, "
+        "ABSOLUTELY ZERO HUMANS, NO PEOPLE, NO HANDS, NO FINGERS, NO MECHANICS, NO ARMS, NO FACES, ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO WATERMARK"
+    ),
 }
 
 
@@ -198,6 +204,68 @@ def compile_sota_art_prompt(page: StoryPage, character_dna: CharacterDNA) -> str
     style_key = page.art_style if page.art_style in STYLE_MASTER_DIRECTIVES else "watercolor"
     master_style = STYLE_MASTER_DIRECTIVES[style_key]
     palette_str = ", ".join(character_dna.palette_hex[:4])
+
+    # Zero-Human Automotive Engineering Technical SOP Scenic Map
+    oil_scenic_map = {
+        "oil_cover_hero": (
+            "dramatic architectural studio hero composition of a sleek modern metallic silver sport sedan with its hood open "
+            "revealing a pristine gleaming machined-aluminum engine bay, surrounded by a floating ribbon of translucent golden-amber synthetic oil, "
+            "a gleaming chrome torque wrench, and a clean cutaway oil filter resting on a brushed steel surface, spotless sunlit European design studio, completely unmanned"
+        ),
+        "oil_01_safety_warmup": (
+            "three-quarter architectural studio view of a sleek metallic silver sedan parked perfectly level on a spotless light-gray concrete garage floor, "
+            "hood cleanly propped open showing a tidy modern engine bay, heavy black and safety-amber wheel chocks snugly wedged against the rear tire, warm sunlit bay, completely empty with zero people"
+        ),
+        "oil_02_oem_tools": (
+            "precision top-down three-quarter studio knolling arrangement on a spotless brushed stainless steel workbench: "
+            "a sleek dark bottle of synthetic motor oil with golden amber glow, a crisp new metal spin-on oil filter, a gleaming copper-aluminum crush washer ring, "
+            "a polished chrome click torque wrench, a clean funnel, a socket set, and a clean black oil drain pan, crisp softbox reflections, completely empty with zero hands"
+        ),
+        "oil_03_lift_jackstands": (
+            "clean low architectural side-angle view of the front underside of a sleek metallic silver sedan evenly elevated in a sunlit minimalist studio bay, "
+            "supported securely by two matching heavy-duty red-and-steel safety jack stands locked symmetrically under the reinforced frame rails beside a neat low-profile hydraulic floor jack, zero people anywhere"
+        ),
+        "oil_04_filler_undertray": (
+            "crisp clean close-up engineering studio view of a spotless modern aluminum engine bay with the oil filler cap neatly unscrewed and resting beside the open machined filler port, "
+            "plus a clean dark composite underbody splash shield and neatly arranged silver hex bolts laid out on a microfiber mat, bright studio lighting, zero hands"
+        ),
+        "oil_05_drain_pan": (
+            "clean low underbody technical studio view underneath a spotless brushed-aluminum engine oil pan, "
+            "with a smooth laminar dark-amber arc of used motor oil draining cleanly from the open drain port straight into a wide circular black drain pan below, "
+            "a clean chrome 6-point socket wrench resting neatly beside the pan, dramatic rim lighting, completely unmanned with zero hands"
+        ),
+        "oil_06_filter_gasket": (
+            "crisp macro industrial engineering studio cutaway view of a pristine machined-aluminum circular oil filter mounting flange on an engine block, "
+            "gleaming spotless and completely free of any stuck rubber seal, alongside a clean detached black rubber O-ring and a folded white lint-free microfiber cloth on a tray below, zero hands"
+        ),
+        "oil_07_prelube_torque": (
+            "museum-grade macro studio close-up of a brand-new blue-and-chrome automotive oil filter standing upright with a glistening thin golden oil sheen on its black rubber gasket ring, "
+            "paired with a shiny new metal drain bolt fitted with a fresh copper crush washer and a precision polished chrome torque wrench resting neatly on a steel mat, zero hands"
+        ),
+        "oil_08_fresh_oil_pour": (
+            "stunning backlit studio close-up of crystal-clear luminous golden-amber synthetic motor oil streaming smoothly in a silky ribbon "
+            "into a clean translucent funnel seated vertically in a gleaming machined aluminum engine filler port, warm golden refractions, spotless engine bay, completely unmanned with zero hands"
+        ),
+        "oil_09_dipstick_leakcheck": (
+            "razor-sharp macro technical studio illustration of a gleaming stainless steel engine oil dipstick blade held diagonally over a spotless engine bay, "
+            "coated cleanly with translucent honey-gold fresh oil right at the ideal middle cross-hatched level zone, with a pristine dry silver oil pan softly visible in background bokeh, zero hands"
+        ),
+        "oil_10_eco_disposal": (
+            "uplifting sunlit European architectural eco-workshop scene featuring the gleaming metallic silver sedan parked cleanly on level floor with hood closed, "
+            "beside a neatly sealed recyclable oil collection jug, a tidy green leaf eco-emblem on a clean glass recycling cabinet, and a sleek illuminated digital dashboard cluster, spotless zero-human studio"
+        ),
+    }
+
+    if page.scene_motif in oil_scenic_map:
+        return (
+            f"Pure wordless full-bleed technical studio illustration, edge-to-edge artwork filling the entire frame with no borders and no margins. "
+            f"{master_style}. "
+            f"Scene: {oil_scenic_map[page.scene_motif]}. "
+            f"Consistent vehicle/studio visual identity: {character_dna.species_or_type}, palette anchors [{palette_str}]. "
+            f"HARD CONSTRAINT: ZERO HUMANS, NO PERSON, NO HANDS, NO FINGERS, NO ARMS, NO MECHANIC, NO SILHOUETTE. "
+            f"STRICTLY NO TEXT, NO LETTERS, NO NUMBERS, NO LABELS, NO LOGO, NO WATERMARK."
+        )
+
     # Pure scenic visual directives mapped from scene_motif (prevents diffusion models from rendering text/pages!)
     scenic_map = {
         "cover_hero": "standing proudly on a mossy sunlit hilltop before a magical glowing starlit forest library under golden twilight sky",

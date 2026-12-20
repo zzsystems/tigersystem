@@ -7,7 +7,7 @@
 
 ## 1. 한눈에 보기 (Overview & 4조 1셋트 호출표)
 
-- **위키 항목 ID**: **`/zzwiki.47.storybook`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
+- **위키 항목 ID**: **`/zzwiki.47.storybook`** · **현재 진화 버전**: **`v3.0`** · **누적 실전 사례**: **`1건`**
 - **소속 카테고리**: 5) 살아있는 백과사전 · 차세대 확장 (`46 ~`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
 - **핵심 요약**: ZZ-OS [47] 공식 Clean-Room Permissive SOTA 인터랙티브 그림동화책·지식스토리북 생성·웹스튜디오·다중출판 엔진(/zz47storybook · /zzstorybook · /zz스토리북 · /zz스토리북_적용기법). 타사 상용 서비스 침해 0% Clean-Room 설계와 상업 안전 Permissive 오픈소스(FLUX.1-schnell Apache-2.0 · Qwen2.5/3 Apache-2.0 · CosyVoice2/Kokoro/Piper · Typst Apache-2.0 · FastAPI/React MIT) 및 3단 $0 GPU 폴백(Modal /zz32modal -> 무료 Colab T4/HF -> 로컬 CPU)으로 10대 화풍·캐릭터 DNA 일관성·사진/그림 개인화·다국어 낭독 카라오케·단일 페이지 0% Drift 원자적 수정·자립 HTML/300DPI PDF/컬러링북 PDF/읽어주는 MP4 출판을 원스톱 실행한다.
@@ -114,10 +114,10 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook
 ## 5. ★ 실전 누적 사례 (Accumulated Field Cases — 살아있는 지식)
 
 <!-- WIKI_DYNAMIC_CASES_START -->
-> 아직 누적된 실전 사례가 없습니다. 실전 적용 후 아래 명령으로 첫 사례를 기록하면 본 백과사전과 총목차에 즉시 누적되어 스킬 고도화의 밑거름이 됩니다.
-> ```powershell
-> python "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki\scripts\zzwiki_engine.py" add-case --module 47 --title "<사례 제목>" --summary "<적용 내용>" --outcome "<실측 결과>" --lesson "<개선 교훈>"
-> ```
+### `CASE-47-001` — 무인(Zero-Human) 자동차 엔진오일 교환 OEM 전문 스토리북(PDF·1080p 한/영 영상) 및 3회 제한 AWS·모두아이 복제 도우미 웹앱 구축 (2026-12-21)
+- **적용 상황·방법**: Modal L4/L40S Apache-2.0 Tongyi-MAI/Z-Image-Turbo + Typst 300DPI PDF + 1920x1080 HD MP4 + 비공개 GPU 격리 3회 체험 가드 + BYO-Key·복제ZIP·모두아이 1턴 등록 패키지 완결
+- **실측 결과**: 11장 전수 육안 검수 사람·깨진글자 0건, 1080p 한/영 MP4·16.8MB PDF, AWS(www.zzarchive.kr/apps/004-zzstorybook/) HTTPS 200 및 4회차 429 차단 실측, DoD 100% PASS
+- **핵심 교훈(고도화 포인트)**: 순수 무텍스트 정경(Wordless Scenic) + Zero-Human 하드 제약으로 AI 깨진 글자·인물을 0% 차단하고, 공개 웹앱은 비공개 GPU 격리 + 서버측 3회 제한 + 복제 도우미로 호스트 크레딧 100% 보호
 <!-- WIKI_DYNAMIC_CASES_END -->
 
 ---
@@ -128,6 +128,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook
 | 버전 | 일자 | 고도화·진화 내용 | 근거 사례 |
 | :---: | :---: | :--- | :---: |
 | **`v1.0`** | 2026-12-21 | ZZ-OS [47] `/zz47storybook` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립) | `BASELINE` |
+| **`v3.0`** | 2026-12-21 | 실전 사례 반영: 무인 테크니컬 스튜디오 화풍(technical_studio)·1080p HD 방송급 MP4·비공개 L4 GPU 3회 체험 가드·나만의 웹앱 복제 도우미(BYO-Key+복제ZIP+모두아이 프롬프트 생성기) 탑재 | `CASE-47-001` |
 <!-- WIKI_EVOLUTION_LOG_END -->
 
 > **고도화 기록 추가 명령**:

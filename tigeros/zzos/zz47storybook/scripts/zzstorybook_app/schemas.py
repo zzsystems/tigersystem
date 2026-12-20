@@ -115,6 +115,16 @@ ART_STYLES: dict[str, dict[str, Any]] = {
         "bg_bottom": "#E4E0F5",
         "accent": "#6D597A",
     },
+    "technical_studio": {
+        "id": "technical_studio",
+        "name_ko": "글로벌 테크니컬 스튜디오",
+        "name_en": "Global Automotive & Industrial Technical Studio",
+        "prompt_suffix": "museum-grade industrial design studio illustration, spotless sunlit European automotive engineering workshop, precision brushed aluminum and chrome tools, warm golden amber synthetic oil accents, zero humans, zero text",
+        "palette": ["#1B2A41", "#D49A3A", "#E9EEF5", "#324A5F", "#C84B31"],
+        "bg_top": "#162030",
+        "bg_bottom": "#25364D",
+        "accent": "#D49A3A",
+    },
 }
 
 AUDIENCE_LEVELS: dict[str, dict[str, str]] = {
@@ -137,6 +147,11 @@ AUDIENCE_LEVELS: dict[str, dict[str, str]] = {
         "label_ko": "교육·강의용 지식 스토리북",
         "label_en": "Educational Knowledge Storybook",
         "style_note": "복잡한 과학·AI·기술 개념을 직관적 은유와 핵심 요약 노트로 해설하는 교육 스토리북",
+    },
+    "technical_pro": {
+        "label_ko": "글로벌 전문가 테크니컬 SOP (무인)",
+        "label_en": "Global Professional Technical SOP (Zero-Human)",
+        "style_note": "OEM·국제 정비 표준(ASE/ISO) 기반의 사람 없는 초정밀 테크니컬 일러스트 매뉴얼",
     },
 }
 

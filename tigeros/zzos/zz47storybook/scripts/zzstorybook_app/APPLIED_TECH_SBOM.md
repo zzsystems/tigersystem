@@ -16,7 +16,7 @@
 | :--- | :--- | :---: | :--- |
 | **핵심 런타임** | `Python 3 표준 라이브러리` (`argparse`·`json`·`wave`·`pathlib`·`hashlib`·`urllib`) | **PSF License (Permissive)** | 스토리보드 스키마·Character DNA·원자적 페이지 수정·0-Drift 감사·CLI 오케스트레이션 |
 | **스토리 기획 LLM** | `Qwen 2.5 / Qwen 3` (`Ollama` / `Modal` 어댑터) + 오프라인 결정론 블루프린트 | **Apache-2.0 / MIT** | 구조화 JSON 스토리보드·4단계 어휘 레벨러·한/영 이중언어 각색·Kid-Safe 가드 |
-| **이미지 생성 (Tier 1/2)** | `FLUX.1-schnell` (`diffusers` · `transformers` · `accelerate`) | **Apache-2.0 (상업 허용)** | Modal Scale-to-Zero L4 및 무료 Colab T4 GPU 일러스트 생성 *(비상업 NC 모델 배제)* |
+| **이미지 생성 (Tier 1/2)** | `Tongyi-MAI/Z-Image-Turbo` (Modal L40S) · `FLUX.1-schnell` (HF/Colab) · `diffusers` · `transformers` | **Apache-2.0 (상업 허용)** | Modal Scale-to-Zero L40S 및 HF/Colab GPU 일러스트 생성 *(비상업 NC 모델 배제)* |
 | **로컬 화풍·선화 (Tier 3)** | `Pillow` · `OpenCV (opencv-python)` · `NumPy` | **HPND/MIT · Apache-2.0 · BSD-3** | 10대 화풍 오프라인 일러스트·참조 사진/그림 팔레트 추출·XDoG/Canny 인쇄용 컬러링북 선화 |
 | **다국어 낭독 TTS** | `Kokoro-82M` · `CosyVoice 2` (Modal) · `Piper TTS` · OS Native SAPI | **Apache-2.0 · MIT · OS API** | 한/영 다국어 페이지별 낭독 + 문장 단위 카라오케 싱크 큐 *(상업 약관 이슈 도구 본체 배제)* |
 | **웹 스튜디오 & 리더** | `FastAPI` · `Uvicorn` · `Pydantic` · Vanilla HTML5/CSS3/ES6 | **MIT · BSD · W3C Open Spec** | 3D 책넘김 인터랙티브 웹북·단일 페이지 수정 UI·외부 CDN 0건 자립 HTML 동화책 |

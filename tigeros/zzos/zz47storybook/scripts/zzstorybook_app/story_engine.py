@@ -168,6 +168,122 @@ GENERIC_MOTIFS = [
     "creator_horizon",
 ]
 
+# ---------------------------------------------------------------------------
+# OEM / ASE Global Standard Automotive Engine Oil Change SOP (Zero-Human)
+# ---------------------------------------------------------------------------
+AUTOMOTIVE_OIL_CHANGE_CHAPTERS: list[dict[str, str]] = [
+    {
+        "motif": "oil_01_safety_warmup",
+        "title_ko": "1단계. 평탄 지면 고정 및 3분 적정 예열",
+        "title_en": "Step 1. Level Surface Lock & 3-Minute Warm-Up",
+        "text_ko": "차량을 완벽히 평탄한 콘크리트 바닥에 정차하고 주차 브레이크를 단단히 체결한 뒤, 뒷바퀴 전후에 고임목(Wheel Chock)을 밀착 고정합니다. 시동을 걸어 2~3분만 가볍게 예열하면 오일 점도가 낮아져 찌꺼기까지 깨끗이 배출되면서도 화상 위험은 차단됩니다.",
+        "text_en": "Park the vehicle on a perfectly flat, solid surface, engage the parking brake firmly, and secure heavy wheel chocks behind the rear tires. Run the engine for just 2 to 3 minutes so the oil flows freely without reaching scalding temperatures.",
+        "key_ko": "안전 수칙: 100°C 이상 과열 직후 작업 금지 · 경사로 작업 절대 금지",
+        "key_en": "Safety Rule: Never drain scalding-hot oil above 100°C and never work on an incline.",
+        "camera": "clean three-quarter studio perspective of silver sedan with open hood and rear wheel chocks",
+        "mood": "calm precision automotive engineering",
+    },
+    {
+        "motif": "oil_02_oem_tools",
+        "title_ko": "2단계. OEM 규격 오일·필터·정밀 공구 검증",
+        "title_en": "Step 2. OEM Oil Spec, Filter & Precision Tool Check",
+        "text_ko": "차량 취급설명서의 점도(예: SAE 0W-20 또는 5W-30)와 국제 인증 등급(API SP / ILSAC GF-6A)을 확인합니다. 순정 규격 오일 필터, 매 교환 시 반드시 교체해야 하는 신품 알루미늄 크러시 와셔(드레인 가스켓), 보정된 토크렌치, 필터렌치, 대용량 드레인 팬을 미리 정렬합니다.",
+        "text_en": "Verify exact OEM viscosity (e.g., SAE 0W-20 or 5W-30) and API SP / ILSAC GF-6A certification from the service manual. Lay out a fresh OEM filter, a brand-new crush washer, a calibrated torque wrench, a filter wrench, a clean funnel, and a high-capacity drain pan.",
+        "key_ko": "전문가 기준: 드레인 볼트 크러시 와셔는 재사용 금지 — 매 교환 신품 교체 필수",
+        "key_en": "Master Spec: Never reuse an old drain plug crush washer—install a fresh gasket every change.",
+        "camera": "elevated precision flat-lay knolling view on spotless brushed stainless workbench",
+        "mood": "meticulous German engineering studio clarity",
+    },
+    {
+        "motif": "oil_03_lift_jackstands",
+        "title_ko": "3단계. 지정 잭 포인트 리프팅 및 잭스탠드 이중 고정",
+        "title_en": "Step 3. OEM Jack Points & Dual Jack Stand Lock",
+        "text_ko": "유압 플로어 잭을 차체 하부의 지정된 강화 잭 포인트(Pinch Weld 또는 서브프레임)에 정확히 맞대어 들어 올립니다. 좌우 프레임 레일 아래에 정격 하중 잭스탠드 2개를 대칭으로 안착시켜 하중을 완전히 옮겨 실은 뒤 차체 흔들림이 0%임을 확인합니다.",
+        "text_en": "Position the hydraulic floor jack strictly on the manufacturer-reinforced lifting point and raise the front evenly. Lock two rated jack stands symmetrically beneath the frame rails, lower the chassis fully onto the stands, and confirm rock-solid stability.",
+        "key_ko": "절대 안전 원칙: 유압 잭 단독 지지 상태로 하부 진입 100% 금지 — 잭스탠드 필수",
+        "key_en": "Zero-Compromise Safety: Never enter under a vehicle supported only by a hydraulic jack.",
+        "camera": "low architectural side-underbody view showing dual locked jack stands on clean studio floor",
+        "mood": "engineered structural confidence",
+    },
+    {
+        "motif": "oil_04_filler_undertray",
+        "title_ko": "4단계. 오일 필러 캡 개방 및 언더커버 탈거",
+        "title_en": "Step 4. Filler Cap Venting & Undertray Removal",
+        "text_ko": "엔진 상단의 오일 필러 캡을 먼저 열어 두어 배출 시 진공 저항 없이 오일이 부드럽게 빠져나가도록 공기 통로를 확보합니다. 이어서 하부 언더커버의 클립과 볼트를 순서대로 분리해 오일팬 드레인 볼트와 오일 필터 하우징을 깔끔히 노출시킵니다.",
+        "text_en": "Unscrew and rest the upper engine oil filler cap aside first so air enters smoothly without vacuum gulping during drainage. Then cleanly detach the underbody splash shield fasteners to expose the oil pan drain plug and oil filter housing.",
+        "key_ko": "정비 노하우: 상단 필러 캡 개방으로 배출 속도 향상 및 튀김(Splashing) 방지",
+        "key_en": "Pro Tip: Venting the top filler cap ensures smooth laminar drainage with zero splashing.",
+        "camera": "crisp close-up cutaway view of clean aluminum engine bay top cap and neat undertray bolts",
+        "mood": "methodical technical precision",
+    },
+    {
+        "motif": "oil_05_drain_pan",
+        "title_ko": "5단계. 드레인 볼트 탈거 및 폐오일 완전 배출",
+        "title_en": "Step 5. Drain Plug Removal & Complete Oil Drainage",
+        "text_ko": "오일 흐름의 포물선 궤적을 고려해 드레인 팬을 약간 뒤쪽으로 배치하고, 정확한 규격의 6각 소켓 렌치로 드레인 볼트를 반시계 방향으로 풉니다. 검게 산화된 폐오일이 자연 낙하로 완전히 빠지도록 5~10분간 충분히 기다려 잔유를 최소화합니다.",
+        "text_en": "Center the drain pan slightly aft of the plug to catch the initial arc of oil, then loosen the drain bolt counter-clockwise with a snug 6-point socket. Allow 5 to 10 full minutes for the dark oxidized oil to taper to a slow drip for maximum evacuation.",
+        "key_ko": "핵심 체크: 6각 소켓 사용으로 볼트 마모 방지 · 5~10분 충분한 자연 낙하 배출",
+        "key_en": "Precision Check: Use a 6-point socket to prevent rounding and drain 5–10 minutes thoroughly.",
+        "camera": "crisp low underbody engineering view of clean oil pan draining smooth arc into sealed drain pan",
+        "mood": "clean fluid dynamics studio study",
+    },
+    {
+        "motif": "oil_06_filter_gasket",
+        "title_ko": "6단계. 구 오일 필터 탈거 및 이중 가스켓 방지 점검",
+        "title_en": "Step 6. Spent Filter Removal & Double-Gasket Inspection",
+        "text_ko": "전용 오일 필터 렌치로 기존 필터를 반시계 방향으로 분리해 드레인 팬 위로 잔유를 비웁니다. 이때 구 필터의 검은 고무 오링(O-Ring)이 엔진 마운팅 면에 들러붙어 있지 않은지 반드시 육안 점검하고, 보풀 없는 극세사 천으로 접촉면을 거울처럼 닦아냅니다.",
+        "text_en": "Spin off the spent oil filter counter-clockwise using a dedicated filter wrench and drain it upright into the pan. Critically inspect the engine mounting boss to confirm the old rubber O-ring did not stick behind—preventing catastrophic double-gasket blowout—and wipe the flange spotless.",
+        "key_ko": "최상급 핵심 점검: 구 고무 가스켓 잔존 여부 100% 확인(이중 가스켓 = 치명적 누유 원인)",
+        "key_en": "Critical Inspection: Verify old O-ring came off cleanly—double-gasketing causes instant blowout.",
+        "camera": "macro technical cutaway view of pristine machined aluminum filter mounting boss and clean gasket",
+        "mood": "surgical automotive cleanliness",
+    },
+    {
+        "motif": "oil_07_prelube_torque",
+        "title_ko": "7단계. 신품 필터 오일 코팅 및 규정 토크 정밀 체결",
+        "title_en": "Step 7. New Filter Pre-Lube & Calibrated Torque Spec",
+        "text_ko": "신품 오일 필터의 고무 가스켓에 맑은 신유를 얇게 발라 밀착력과 추후 탈거성을 높인 뒤, 접촉 후 3/4바퀴(또는 제조사 규정 토크)로 정확히 체결합니다. 드레인 볼트에는 신품 크러시 와셔를 끼우고 보정된 토크렌치로 OEM 규정 토크(통상 25~35 N·m)에 딱 맞춰 조입니다.",
+        "text_en": "Coat the new filter's rubber gasket lightly with fresh golden oil to ensure a smooth seal, spin it on until contact, and turn 3/4 rotation (or OEM torque). Fit a new crush washer onto the drain plug and tighten with a calibrated torque wrench to exact OEM spec (typically 25–35 N·m).",
+        "key_ko": "정밀 규격: 오일팬 나사산 손상 0% — 드레인 볼트 규정 토크(25~35 N·m) 토크렌치 준수",
+        "key_en": "Calibrated Spec: Use a torque wrench (typically 25–35 N·m) for zero stripped oil pan threads.",
+        "camera": "studio macro composition of gleaming chrome click torque wrench, brass crush washer, and pristine new oil filter",
+        "mood": "exacting mechanical mastery",
+    },
+    {
+        "motif": "oil_08_fresh_oil_pour",
+        "title_ko": "8단계. 순정 규격 신유 정량 주입",
+        "title_en": "Step 8. Precision Fresh Synthetic Oil Filling",
+        "text_ko": "깨끗한 전용 깔때기를 엔진 상단 주입구에 안정적으로 꽂고, 규격 합성 엔진오일을 거품이 일지 않도록 일정한 속도로 천천히 주입합니다. 처음에는 제조사 총 용량의 약 85~90%(예: 4.3L 기준 3.8~4.0L)만 먼저 채워 과주입(Overfill)을 원천 방지하고 필러 캡을 단단히 닫습니다.",
+        "text_en": "Seat a spotless dedicated funnel into the oil filler neck and pour clear amber-gold synthetic motor oil in a steady, bubble-free stream. Initially fill to 85–90% of manual capacity to prevent overfilling, then secure the filler cap firmly.",
+        "key_ko": "주입 원칙: 과주입(Overfill) 시 크랭크축 기포 발생 위험 — 85~90% 선주입 후 정밀 보정",
+        "key_en": "Fill Discipline: Overfilling causes oil aeration—fill 85–90% first, then trim accurately.",
+        "camera": "luminous close-up studio view of crystal golden-amber motor oil pouring cleanly into machined filler funnel",
+        "mood": "golden fluid purity and craftsmanship",
+    },
+    {
+        "motif": "oil_09_dipstick_leakcheck",
+        "title_ko": "9단계. 시동 순환 · 하부 누유 전수 검사 및 딥스틱 보정",
+        "title_en": "Step 9. Idle Circulation, Leak Check & Dipstick Trim",
+        "text_ko": "차량을 평지에 완전히 내린 뒤 시동을 걸어 30~60초간 공회전하며 계기판 유압 경고등이 즉시 소등되는지 확인합니다. 하부 드레인 볼트와 필터 주변에 미세 누유가 0방울임을 확인하고, 시동 종료 3~5분 뒤 딥스틱을 닦아 재측정하여 MIN과 MAX 사이 상단 80% 선에 정확히 맞춥니다.",
+        "text_en": "Lower the vehicle onto level ground, idle the engine for 30 to 60 seconds, and verify the oil pressure warning light extinguishes immediately. Inspect beneath for zero seepage around the plug and filter, shut off the engine, wait 3–5 minutes, and trim oil level cleanly between MIN and MAX on the dipstick.",
+        "key_ko": "최종 합격선: 유압 경고등 소등 + 하부 누유 0방울 + 딥스틱 MIN~MAX 정확 정렬",
+        "key_en": "Final QA Gate: Pressure light OFF + zero drips + dipstick level precisely between MIN and MAX.",
+        "camera": "crisp close-up technical illustration of clean metal oil dipstick showing golden oil film at optimal hatch zone",
+        "mood": "verified engineering perfection",
+    },
+    {
+        "motif": "oil_10_eco_disposal",
+        "title_ko": "10단계. 폐오일 친환경 밀봉 회수 및 정비 이력 관리",
+        "title_en": "Step 10. Eco-Certified Recycling & Maintenance Log",
+        "text_ko": "배출된 폐오일은 빈 신유 통에 흘림 없이 옮겨 담아 밀봉하고, 구 오일 필터와 함께 공인 정비소·지자체 폐오일 회수 센터로 친환경 반납합니다. 마지막으로 차량 계기판의 오일 수명(Oil Life) 표시기를 초기화하고 주행거리와 다음 교환 주기(8,000~10,000km 또는 6~12개월)를 기록해 작업을 완결합니다.",
+        "text_en": "Transfer all spent oil cleanly into sealed containers and deliver both the used oil and drained filter to a certified automotive recycling facility—never to drains or soil. Reset the dashboard Oil Life Monitor and log current mileage alongside the next service interval (8,000–10,000 km or 6–12 months).",
+        "key_ko": "글로벌 환경·관리 표준: 폐오일 100% 공인 재활용 반납 · 오일 수명 리셋 및 정비 로그 기록",
+        "key_en": "Global Stewardship: 100% certified recycling disposal + dashboard Oil Life reset & mileage log.",
+        "camera": "spotless sunlit modern automotive studio with sealed recycling container, clean dashboard display, and gleaming silver sedan",
+        "mood": "sustainable professional excellence",
+    },
+]
+
 
 def _try_ollama_storyboard(
     topic: str,
@@ -204,6 +320,16 @@ def _try_ollama_storyboard(
 def _build_dynamic_chapters(topic: str, audience: str, page_count: int) -> tuple[str, str, str, str, list[dict[str, str]]]:
     """Build topic-tailored high-quality bilingual chapters cleanly offline."""
     low = topic.lower()
+    is_oil_change = any(k in low for k in ["엔진오일", "오일 교환", "오일교환", "oil change", "engine oil"])
+    if is_oil_change:
+        title_ko = "자동차 엔진오일 교환 완벽 가이드"
+        title_en = "Precision Guide to Automotive Engine Oil Change"
+        sub_ko = "OEM·ASE 글로벌 정비 표준 기반 10단계 무인(Zero-Human) 테크니컬 스토리북"
+        sub_en = "A 10-Step Zero-Human Technical Illustrated Standard Operating Procedure"
+        base = AUTOMOTIVE_OIL_CHANGE_CHAPTERS
+        chapters = [dict(base[i % len(base)]) for i in range(page_count)]
+        return title_ko, title_en, sub_ko, sub_en, chapters
+
     is_ai_knowledge = any(k in low for k in ["ai", "인공지능", "딥러닝", "llm", "스토리북", "생성형", "그림을 그리고"])
 
     if is_ai_knowledge:
@@ -316,18 +442,33 @@ def generate_storybook_blueprint(
     base_seed = stable_seed(f"{topic}|{style_key}|{character_name}")
     palette = list(reference_palette_hex) if reference_palette_hex else list(style_cfg["palette"])
 
-    character_dna = CharacterDNA(
-        name=character_name,
-        role="호기심 많은 지식 탐험가 안내자 (Curious Explorer Guide)",
-        species_or_type="little scholar owl with round spectacles",
-        appearance="warm cream and indigo feathers, expressive sparkling amber eyes, small tufted ears",
-        outfit="cozy saffron scarf and tiny leather satchel with brass buckle",
-        signature_item="glowing golden starlight lantern",
-        palette_hex=palette,
-        seed=base_seed,
-        reference_image_rel=reference_image_rel,
-        reference_palette_hex=list(reference_palette_hex or []),
-    )
+    is_oil_change = any(k in topic.lower() for k in ["엔진오일", "오일 교환", "오일교환", "oil change", "engine oil"])
+    if is_oil_change or aud_key == "technical_pro":
+        character_dna = CharacterDNA(
+            name="Precision Silver Sedan & Aluminum Engine (Zero-Human)",
+            role="OEM·ASE 글로벌 무인 테크니컬 정비 표준 모델",
+            species_or_type="sleek modern metallic silver European sport sedan and clean machined aluminum inline-4 engine in a spotless sunlit architectural workshop",
+            appearance="razor-sharp industrial design lines, gleaming brushed aluminum cylinder head, satin titanium fasteners, golden-amber synthetic oil accents",
+            outfit="spotless sunlit light-concrete studio bay with calibrated chrome tools on clean steel cart",
+            signature_item="gleaming chrome click torque wrench and golden amber motor oil",
+            palette_hex=palette,
+            seed=base_seed,
+            reference_image_rel=reference_image_rel,
+            reference_palette_hex=list(reference_palette_hex or []),
+        )
+    else:
+        character_dna = CharacterDNA(
+            name=character_name,
+            role="호기심 많은 지식 탐험가 안내자 (Curious Explorer Guide)",
+            species_or_type="little scholar owl with round spectacles",
+            appearance="warm cream and indigo feathers, expressive sparkling amber eyes, small tufted ears",
+            outfit="cozy saffron scarf and tiny leather satchel with brass buckle",
+            signature_item="glowing golden starlight lantern",
+            palette_hex=palette,
+            seed=base_seed,
+            reference_image_rel=reference_image_rel,
+            reference_palette_hex=list(reference_palette_hex or []),
+        )
 
     llm_backend = "deterministic_blueprint"
     ollama_data = _try_ollama_storyboard(topic, aud_key, page_count, style_key, character_name)
@@ -356,15 +497,16 @@ def generate_storybook_blueprint(
 
     pages: list[StoryPage] = []
     # Page 0: Cover
+    cover_motif = "oil_cover_hero" if is_oil_change else "cover_hero"
     cover_prompt = (
-        f"Book cover illustration for '{title_en}'. {character_dna.consistency_prompt()} "
-        f"Grand inviting composition with subtle magical science emblems, {style_cfg['prompt_suffix']}."
+        f"Hero cover illustration for '{title_en}'. {character_dna.consistency_prompt()} "
+        f"{style_cfg['prompt_suffix']}."
     )
     pages.append(
         StoryPage(
             page_number=0,
             kind="cover",
-            scene_motif="cover_hero",
+            scene_motif=cover_motif,
             title_ko=title_ko,
             title_en=title_en,
             text_ko=sub_ko,

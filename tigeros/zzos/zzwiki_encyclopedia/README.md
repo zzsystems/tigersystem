@@ -1,7 +1,7 @@
 # 📚 TigerSYSTEM ZZ-OS 살아있는 백과사전 (`/zzwiki`)
 
 > **공식 관리 엔진**: `ZZ-OS [46]` **`/zz46wiki`** (`= /zzwiki` · `/zz위키` · `/zz위키_적용기법`)  
-> **최근 동기화**: `2026-12-21` · **수록 모듈**: **`47권` (`01 ~ 47`)** · **이중 방어막**: **`44/47`** · **누적 실전 사례**: **`2건`** · **진화 기록**: **`49건`**  
+> **최근 동기화**: `2026-12-21` · **수록 모듈**: **`47권` (`01 ~ 47`)** · **이중 방어막**: **`44/47`** · **누적 실전 사례**: **`4건`** · **진화 기록**: **`51건`**  
 > **공개/비공개 원칙**: 본 백과사전은 누구나 열람·활용할 수 있는 공개 `tigeros/zzos` 전용 지식베이스입니다 *(개인 작업 금고 `zzskills`는 완전 비공개 격리)*.
 
 ---
@@ -20,6 +20,10 @@
 
 ## 🔥 최근 사례 누적 & 스킬 고도화 피드
 
+- `2026-12-21` **[사례]** [`/zzwiki.32.modal`](./zzwiki.32.modal/README.md) — `CASE-32-001` ZZ-OS [32] /zz32modal 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·$29 무료 한도 잠금 실전 적용
+- `2026-12-21` **[고도화 v2.0]** [`/zzwiki.32.modal`](./zzwiki.32.modal/README.md) — 실전 사례 반영: /zz32modal·/zzmodal·/zz모달 4조1셋트 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·Usage limit $29 안전 잠금 원칙 명문화
+- `2026-12-21` **[사례]** [`/zzwiki.47.storybook`](./zzwiki.47.storybook/README.md) — `CASE-47-001` 무인(Zero-Human) 자동차 엔진오일 교환 OEM 전문 스토리북(PDF·1080p 한/영 영상) 및 3회 제한 AWS·모두아이 복제 도우미 웹앱 구축
+- `2026-12-21` **[고도화 v3.0]** [`/zzwiki.47.storybook`](./zzwiki.47.storybook/README.md) — 실전 사례 반영: 무인 테크니컬 스튜디오 화풍(technical_studio)·1080p HD 방송급 MP4·비공개 L4 GPU 3회 체험 가드·나만의 웹앱 복제 도우미(BYO-Key+복제ZIP+모두아이 프롬프트 생성기) 탑재
 - `2026-12-18` **[사례]** [`/zzwiki.36.sota`](./zzwiki.36.sota/README.md) — `CASE-36-001` ZZ-OS 전 모듈 이중 방어막 일괄 탑재 및 43/43 Clean-Room 감사
 - `2026-12-18` **[고도화 v1.1]** [`/zzwiki.36.sota`](./zzwiki.36.sota/README.md) — 전체 ZZ-OS 방어막 일괄 실측 명령(audit-zzos) 추가 및 /zz19opensource 쌍방향 연동 완성
 - `2026-12-18` **[사례]** [`/zzwiki.46.wiki`](./zzwiki.46.wiki/README.md) — `CASE-46-001` ZZ-OS 01~46 살아있는 백과사전 최초 전권 편찬 및 공개 배포
@@ -74,7 +78,7 @@
 | :-: | :--- | :--- | :---: | :---: | :--- |
 | `30` | [`/zzwiki.30.brainstorming`](./zzwiki.30.brainstorming/README.md) | `/zzbrainstorming` · `/zz브레인스토밍` | `v1.0` | `0건` | ZZ-OS [30] 공식 AI 발산·수렴 브레인스토밍 스튜디오(/zz30brainstorming · /zzbrains... |
 | `31` | [`/zzwiki.31.nanobanana3`](./zzwiki.31.nanobanana3/README.md) | `/zznanobanana3` · `/zz나노바나나3` | `v1.0` | `0건` | ZZ-OS [31] 공식 $0 SOTA 오픈소스 나노바나나3 동등·초월 이미지/레이어/SVG 스튜디오 v2.0(/zz... |
-| `32` | [`/zzwiki.32.modal`](./zzwiki.32.modal/README.md) | `/zzmodal` · `/zz모달` | `v1.0` | `0건` | ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발열 서버리스 클라우드 GPU 오프로드 엔진... |
+| `32` | [`/zzwiki.32.modal`](./zzwiki.32.modal/README.md) | `/zzmodal` · `/zz모달` | `v2.0` | `1건` | ZZ-OS [32] 공식 Modal(modal.com) 기반 제로토큰·제로발열 서버리스 클라우드 GPU 오프로드 엔진... |
 | `33` | [`/zzwiki.33.osli`](./zzwiki.33.osli/README.md) | `/zzosli` · `/zzos목록` | `v1.0` | `0건` | ZZ-OS [33] 공식 등록 모듈 일람 조회·4조1셋트 감사 엔진(/zz33osli · /zzosli · /zzos... |
 | `34` | [`/zzwiki.34.skillsli`](./zzwiki.34.skillsli/README.md) | `/zzskillsli` · `/zz스킬목록` | `v1.0` | `0건` | ZZ-OS [34] 공식 ZZ-SKILLS 영구 스킬 금고 일람 조회 엔진(/zz34skillsli · /zzskil... |
 | `35` | [`/zzwiki.35.opensourceli`](./zzwiki.35.opensourceli/README.md) | `/zzopensourceli` · `/zz오픈소스목록` | `v1.0` | `0건` | ZZ-OS [35] 공식 ZZ-OPENSOURCE 오픈소스 기술 일람 조회 엔진(/zz35opensourceli · ... |
@@ -99,7 +103,7 @@
 | # | 백과사전 항목 (클릭 열람) | 4조 1셋트 호출 (영문 · 한글) | 버전 | 누적사례 | 핵심 요약 |
 | :-: | :--- | :--- | :---: | :---: | :--- |
 | `46` | [`/zzwiki.46.wiki`](./zzwiki.46.wiki/README.md) | `/zzwiki` · `/zz위키` | `v1.1` | `1건` | ZZ-OS [46] 공식 살아있는 백과사전·사례누적·스킬고도화 진화 위키 엔진(/zz46wiki · /zzwiki ·... |
-| `47` | [`/zzwiki.47.storybook`](./zzwiki.47.storybook/README.md) | `/zzstorybook` · `/zz스토리북` | `v1.0` | `0건` | ZZ-OS [47] 공식 Clean-Room Permissive SOTA 인터랙티브 그림동화책·지식스토리북 생성·웹스... |
+| `47` | [`/zzwiki.47.storybook`](./zzwiki.47.storybook/README.md) | `/zzstorybook` · `/zz스토리북` | `v3.0` | `1건` | ZZ-OS [47] 공식 Clean-Room Permissive SOTA 인터랙티브 그림동화책·지식스토리북 생성·웹스... |
 
 ---
 
