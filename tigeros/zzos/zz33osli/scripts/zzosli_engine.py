@@ -82,6 +82,8 @@ def main():
     complete_4set = 0
     active_4set_cnt = 0
     num_mismatches = 0
+    sota_expected = 0
+    sota_compliant = 0
     rows = []
 
     for idx, m in enumerate(modules, 1):
@@ -91,22 +93,35 @@ def main():
         parts_disk = sum(1 for fn in [pri, en, ko, tech] if (ZZOS_DIR / fn / "SKILL.md").exists())
         parts_reg = sum(1 for fn in [pri, en, ko, tech] if fn in reg_set)
         active_4set_cnt += parts_reg
-        sbom_ok = (ZZOS_DIR / m["sbom"]).exists()
+        sbom_path = ZZOS_DIR / m["sbom"]
+        sbom_ok = sbom_path.exists() and sbom_path.stat().st_size >= 200
+        pri_md_path = ZZOS_DIR / pri / "SKILL.md"
+        pri_text = pri_md_path.read_text(encoding="utf-8", errors="ignore").lower() if pri_md_path.exists() else ""
+        shield_req = m.get("sota_shield", True)
+        shield_ok = True
+        if shield_req:
+            sota_expected += 1
+            shield_ok = sbom_ok and ("zzsota" in pri_text or "zz36sota" in pri_text) and ("zzopensource" in pri_text or "zz19opensource" in pri_text)
+            if shield_ok:
+                sota_compliant += 1
         if parts_disk == 4 and parts_reg == 4 and sbom_ok:
             complete_4set += 1
-        _, desc = parse_skill_md(ZZOS_DIR / pri / "SKILL.md")
+        _, desc = parse_skill_md(pri_md_path)
         four_str = f"/{pri} · /{en} · /{ko} · /{tech}"
-        badge = "4/4+SBOM" if (parts_disk == 4 and parts_reg == 4 and sbom_ok) else f"D{parts_disk}/R{parts_reg}"
+        if parts_disk == 4 and parts_reg == 4 and sbom_ok:
+            badge = "4/4+SOTA" if (shield_req and shield_ok) else ("4/4+RO" if not shield_req else "WARN:NO-SOTA")
+        else:
+            badge = f"D{parts_disk}/R{parts_reg}"
         if q and q not in f"{idx:02d} {four_str} {desc}".lower():
             continue
         rows.append((idx, badge, four_str, desc))
 
     total_m = len(modules)
-    print("=" * 112)
+    print("=" * 116)
     title = (
         f"  [/zz33osli] /zzos 4조 1셋트 일람 — {len(rows)}모듈 "
         f"(완비: {complete_4set}/{total_m} | 번호일치: {total_m - num_mismatches}/{total_m} | "
-        f"skills.json 활성: {active_4set_cnt}/{total_m * 4})"
+        f"SOTA+OSS: {sota_compliant}/{sota_expected} | skills.json 활성: {active_4set_cnt}/{total_m * 4})"
     )
     if q:
         title += f" | 필터: '{args.filter}'"

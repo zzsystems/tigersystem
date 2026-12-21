@@ -20,6 +20,7 @@ description: "ZZ-OS [14] 공식 영구 기법·스킬 자산등록 입구(/zz14a
 1. **외부 스킬 원형 그대로 반입 금지**: 외부(Claude 등)에서 참고한 기법이라도 **반드시 Antigravity 특화 네이티브 규격으로 완전히 리메이크**한 뒤 이 입구로만 봉인한다.
 2. **유일한 입구 (`[14]` ➔ `[15]`)**: 모든 검증된 작업기법의 스킬화·번호 부여(`[0001]~[9999]`)·원장 기록은 `/zz14assetization`을 통해 **`[15]` `/zz15skills` 금고**(`zzskills/zzskill[NNNN]_<slug>`)에 영구 저장한다.
 3. **공식 출구 불러오기 (`[15]` ➔ `[16]`)**: 저장된 스킬을 실제 업무에 재현할 때는 **`[16]` `/zz16callup` (`=/zzcallup` · `/zz불러오기`)**으로 SHA-256 검증 후 소환한다.
+4. **`/zzsota` + `/zzopensource` 자동 커밋 게이트 필수 (2중 잠금)**: `zzassetization_bridge.py commit <NNNN>` 실행 시 `APPLIED_TECH_SBOM.md`(>=200B) · `SKILL.md` 이중 방어막 표기 · `zzsota_engine.py verify --with-opensource`를 자동 검증하며, 미충족 시 `commit`이 자동 차단된다.
 
 ---
 
