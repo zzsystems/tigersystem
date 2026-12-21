@@ -1,6 +1,6 @@
 {
   "standard": "4조 1셋트 (/zz**os · /zzos · /zz오에스 · /zz오에스_적용기법) · #==/zzNN 엄격일치",
-  "count": 46,
+  "count": 48,
   "modules": [
     {
       "no": "01",
@@ -426,6 +426,15 @@
       "ko": "zz스토리북",
       "tech": "zz스토리북_적용기법",
       "sbom": "zz47storybook/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "48",
+      "primary": "zz48awsupload",
+      "en": "zzawsupload",
+      "ko": "zz아마존업로드",
+      "tech": "zz아마존업로드_적용기법",
+      "sbom": "zz48awsupload/APPLIED_TECH_SBOM.md",
       "sota_shield": true
     }
   ],

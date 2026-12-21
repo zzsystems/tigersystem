@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T07:38:24",
+  "updated_at": "2026-12-21T09:05:32",
   "description": "ZZ-OS 살아있는 백과사전 — 실전 사례 누적 및 스킬 고도화 진화 영구 DB",
   "modules": {
     "zzwiki.01.basecamp": {
@@ -765,6 +765,30 @@
           "date": "2026-12-21",
           "change": "실전 사례 반영: 무인 테크니컬 스튜디오 화풍(technical_studio)·1080p HD 방송급 MP4·비공개 L4 GPU 3회 체험 가드·나만의 웹앱 복제 도우미(BYO-Key+복제ZIP+모두아이 프롬프트 생성기) 탑재",
           "from_case": "CASE-47-001"
+        }
+      ]
+    },
+    "zzwiki.48.awsupload": {
+      "no": "48",
+      "wiki_id": "zzwiki.48.awsupload",
+      "primary": "zz48awsupload",
+      "current_version": "v1.0",
+      "cases": [
+        {
+          "id": "CASE-48-001",
+          "date": "2026-12-21",
+          "title": "AWS zzarchive.kr #004 /zzstorybook 등록 · 4종 3D 썸네일 통일 · 100+ 확장 포털",
+          "summary": "zzarchive.kr 포털을 10~100+ 무제한 확장 아키텍처(페이지네이션·20개 범위 점프·100-그리드·동적 zzbot)로 업그레이드하고 #001~#004 전 4종을 16:9 3D 클릭유발 썸네일로 통일 후 1줄 자동등록기(register_zzarchive_app.py)로 AWS 배포",
+          "outcome": "DoD 6/6 PASS (HTTP 200 전량 통과, 100건 부하 스트레스 0오류·0px 오버플로, 자동 채번 #005 검증 완료)",
+          "lesson": "복잡한 UI 캡처 대신 16:9 3D 스퀘어클 아이콘 통일 + catalog.json 기반 100+ 확장 포털이 클릭률과 유지보수성을 극대화함"
+        }
+      ],
+      "evolutions": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-21",
+          "change": "ZZ-OS [48] `/zz48awsupload` 백과사전 최초 등재 (4조 1셋트 · SBOM · 활용법 기준선 수립)",
+          "from_case": "BASELINE"
         }
       ]
     }

@@ -1,6 +1,6 @@
 # 📖 `/zzwiki.47.storybook` — ZZ-OS `[47]` `/zz47storybook` 백과사전
 
-> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.46.wiki`](../zzwiki.46.wiki/README.md) &nbsp;|&nbsp; ▶ 다음 없음  
+> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.46.wiki`](../zzwiki.46.wiki/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.48.awsupload`](../zzwiki.48.awsupload/README.md)  
 > [원본 SKILL.md](../../zz47storybook/SKILL.md) &nbsp;|&nbsp; [법적근거 SBOM](../../zz47storybook/APPLIED_TECH_SBOM.md)
 
 ---
