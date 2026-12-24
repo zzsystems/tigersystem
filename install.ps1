@@ -331,7 +331,7 @@ if (-not $SkipSkillsRegister) {
     Write-Host "[5/7] Configuring Claude Code + Codex CLI + Gemini CLI skills & slash commands..." -ForegroundColor Yellow
 
     if (-not $SkipGeminiCli) {
-        New-Item -ItemType Directory -Path $GeminiSkillsDir -Force | Out-Null
+        New-Item -ItemType Directory -Path $AgentsSkillsDir -Force | Out-Null
         New-Item -ItemType Directory -Path $GeminiCmdsDir   -Force | Out-Null
     }
     if (-not $SkipClaudeCli) {
@@ -382,12 +382,13 @@ if (-not $SkipSkillsRegister) {
 
             $execAliases = @($m.primary, $m.en, $m.ko) | Where-Object { $_ } | Select-Object -Unique
 
-            # --- 5A) Gemini CLI: ~/.gemini/skills/<primary> + ~/.gemini/commands/<ascii-en>.toml ---
-            # Note: Gemini CLI 0.74+ sanitizes non-ASCII chars in .toml filenames to '_', causing collisions on Hangul names.
-            # So we register clean ASCII English aliases (/zzcopy, /zzstart, /zzsow, /zzdod, /zzdirect-d, ...) with ZERO conflicts!
+            # --- 5A) Gemini CLI: uses universal ~/.agents/skills/<primary> (no ~/.gemini/skills duplicate!) + ~/.gemini/commands/<ascii-en>.toml ---
+            # Note: Gemini CLI 0.74+ discovers ~/.agents/skills natively; duplicating in ~/.gemini/skills triggers "Skill conflict detected" warnings.
             if (-not $SkipGeminiCli) {
-                New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $primary) -TargetPath $modDir
-                $geminiSkillList.Add($primary)
+                if ($SkipCodexCli) {
+                    New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $primary) -TargetPath $modDir
+                    $agentsSkillList.Add($primary)
+                }
 
                 if ($m.en) {
                     $enRaw  = [string]$m.en
@@ -515,12 +516,9 @@ Additional question / arguments: `$ARGUMENTS
         foreach ($name in $zzosAll) {
             if ($name -match "^zz\d{2}") {
                 $modDir = Join-Path $ZzosDir $name
-                if (-not $SkipGeminiCli) { New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $name) -TargetPath $modDir; $geminiSkillList.Add($name) }
+                if ((-not $SkipGeminiCli) -or (-not $SkipCodexCli)) { New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $name) -TargetPath $modDir; $agentsSkillList.Add($name) }
                 if (-not $SkipClaudeCli) { New-DirLinkOrCopy -LinkPath (Join-Path $ClaudeSkillsDir $name) -TargetPath $modDir; $claudeSkillList.Add($name) }
-                if (-not $SkipCodexCli)  {
-                    New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $name) -TargetPath $modDir; $agentsSkillList.Add($name)
-                    New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir $name)  -TargetPath $modDir; $codexSkillList.Add($name)
-                }
+                if (-not $SkipCodexCli)  { New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir $name)  -TargetPath $modDir; $codexSkillList.Add($name) }
             }
         }
     }
@@ -535,12 +533,9 @@ Additional question / arguments: `$ARGUMENTS
                 $vName = Get-SkillFrontmatterField -SkillMdPath $vSkMd -FieldName "name" -Fallback $_.Name
                 $vSafeName = ($vName -replace '[\\/:*?"<>|]', '_')
                 if ($vSafeName) {
-                    if (-not $SkipGeminiCli) { New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $vSafeName) -TargetPath $_.FullName; $geminiSkillList.Add($vSafeName) }
+                    if ((-not $SkipGeminiCli) -or (-not $SkipCodexCli)) { New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $vSafeName) -TargetPath $_.FullName; $agentsSkillList.Add($vSafeName) }
                     if (-not $SkipClaudeCli) { New-DirLinkOrCopy -LinkPath (Join-Path $ClaudeSkillsDir $vSafeName) -TargetPath $_.FullName; $claudeSkillList.Add($vSafeName) }
-                    if (-not $SkipCodexCli)  {
-                        New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $vSafeName) -TargetPath $_.FullName; $agentsSkillList.Add($vSafeName)
-                        New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir $vSafeName)  -TargetPath $_.FullName; $codexSkillList.Add($vSafeName)
-                    }
+                    if (-not $SkipCodexCli)  { New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir $vSafeName)  -TargetPath $_.FullName; $codexSkillList.Add($vSafeName) }
                     $vaultLinked++
                 }
             }
@@ -554,7 +549,7 @@ Additional question / arguments: `$ARGUMENTS
         Write-Host "      OpenAI Codex CLI: $($codexSkillList.Count) skills (~/.codex/skills) + $($agentsSkillList.Count) standard (~/.agents/skills) + $($codexPromptList.Count) prompts" -ForegroundColor Green
     }
     if (-not $SkipGeminiCli) {
-        Write-Host "      Gemini CLI      : $($geminiSkillList.Count) skills (~/.gemini/skills) + $($geminiCmdList.Count) slash commands (~/.gemini/commands)" -ForegroundColor Green
+        Write-Host "      Gemini CLI      : $($agentsSkillList.Count) skills (~/.agents/skills) + $($geminiCmdList.Count) slash commands (~/.gemini/commands)" -ForegroundColor Green
     }
     if ($vaultLinked -gt 0) {
         Write-Host "      Local private zzskills also linked into CLIs: $vaultLinked skills" -ForegroundColor Green
