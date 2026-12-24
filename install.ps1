@@ -387,7 +387,8 @@ if (-not $SkipSkillsRegister) {
                 New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $primary) -TargetPath $modDir
                 $geminiSkillList.Add($primary)
 
-                foreach ($alias in $execAliases) {
+                # Create .toml slash commands for en/ko aliases (primary is already exposed as /<primary> natively by Gemini CLI skills)
+                foreach ($alias in @($m.en, $m.ko) | Where-Object { $_ -and ([string]$_ -ine $primary) } | Select-Object -Unique) {
                     $aliasStr = [string]$alias
                     $tomlPath = Join-Path $GeminiCmdsDir ($aliasStr + ".toml")
                     $tomlBody = @"
