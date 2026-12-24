@@ -382,19 +382,22 @@ if (-not $SkipSkillsRegister) {
 
             $execAliases = @($m.primary, $m.en, $m.ko) | Where-Object { $_ } | Select-Object -Unique
 
-            # --- 5A) Gemini CLI: ~/.gemini/skills/<primary> + ~/.gemini/commands/<alias>.toml ---
+            # --- 5A) Gemini CLI: ~/.gemini/skills/<primary> + ~/.gemini/commands/<ascii-en>.toml ---
+            # Note: Gemini CLI 0.74+ sanitizes non-ASCII chars in .toml filenames to '_', causing collisions on Hangul names.
+            # So we register clean ASCII English aliases (/zzcopy, /zzstart, /zzsow, /zzdod, /zzdirect-d, ...) with ZERO conflicts!
             if (-not $SkipGeminiCli) {
                 New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $primary) -TargetPath $modDir
                 $geminiSkillList.Add($primary)
 
-                # Create .toml slash commands for en/ko aliases (primary is already exposed as /<primary> natively by Gemini CLI skills)
-                foreach ($alias in @($m.en, $m.ko) | Where-Object { $_ -and ([string]$_ -ine $primary) } | Select-Object -Unique) {
-                    $aliasStr = [string]$alias
-                    $tomlPath = Join-Path $GeminiCmdsDir ($aliasStr + ".toml")
-                    $tomlBody = @"
+                if ($m.en) {
+                    $enRaw  = [string]$m.en
+                    $enSafe = ($enRaw -replace '[^a-zA-Z0-9_-]+', '-').Trim('-')
+                    if ($enSafe -and ($enSafe -ine $primary)) {
+                        $tomlPath = Join-Path $GeminiCmdsDir ($enSafe + ".toml")
+                        $tomlBody = @"
 description = "$safeDesc"
 prompt = '''
-Execute TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$aliasStr``).
+Execute TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$enSafe``).
 
 1. Immediately activate the Agent Skill ``$primary`` using the ``activate_skill`` tool so its full ``SKILL.md`` and ``scripts/`` directory become available.
 2. If ``activate_skill`` is unavailable or already active, read ``$skMdUnix`` directly.
@@ -403,26 +406,9 @@ Execute TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$aliasStr``).
 User request / arguments: {{args}}
 '''
 "@
-                    [System.IO.File]::WriteAllText($tomlPath, $tomlBody + "`n", $Utf8NoBom)
-                    $geminiCmdList.Add($aliasStr)
-                }
-
-                if ($m.tech) {
-                    $techStr  = [string]$m.tech
-                    $tomlPath = Join-Path $GeminiCmdsDir ($techStr + ".toml")
-                    $tomlBody = @"
-description = "$techDesc"
-prompt = '''
-Display the applied open-source technology stack (SBOM) and Clean-Room compliance evidence for TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$techStr``).
-
-1. Activate the Agent Skill ``$primary`` using ``activate_skill`` (to gain read access to the skill directory) and read ``$sbomUnix``.
-2. Summarize the open-source stack, licenses, zero-cost policy, and verification status clearly in Korean.
-
-Additional question / arguments: {{args}}
-'''
-"@
-                    [System.IO.File]::WriteAllText($tomlPath, $tomlBody + "`n", $Utf8NoBom)
-                    $geminiCmdList.Add($techStr)
+                        [System.IO.File]::WriteAllText($tomlPath, $tomlBody + "`n", $Utf8NoBom)
+                        $geminiCmdList.Add($enSafe)
+                    }
                 }
             }
 
