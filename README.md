@@ -9,19 +9,20 @@
 
 ## ⚡ 10초 만에 설치하기 (Windows PowerShell)
 
-### 방법 1 · 가장 빠른 1줄 원클릭 설치 (추천 · Git 불필요 · **Gemini CLI + Antigravity 동시 지원**)
-PowerShell을 열고 아래 **1줄을 복사·붙여넣기 → Enter** 하시면 **Antigravity 없이 순수 Gemini CLI(`gemini`)만 사용하는 환경에서도** `/zzcopy`, `/zzstart`, `/zzsow`, `/zzdod` 등 모든 ZZ-OS 스킬·슬래시 명령어가 자동 등록됩니다.
+### 방법 1 · 가장 빠른 1줄 원클릭 설치 (추천 · Git 불필요 · **4대 AI CLI 동시 지원**)
+PowerShell을 열고 아래 **1줄을 복사·붙여넣기 → Enter** 하시면 **Claude Code(`claude`) · OpenAI Codex CLI(`codex`) · Gemini CLI(`gemini`) · Antigravity(`agy`)** 중 어떤 도구를 쓰시든 `/zzcopy`, `/zzstart`, `/zzsow`, `/zzdod` 등 모든 ZZ-OS 스킬·명령어가 자동 등록됩니다.
 
 ```powershell
 irm https://raw.githubusercontent.com/zzsystems/tigersystem/main/install.ps1 | iex
 ```
 
-#### 🤖 Gemini CLI (`gemini`)에서 바로 쓰기 (안티그래비티 없이 단독 사용)
-1. 위 1줄 설치 완료 후, PowerShell에서 `gemini` 실행
-2. 채팅창에서 스킬·슬래시 명령어 바로 사용:
-   - `/zzstart` · `/zzcopy` · `/zzsow` · `/zzdod` · `/zzbasecamp` · `/zz복사` 등 **4조 1셋트 슬래시 명령어** (`~/.gemini/commands/*.toml` 자동 등록)
-   - `/skills list` 로 등록된 **ZZ-OS Agent Skills** 전체 확인 (`~/.gemini/skills/` 자동 연결)
-   - `/commands list` 로 등록된 `/zz...` 슬래시 명령어 목록 확인
+#### 🤖 설치 후 AI CLI별 바로 쓰는 법 (1줄 설치 한 번으로 전부 자동 연동)
+| 사용 중인 CLI | 실행 명령 | 스킬 / 명령어 호출 방법 | 자동 등록 경로 |
+| :--- | :--- | :--- | :--- |
+| **Claude Code CLI** | `claude` | `/zzstart` · `/zzcopy` · `/zzsow` · `/zzdod` · `/zz복사` | `~/.claude/skills/` + `~/.claude/commands/` |
+| **OpenAI Codex CLI** | `codex` | `$zzstart` · `$zzcopy` · `$zzsow` · `$zzdod` *(또는 `/prompts:zzcopy` · `/skills`)* | `~/.codex/skills/` + `~/.agents/skills/` + `~/.codex/prompts/` |
+| **Gemini CLI** | `gemini` | `/zzstart` · `/zzcopy` · `/zzsow` · `/zzdod` · `/zz복사` *(목록: `/skills list`)* | `~/.gemini/skills/` + `~/.gemini/commands/` |
+| **Antigravity CLI** | `agy` | `/zzstart` · `/zzcopy` · `/zzsow` · `/zzdod` · `/zz복사` | `~/.gemini/config/skills.json` |
 
 ### 방법 2 · 통합 ZIP 다운로드 후 설치
 1. 상단 초록색 **`<> Code` → `Download ZIP`** 클릭 후 압축 해제
@@ -50,7 +51,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 ```text
 tigersystem/
-├── install.ps1          # 1줄 원클릭 자동 설치기 (Python 자동점검 + Gemini CLI 스킬/슬래시명령 등록 + Antigravity skills.json 등록 + 한글뭉침방어 + 탐색기 .md 연결)
+├── install.ps1          # 1줄 원클릭 통합 설치기 (Python 자동점검 + Claude Code/Codex/Gemini/Antigravity 4대 CLI 스킬·명령 등록 + 한글뭉침방어 + 탐색기 .md 연결)
 ├── uninstall.ps1        # 깔끔한 원복/제거기
 └── tigeros/
     ├── zzos/            # ★ 공개 ZZ-OS 01~47 (47모듈 · 4조 1셋트 188명령 · SBOM 47/47 · 이중 방어막 44/44)

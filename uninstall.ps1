@@ -1,4 +1,4 @@
-# TigerSYSTEM (ZZ-OS + Gemini CLI + Antigravity) Clean Uninstaller (Pure ASCII, PS 5.1 & PS 7 Compatible)
+# TigerSYSTEM (ZZ-OS + Claude Code + Codex CLI + Gemini CLI + Antigravity) Clean Uninstaller (Pure ASCII)
 param(
     [string]$TargetHome = $env:USERPROFILE,
     [switch]$RemoveTigerOSFolder,
@@ -29,6 +29,11 @@ $SkillsDest      = Join-Path $GeminiCfgDir "skills"
 $GlobalJson      = Join-Path $GeminiCfgDir "skills.json"
 $GeminiSkillsDir = Join-Path $GeminiRootDir "skills"
 $GeminiCmdsDir   = Join-Path $GeminiRootDir "commands"
+$AgentsSkillsDir = Join-Path $TargetHome ".agents\skills"
+$ClaudeSkillsDir = Join-Path $TargetHome ".claude\skills"
+$ClaudeCmdsDir   = Join-Path $TargetHome ".claude\commands"
+$CodexSkillsDir  = Join-Path $TargetHome ".codex\skills"
+$CodexPromptsDir = Join-Path $TargetHome ".codex\prompts"
 $ManifestPath    = Join-Path $InstallOS "installed_manifest.json"
 $Utf8NoBom       = New-Object System.Text.UTF8Encoding($false)
 
@@ -42,6 +47,11 @@ if (-not $SkipExplorer) {
 $targets       = New-Object System.Collections.Generic.HashSet[string]
 $geminiSkills  = New-Object System.Collections.Generic.HashSet[string]
 $geminiCmds    = New-Object System.Collections.Generic.HashSet[string]
+$agentsSkills  = New-Object System.Collections.Generic.HashSet[string]
+$claudeSkills  = New-Object System.Collections.Generic.HashSet[string]
+$claudeCmds    = New-Object System.Collections.Generic.HashSet[string]
+$codexSkills   = New-Object System.Collections.Generic.HashSet[string]
+$codexPrompts  = New-Object System.Collections.Generic.HashSet[string]
 
 if (Test-Path -LiteralPath $ManifestPath) {
     try {
@@ -49,6 +59,11 @@ if (Test-Path -LiteralPath $ManifestPath) {
         foreach ($s in $mf.skills)          { if ($s) { [void]$targets.Add([string]$s) } }
         foreach ($s in $mf.gemini_skills)   { if ($s) { [void]$geminiSkills.Add([string]$s) } }
         foreach ($c in $mf.gemini_commands) { if ($c) { [void]$geminiCmds.Add([string]$c) } }
+        foreach ($s in $mf.agents_skills)   { if ($s) { [void]$agentsSkills.Add([string]$s) } }
+        foreach ($s in $mf.claude_skills)   { if ($s) { [void]$claudeSkills.Add([string]$s) } }
+        foreach ($c in $mf.claude_commands) { if ($c) { [void]$claudeCmds.Add([string]$c) } }
+        foreach ($s in $mf.codex_skills)    { if ($s) { [void]$codexSkills.Add([string]$s) } }
+        foreach ($c in $mf.codex_prompts)   { if ($c) { [void]$codexPrompts.Add([string]$c) } }
     } catch {}
 }
 foreach ($sub in @("zzos", "zzskills")) {
@@ -58,30 +73,32 @@ foreach ($sub in @("zzos", "zzskills")) {
             [void]$targets.Add($_.Name)
             [void]$geminiSkills.Add($_.Name)
             [void]$geminiCmds.Add($_.Name)
+            [void]$agentsSkills.Add($_.Name)
+            [void]$claudeSkills.Add($_.Name)
+            [void]$claudeCmds.Add($_.Name)
+            [void]$codexSkills.Add($_.Name)
+            [void]$codexPrompts.Add($_.Name)
         }
     }
 }
 
-$removedLegacy = 0
-foreach ($name in $targets) {
-    $dst = Join-Path $SkillsDest $name
-    if (Remove-PathSafe -Path $dst) { $removedLegacy++ }
-}
-
+$removedLegacy       = 0
 $removedGeminiSkills = 0
-foreach ($name in $geminiSkills) {
-    $dst = Join-Path $GeminiSkillsDir $name
-    if (Remove-PathSafe -Path $dst) { $removedGeminiSkills++ }
-}
+$removedGeminiCmds   = 0
+$removedAgentsSkills = 0
+$removedClaudeSkills = 0
+$removedClaudeCmds   = 0
+$removedCodexSkills  = 0
+$removedCodexPrompts = 0
 
-$removedGeminiCmds = 0
-foreach ($cmd in $geminiCmds) {
-    $toml = Join-Path $GeminiCmdsDir ($cmd + ".toml")
-    if (Test-Path -LiteralPath $toml) {
-        Remove-Item -LiteralPath $toml -Force
-        $removedGeminiCmds++
-    }
-}
+foreach ($name in $targets)      { if (Remove-PathSafe -Path (Join-Path $SkillsDest $name))      { $removedLegacy++ } }
+foreach ($name in $geminiSkills) { if (Remove-PathSafe -Path (Join-Path $GeminiSkillsDir $name)) { $removedGeminiSkills++ } }
+foreach ($cmd  in $geminiCmds)   { $f = Join-Path $GeminiCmdsDir ($cmd + ".toml"); if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; $removedGeminiCmds++ } }
+foreach ($name in $agentsSkills) { if (Remove-PathSafe -Path (Join-Path $AgentsSkillsDir $name)) { $removedAgentsSkills++ } }
+foreach ($name in $claudeSkills) { if (Remove-PathSafe -Path (Join-Path $ClaudeSkillsDir $name)) { $removedClaudeSkills++ } }
+foreach ($cmd  in $claudeCmds)   { $f = Join-Path $ClaudeCmdsDir ($cmd + ".md");   if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; $removedClaudeCmds++ } }
+foreach ($name in $codexSkills)  { if (Remove-PathSafe -Path (Join-Path $CodexSkillsDir $name))  { $removedCodexSkills++ } }
+foreach ($cmd  in $codexPrompts) { $f = Join-Path $CodexPromptsDir ($cmd + ".md"); if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; $removedCodexPrompts++ } }
 
 # Clean tigersystem entries from Antigravity ~/.gemini/config/skills.json while keeping other entries intact
 if (Test-Path -LiteralPath $GlobalJson) {
@@ -105,4 +122,4 @@ if ($RemoveTigerOSFolder -and (Test-Path -LiteralPath $InstallOS)) {
     Remove-Item -LiteralPath $InstallOS -Recurse -Force
 }
 
-Write-Host "[OK] Removed Gemini CLI ($removedGeminiSkills skills, $removedGeminiCmds /zz commands), legacy skills ($removedLegacy), and restored Explorer settings." -ForegroundColor Green
+Write-Host "[OK] Removed Claude ($removedClaudeSkills skills, $removedClaudeCmds cmds), Codex ($removedCodexSkills skills, $removedCodexPrompts prompts, $removedAgentsSkills agents), Gemini ($removedGeminiSkills skills, $removedGeminiCmds cmds), legacy ($removedLegacy)." -ForegroundColor Green

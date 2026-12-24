@@ -1,5 +1,5 @@
-# TigerSYSTEM (Public ZZ-OS - 4-Set + Living Wiki) 1-Line Installer & Updater
-# Supports BOTH Antigravity CLI (agy) AND Gemini CLI (gemini) out of the box!
+# TigerSYSTEM (Public ZZ-OS - 4-Set + Living Wiki) Universal 1-Line Installer & Updater
+# Supports ALL 4 AI CLIs out of the box: Claude Code (claude) + Codex CLI (codex) + Gemini CLI (gemini) + Antigravity (agy)
 # 100% Pure ASCII for universal Windows PowerShell 5.1 & PowerShell 7 compatibility (irm | iex & -File)
 # Note: Only public tigeros/zzos is distributed. Any local private tigeros/zzskills folder is preserved untouched.
 param(
@@ -9,6 +9,8 @@ param(
     [switch]$SkipExplorer,
     [switch]$SkipSkillsRegister,
     [switch]$SkipGeminiCli,
+    [switch]$SkipClaudeCli,
+    [switch]$SkipCodexCli,
     [switch]$SkipPythonCheck,
     [switch]$SkipHangeulGuard,
     [switch]$SkipFileSync,
@@ -79,7 +81,7 @@ function Get-SkillFrontmatterField {
     return $Fallback
 }
 
-function Escape-TomlBasicString {
+function Escape-QuotedString {
     param([string]$Text)
     if (-not $Text) { return "" }
     return $Text.Replace('\', '\\').Replace('"', '\"').Replace("`r", ' ').Replace("`n", ' ')
@@ -96,9 +98,10 @@ function New-DirLinkOrCopy {
 }
 
 Write-Host ""
-Write-Host "====================================================================" -ForegroundColor Cyan
-Write-Host "  TigerSYSTEM ZZ-OS 1-Line Installer (Gemini CLI + Antigravity)" -ForegroundColor Cyan
-Write-Host "====================================================================" -ForegroundColor Cyan
+Write-Host "=========================================================================" -ForegroundColor Cyan
+Write-Host "  TigerSYSTEM ZZ-OS Universal 1-Line Installer" -ForegroundColor Cyan
+Write-Host "  Supports: Claude Code | Codex CLI | Gemini CLI | Antigravity" -ForegroundColor Cyan
+Write-Host "=========================================================================" -ForegroundColor Cyan
 
 $InstallBase      = Join-Path $TargetHome "tigersystem"
 $InstallOS        = Join-Path $InstallBase "tigeros"
@@ -106,6 +109,13 @@ $GeminiRootDir    = Join-Path $TargetHome ".gemini"
 $GeminiCfgDir     = Join-Path $GeminiRootDir "config"
 $GeminiSkillsDir  = Join-Path $GeminiRootDir "skills"
 $GeminiCmdsDir    = Join-Path $GeminiRootDir "commands"
+$AgentsSkillsDir  = Join-Path $TargetHome ".agents\skills"
+$ClaudeRootDir    = Join-Path $TargetHome ".claude"
+$ClaudeSkillsDir  = Join-Path $ClaudeRootDir "skills"
+$ClaudeCmdsDir    = Join-Path $ClaudeRootDir "commands"
+$CodexRootDir     = Join-Path $TargetHome ".codex"
+$CodexSkillsDir   = Join-Path $CodexRootDir "skills"
+$CodexPromptsDir  = Join-Path $CodexRootDir "prompts"
 $SkillsDest       = Join-Path $GeminiCfgDir "skills"
 $GlobalJson       = Join-Path $GeminiCfgDir "skills.json"
 $WsAgentsJson     = Join-Path $InstallBase ".agents\skills.json"
@@ -221,7 +231,7 @@ if (-not $SkipFileSync) {
     Write-Host "[3/7] File sync skipped (-SkipFileSync)" -ForegroundColor DarkGray
 }
 
-# Load ZZ-OS registry metadata once (used by both Antigravity and Gemini CLI registration)
+# Load ZZ-OS registry metadata once (shared across all 4 CLIs)
 $ZzosDir    = Join-Path $InstallOS "zzos"
 $RegPath    = Join-Path $ZzosDir "zzos_4set_registry.json"
 $regData    = $null
@@ -308,29 +318,48 @@ if (-not $SkipSkillsRegister) {
     Write-Host "[4/7] Antigravity skill registration skipped (-SkipSkillsRegister)" -ForegroundColor DarkGray
 }
 
-# [5/7] Register Gemini CLI native Agent Skills (~/.gemini/skills) + Slash Commands (~/.gemini/commands/*.toml)
-$geminiSkillList = New-Object System.Collections.Generic.List[string]
-$geminiCmdList   = New-Object System.Collections.Generic.List[string]
+# [5/7] Register Native Skills & Slash Commands for Gemini CLI + Claude Code CLI + OpenAI Codex CLI
+$geminiSkillList  = New-Object System.Collections.Generic.List[string]
+$geminiCmdList    = New-Object System.Collections.Generic.List[string]
+$agentsSkillList  = New-Object System.Collections.Generic.List[string]
+$claudeSkillList  = New-Object System.Collections.Generic.List[string]
+$claudeCmdList    = New-Object System.Collections.Generic.List[string]
+$codexSkillList   = New-Object System.Collections.Generic.List[string]
+$codexPromptList  = New-Object System.Collections.Generic.List[string]
 
-if (-not $SkipGeminiCli -and -not $SkipSkillsRegister) {
-    Write-Host "[5/7] Configuring Gemini CLI skills (~/.gemini/skills) & slash commands (~/.gemini/commands)..." -ForegroundColor Yellow
-    New-Item -ItemType Directory -Path $GeminiSkillsDir -Force | Out-Null
-    New-Item -ItemType Directory -Path $GeminiCmdsDir   -Force | Out-Null
+if (-not $SkipSkillsRegister) {
+    Write-Host "[5/7] Configuring Claude Code + Codex CLI + Gemini CLI skills & slash commands..." -ForegroundColor Yellow
 
-    # Clean previously installed TigerSYSTEM Gemini CLI commands/skills from manifest (if any) before re-registering
+    if (-not $SkipGeminiCli) {
+        New-Item -ItemType Directory -Path $GeminiSkillsDir -Force | Out-Null
+        New-Item -ItemType Directory -Path $GeminiCmdsDir   -Force | Out-Null
+    }
+    if (-not $SkipClaudeCli) {
+        New-Item -ItemType Directory -Path $ClaudeSkillsDir -Force | Out-Null
+        New-Item -ItemType Directory -Path $ClaudeCmdsDir   -Force | Out-Null
+    }
+    if (-not $SkipCodexCli) {
+        New-Item -ItemType Directory -Path $AgentsSkillsDir -Force | Out-Null
+        New-Item -ItemType Directory -Path $CodexSkillsDir  -Force | Out-Null
+        New-Item -ItemType Directory -Path $CodexPromptsDir -Force | Out-Null
+    }
+
+    # Clean previously installed TigerSYSTEM CLI links/commands recorded in manifest before re-registering
     if (Test-Path -LiteralPath $ManifestPath) {
         try {
             $prevMf = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-            if ($prevMf.gemini_skills) {
-                foreach ($oldSk in $prevMf.gemini_skills) {
-                    Remove-PathSafe -Path (Join-Path $GeminiSkillsDir ([string]$oldSk))
-                }
+            if (-not $SkipGeminiCli) {
+                foreach ($s in $prevMf.gemini_skills)   { if ($s) { Remove-PathSafe -Path (Join-Path $GeminiSkillsDir ([string]$s)) } }
+                foreach ($c in $prevMf.gemini_commands) { if ($c) { $f = Join-Path $GeminiCmdsDir (([string]$c) + ".toml"); if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force } } }
             }
-            if ($prevMf.gemini_commands) {
-                foreach ($oldCmd in $prevMf.gemini_commands) {
-                    $oldToml = Join-Path $GeminiCmdsDir (([string]$oldCmd) + ".toml")
-                    if (Test-Path -LiteralPath $oldToml) { Remove-Item -LiteralPath $oldToml -Force }
-                }
+            if (-not $SkipClaudeCli) {
+                foreach ($s in $prevMf.claude_skills)   { if ($s) { Remove-PathSafe -Path (Join-Path $ClaudeSkillsDir ([string]$s)) } }
+                foreach ($c in $prevMf.claude_commands) { if ($c) { $f = Join-Path $ClaudeCmdsDir (([string]$c) + ".md"); if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force } } }
+            }
+            if (-not $SkipCodexCli) {
+                foreach ($s in $prevMf.agents_skills)   { if ($s) { Remove-PathSafe -Path (Join-Path $AgentsSkillsDir ([string]$s)) } }
+                foreach ($s in $prevMf.codex_skills)    { if ($s) { Remove-PathSafe -Path (Join-Path $CodexSkillsDir ([string]$s)) } }
+                foreach ($c in $prevMf.codex_prompts)   { if ($c) { $f = Join-Path $CodexPromptsDir (([string]$c) + ".md"); if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force } } }
             }
         } catch {}
     }
@@ -343,24 +372,25 @@ if (-not $SkipGeminiCli -and -not $SkipSkillsRegister) {
             $skMd   = Join-Path $modDir "SKILL.md"
             if (-not (Test-Path -LiteralPath $skMd)) { continue }
 
-            # 5A) Link canonical primary skill directory into ~/.gemini/skills/<primary>
-            $linkDst = Join-Path $GeminiSkillsDir $primary
-            New-DirLinkOrCopy -LinkPath $linkDst -TargetPath $modDir
-            $geminiSkillList.Add($primary)
-
-            # 5B) Generate custom slash command .toml files for 4-set aliases (/zzNN..., /zz..., /zzKO, /zzKO_tech)
             $modNo      = [string]$m.no
             $modDirUnix = $modDir.Replace('\', '/')
             $skMdUnix   = $skMd.Replace('\', '/')
             $sbomUnix   = (Join-Path $modDir "APPLIED_TECH_SBOM.md").Replace('\', '/')
             $rawDesc    = Get-SkillFrontmatterField -SkillMdPath $skMd -FieldName "description" -Fallback "TigerSYSTEM ZZ-OS module $primary"
-            $safeDesc   = Escape-TomlBasicString -Text ("[ZZ-OS $modNo] " + $rawDesc)
+            $safeDesc   = Escape-QuotedString -Text ("[ZZ-OS $modNo] " + $rawDesc)
+            $techDesc   = Escape-QuotedString -Text ("[ZZ-OS $modNo SBOM] $primary applied open-source tech & Clean-Room evidence")
 
             $execAliases = @($m.primary, $m.en, $m.ko) | Where-Object { $_ } | Select-Object -Unique
-            foreach ($alias in $execAliases) {
-                $aliasStr = [string]$alias
-                $tomlPath = Join-Path $GeminiCmdsDir ($aliasStr + ".toml")
-                $tomlBody = @"
+
+            # --- 5A) Gemini CLI: ~/.gemini/skills/<primary> + ~/.gemini/commands/<alias>.toml ---
+            if (-not $SkipGeminiCli) {
+                New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $primary) -TargetPath $modDir
+                $geminiSkillList.Add($primary)
+
+                foreach ($alias in $execAliases) {
+                    $aliasStr = [string]$alias
+                    $tomlPath = Join-Path $GeminiCmdsDir ($aliasStr + ".toml")
+                    $tomlBody = @"
 description = "$safeDesc"
 prompt = '''
 Execute TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$aliasStr``).
@@ -372,15 +402,14 @@ Execute TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$aliasStr``).
 User request / arguments: {{args}}
 '''
 "@
-                [System.IO.File]::WriteAllText($tomlPath, $tomlBody + "`n", $Utf8NoBom)
-                $geminiCmdList.Add($aliasStr)
-            }
+                    [System.IO.File]::WriteAllText($tomlPath, $tomlBody + "`n", $Utf8NoBom)
+                    $geminiCmdList.Add($aliasStr)
+                }
 
-            if ($m.tech) {
-                $techStr  = [string]$m.tech
-                $tomlPath = Join-Path $GeminiCmdsDir ($techStr + ".toml")
-                $techDesc = Escape-TomlBasicString -Text ("[ZZ-OS $modNo SBOM] $primary applied open-source tech & Clean-Room evidence")
-                $tomlBody = @"
+                if ($m.tech) {
+                    $techStr  = [string]$m.tech
+                    $tomlPath = Join-Path $GeminiCmdsDir ($techStr + ".toml")
+                    $tomlBody = @"
 description = "$techDesc"
 prompt = '''
 Display the applied open-source technology stack (SBOM) and Clean-Room compliance evidence for TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$techStr``).
@@ -391,8 +420,107 @@ Display the applied open-source technology stack (SBOM) and Clean-Room complianc
 Additional question / arguments: {{args}}
 '''
 "@
-                [System.IO.File]::WriteAllText($tomlPath, $tomlBody + "`n", $Utf8NoBom)
-                $geminiCmdList.Add($techStr)
+                    [System.IO.File]::WriteAllText($tomlPath, $tomlBody + "`n", $Utf8NoBom)
+                    $geminiCmdList.Add($techStr)
+                }
+            }
+
+            # --- 5B) Claude Code CLI: ~/.claude/skills/<primary> + ~/.claude/commands/<alias>.md ---
+            if (-not $SkipClaudeCli) {
+                New-DirLinkOrCopy -LinkPath (Join-Path $ClaudeSkillsDir $primary) -TargetPath $modDir
+                $claudeSkillList.Add($primary)
+
+                # Create slash commands for en/ko aliases (primary is already exposed as /<primary> via ~/.claude/skills)
+                foreach ($alias in @($m.en, $m.ko) | Where-Object { $_ -and ([string]$_ -ine $primary) } | Select-Object -Unique) {
+                    $aliasStr = [string]$alias
+                    $mdPath   = Join-Path $ClaudeCmdsDir ($aliasStr + ".md")
+                    $mdBody   = @"
+---
+description: "$safeDesc"
+---
+
+Execute TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/$aliasStr``).
+
+1. Read and strictly follow the complete skill instructions in ``$skMdUnix``.
+2. Resolve any bundled scripts or references relative to ``$modDirUnix``.
+
+User request / arguments: `$ARGUMENTS
+"@
+                    [System.IO.File]::WriteAllText($mdPath, $mdBody + "`n", $Utf8NoBom)
+                    $claudeCmdList.Add($aliasStr)
+                }
+
+                if ($m.tech) {
+                    $techStr = [string]$m.tech
+                    $mdPath  = Join-Path $ClaudeCmdsDir ($techStr + ".md")
+                    $mdBody  = @"
+---
+description: "$techDesc"
+---
+
+Read ``$sbomUnix`` and summarize the applied open-source technology stack (SBOM), licenses, zero-cost policy, and Clean-Room compliance evidence for TigerSYSTEM ZZ-OS module ``$primary`` clearly in Korean.
+
+Additional question / arguments: `$ARGUMENTS
+"@
+                    [System.IO.File]::WriteAllText($mdPath, $mdBody + "`n", $Utf8NoBom)
+                    $claudeCmdList.Add($techStr)
+                }
+            }
+
+            # --- 5C) OpenAI Codex CLI & Universal ~/.agents/skills ---
+            if (-not $SkipCodexCli) {
+                # Universal ~/.agents/skills/<primary> (cross-agent standard)
+                New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $primary) -TargetPath $modDir
+                $agentsSkillList.Add($primary)
+
+                # Native ~/.codex/skills/<primary> (for $zz07copy etc.)
+                New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir $primary) -TargetPath $modDir
+                $codexSkillList.Add($primary)
+
+                # Native ~/.codex/skills/<en> (so Codex users can directly invoke $zzcopy, $zzstart, $zzsow, $zzdod!)
+                if ($m.en -and ([string]$m.en -ine $primary)) {
+                    $enDir = Join-Path $ZzosDir ([string]$m.en)
+                    if (Test-Path -LiteralPath (Join-Path $enDir "SKILL.md")) {
+                        New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir ([string]$m.en)) -TargetPath $enDir
+                        $codexSkillList.Add([string]$m.en)
+                    }
+                }
+
+                # Custom prompts ~/.codex/prompts/<alias>.md (for /prompts:zzcopy, /prompts:zzstart, etc.)
+                foreach ($alias in $execAliases) {
+                    $aliasStr = [string]$alias
+                    $prPath   = Join-Path $CodexPromptsDir ($aliasStr + ".md")
+                    $prBody   = @"
+---
+description: "$safeDesc"
+---
+
+Execute TigerSYSTEM ZZ-OS module ``$primary`` (invoked via ``/prompts:$aliasStr``).
+
+1. Read and strictly follow the complete skill instructions in ``$skMdUnix``.
+2. Resolve any bundled scripts or references relative to ``$modDirUnix``.
+
+User request / arguments: `$ARGUMENTS
+"@
+                    [System.IO.File]::WriteAllText($prPath, $prBody + "`n", $Utf8NoBom)
+                    $codexPromptList.Add($aliasStr)
+                }
+
+                if ($m.tech) {
+                    $techStr = [string]$m.tech
+                    $prPath  = Join-Path $CodexPromptsDir ($techStr + ".md")
+                    $prBody  = @"
+---
+description: "$techDesc"
+---
+
+Read ``$sbomUnix`` and summarize the applied open-source technology stack (SBOM), licenses, zero-cost policy, and Clean-Room compliance evidence for TigerSYSTEM ZZ-OS module ``$primary`` clearly in Korean.
+
+Additional question / arguments: `$ARGUMENTS
+"@
+                    [System.IO.File]::WriteAllText($prPath, $prBody + "`n", $Utf8NoBom)
+                    $codexPromptList.Add($techStr)
+                }
             }
         }
     } else {
@@ -400,14 +528,17 @@ Additional question / arguments: {{args}}
         foreach ($name in $zzosAll) {
             if ($name -match "^zz\d{2}") {
                 $modDir = Join-Path $ZzosDir $name
-                $linkDst = Join-Path $GeminiSkillsDir $name
-                New-DirLinkOrCopy -LinkPath $linkDst -TargetPath $modDir
-                $geminiSkillList.Add($name)
+                if (-not $SkipGeminiCli) { New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $name) -TargetPath $modDir; $geminiSkillList.Add($name) }
+                if (-not $SkipClaudeCli) { New-DirLinkOrCopy -LinkPath (Join-Path $ClaudeSkillsDir $name) -TargetPath $modDir; $claudeSkillList.Add($name) }
+                if (-not $SkipCodexCli)  {
+                    New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $name) -TargetPath $modDir; $agentsSkillList.Add($name)
+                    New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir $name)  -TargetPath $modDir; $codexSkillList.Add($name)
+                }
             }
         }
     }
 
-    # 5C) If user has a private local tigeros\zzskills folder, link valid skills into ~/.gemini/skills too
+    # 5D) If user has a private local tigeros\zzskills folder, link valid skills into enabled CLIs too
     $localVaultDir = Join-Path $InstallOS "zzskills"
     $vaultLinked   = 0
     if (Test-Path -LiteralPath $localVaultDir) {
@@ -417,21 +548,32 @@ Additional question / arguments: {{args}}
                 $vName = Get-SkillFrontmatterField -SkillMdPath $vSkMd -FieldName "name" -Fallback $_.Name
                 $vSafeName = ($vName -replace '[\\/:*?"<>|]', '_')
                 if ($vSafeName) {
-                    $vLink = Join-Path $GeminiSkillsDir $vSafeName
-                    New-DirLinkOrCopy -LinkPath $vLink -TargetPath $_.FullName
-                    $geminiSkillList.Add($vSafeName)
+                    if (-not $SkipGeminiCli) { New-DirLinkOrCopy -LinkPath (Join-Path $GeminiSkillsDir $vSafeName) -TargetPath $_.FullName; $geminiSkillList.Add($vSafeName) }
+                    if (-not $SkipClaudeCli) { New-DirLinkOrCopy -LinkPath (Join-Path $ClaudeSkillsDir $vSafeName) -TargetPath $_.FullName; $claudeSkillList.Add($vSafeName) }
+                    if (-not $SkipCodexCli)  {
+                        New-DirLinkOrCopy -LinkPath (Join-Path $AgentsSkillsDir $vSafeName) -TargetPath $_.FullName; $agentsSkillList.Add($vSafeName)
+                        New-DirLinkOrCopy -LinkPath (Join-Path $CodexSkillsDir $vSafeName)  -TargetPath $_.FullName; $codexSkillList.Add($vSafeName)
+                    }
                     $vaultLinked++
                 }
             }
         }
     }
 
-    Write-Host "      Gemini CLI registered: $($geminiSkillList.Count) Agent Skills + $($geminiCmdList.Count) Slash Commands (/zzcopy, /zzstart, /zzsow, /zzdod ...)" -ForegroundColor Green
+    if (-not $SkipClaudeCli) {
+        Write-Host "      Claude Code CLI : $($claudeSkillList.Count) skills (~/.claude/skills) + $($claudeCmdList.Count) alias commands (~/.claude/commands)" -ForegroundColor Green
+    }
+    if (-not $SkipCodexCli) {
+        Write-Host "      OpenAI Codex CLI: $($codexSkillList.Count) skills (~/.codex/skills) + $($agentsSkillList.Count) standard (~/.agents/skills) + $($codexPromptList.Count) prompts" -ForegroundColor Green
+    }
+    if (-not $SkipGeminiCli) {
+        Write-Host "      Gemini CLI      : $($geminiSkillList.Count) skills (~/.gemini/skills) + $($geminiCmdList.Count) slash commands (~/.gemini/commands)" -ForegroundColor Green
+    }
     if ($vaultLinked -gt 0) {
-        Write-Host "      Local private zzskills also linked into Gemini CLI: $vaultLinked skills" -ForegroundColor Green
+        Write-Host "      Local private zzskills also linked into CLIs: $vaultLinked skills" -ForegroundColor Green
     }
 } else {
-    Write-Host "[5/7] Gemini CLI registration skipped" -ForegroundColor DarkGray
+    Write-Host "[5/7] Multi-CLI skill registration skipped (-SkipSkillsRegister)" -ForegroundColor DarkGray
 }
 
 # Write unified installation manifest (used by uninstall.ps1 and future updates)
@@ -446,6 +588,11 @@ if (-not $SkipSkillsRegister) {
         skills          = $zzosActive.ToArray()
         gemini_skills   = $geminiSkillList.ToArray()
         gemini_commands = $geminiCmdList.ToArray()
+        agents_skills   = $agentsSkillList.ToArray()
+        claude_skills   = $claudeSkillList.ToArray()
+        claude_commands = $claudeCmdList.ToArray()
+        codex_skills    = $codexSkillList.ToArray()
+        codex_prompts   = $codexPromptList.ToArray()
     }
     $manifestJson = $manifestObj | ConvertTo-Json -Depth 4
     [System.IO.File]::WriteAllText($ManifestPath, $manifestJson + "`n", $Utf8NoBom)
@@ -485,13 +632,14 @@ if ($TmpDir -and (Test-Path -LiteralPath $TmpDir)) {
 }
 
 Write-Host ""
-Write-Host "====================================================================" -ForegroundColor Green
-Write-Host "  [PASS] TigerSYSTEM ZZ-OS Ready for Gemini CLI & Antigravity!" -ForegroundColor Green
-Write-Host "====================================================================" -ForegroundColor Green
-Write-Host "  - Installed      : $InstallOS\zzos"
-Write-Host "  - Antigravity    : $GlobalJson ($moduleCnt modules / $($zzosActive.Count) 4-set)"
-Write-Host "  - Gemini CLI     : $GeminiSkillsDir ($($geminiSkillList.Count) skills) + $GeminiCmdsDir ($($geminiCmdList.Count) /zz commands)"
-Write-Host "  - Try in Gemini  : Run 'gemini' then type /zzstart, /zzcopy, /zzsow, /zzdod, /skills list"
+Write-Host "=========================================================================" -ForegroundColor Green
+Write-Host "  [PASS] TigerSYSTEM ZZ-OS Ready for ALL 4 AI CLIs!" -ForegroundColor Green
+Write-Host "=========================================================================" -ForegroundColor Green
+Write-Host "  - Installed      : $InstallOS\zzos ($moduleCnt modules)"
+Write-Host "  - Claude Code    : Run 'claude' -> /zzstart, /zzcopy, /zzsow, /zzdod"
+Write-Host "  - Codex CLI      : Run 'codex'  -> `$zzstart, `$zzcopy, `$zzsow, `$zzdod (or /prompts:zzcopy)"
+Write-Host "  - Gemini CLI     : Run 'gemini' -> /zzstart, /zzcopy, /zzsow, /zzdod (or /skills list)"
+Write-Host "  - Antigravity    : Run 'agy'    -> /zzstart, /zzcopy, /zzsow, /zzdod"
 Write-Host "  - Hangul Guard   : /zz17wthangeul (/zzwthangeul) anti-garble applied"
 Write-Host "  - Explorer       : Double-click any .md file -> ZZ MD Reader"
 Write-Host "  - Update anytime : Re-run the exact same 1-line command"
