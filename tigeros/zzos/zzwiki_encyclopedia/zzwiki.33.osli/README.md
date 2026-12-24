@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.33.osli`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 3) 특화 스튜디오 · 감사 · SOTA 방어막 (`30 ~ 36`)
 - **방어막 등급**: 🔍 단순조회 전용 모듈 (Read-Only Lookup)
-- **핵심 요약**: ZZ-OS [33] 공식 등록 모듈 일람 조회·4조1셋트 감사 엔진(/zz33osli · /zzosli · /zzos목록 · /zzos목록_적용기법). %USERPROFILE%\\tigersystem\\tigeros\\zzos에 등록된 모든 ZZ-OS 스킬의 번호(#==/zzNN 일치 검증)·4조1셋트·SBOM 완비 여부를 즉시 리스트업한다.
+- **핵심 요약**: tigeros/zzos 등록 모듈 일람·번호 일치(#==/zzNN)·4조1셋트·SBOM 무결성 감사 조회. (/zz33osli · /zzos목록)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,27 +39,23 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 4조 1셋트 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz33osli`**
-> - **영문형**: **`/zzosli`** *(통용: `/zzoslist`)*
-> - **한글형**: **`/zzos목록`**
-> - **적용기법·법적근거형**: **`/zzos목록_적용기법`**
-> - **자립 실행 엔진**: `./scripts/zzosli_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
-
----
+> **공식 4조 1셋트**: `/zz33osli` · `/zzosli` · `/zzos목록` · `/zzos목록_적용기법`  
+> **자립 실행 엔진**: [scripts/zzosli_engine.py](./scripts/zzosli_engine.py) *(Python 3 stdlib · `$0`)*
 
 ## 1. 호출 즉시 실행 프로토콜
-
 ```powershell
-# 1) /zzos 등록 활성 스킬 4조 1셋트 일람 및 #==/zzNN 무결성 검증
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py"
-
-# 2) 미등록(래퍼/보관) 폴더까지 전체 조회
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py" --all
-
-# 3) 키워드 필터 검색
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz33osli\scripts\zzosli_engine.py" --filter "오픈소스"
 ```
+
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
+
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz33osli" --with-opensource`)
 
 ---
 

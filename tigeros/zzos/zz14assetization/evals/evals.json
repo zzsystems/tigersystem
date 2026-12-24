@@ -1,0 +1,25 @@
+{
+  "skill_name": "zz14assetization",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": [
+      "/zz14assetization 실행해 줘",
+      "/zz자산등록 기능으로 작업 진행해 줘"
+    ],
+    "negative": [
+      "오늘 점심 메뉴 추천해 줘",
+      "전혀 다른 분야의 작업 수행해 줘"
+    ]
+  },
+  "eval_cases": [
+    {
+      "id": "E_14",
+      "prompt": "/zz14assetization (zz자산등록) 기본 실행 및 하네스 검증",
+      "assertions": [
+        "description <= 120자 및 SKILL.md <= 80줄 준수",
+        "scripts/zzassetization_bridge.py Python AST 문법 오류 0건",
+        "references/DETAIL_GUIDE.md 및 APPLIED_TECH_SBOM.md 완비"
+      ]
+    }
+  ]
+}

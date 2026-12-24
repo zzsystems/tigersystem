@@ -7,9 +7,9 @@ description: "[4조1셋트 ③ 한글형] /zz37craft(d) (/zz37craft(d) · /zzcra
 
 본 명령은 공식 ZZ-OS 모듈 **`/zz37craft(d)`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
 - **공식 4조 1셋트**: `/zz37craft(d) · /zzcraft(d) · /zz장인정신(d) · /zz장인정신(d)_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\SKILL.md`
-- **실행 엔진**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py"`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\APPLIED_TECH_SBOM.md` (`/zz장인정신(d)_적용기법`)
+- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\SKILL.md`
+- **실행 엔진**: `python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py"`
+- **적용기법·오픈소스 근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\APPLIED_TECH_SBOM.md` (`/zz장인정신(d)_적용기법`)
 
 ## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\SKILL.md`의 7단계 전통 장인 디자인·드로잉 파이프라인과 `/zzsota` & `/zzopensource` 이중 방어막을 100% 그대로 실행한다.
+1. 원본 본체 `%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\SKILL.md`의 7단계 전통 장인 디자인·드로잉 파이프라인과 `/zzsota` & `/zzopensource` 이중 방어막을 100% 그대로 실행한다.

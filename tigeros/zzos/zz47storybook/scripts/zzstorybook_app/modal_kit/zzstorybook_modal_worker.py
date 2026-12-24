@@ -148,7 +148,7 @@ def smoke_test():
         "height": 768,
         "steps": 9,
     })
-    out = pathlib.Path(r"C:\Users\note\.gemini\antigravity-cli\brain\2beb0eb3-0941-448c-8750-3ad235a53e35\scratch\modal_zimage_smoke.png")
+    out = pathlib.Path(r"%USERPROFILE%\.gemini\antigravity-cli\brain\2beb0eb3-0941-448c-8750-3ad235a53e35\scratch\modal_zimage_smoke.png")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(raw)
     print("MODAL_ZIMAGE_SMOKE_OK:", out, len(raw), "bytes")

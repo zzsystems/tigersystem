@@ -1,14 +1,20 @@
 ---
 name: zzbrainstorming
-description: "[4조1셋트 ② 영문형] /zz30brainstorming (/zz30brainstorming · /zzbrainstorming · /zz브레인스토밍 · /zz브레인스토밍_적용기법) 동일 실행 단축 명령. ZZ-OS [30] 공식 AI 발산·수렴 브레인스토밍 스튜디오(/zz30brainstorming · /zzbrainstorming · /zz브레인스토밍). 5대 프레임워크(드래그·투표 포스트잇 클러스터 · SCAMPER 7대 혁신 · 드 보노 6 Th"
+description: "5대 프레임워크(포스트잇·SCAMPER·6 Hats·Crazy 8s·2x2) + 레드팀 브레인스토밍 스튜디오. (/zzbrainstorming · /zz브레인스토밍)"
 ---
 
-# /zzbrainstorming (4조 1셋트 ② 영문형 ➔ /zz30brainstorming)
+# /zzbrainstorming (= /zz브레인스토밍 · 관리번호 #30 `/zz30brainstorming`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz30brainstorming`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz30brainstorming · /zzbrainstorming · /zz브레인스토밍 · /zz브레인스토밍_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz30brainstorming\SKILL.md`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz30brainstorming\APPLIED_TECH_SBOM.md` (`/zz브레인스토밍_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzbrainstorming`** *(한글형: `/zz브레인스토밍` · 관리·레퍼런스 원본: `zzos/zz30brainstorming/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming\APPLIED_TECH_SBOM.md` (`/zz브레인스토밍_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz30brainstorming\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming\scripts\zzbrainstorming_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming\scripts\zzbrainstorming_engine.py" generate --dir "<대상폴더>" --title "zz30brainstorming_스튜디오"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming\scripts\zzbrainstorming_engine.py" info
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming\references\`

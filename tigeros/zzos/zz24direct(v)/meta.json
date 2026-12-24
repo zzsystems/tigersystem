@@ -1,0 +1,33 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz24direct(v)",
+  "tier": "zzos",
+  "domain": "zz_video",
+  "bom_prefix": "ts01",
+  "title": "TigerOS v3.1 SOTA 비디오 생성·장편복제·10인보이스·립싱크 스튜디오",
+  "slug": "zz24direct(v)",
+  "requires_os": ["zz38craft(v)", "zz36sota", "zz19opensource", "zz32modal", "zz48awsupload"],
+  "modes": ["generate", "clone", "voice", "lipsync-pack", "studio", "dual_display"],
+  "speed_profiles": ["fast", "standard", "deep"],
+  "channels": {
+    "cli": true,
+    "web_dual_display": true,
+    "moduai": true,
+    "aws_zzarchive": true,
+    "youtube_kit": true,
+    "voice_ready": true,
+    "glass_ready": false
+  },
+  "quality": {
+    "eval_score": 100,
+    "trigger_precision": 1.0,
+    "trigger_recall": 1.0,
+    "sota_verified": true,
+    "last_audited": "2026-12-23"
+  },
+  "compounding_lessons": [
+    "2026-12-23: v3.0 리팩토링 — 고장 JS·외부 CDN·장난감 목업·미구현 문구 제거 및 실전 generate/clone 구축",
+    "2026-12-23: v3.1 SOTA 통합 — vf08 10인 멀티보이스·동적속도매칭 + vf09 장편 샤딩 0.00s 복제 + vf51 Lip-Close Lock & 2026 SOTA(MuseTalk 1.5·LivePortrait·F5-TTS) Modal≡HF+Colab 3중 GPU 키트 탑재"
+  ],
+  "extensions": {}
+}

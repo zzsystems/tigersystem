@@ -1,15 +1,24 @@
 ---
 name: zzcraft(d)
-description: "[4조1셋트 ② 영문형] /zz37craft(d) (/zz37craft(d) · /zzcraft(d) · /zz장인정신(d) · /zz장인정신(d)_적용기법) 동일 실행 단축 명령 — 전통 장인 방식 디자인·드로잉·이미지·벡터·레이어 마스터 엔진(/zzsota & /zzopensource 동등·초월 $0 Clean-Room)."
+description: "이미지·디자인·벡터·4-Layer 편집 7단계 장인 Craft 마스터 엔진(좌 Direct/우 Craft 연동). (/zzcraft(d) · /zz장인정신(d))"
 ---
 
-# /zzcraft(d) (4조 1셋트 ② 영문형 ➔ /zz37craft(d))
+# /zzcraft(d) (= /zz장인정신(d) · 관리번호 #37 `/zz37craft(d)`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz37craft(d)`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz37craft(d) · /zzcraft(d) · /zz장인정신(d) · /zz장인정신(d)_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\SKILL.md`
-- **실행 엔진**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py"`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\APPLIED_TECH_SBOM.md` (`/zz장인정신(d)_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzcraft(d)`** *(한글형: `/zz장인정신(d)` · 관리·레퍼런스 원본: `zzos/zz37craft(d)/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\APPLIED_TECH_SBOM.md` (`/zz장인정신(d)_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz37craft(d)\SKILL.md`의 7단계 전통 장인 디자인·드로잉 파이프라인과 `/zzsota` & `/zzopensource` 이중 방어막을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+# 1) (d) Dual-Display 통합 웹앱(좌 Direct / 우 Craft + 4-Layer + 각 ⛶ 전체화면) 빌드
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zz_d_dual_studio.py" build --out-dir "<출력폴더>" --title "<제목>"
+
+# 2) 7단계 장인 설계(DESIGN_SPEC.json) · 정량 QA · SOTA 스택 조회 · 감사
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" plan --task "<목표>" --style "editorial_illustration" --formats "png,svg,psd,pptx" --dir "<대상폴더>"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" qa --dir "<산출물폴더>"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\scripts\zzcraft_d_engine.py" stack
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz37craft(d)\references\`

@@ -1,0 +1,11 @@
+{
+  "skill_name": "zz06cmd",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": ["/zzcmd로 이 대규모 재구조화 작업 6대 기법 안배해 줘", "/zz커맨드 S/M/L 등급 판정하고 트윈팀 조건부 연동해 줘"],
+    "negative": ["클립보드 이미지 분석해 줘 (/zz07copy)", "AWS에 웹앱 배포해 줘 (/zz48awsupload)"]
+  },
+  "eval_cases": [
+    { "id": "CM01", "prompt": "S/M/L 작업별 /zz03twinteam 조건부 훅 분기 실측", "assertions": ["S등급 시 twinteam_hook.mode == OFF", "M등급 시 LIGHT_REDTEAM_GATE", "L등급 시 FULL_TWINTEAM_AND_REDTEAM"] }
+  ]
+}

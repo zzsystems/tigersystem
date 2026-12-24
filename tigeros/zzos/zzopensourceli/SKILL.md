@@ -1,11 +1,20 @@
 ---
 name: zzopensourceli
-description: "[4조1셋트 ② 영문형] /zz35opensourceli (/zz35opensourceli · /zzopensourceli · /zz오픈소스목록 · /zz오픈소스목록_적용기법) 동일 실행 단축 명령."
+description: "/zz19opensource 등록 전 분야 SOTA 오픈소스 기술 목록·절감효과·대체 API 실시간 조회. (/zzopensourceli · /zz오픈소스목록)"
 ---
 
-# /zzopensourceli (4조 1셋트 ② 영문형 ➔ /zz35opensourceli)
+# /zzopensourceli (= /zz오픈소스목록 · 관리번호 #35 `/zz35opensourceli`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 ZZ-OS [35] 공식 모듈 **`/zz35opensourceli`**와 100% 동일하게 작동하는 영문형 단축 명령이다.
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz35opensourceli\SKILL.md`
-- **실행 엔진**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py"`
-- **적용기법·법적근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz35opensourceli\APPLIED_TECH_SBOM.md` (`/zz오픈소스목록_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzopensourceli`** *(한글형: `/zz오픈소스목록` · 관리·레퍼런스 원본: `zzos/zz35opensourceli/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\APPLIED_TECH_SBOM.md` (`/zz오픈소스목록_적용기법`)
+
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --domain 11
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --filter "flux"
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\references\`

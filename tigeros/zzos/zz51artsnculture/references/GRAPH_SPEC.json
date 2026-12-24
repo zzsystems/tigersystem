@@ -1,0 +1,109 @@
+{
+  "schema_version": "3.0",
+  "graph_title": "ZZ-OS [51] /zz51artsnculture THE LAB StateGraph",
+  "checkpointing": true,
+  "early_exit_on_pass": true,
+  "max_retries": 3,
+  "speed_profiles": {
+    "fast": {
+      "max_retries": 1,
+      "harness": "light"
+    },
+    "standard": {
+      "max_retries": 2,
+      "harness": "standard"
+    },
+    "deep": {
+      "max_retries": 3,
+      "harness": "full"
+    }
+  },
+  "nodes": [
+    {
+      "id": "input_state",
+      "type": "prompt",
+      "label": "1. 공통 조건 입력 (Typed state.json)"
+    },
+    {
+      "id": "direct_branch",
+      "type": "exec_parallel",
+      "label": "2A. DIRECT (다이슨 무마찰 즉시완주)"
+    },
+    {
+      "id": "craft_branch",
+      "type": "exec_parallel",
+      "label": "2B. CRAFT (장인 단계 정밀제어)"
+    },
+    {
+      "id": "merge_dual",
+      "type": "merge",
+      "label": "3. Dual-Display 합류 (각 패널 ⛶ 전체화면)"
+    },
+    {
+      "id": "harness_gate",
+      "type": "harness",
+      "label": "4. 0.5초 Harness 자동 검수"
+    },
+    {
+      "id": "targeted_repair",
+      "type": "repair",
+      "label": "표적 수정 노드 (실패 구간만 재실행)"
+    },
+    {
+      "id": "human_escalate",
+      "type": "human_gate",
+      "label": "비상 브레이크 (동일오류 3회 -> 본부장 보고)"
+    },
+    {
+      "id": "emit_3stage",
+      "type": "emit",
+      "label": "5. 3단계 출고 (모두아이·AWS·유튜브)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input_state",
+      "to": "direct_branch"
+    },
+    {
+      "from": "input_state",
+      "to": "craft_branch"
+    },
+    {
+      "from": "direct_branch",
+      "to": "merge_dual"
+    },
+    {
+      "from": "craft_branch",
+      "to": "merge_dual"
+    },
+    {
+      "from": "merge_dual",
+      "to": "harness_gate"
+    },
+    {
+      "from": "targeted_repair",
+      "to": "harness_gate"
+    }
+  ],
+  "conditional_edges": [
+    {
+      "from": "harness_gate",
+      "condition": "PASS",
+      "to": "emit_3stage",
+      "note": "조기탈출(0초 추가)"
+    },
+    {
+      "from": "harness_gate",
+      "condition": "FAIL_RETRYABLE",
+      "to": "targeted_repair",
+      "note": "최대 3회"
+    },
+    {
+      "from": "harness_gate",
+      "condition": "SAME_ERROR_3X",
+      "to": "human_escalate",
+      "note": "비상브레이크"
+    }
+  ]
+}

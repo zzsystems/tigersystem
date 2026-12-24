@@ -1,0 +1,35 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz51artsnculture",
+  "legacy_id": "zz51artsnculture",
+  "tier": "zzos",
+  "domain": "zz_future",
+  "bom_prefix": "tx01",
+  "title": "Tiger Arts & Culture THE LAB (AI 파사드·4면 홀로그램·기가픽셀·사운드·XR)",
+  "slug": "zz51artsnculture",
+  "requires_os": ["zz20diorama", "zz21panorama", "zz37craft(d)", "zz38craft(v)", "zz48awsupload", "zz493dmetaverse"],
+  "modes": ["direct", "craft", "dual_display"],
+  "speed_profiles": ["fast", "standard", "deep"],
+  "channels": {
+    "cli": true,
+    "web_dual_display": true,
+    "moduai": true,
+    "aws_zzarchive": true,
+    "youtube_kit": true,
+    "voice_ready": true,
+    "glass_ready": true
+  },
+  "quality": {
+    "eval_score": 100,
+    "trigger_precision": 1.0,
+    "trigger_recall": 1.0,
+    "sota_verified": true,
+    "last_audited": "2026-12-23"
+  },
+  "compounding_lessons": [
+    "2026-12-23: 본부장님 명시 승인으로 ZZ-OS [51] 공식 4조 1셋트 등록 (개별 작품은 zzskills 금고에 무한 축적)"
+  ],
+  "extensions": {
+    "labs": ["gigapixel_dna", "ai_media_facade", "hologram_4side", "visual_to_sound", "xr_pocket_gallery"]
+  }
+}

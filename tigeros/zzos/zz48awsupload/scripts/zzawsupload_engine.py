@@ -3,7 +3,7 @@
 r"""
 ZZ-OS [48] /zz48awsupload (/zzawsupload · /zz아마존업로드) CLI Engine
 - Zero-secret, Clean-Room Apache-2.0 / PSF AWS S3 + CloudFront 100+ Scale Publisher
-- Wraps C:\Users\note\tigersystem\tiger&d\rnd18_zzarchive.kr\scripts\register_zzarchive_app.py
+- Wraps %USERPROFILE%\tigersystem\tiger&d\rnd18_zzarchive.kr\scripts\register_zzarchive_app.py
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pathlib
 import subprocess
 import sys
 
-ARCHIVE_ROOT = pathlib.Path(r"C:\Users\note\tigersystem\tiger&d\rnd18_zzarchive.kr")
+ARCHIVE_ROOT = pathlib.Path(r"%USERPROFILE%\tigersystem\tiger&d\rnd18_zzarchive.kr")
 REGISTRAR = ARCHIVE_ROOT / "scripts" / "register_zzarchive_app.py"
 CATALOG_PATH = ARCHIVE_ROOT / "site" / "catalog.json"
 

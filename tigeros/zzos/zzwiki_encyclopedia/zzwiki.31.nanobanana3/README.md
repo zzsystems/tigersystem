@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.31.nanobanana3`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 3) 특화 스튜디오 · 감사 · SOTA 방어막 (`30 ~ 36`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
-- **핵심 요약**: ZZ-OS [31] 공식 $0 SOTA 오픈소스 나노바나나3 동등·초월 이미지/레이어/SVG 스튜디오 v2.0(/zz31nanobanana3 · /zznanobanana3 · /zz나노바나나3). 무료 요금제 수강생도 쿼터 걱정 0%로 사용 가능한 3단 $0 아키텍처(① 무료 Google Colab T4 FLUX.1-schnell NF4 / Z-Image-Turbo GPU 터널 + /gpu/edit ② Colab 없이 10초 연결 Hugging Face 무료 FLUX.1-schnell 프리셋 ③ 로컬 CPU/ONNX 네이티브 RGBA 누끼·4-Layer 자동분해&배경복원·OCR 라이브 <text> SVG·하드마스크 0% 픽셀락·HEX 리컬러·Dense 3종맵·2K/4K/8K 업스케일·PSD/PPTX/SVG/PNG 4종 내보내기)를 즉시 실행·배포한다.
+- **핵심 요약**: $0 오픈소스 FLUX/HF/ONNX RGBA 누끼·4-Layer 분해·OCR SVG·4K 업스케일 이미지 스튜디오. (/zz31nanobanana3 · /zz나노바나나3)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,42 +39,25 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 3벌식 호출 표준**: **`/zz31nanobanana3`** · **`/zznanobanana3`** · **`/zz나노바나나3`**  
-> **마스터 보관소**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz31nanobanana3`  
-> **강의 교안(무료 수강생용 60분 커리큘럼)**: [LECTURE_GUIDE_FREE_TIER.md](./LECTURE_GUIDE_FREE_TIER.md)
+> **공식 4조 1셋트**: `/zz31nanobanana3` · `/zznanobanana3` · `/zz나노바나나3` · `/zz나노바나나3_적용기법`  
+> **자립 실행 엔진**: [scripts/zznanobanana3_engine.py](./scripts/zznanobanana3_engine.py) *(Python 3 stdlib · `$0`)*
+> **Dual-Display 표준**: 상단 공통 입력 ➔ 하단 좌(`Direct`) / 우(`Craft`) + 각 패널 `[ ⛶ 전체화면 ]` · 3단계 출고(모두아이·AWS·유튜브)
 
----
-
-## 0. 무료 요금제 수강생 절대 헌법 (`/zz19opensource` 직결)
-- **무료·하위 요금제 수강생은 Antigravity 내장 이미지 생성 쿼터가 매우 적으므로**, 강의 및 실전 작업 시 유료/제한 쿼터에 의존하지 말고 본 스튜디오의 **3단 `$0` 오픈소스 엔진**을 최우선 가동한다:
-  1. **Track 1 (가장 강력 · 무제한 무료 GPU)**: 동봉된 [zz_nanobanana3_colab_gpu_server.ipynb](./app/zz_nanobanana3_colab_gpu_server.ipynb)를 무료 Google Colab(T4 GPU 15GB)에서 실행 → **`FLUX.1-schnell (4-bit NF4)` / `Tongyi-MAI/Z-Image-Turbo`** 생성 + `/gpu/edit` 인페인팅
-  2. **Track 2 (가장 간편 · Colab 없이 10초 연결)**: 상단 **[⚡ 무료 GPU 브리지 설정] → [⚡ HF FLUX.1 프리셋 채우기]** → 무료 Hugging Face 토큰(`hf_...`) 1개 입력 → **[🔍 연결 테스트]** 통과 즉시 저사양 노트북에서도 `FLUX.1-schnell` 생성
-  3. **Track 3 (완전 오프라인 CPU `$0` 무제한)**: 외부 GPU 없이도 로컬에서 **RGBA 누끼 · 4-Layer 분해&배경복원 · 하드마스크 0% 픽셀락 · HEX 리컬러 · 라이브 `<text>` SVG · 2K/4K/8K 업스케일 · 네이티브 `.PSD`/`.PPTX` 내보내기** 100% 무제한 실행
-
----
-
-## 1. 핵심 역량 (`v2.0` — Nano Banana 3 동등 + `+α` 초월)
-1. **6대 화풍 프리셋 (강제 사진풍 왜곡 0%)**: 자동 · 한국 수채·잉크 일러스트(실사 오인 0%) · 상업 실사 · 그래픽노블 만화 · 은염 흑백 역사화보 · 미니멀 벡터
-2. **네이티브 투명 RGBA 누끼 & 생성 즉시 투명화**: `background_mode=transparent` 선택 시 AI 생성 직후 로컬 `rembg`/GrabCut 자동 누끼 적용
-3. **4-Layer 자동 분해 & 가려진 배경 복원**: 배경(OpenCV Inpaint) · 피사체(RGBA) · 그래픽 강조 · **OCR 라이브 `<text>` (`RapidOCR ONNX`)**
-4. **진정한 하드마스크 0% 픽셀 잠금**: 비마스크 픽셀 최대 오차 `0` 수학적 보장 + HEX 컬러 정밀 교체(CIE-Lab 명암 보존) + Colab `/gpu/edit` 연동
-5. **레이어드 SVG + 라이브 `<text>`** · **Dense Perception 3종 맵** · **2K/4K/8K 업스케일**
-6. **`+α` 초월 4종 프로덕션 내보내기**: `RGBA PNG` · `Layered SVG` · **네이티브 `.PSD`** · **수정가능 `.PPTX`** → `result/[001]~[999]` 자동 채번 저장
-
----
-
-## 2. 호출 즉시 실행 프로토콜
-
+## 1. 호출 즉시 실행 프로토콜
 ```powershell
-# 1) 현재 작업 폴더 대상으로 zz나노바나나3 v2.0 로컬 웹 스튜디오 즉시 기동 (http://127.0.0.1:7860)
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz31nanobanana3\scripts\zznanobanana3_engine.py"
 python "<본_스킬폴더>\scripts\zznanobanana3_engine.py" serve --dir "<대상폴더>" --port 7860
-
-# 2) 대상 폴더의 result/[NNN]_zz31nanobanana3_studio/에 독립 실행 패키지(.bat + Colab v2.0 노트북 포함) 배포
 python "<본_스킬폴더>\scripts\zznanobanana3_engine.py" generate --dir "<대상폴더>"
-
-# 3) 마스터 앱 SHA-256 무결성 조회
 python "<본_스킬폴더>\scripts\zznanobanana3_engine.py" info
 ```
+
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md) · [references/GRAPH_SPEC.json](./references/GRAPH_SPEC.json)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
+
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz31nanobanana3" --with-opensource`)
 
 ---
 

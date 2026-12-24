@@ -1,0 +1,23 @@
+{
+  "skill": "zz54latest",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": "E01_RADAR_SCAN",
+      "prompt": "/zzlatest로 최신 오픈소스 이미지 생성 및 SVG 에이전트 SOTA 기법을 스캔해줘",
+      "expected_mode": "radar",
+      "assertions": ["report_md_exists == true", "report_json_exists == true"]
+    },
+    {
+      "id": "E02_YT_WATCHLIST",
+      "prompt": "/zz최신콘텐츠로 유튜브 AI 핵심 채널의 최신 영상을 조회해줘",
+      "expected_mode": "yt-scan",
+      "assertions": ["exit_code == 0"]
+    },
+    {
+      "id": "E03_NEGATIVE_NO_TRIGGER",
+      "prompt": "현재 폴더 파일 이름 목록만 보여줘",
+      "should_trigger": false
+    }
+  ]
+}

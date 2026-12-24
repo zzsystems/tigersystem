@@ -1,15 +1,23 @@
 ---
 name: zzcraft(v)
-description: "[4조1셋트 ② 영문형] /zz38craft(v) (/zz38craft(v) · /zzcraft(v) · /zz장인정신(v) · /zz장인정신(v)_적용기법) 동일 실행 단축 명령 — 전통 장인 방식 비디오·쇼츠·시네마·모션그래픽 마스터 엔진(/zzsota & /zzopensource 동등·초월 $0 Clean-Room)."
+description: "비디오·쇼츠·장편영화 7단계 장인 Craft 마스터 엔진(0.00초 무드리프트·좌/우 Dual-Display). (/zzcraft(v) · /zz장인정신(v))"
 ---
 
-# /zzcraft(v) (4조 1셋트 ② 영문형 ➔ /zz38craft(v))
+# /zzcraft(v) (= /zz장인정신(v) · 관리번호 #38 `/zz38craft(v)`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz38craft(v)`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz38craft(v) · /zzcraft(v) · /zz장인정신(v) · /zz장인정신(v)_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\SKILL.md`
-- **실행 엔진**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py"`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\APPLIED_TECH_SBOM.md` (`/zz장인정신(v)_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzcraft(v)`** *(한글형: `/zz장인정신(v)` · 관리·레퍼런스 원본: `zzos/zz38craft(v)/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\APPLIED_TECH_SBOM.md` (`/zz장인정신(v)_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz38craft(v)\SKILL.md`의 7단계 전통 장인 비디오·쇼츠·시네마 파이프라인과 `/zzsota` & `/zzopensource` 이중 방어막을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+# 1) (v) Dual-Display 통합 콘솔(좌 Direct / 우 Craft + 카트리지 슬롯 + 각 ⛶ 전체화면) 빌드
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zz_v_dual_studio.py" build --out-dir "<출력폴더>" --title "<제목>"
+
+# 2) 7단계 장인 비디오 설계(VIDEO_SPEC.json) · 정량 QA · 스택 조회
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" plan --task "<목표>" --format "video_16x9" --duration 180 --fps 30 --dir "<대상폴더>"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_engine.py" qa --dir "<산출물폴더>"
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\references\`

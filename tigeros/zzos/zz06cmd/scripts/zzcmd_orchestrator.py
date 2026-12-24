@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -92,6 +93,12 @@ def infer_profile(task: str, size: str, ambiguous: bool, risky: bool, batch: int
         sequence = ["/grill-me(사전 정렬)", "/plan + /graph(전체 DAG)", "/goal × (/zz05swarm 병렬 + /loop 자가치유)", "/dod(전수 성적서)", "본부장 최종 재가"]
         companion = "/zz03twinteam(트윈팀·레드팀) + /zz05swarm(선택 병렬가속) 동시 연동 권장"
 
+    twinteam_map = {
+        "S": {"mode": "OFF", "reason": "소형·단순 작업 — /zz03twinteam OFF (초고속 단독 처리 · 부담 0%)"},
+        "M": {"mode": "LIGHT_REDTEAM_GATE", "reason": "표준·설계 작업 — 완료 직전 /zz03twinteam 레드팀 경량 1회 점검 ON"},
+        "L": {"mode": "FULL_TWINTEAM_AND_REDTEAM", "reason": "대형·고위험 작업 — /zz03twinteam 밀착 감독 + 독립 레드팀 풀 가동 ON"},
+    }
+
     return {
         "task": t,
         "tier": tier,
@@ -100,7 +107,25 @@ def infer_profile(task: str, size: str, ambiguous: bool, risky: bool, batch: int
         "mix": [{"tool": k, "mode": m, "reason": r} for k, m, r in mix],
         "sequence": sequence,
         "companion": companion,
+        "twinteam_hook": twinteam_map[tier],
     }
+
+
+def run_twinteam_hook(prof: dict, target_dir: str) -> None:
+    """규모별(S:OFF / M:경량 레드팀 / L:풀 감독+레드팀) /zz03twinteam 조건부 자동 실행."""
+    hook = prof["twinteam_hook"]
+    mode = hook["mode"]
+    if mode == "OFF":
+        print(f"  [TWINTEAM HOOK] OFF — {hook['reason']}")
+        return
+    tt_script = Path(__file__).resolve().parents[2] / "zz03twinteam" / "scripts" / "zztwinteam_engine.py"
+    if not tt_script.is_file():
+        print(f"  [TWINTEAM HOOK] {mode} (엔진 미발견: {tt_script})")
+        return
+    work_dir = target_dir or str(Path.cwd())
+    if mode == "FULL_TWINTEAM_AND_REDTEAM":
+        subprocess.run([sys.executable, str(tt_script), "brief", "--dir", work_dir], check=False)
+    subprocess.run([sys.executable, str(tt_script), "redteam", "--dir", work_dir, "--target", prof["task"]], check=False)
 
 
 def cmd_route(args: argparse.Namespace) -> int:
@@ -115,6 +140,7 @@ def cmd_route(args: argparse.Namespace) -> int:
     print(f"  작업 목표 : {prof['task']}")
     print(f"  판정 등급 : {prof['tier_label']}  |  배치 수량: {prof['signals']['batch']}")
     print(f"  연동 권고 : {prof['companion']}")
+    print(f"  트윈팀 훅 : [{prof['twinteam_hook']['mode']}] {prof['twinteam_hook']['reason']}")
     print("-" * 78)
     print("  [6대 기법 안배 (/grill-me · /plan · /graph · /goal · /loop · /dod)]")
     for row in prof["mix"]:
@@ -122,6 +148,8 @@ def cmd_route(args: argparse.Namespace) -> int:
     print("-" * 78)
     print(f"  [권장 실행 순서] {'  ➔  '.join(prof['sequence'])}")
     print("=" * 78)
+    if getattr(args, "run_twinteam", False):
+        run_twinteam_hook(prof, getattr(args, "dir", ""))
     return 0
 
 
@@ -261,6 +289,8 @@ def main(argv: list[str] | None = None) -> int:
     p_rt.add_argument("--ambiguous", action="store_true", help="요구사항 모호/설계 갈림길 존재")
     p_rt.add_argument("--risky", action="store_true", help="데이터 변경·배포·고위험 작업")
     p_rt.add_argument("--batch", type=int, default=1, help="반복/병렬 대상 수량")
+    p_rt.add_argument("--run-twinteam", action="store_true", help="규모별(S:OFF / M:레드팀 / L:풀) /zz03twinteam 훅 자동 실행")
+    p_rt.add_argument("--dir", default="", help="트윈팀 연동 대상 작업 폴더")
     p_rt.add_argument("--json", action="store_true")
 
     p_gr = sub.add_parser("graph", help="/graph Mermaid DAG 공정도 생성")

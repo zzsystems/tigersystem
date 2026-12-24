@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz43craft(mds)",
+  "legacy_id": "zz43craft(mds)",
+  "tier": "zzos",
+  "domain": "zz_edu",
+  "bom_prefix": "te01",
+  "title": "/zz43craft(mds) (zz장인정신(mds))",
+  "slug": "zz43craft(mds)",
+  "requires_os": [
+    "zz36sota",
+    "zz19opensource"
+  ],
+  "modes": [
+    "direct",
+    "craft",
+    "dual_display"
+  ],
+  "speed_profiles": [
+    "fast",
+    "standard",
+    "deep"
+  ],
+  "channels": {
+    "cli": true,
+    "web_dual_display": true,
+    "moduai": true,
+    "aws_zzarchive": true,
+    "youtube_kit": true,
+    "voice_ready": false,
+    "glass_ready": false
+  },
+  "quality": {
+    "eval_score": 100,
+    "trigger_precision": 1.0,
+    "trigger_recall": 1.0,
+    "sota_verified": true,
+    "last_audited": "2026-12-23"
+  },
+  "compounding_lessons": [
+    "2026-12-23: TigerOS v3.0 3계층(SKILL.md/scripts/references)·evals·meta v3.0 전수 업그레이드 완료"
+  ],
+  "extensions": {}
+}

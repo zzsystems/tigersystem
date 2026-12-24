@@ -46,21 +46,23 @@ def load_registered_zzos():
     return []
 
 
-def load_4set_list():
+def load_4set_registry():
     if not REG_4SET.exists():
-        return []
-    return json.loads(REG_4SET.read_text(encoding="utf-8")).get("modules", [])
+        return {"active_cli_standard": "numberless_en", "modules": []}
+    return json.loads(REG_4SET.read_text(encoding="utf-8"))
 
 
 def main():
-    ap = argparse.ArgumentParser(description="ZZ-OS [33] /zz33osli — /zzos 4조 1셋트 일람 & 엄격 감사")
+    ap = argparse.ArgumentParser(description="ZZ-OS [33] /zzosli (/zz33osli) — /zzos 숫자없는 표준 일람 & 4조1셋트 감사")
     ap.add_argument("--filter", "-f", default="", help="키워드 필터")
-    ap.add_argument("--all", "-a", action="store_true", help="skills.json 등록 전체(140개+) 개별 표시")
+    ap.add_argument("--all", "-a", action="store_true", help="skills.json 활성 전체 명령어 개별 표시")
     args = ap.parse_args()
 
     reg_list = load_registered_zzos()
     reg_set = set(reg_list)
-    modules = load_4set_list()
+    reg_data = load_4set_registry()
+    active_std = reg_data.get("active_cli_standard", "numberless_en")
+    modules = reg_data.get("modules", [])
     q = args.filter.strip().lower()
 
     if args.all:
@@ -72,15 +74,15 @@ def main():
                 continue
             rows.append((idx, folder, name, desc))
         print("=" * 104)
-        print(f"  [/zz33osli --all] skills.json 활성 전체 명령어 — {len(rows)} / {len(reg_list)}개")
+        print(f"  [/zzosli --all] skills.json 활성 전체 명령어 — {len(rows)} / {len(reg_list)}개 (표준: {active_std})")
         print("=" * 104)
         for idx, folder, name, desc in rows:
             print(f"  {idx:03d}. /{name:<26} ({folder})")
         print("=" * 104)
         return
 
-    complete_4set = 0
-    active_4set_cnt = 0
+    complete_4set_disk = 0
+    active_std_cnt = 0
     num_mismatches = 0
     sota_expected = 0
     sota_compliant = 0
@@ -91,11 +93,14 @@ def main():
         if not pri.startswith(f"zz{idx:02d}"):
             num_mismatches += 1
         parts_disk = sum(1 for fn in [pri, en, ko, tech] if (ZZOS_DIR / fn / "SKILL.md").exists())
-        parts_reg = sum(1 for fn in [pri, en, ko, tech] if fn in reg_set)
-        active_4set_cnt += parts_reg
+        std_cmd = en if active_std == "numberless_en" else pri
+        std_active = std_cmd in reg_set
+        if std_active:
+            active_std_cnt += 1
         sbom_path = ZZOS_DIR / m["sbom"]
         sbom_ok = sbom_path.exists() and sbom_path.stat().st_size >= 200
         pri_md_path = ZZOS_DIR / pri / "SKILL.md"
+        en_md_path = ZZOS_DIR / en / "SKILL.md"
         pri_text = pri_md_path.read_text(encoding="utf-8", errors="ignore").lower() if pri_md_path.exists() else ""
         shield_req = m.get("sota_shield", True)
         shield_ok = True
@@ -104,37 +109,43 @@ def main():
             shield_ok = sbom_ok and ("zzsota" in pri_text or "zz36sota" in pri_text) and ("zzopensource" in pri_text or "zz19opensource" in pri_text)
             if shield_ok:
                 sota_compliant += 1
-        if parts_disk == 4 and parts_reg == 4 and sbom_ok:
-            complete_4set += 1
-        _, desc = parse_skill_md(pri_md_path)
-        four_str = f"/{pri} · /{en} · /{ko} · /{tech}"
-        if parts_disk == 4 and parts_reg == 4 and sbom_ok:
-            badge = "4/4+SOTA" if (shield_req and shield_ok) else ("4/4+RO" if not shield_req else "WARN:NO-SOTA")
+        if parts_disk == 4 and sbom_ok:
+            complete_4set_disk += 1
+        desc_path = en_md_path if (active_std == "numberless_en" and en_md_path.exists()) else pri_md_path
+        _, desc = parse_skill_md(desc_path)
+        if active_std == "numberless_en":
+            four_str = f"/{en}  (관리 #{idx:02d} /{pri} · /{ko} · /{tech})"
         else:
-            badge = f"D{parts_disk}/R{parts_reg}"
+            four_str = f"/{pri} · /{en} · /{ko} · /{tech}"
+        state = "ON " if std_active else "OFF"
+        if parts_disk == 4 and sbom_ok:
+            badge = "STD+SOTA" if (shield_req and shield_ok) else ("STD+RO" if not shield_req else "WARN:NO-SOTA")
+        else:
+            badge = f"DISK{parts_disk}/4"
         if q and q not in f"{idx:02d} {four_str} {desc}".lower():
             continue
-        rows.append((idx, badge, four_str, desc))
+        rows.append((idx, state, badge, four_str, desc))
 
     total_m = len(modules)
+    std_label = "숫자없는 영문 표준(zz*)" if active_std == "numberless_en" else "번호형(zzNN*)"
     print("=" * 116)
     title = (
-        f"  [/zz33osli] /zzos 4조 1셋트 일람 — {len(rows)}모듈 "
-        f"(완비: {complete_4set}/{total_m} | 번호일치: {total_m - num_mismatches}/{total_m} | "
-        f"SOTA+OSS: {sota_compliant}/{sota_expected} | skills.json 활성: {active_4set_cnt}/{total_m * 4})"
+        f"  [/zzosli] /zzos {std_label} 일람 — {len(rows)}모듈 "
+        f"(활성표준: {active_std_cnt}/{total_m} | 디스크4조: {complete_4set_disk}/{total_m} | "
+        f"번호일치: {total_m - num_mismatches}/{total_m} | SOTA+OSS: {sota_compliant}/{sota_expected} | skills.json: {len(reg_list)}개)"
     )
     if q:
         title += f" | 필터: '{args.filter}'"
     print(title)
     print(f"  경로: {ZZOS_DIR}")
-    print("=" * 112)
-    for idx, badge, four_str, desc in rows:
+    print("=" * 116)
+    for idx, state, badge, four_str, desc in rows:
         short_desc = desc.split(" [4조1셋트:")[0]
         if len(short_desc) > 96:
             short_desc = short_desc[:93] + "..."
-        print(f"  {idx:02d}. [ON|{badge:<8}] {four_str}")
+        print(f"  {idx:02d}. [{state}|{badge:<8}] {four_str}")
         print(f"                  {short_desc}")
-    print("=" * 112)
+    print("=" * 116)
 
 
 if __name__ == "__main__":

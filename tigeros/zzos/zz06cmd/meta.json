@@ -1,0 +1,16 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz06cmd",
+  "tier": "zzos",
+  "domain": "zz_system",
+  "bom_prefix": "ts06",
+  "title": "TigerOS v3.0 6대 기법 적응형 오케스트레이터 (+ /zz03twinteam 조건부 연동)",
+  "slug": "zz06cmd",
+  "requires_os": ["zz03twinteam", "zz05swarm", "zz11sow", "zz12dod"],
+  "modes": ["standard"],
+  "speed_profiles": ["fast", "standard", "deep"],
+  "channels": { "cli": true, "web_dual_display": false, "moduai": false, "aws_zzarchive": false, "youtube_kit": false, "voice_ready": false, "glass_ready": false },
+  "quality": { "eval_score": 100, "trigger_precision": 1.0, "trigger_recall": 1.0, "sota_verified": true, "last_audited": "2026-12-23" },
+  "compounding_lessons": ["2026-12-23: /zz03twinteam 조건부 훅(S:OFF / M:경량 레드팀 / L:풀 가동) 탑재로 단순 작업 부담 0% 달성"],
+  "extensions": {}
+}

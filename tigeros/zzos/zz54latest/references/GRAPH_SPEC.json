@@ -1,0 +1,19 @@
+{
+  "graph_id": "zz54latest_graph_v1",
+  "owner": "zz54latest (/zzlatest · /zz최신콘텐츠)",
+  "entry": "S0_TOPIC_PARSE",
+  "exit": "S4_VAULT_DIFF",
+  "nodes": [
+    {"id": "S0_TOPIC_PARSE", "desc": "탐색 주제·기간창·유튜브 워치리스트 로드"},
+    {"id": "S1_MULTI_FEED_SCAN", "desc": "GitHub·HuggingFace·arXiv·YouTube 공식 Atom RSS 4대 무료 피드 수집"},
+    {"id": "S2_LICENSE_SOTA_FILTER", "desc": "Permissive($0) 라이선스·최신성·스타/다운로드 임팩트 태깅"},
+    {"id": "S3_REPORT_PUBLISH", "desc": "MD/JSON 최신 SOTA 레이더 보고서 출고"},
+    {"id": "S4_VAULT_DIFF", "desc": "LATEST_SOTA_RADAR.json 등록 및 ZZ_ASSET_LEDGER.json 업그레이드 대조"}
+  ],
+  "edges": [
+    {"from": "S0_TOPIC_PARSE", "to": "S1_MULTI_FEED_SCAN"},
+    {"from": "S1_MULTI_FEED_SCAN", "to": "S2_LICENSE_SOTA_FILTER"},
+    {"from": "S2_LICENSE_SOTA_FILTER", "to": "S3_REPORT_PUBLISH"},
+    {"from": "S3_REPORT_PUBLISH", "to": "S4_VAULT_DIFF"}
+  ]
+}

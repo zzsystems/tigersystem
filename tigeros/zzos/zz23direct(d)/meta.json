@@ -1,0 +1,17 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz23direct(d)",
+  "legacy_id": "zz23direct(d)",
+  "tier": "zzos",
+  "domain": "zz_design",
+  "bom_prefix": "ts04",
+  "title": "TigerOS v3.0 (d) 이미지·디자인 Direct 스튜디오",
+  "slug": "zz23direct(d)",
+  "requires_os": ["zz37craft(d)", "zz36sota", "zz48awsupload"],
+  "modes": ["direct", "craft", "dual_display"],
+  "speed_profiles": ["fast", "standard", "deep"],
+  "channels": { "cli": true, "web_dual_display": true, "moduai": true, "aws_zzarchive": true, "youtube_kit": true, "voice_ready": false, "glass_ready": false },
+  "quality": { "eval_score": 100, "trigger_precision": 1.0, "trigger_recall": 1.0, "sota_verified": true, "last_audited": "2026-12-23" },
+  "compounding_lessons": ["2026-12-23: Wave 0 교과서 1호 — zz37craft(d)와 공유 코어 + 좌 Direct / 우 Craft Dual-Display 통합"],
+  "extensions": {}
+}

@@ -134,10 +134,38 @@ def print_header(title: str) -> None:
     print("=" * 72)
 
 
+def print_uriteam_light_brief() -> None:
+    """STEP 0.7: /zz04uriteam 경량 브리핑 훅 (~0.03s · 로컬 JSON 직접 조회 · 부담 0%)."""
+    desk_path = Path.home() / ".gemini" / "zzos" / "uriteam_desk.json"
+    print("\n[STEP 0.7] /zz04uriteam (/zz우리팀) 고정업무 경량 브리핑")
+    if not desk_path.is_file():
+        print("  - 등록된 고정업무 0건 (아침일과·유튜브·특강 등록: /zzuriteam add)")
+        return
+    try:
+        data = json.loads(desk_path.read_text(encoding="utf-8"))
+        items = data.get("items", []) if isinstance(data, dict) else []
+        active = [x for x in items if str(x.get("status", "active")).lower() not in ("archived", "done")]
+        if not active:
+            print(f"  - 활성 고정업무 0건 (누적 보관 {len(items)}건) — 오늘 대기 알림 없음")
+            return
+        cat_labels = {"morning": "아침", "evening": "결산", "api": "API", "incident": "돌발", "event": "행사"}
+        print(f"  - 활성 고정업무 {len(active)}건 (최대 5건 요약):")
+        for it in active[:5]:
+            c = cat_labels.get(str(it.get("category", "")).lower(), str(it.get("category", "기타")))
+            title = str(it.get("title", "(제목없음)"))[:42]
+            sched = str(it.get("schedule", "")).strip()
+            print(f"    • [{c}] {title}" + (f" ({sched})" if sched else ""))
+        if len(active) > 5:
+            print(f"    ... 외 {len(active) - 5}건 전체 보기: /zzuriteam brief")
+    except Exception as exc:
+        print(f"  - 우리팀 장부 읽기 생략 ({exc})")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="ZZ-OS /zz02start (= /zzstart) — Sequential usage -> model -> resume -> agy")
     ap.add_argument("--in-session", action="store_true", help="Non-interactive sequential report for active agy chat")
     ap.add_argument("--dry-run", action="store_true", help="Test all steps without launching agy")
+    ap.add_argument("--no-uriteam", action="store_true", help="Skip STEP 0.7 /zz04uriteam light briefing")
     ap.add_argument("--limit", type=int, default=10, help="Number of recent conversations to show (default: 10)")
     args = ap.parse_args()
 
@@ -169,6 +197,10 @@ def main() -> int:
     # STEP 0.6: conversation/ 100% 토씨 무손실 원문 기록 절대 헌법 고정 안내
     print("\n[STEP 0.6] [절대 헌법] conversation/ 100% 토씨 무손실 원문 기록 원칙")
     print("  - 요약·축약·생략 0% 절대 금지 — transcript_full.jsonl 기반 전 턴·도구호출·실행결과 100% 원문 보존 (/zz08diet)")
+
+    # STEP 0.7: /zz04uriteam 경량 브리핑 훅 (로컬 JSON 직접 조회 · ~0.03s)
+    if not args.no_uriteam:
+        print_uriteam_light_brief()
 
     # STEP 1: /usage
     print_header("[STEP 1/3] /usage — 실시간 계정 쿼터 잔여량")

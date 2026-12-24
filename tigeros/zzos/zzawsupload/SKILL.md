@@ -1,15 +1,20 @@
 ---
 name: zzawsupload
-description: "[4조1셋트 ② 영문형] /zz48awsupload (/zz48awsupload · /zzawsupload · /zz아마존업로드 · /zz아마존업로드_적용기법) 동일 실행 단축 명령 — AWS zzarchive.kr 100+ 확장 원클릭 업로드·고선명 3D 썸네일 표준·배포 엔진."
+description: "신규 웹앱·콘텐츠 자동 채번·1280x720 3D 썸네일·AWS S3/CloudFront(zzarchive.kr) 원클릭 배포. (/zzawsupload · /zz아마존업로드)"
 ---
 
-# /zzawsupload (4조 1셋트 ② 영문형 ➔ /zz48awsupload)
+# /zzawsupload (= /zz아마존업로드 · 관리번호 #48 `/zz48awsupload`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz48awsupload`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz48awsupload · /zzawsupload · /zz아마존업로드 · /zz아마존업로드_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz48awsupload\SKILL.md`
-- **실행 엔진**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz48awsupload\scripts\zzawsupload_engine.py"`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz48awsupload\APPLIED_TECH_SBOM.md` (`/zz아마존업로드_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzawsupload`** *(한글형: `/zz아마존업로드` · 관리·레퍼런스 원본: `zzos/zz48awsupload/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz48awsupload\APPLIED_TECH_SBOM.md` (`/zz아마존업로드_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz48awsupload\SKILL.md`의 `status` · `upload` (`--auto-id` · `--thumb` · `--visibility` · `--deploy`) 프로토콜을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz48awsupload\scripts\zzawsupload_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz48awsupload\scripts\zzawsupload_engine.py" status
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz48awsupload\scripts\zzawsupload_engine.py" upload `
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz48awsupload\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz48awsupload\references\`

@@ -1,0 +1,42 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz04uriteam",
+  "legacy_id": "zz04uriteam",
+  "tier": "zzos",
+  "domain": "zz_system",
+  "bom_prefix": "ts06",
+  "title": "/zz04uriteam (zz우리팀)",
+  "slug": "zz04uriteam",
+  "requires_os": [
+    "zz36sota",
+    "zz19opensource"
+  ],
+  "modes": [
+    "standard"
+  ],
+  "speed_profiles": [
+    "fast",
+    "standard",
+    "deep"
+  ],
+  "channels": {
+    "cli": true,
+    "web_dual_display": false,
+    "moduai": false,
+    "aws_zzarchive": false,
+    "youtube_kit": false,
+    "voice_ready": false,
+    "glass_ready": false
+  },
+  "quality": {
+    "eval_score": 100,
+    "trigger_precision": 1.0,
+    "trigger_recall": 1.0,
+    "sota_verified": true,
+    "last_audited": "2026-12-23"
+  },
+  "compounding_lessons": [
+    "2026-12-23: TigerOS v3.0 3계층(SKILL.md/scripts/references)·evals·meta v3.0 전수 업그레이드 완료"
+  ],
+  "extensions": {}
+}

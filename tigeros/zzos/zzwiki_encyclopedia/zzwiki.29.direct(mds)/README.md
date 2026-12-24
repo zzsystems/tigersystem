@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.29.direct(mds)`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 2) 스카이다이브 실시간 Direct 창작 스튜디오 (`22 ~ 29`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
-- **핵심 요약**: ZZ-OS [29] 공식 Clean-Room $0 SOTA 종합 마스터 스튜디오 (Master Direct Studio · 6대 분야 통합) 실시간 Direct 스튜디오 엔진(/zz29direct(mds) · /zzdirect(mds) · /zz다이렉트(mds) · /zz다이렉트(mds)_적용기법). Skydive(22) + 6대 전문 Direct(23 d·24 v·25 m·26 webapp·27 t·28 ps) + 무한창작 5대 모드를 하나로 지휘하는 최상위 Clean-Room $0 종합 오케스트레이션 스튜디오.
+- **핵심 요약**: 6대 분야 Direct 스튜디오(d·v·m·webapp·t·ps)를 통합 지휘하는 마스터 종합 스튜디오. (/zz29direct(mds) · /zz다이렉트(mds))
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,47 +39,23 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 4조 1셋트 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz29direct(mds)`**
-> - **영문형**: **`/zzdirect(mds)`**
-> - **한글형**: **`/zz다이렉트(mds)`** *(구 호환: `zzdirect · zz무한창작`)*
-> - **적용기법·법적근거형**: **`/zz다이렉트(mds)_적용기법`**
-> - **기반 모태**: `/zz22hada` (`https://www.youtube.com/shorts/m5GuiCd_dhU` — 실시간 제어 · 음성/텍스트 중간 개입 · 마우스 즉시 제어 회수 · 민감 작업 전 확인)
-> - **Clean-Room IP 방어**: 타사 상표·독점 코드 차용 `0%` · Permissive 오픈소스(`Apache-2.0`/`MIT`/`BSD-3`/`W3C`) 전용 · 자동 `audit` & `SBOM` 동봉
-> - **자립 실행 엔진**: `./scripts/zzdirect_mds_engine.py` *(Python 3 표준 라이브러리 전용 · 유료 API `$0.00`)*
-
----
+> **공식 4조 1셋트**: `/zz29direct(mds)` · `/zzdirect(mds)` · `/zz다이렉트(mds)` · `/zz다이렉트(mds)_적용기법`  
+> **자립 실행 엔진**: [scripts/zzdirect_engine.py](./scripts/zzdirect_engine.py) *(Python 3 stdlib · `$0`)*
+> **Dual-Display 표준**: 상단 공통 입력 ➔ 하단 좌(`Direct`) / 우(`Craft`) + 각 패널 `[ ⛶ 전체화면 ]` · 3단계 출고(모두아이·AWS·유튜브)
 
 ## 1. 호출 즉시 실행 프로토콜
-
 ```powershell
-# 1) 대상 폴더에 Clean-Room 종합 마스터 스튜디오 (Master Direct Studio · 6대 분야 통합) 스튜디오 + 오픈소스 SBOM 고지서 생성 (Zero-Overwrite)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_mds_engine.py" generate --dir "<대상폴더>" --title "zz29direct_mds"
-
-# 2) 종합 마스터 스튜디오 (Master Direct Studio · 6대 분야 통합) 최고급 $0 SOTA 오픈소스 풀스택 & 라이선스 표 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_mds_engine.py" stack
-
-# 3) Clean-Room IP & 상표권 무결성 자동 감사 (타사 상표·복제 시비 패턴 0건 검증)
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_mds_engine.py" audit
-
-# 4) 봉인 템플릿 무결성(SHA-256) / 오픈소스 SBOM 고지서 조회
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_mds_engine.py" info
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_mds_engine.py" sbom
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)\scripts\zzdirect_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zz_dual_hub_builder.py" build --domain mds --out-dir "<출력폴더>"
 ```
 
----
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md) · [references/GRAPH_SPEC.json](./references/GRAPH_SPEC.json)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
 
-## 2. 통합 지휘 대상 — 6대 전문 Direct + 모태 Skydive 연속 체계 (`22~29`)
-| # | 모듈 | 전문 분야 | 4조 1셋트 |
-| :-: | :--- | :--- | :--- |
-| **22** | `/zz22hada` | 모태 패러다임 (실시간 제어·음성개입·안전회수) | `/zz22hada` · `/zzhada` · `/zz하다` · `/zz하다_적용기법` |
-| **23** | `/zz23direct(d)` | 그리기 (이미지·벡터·스케치·레이어) | `/zz23direct(d)` · `/zzdirect(d)` · `/zz다이렉트(d)` · `/zz다이렉트(d)_적용기법` |
-| **24** | `/zz24direct(v)` | 비디오 (동영상·타임라인·립싱크·MP4) | `/zz24direct(v)` · `/zzdirect(v)` · `/zz다이렉트(비)` · `/zz다이렉트(비)_적용기법` |
-| **25** | `/zz25direct(m)` | 음악 (AI 작곡·DAW·Demucs·마스터링) | `/zz25direct(m)` · `/zzdirect(m)` · `/zz다이렉트(m)` · `/zz다이렉트(m)_적용기법` |
-| **26** | `/zz26direct(webapp)` | 웹앱 (UI/UX·대시보드·로컬DB·무료배포) | `/zz26direct(webapp)` · `/zzdirect(webapp)` · `/zz다이렉트(webapp)` · `/zz다이렉트(webapp)_적용기법` |
-| **27** | `/zz27direct(t)` | 문서 (보고서·교안·HWPX·DOCX·Typst PDF) | `/zz27direct(t)` · `/zzdirect(t)` · `/zz다이렉트(t)` · `/zz다이렉트(t)_적용기법` |
-| **28** | `/zz28direct(ps)` | PPT 슬라이드 (네이티브 PPTX·300-DPI 차트·QA) | `/zz28direct(ps)` · `/zzdirect(ps)` · `/zz다이렉트(ps)` · `/zz다이렉트(ps)_적용기법` |
-| **29** | **`/zz29direct(mds)`** ★ | **종합 마스터 스튜디오 (6대 전문 + 무한창작 5대 모드 통합)** | `/zz29direct(mds)` · `/zzdirect(mds)` · `/zz다이렉트(mds)` · `/zz다이렉트(mds)_적용기법` |
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz29direct(mds)" --with-opensource`)
 
 ---
 

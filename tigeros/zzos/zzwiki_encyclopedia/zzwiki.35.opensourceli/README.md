@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.35.opensourceli`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 3) 특화 스튜디오 · 감사 · SOTA 방어막 (`30 ~ 36`)
 - **방어막 등급**: 🔍 단순조회 전용 모듈 (Read-Only Lookup)
-- **핵심 요약**: ZZ-OS [35] 공식 ZZ-OPENSOURCE 오픈소스 기술 일람 조회 엔진(/zz35opensourceli · /zzopensourceli · /zz오픈소스목록 · /zz오픈소스목록_적용기법). /zz19opensource(/zzopensource)에 등록된 전 분야 SOTA 오픈소스 기술 목록·절감 효과·대체 유료 API를 단일 원천에서 실시간 리스트업한다.
+- **핵심 요약**: /zz19opensource 등록 전 분야 SOTA 오픈소스 기술 목록·절감효과·대체 API 실시간 조회. (/zz35opensourceli · /zz오픈소스목록)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,28 +39,23 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 4조 1셋트 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz35opensourceli`**
-> - **영문형**: **`/zzopensourceli`** *(통용: `/zzopensourcelist`)*
-> - **한글형**: **`/zz오픈소스목록`**
-> - **적용기법·법적근거형**: **`/zz오픈소스목록_적용기법`**
-> - **연동 원천**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\scripts\zzopensource_engine.py`
-> - **자립 실행 엔진**: `./scripts/zzopensourceli_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
-
----
+> **공식 4조 1셋트**: `/zz35opensourceli` · `/zzopensourceli` · `/zz오픈소스목록` · `/zz오픈소스목록_적용기법`  
+> **자립 실행 엔진**: [scripts/zzopensourceli_engine.py](./scripts/zzopensourceli_engine.py) *(Python 3 stdlib · `$0`)*
 
 ## 1. 호출 즉시 실행 프로토콜
-
 ```powershell
-# 1) /zzopensource 등록 전체 오픈소스 기술 일람 출력 (기본 실행)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py"
-
-# 2) 특정 분야 번호 상세 조회 (예: 11번 나노바나나3)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --domain 11
-
-# 3) 키워드 필터 검색
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli\scripts\zzopensourceli_engine.py" --filter "flux"
 ```
+
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
+
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz35opensourceli" --with-opensource`)
 
 ---
 

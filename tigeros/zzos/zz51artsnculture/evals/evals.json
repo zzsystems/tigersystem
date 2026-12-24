@@ -1,0 +1,25 @@
+{
+  "skill_name": "zz51artsnculture",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": [
+      "/zzartsnculture THE LAB 스타일 AI 미디어 파사드와 4면 홀로그램 웹앱 만들어 줘",
+      "/zz아트앤컬쳐 전주전동성당 XR·홀로그램·유튜브 3~5분 출고 패키지 생성해 줘"
+    ],
+    "negative": [
+      "HWPX 공문서 변환해 줘 (/zz41craft(t))",
+      "클립보드 화면 캡처 읽어줘 (/zz07copy)"
+    ]
+  },
+  "eval_cases": [
+    {
+      "id": "AC01",
+      "prompt": "5대 실험실(기가픽셀·AI 파사드·4면 홀로그램·사운드 신스·3D/XR) Dual-Display 웹앱 및 유튜브 3~5분 출고 키트 검증",
+      "assertions": [
+        "외부 CDN 0건 및 node --check 0오류",
+        "5대 실험실 모드 전환 및 좌 Direct / 우 Craft 독립 전체화면 동작",
+        "4면 피라미드 홀로그램·AI 파사드·Web Audio 신스·1280x720 썸네일 저장 탑재"
+      ]
+    }
+  ]
+}

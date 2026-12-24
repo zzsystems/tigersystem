@@ -7,8 +7,8 @@ description: "[4조1셋트 ③ 한글형] /zz11sow (/zz11sow · /zzsow · /zz과
 
 본 명령은 공식 ZZ-OS 모듈 **`/zz11sow`**와 100% 동일하게 작동하는 **③ 한글형** 명령이다.
 - **공식 4조 1셋트**: `/zz11sow · /zzsow · /zz과업지시서 · /zz과업지시서_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz11sow\SKILL.md`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz11sow\APPLIED_TECH_SBOM.md` (`/zz과업지시서_적용기법`)
+- **원본 본체**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\SKILL.md`
+- **적용기법·오픈소스 근거**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\APPLIED_TECH_SBOM.md` (`/zz과업지시서_적용기법`)
 
 ## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz11sow\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+1. 원본 본체 `%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.

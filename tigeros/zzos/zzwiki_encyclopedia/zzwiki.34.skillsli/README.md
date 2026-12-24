@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.34.skillsli`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 3) 특화 스튜디오 · 감사 · SOTA 방어막 (`30 ~ 36`)
 - **방어막 등급**: 🔍 단순조회 전용 모듈 (Read-Only Lookup)
-- **핵심 요약**: ZZ-OS [34] 공식 ZZ-SKILLS 영구 스킬 금고 일람 조회 엔진(/zz34skillsli · /zzskillsli · /zz스킬목록 · /zz스킬목록_적용기법). %USERPROFILE%\\tigersystem\\tigeros\\zzskills에 등록된 모든 영구 스킬([0001]~[9999])의 번호·슬래시 명령어·핵심 기능을 즉시 리스트업한다.
+- **핵심 요약**: tigeros/zzskills 영구 금고([0001~9999]) 등록 스킬 번호·명령어·핵심기능 일람 조회. (/zz34skillsli · /zz스킬목록)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,24 +39,22 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 4조 1셋트 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz34skillsli`**
-> - **영문형**: **`/zzskillsli`** *(통용: `/zzskillslist`)*
-> - **한글형**: **`/zz스킬목록`**
-> - **적용기법·법적근거형**: **`/zz스킬목록_적용기법`**
-> - **자립 실행 엔진**: `./scripts/zzskillsli_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개)*
-
----
+> **공식 4조 1셋트**: `/zz34skillsli` · `/zzskillsli` · `/zz스킬목록` · `/zz스킬목록_적용기법`  
+> **자립 실행 엔진**: [scripts/zzskillsli_engine.py](./scripts/zzskillsli_engine.py) *(Python 3 stdlib · `$0`)*
 
 ## 1. 호출 즉시 실행 프로토콜
-
 ```powershell
-# 1) /zzskills 등록 전체 영구 스킬 리스트업 (기본 실행)
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz34skillsli\scripts\zzskillsli_engine.py"
-
-# 2) 키워드 필터 검색
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz34skillsli\scripts\zzskillsli_engine.py" --filter "로봇"
 ```
+
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
+
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz34skillsli" --with-opensource`)
 
 ---
 

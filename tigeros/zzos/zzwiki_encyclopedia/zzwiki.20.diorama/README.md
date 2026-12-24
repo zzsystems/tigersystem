@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.20.diorama`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 1) 코어 인프라 · 작업 오케스트레이션 · 관제 (`01 ~ 21`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
-- **핵심 요약**: ZZ-OS [20] 공식 둥근원반 디오라마 3D/VR 시뮬레이션 공간 생성·자산화 엔진(/zz20diorama · /zzdiorama · /zz디오라마). $0 오픈소스(Three.js·WebXR·SBS 입체시·Web Audio 3D) 기반으로 공중부양 둥근 원반 + A·B·C 포장코스 + 12대 실물 장애물 + 실제 3D 축구장·골프장·빌딩·관제타워·헬기장·소나무숲 + 전체화면(F)/작게하기(ESC) + Ultra Project Genie 투영 슬롯이 완비된 3D/VR 시뮬레이터를 1초 만에 복제·생성한다.
+- **핵심 요약**: 공중부양 둥근 원반 3D/VR 디오라마 시뮬레이터(Three.js·WebXR·전체화면 F/ESC) 1초 생성. (/zz20diorama · /zz디오라마)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,48 +39,25 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 3벌식 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz20diorama`**
-> - **영문형**: **`/zzdiorama`**
-> - **한글형**: **`/zz디오라마`**
-> - **자립 실행 엔진**: `./scripts/zzdiorama_engine.py` *(Python 3 표준 라이브러리 전용 · 외부 패키지 0개 · 유료 API `$0.00`)*
-> - **봉인 마스터 템플릿**: `./templates/circular_disc_vr_master.html` *(Chrome WebGL `0-Error` · 개발항목 `18/18 PASS` 실측 검증본)*
+> **공식 4조 1셋트**: `/zz20diorama` · `/zzdiorama` · `/zz디오라마` · `/zz디오라마_적용기법`  
+> **자립 실행 엔진**: [scripts/zzdiorama_engine.py](./scripts/zzdiorama_engine.py) *(Python 3 stdlib · `$0`)*
+> **Dual-Display 표준**: 상단 공통 입력 ➔ 하단 좌(`Direct`) / 우(`Craft`) + 각 패널 `[ ⛶ 전체화면 ]` · 3단계 출고(모두아이·AWS·유튜브)
 
----
-
-## 1. 핵심 내장 아키텍처 (무료/프로 수강생 100% 재현 + Ultra 강사 투영 옵션)
-
-1. **공중 부양 둥근 원반(Circular Floating Turntable Disc)**:
-   - 발광 메탈릭 베젤 · 외곽 나침반 링(`000°~360°`) · 정지 안정 기본 시점(`원반회전 기본 OFF` — 어지러움 `0%`) · 드래그/휠/`WASD` 자유 오빗.
-2. **A · B · C 3대 전용 포장코스 + 12대 실물 3D 장애물**:
-   - **`🟢 A코스(외곽 우회)`**: 공사 라바콘 · 도로 바리케이드 · 낙석 바위 · 모래주머니 진지 ➔ **S커브 측면 우회(`DETOUR`)**
-   - **`🔵 B코스(중간 험지)`**: 폭우 침수 웅덩이(**점프**) · 저상 포복 터널 게이트(**저상 포복**) · 이중 허들(**점프**) · 공사 콘(**우회**)
-   - **`🟠 C코스(내부 복합)`**: 3D 아치형 경사 다리(**경사 등반**) · 타이어 험지(**점프**) · 레이더 보안 아치(**은신 포복**) · 중앙 암석(**우회**)
-3. **실제 3D 건축물·구장 공원 배치 (트랙 사이 전용 구역 · 침범 0%)**:
-   - 중앙 **전술 관제타워(회전 레이더)** · **전술 축구장(잔디·골대·조명탑·관중석)** · **골프장 코스(페어웨이·벙커·연못·빨간깃발·클럽하우스)** · **지휘본부/AI 관제빌딩** · **헬기장·격납고** · **로봇 연구동·막사** · **3D 소나무 숲**.
-4. **멀티 VR & 공간 제어 + Ultra Project Genie 투영 슬롯**:
-   - `🛸 3D원반(디오라마)` · `🐕 1인칭FPV(파노라마)` · `🥽 VR입체시(SBS 64mm)` · `🛰️ 위성수직` · `🕶️ WebXR VR(Quest 3/Vision Pro)`
-   - **`⛶ 전체화면(F)`** (상단 전용 퀵바 포함) · **`🗕 작게하기(ESC)`** · **`🐕 24대 정돈 / 100대 전군`** 전환
-   - **Ultra 강사용 Project Genie 영상(MP4/WebM) & 무료 위성사진(PNG/JPG) 드래그&드롭 원반 투영 슬롯** + 5대 작전지역 시드 프롬프트 원클릭 복사.
-   - **5대 악조건(재밍·폭우·-30°C·레이더·뉴런15%) 3D 파티클 + `$0` Web Audio 공간음향** + **804W ANN · 5R 교대진화 · 18항목 체크리스트**.
-
----
-
-## 2. 호출 즉시 실행 프로토콜
-
+## 1. 호출 즉시 실행 프로토콜
 ```powershell
-# 1) 현재 프로젝트(또는 지정 폴더)에 신규 둥근원반 3D/VR 시뮬레이터 HTML 즉시 생성 (무덮어쓰기 자동 채번)
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz20diorama\scripts\zzdiorama_engine.py"
 python "<본_스킬폴더>\scripts\zzdiorama_engine.py" generate --dir "<대상폴더>" --title "<시뮬레이션_제목>"
-
-# 2) 특정 기본 지형(dmz|coast|mountain|urban|campus) 지정 생성
 python "<본_스킬폴더>\scripts\zzdiorama_engine.py" generate --dir "<대상폴더>" --title "백령도 해안 원반 VR" --preset coast
-
-# 3) 봉인된 마스터 템플릿 무결성(SHA-256 · 용량) 확인
 python "<본_스킬폴더>\scripts\zzdiorama_engine.py" info
-
-# 4) 둥근원반 디오라마 3D/VR 공간 표준 규격서 출력
-python "<본_스킬폴더>\scripts\zzdiorama_engine.py" spec
 ```
+
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md) · [references/GRAPH_SPEC.json](./references/GRAPH_SPEC.json)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
+
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz20diorama" --with-opensource`)
 
 ---
 

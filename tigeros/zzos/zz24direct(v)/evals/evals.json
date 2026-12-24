@@ -1,0 +1,44 @@
+{
+  "skill_name": "zz24direct(v)",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": [
+      "/zzdirect(v)로 10인 멀티보이스 한국어 MP4 영상 생성해 줘",
+      "/zz다이렉트(v)로 장편 영상을 30분 샤딩 복제하고 9:16 쇼츠로 만들어 줘",
+      "/zz다이렉트(v)로 MuseTalk 1.5 + F5-TTS SOTA 립싱크 키트 패키징해 줘",
+      "/zz다이렉트(v)_적용기법 확인해 줘"
+    ],
+    "negative": [
+      "3D 썸네일 이미지 그려줘 (/zz23direct(d))",
+      "과업지시서 작성해 줘 (/zz11sow)",
+      "PPT 슬라이드 제작해 줘 (/zz28direct(ps))"
+    ]
+  },
+  "eval_cases": [
+    {
+      "id": "DV01",
+      "prompt": "10인 멀티보이스 + 속마음 Lip-Close Lock 비디오 생성(generate --multi-voice)",
+      "assertions": [
+        "다중 한국어 성우(InJoon/HyunsuMultilingual/SunHi) 스위칭 H.264/AAC MP4 및 QA PASS",
+        "lip_lock_timeline.json 내 속마음 구간 lip_close_locked_frames > 0 실측",
+        ".srt/.ass 자막 화자라벨 0건 및 0-Tofu PASS"
+      ]
+    },
+    {
+      "id": "DV02",
+      "prompt": "vf09 장편 샤딩 무드리프트 비디오 복제(clone --shard-sec)",
+      "assertions": [
+        "2개 이상 샤드 분할 복제 + FFmpeg 무손실 병합 MP4 생성",
+        "원본 대비 싱크 드리프트 <= 0.05s 및 QA PASS"
+      ]
+    },
+    {
+      "id": "DV03",
+      "prompt": "2026 SOTA(MuseTalk 1.5·LivePortrait·F5-TTS) Modal≡HF+Colab 3중 키트(lipsync-pack)",
+      "assertions": [
+        "sota_lipsync_bundle.zip, modal_sota_video_gpu.py, hf_peer_client.py, sota_colab_musetalk_f5tts.ipynb 일괄 생성",
+        "AST 문법오류 0건, 유효 .ipynb JSON, 유료 API 키 하드코딩 0건"
+      ]
+    }
+  ]
+}

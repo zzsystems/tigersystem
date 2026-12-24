@@ -10,8 +10,8 @@ description: "ZZ-OS [28] 공식 zz하늘다이빙 독립형 제로샷 음성 Win
 > - **영문형**: **`/zzhada`**
 > - **한글형**: **`/zz하늘다이빙`** · **`/zz하다`**
 > - **Vercel 공식 시작페이지 URL**: **`https://zz-hada.vercel.app`** *(로고 클릭 → `zzhada://start` → 내 PC 로컬 에이전트 & 플로팅 미니바 즉시 기동)*
-> - **로컬 에이전트 본체**: `C:\Users\note\TigerSYSTEM\tiger&d\rnd06_20261216_스카이다이브\result\zz28hada\zzhada_agent.py`
-> - **원클릭 실행 배치**: `C:\Users\note\TigerSYSTEM\tiger&d\rnd06_20261216_스카이다이브\result\zz28hada\start_zzhada.bat`
+> - **로컬 에이전트 본체**: `%USERPROFILE%\TigerSYSTEM\tiger&d\rnd06_20261216_스카이다이브\result\zz28hada\zzhada_agent.py`
+> - **원클릭 실행 배치**: `%USERPROFILE%\TigerSYSTEM\tiger&d\rnd06_20261216_스카이다이브\result\zz28hada\start_zzhada.bat`
 
 ## 1. 핵심 설계 철학
 1. **제로샷 범용 제어**: 기능을 하나씩 하드코딩하지 않고, **눈(`mss` 화면캡처 + Windows UI Automation 0.05초 좌표추출) + 귀(Web Speech 한국어 음성) + 교체식 두뇌 + 손(`PyAutoGUI` + 한글 클립보드 안전입력)**으로 모든 Windows 앱·웹사이트를 말로 제어한다.
@@ -22,8 +22,8 @@ description: "ZZ-OS [28] 공식 zz하늘다이빙 독립형 제로샷 음성 Win
 ## 2. 즉시 실행 프로토콜
 ```powershell
 # 1) zz하늘다이빙 로컬 에이전트 + 플로팅 미니바 + Vercel 시작페이지 일괄 실행
-python "C:\Users\note\tigersystem\tigeros\zzos\zz28hada\scripts\zzhada_launch.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz28hada\scripts\zzhada_launch.py"
 
 # 2) 로컬 에이전트만 백그라운드 실행 (웹페이지 로고 클릭 대기)
-python "C:\Users\note\tigersystem\tigeros\zzos\zz28hada\scripts\zzhada_launch.py" --no-browser
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz28hada\scripts\zzhada_launch.py" --no-browser
 ```

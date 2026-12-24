@@ -8,7 +8,7 @@ import time
 import urllib.request
 import webbrowser
 
-AGENT_DIR = pathlib.Path(r"C:\Users\note\TigerSYSTEM\tiger&d\rnd06_20261216_스카이다이브\result\zz28hada")
+AGENT_DIR = pathlib.Path(r"%USERPROFILE%\TigerSYSTEM\tiger&d\rnd06_20261216_스카이다이브\result\zz28hada")
 VENV_PY = AGENT_DIR / ".venv" / "Scripts" / "python.exe"
 AGENT_PY = AGENT_DIR / "zzhada_agent.py"
 VERCEL_URL = "https://zz-hada.vercel.app"

@@ -1,0 +1,15 @@
+{
+  "schema_version": "3.0",
+  "id": "zz52pertcpm",
+  "no": "52",
+  "en": "zzpertcpm",
+  "ko": "zz공정도",
+  "tech": "zz공정도_적용기법",
+  "tier": "zzos",
+  "category": "kernel_planning_cad",
+  "standards": ["KS A 0005", "ISO 5457", "ISO 7200", "KS A 0106"],
+  "paper_size": "A3 Landscape (420x297mm)",
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-23"
+}

@@ -1,0 +1,11 @@
+{
+  "skill_name": "zz38craft(v)",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": ["/zzcraft(v)로 9:16 건축쇼츠와 16:9 시네마 마스터 제작해 줘", "/zz장인정신(v) 카트리지 장착 Dual-Display 영상 콘솔 빌드해 줘"],
+    "negative": ["4-Layer 포스터 디자인해 줘 (/zz37craft(d))", "디스크 용량 검사해 줘 (/zz13xray)"]
+  },
+  "eval_cases": [
+    { "id": "V01", "prompt": "(v) Dual-Display 콘솔 + zzskill[0001] 카트리지 연동 검증", "assertions": ["외부 CDN 0건 및 node --check 0오류", "화자라벨([해설]:) 0건 자동 제거 및 -12dB 오토더킹 검증", "좌 Direct(v) / 우 Craft(v) 독립 전체화면 토글 동작"] }
+  ]
+}

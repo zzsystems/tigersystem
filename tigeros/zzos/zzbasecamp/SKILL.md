@@ -1,15 +1,21 @@
 ---
 name: zzbasecamp
-description: "[4조1셋트 ② 영문형] /zz01basecamp (/zz01basecamp · /zzbasecamp · /zz베이스캠프 · /zz베이스캠프_적용기법) 동일 실행 단축 명령. ZZ-OS [01] 공식 베이스캠프 구축 엔진(/zz01basecamp · /zzbasecamp · /zz베이스 · /zz베이스캠프). 빈 최상위 폴더에 패턴(예: mvp00~19, BS00~99, 단일)을 입력받아 다중 서브폴더 + 각 4대 폴더(c"
+description: "프로젝트 베이스캠프·5대 폴더(conversation/prompt/zzcopy/result/upload)·채번 감사 일괄 구축. (/zzbasecamp · /zz베이스캠프)"
 ---
 
-# /zzbasecamp (4조 1셋트 ② 영문형 ➔ /zz01basecamp)
+# /zzbasecamp (= /zz베이스캠프 · 관리번호 #01 `/zz01basecamp`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz01basecamp`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz01basecamp · /zzbasecamp · /zz베이스캠프 · /zz베이스캠프_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz01basecamp\SKILL.md`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz01basecamp\APPLIED_TECH_SBOM.md` (`/zz베이스캠프_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzbasecamp`** *(한글형: `/zz베이스캠프` · 관리·레퍼런스 원본: `zzos/zz01basecamp/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz01basecamp\APPLIED_TECH_SBOM.md` (`/zz베이스캠프_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz01basecamp\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
-2. **[절대 헌법] `conversation/` 100% 토씨 무손실 원문 원칙**: `conversation/` 저장 시 요약·생략을 절대 금지하며 `transcript_full.jsonl` 기반 전 턴·도구호출·실행결과 100% 원문 보존을 강제한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz01basecamp\scripts\zzbasecamp_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz01basecamp\scripts\zzbasecamp_engine.py" init --dir "<대상폴더>" --pattern "BS00~99"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz01basecamp\scripts\zzbasecamp_engine.py" init --dir "<대상폴더>" --mode all
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz01basecamp\scripts\zzbasecamp_engine.py" audit --dir "<대상폴더>" --recursive
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz01basecamp\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz01basecamp\references\`

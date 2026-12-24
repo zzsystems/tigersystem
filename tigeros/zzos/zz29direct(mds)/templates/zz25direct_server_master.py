@@ -32,7 +32,7 @@ ZZCOPY_DIR = PROJECT_ROOT / "zzcopy"
 MEDIA_DIR = RESULT_DIR / "media"
 STUDIO_HTML = HERE / "[031]_zz25direct_v2_studio.html"
 BRAINSTORM_HTML = HERE / "[032]_zz26brainstorming_v2_studio.html"
-ZZCOPY_ENGINE = pathlib.Path(r"C:\Users\note\.gemini\config\skills\zz07copy\scripts\zzcopy_engine.py")
+ZZCOPY_ENGINE = pathlib.Path(r"%USERPROFILE%\.gemini\config\skills\zz07copy\scripts\zzcopy_engine.py")
 
 
 def list_zzcopy_images():

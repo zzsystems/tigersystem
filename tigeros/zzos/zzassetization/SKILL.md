@@ -1,14 +1,20 @@
 ---
 name: zzassetization
-description: "[4조1셋트 ② 영문형] /zz14assetization (/zz14assetization · /zzassetization · /zz자산등록 · /zz자산등록_적용기법) 동일 실행 단축 명령. ZZ-OS [14] 공식 영구 기법·스킬 자산등록 입구(/zz14assetization · /zzassetization · /zz자산등록). 작업/기법을 Antigravity 특화 네이티브 스킬로 리메이크해 [15] /zz15skills(/zzskil"
+description: "검증된 기법을 네이티브 스킬로 리메이크해 /zz15skills 금고([0001~9999])에 SHA-256 봉인 등록. (/zzassetization · /zz자산등록)"
 ---
 
-# /zzassetization (4조 1셋트 ② 영문형 ➔ /zz14assetization)
+# /zzassetization (= /zz자산등록 · 관리번호 #14 `/zz14assetization`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz14assetization`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz14assetization · /zzassetization · /zz자산등록 · /zz자산등록_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz14assetization\SKILL.md`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz14assetization\APPLIED_TECH_SBOM.md` (`/zz자산등록_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzassetization`** *(한글형: `/zz자산등록` · 관리·레퍼런스 원본: `zzos/zz14assetization/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz14assetization\APPLIED_TECH_SBOM.md` (`/zz자산등록_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz14assetization\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz14assetization\scripts\zzassetization_bridge.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz14assetization\scripts\zzassetization_bridge.py" list
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz14assetization\scripts\zzassetization_bridge.py" register `
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz14assetization\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz14assetization\references\`

@@ -1,0 +1,19 @@
+{
+  "graph_id": "zz55gamechanger_graph_v1",
+  "owner": "zz55gamechanger (/zzgamechanger · /zz게임체인저)",
+  "entry": "S0_SCAN_DISRUPTOR",
+  "exit": "S4_PROMOTE_ZZAGY",
+  "nodes": [
+    {"id": "S0_SCAN_DISRUPTOR", "desc": "/zzlatest 레이더 또는 사용자 제보로 파괴적 패러다임 포착"},
+    {"id": "S1_REA_DECONSTRUCT", "desc": "기존 질서(둑)·파괴 본질·$0 오픈소스 거인·지휘 어댑터 3계층 역설계"},
+    {"id": "S2_CLEANROOM_BLUEPRINT", "desc": "Direct/Craft 양분할 Clean-Room SOTA >=100% 청사진 및 금고 봉인"},
+    {"id": "S3_TIGERBOT_BENCHMARK", "desc": "/zztigerbot + /zzsota + /zzopensource + /zzdod 실측 검증"},
+    {"id": "S4_PROMOTE_ZZAGY", "desc": "ZZ_ASSET_LEDGER.json 승격 ➔ /zzllm · /zzagy · /zz기업agy 영구 무장"}
+  ],
+  "edges": [
+    {"from": "S0_SCAN_DISRUPTOR", "to": "S1_REA_DECONSTRUCT"},
+    {"from": "S1_REA_DECONSTRUCT", "to": "S2_CLEANROOM_BLUEPRINT"},
+    {"from": "S2_CLEANROOM_BLUEPRINT", "to": "S3_TIGERBOT_BENCHMARK"},
+    {"from": "S3_TIGERBOT_BENCHMARK", "to": "S4_PROMOTE_ZZAGY"}
+  ]
+}

@@ -1,15 +1,19 @@
 ---
 name: zzcraft(m)
-description: "[4조1셋트 ② 영문형] /zz39craft(m) (/zz39craft(m) · /zzcraft(m) · /zz장인정신(m) · /zz장인정신(m)_적용기법) 동일 실행 단축 명령 — 전통 장인 방식 음악·스템·MIDI·방송마스터링 마스터 엔진(/zzsota & /zzopensource 동등·초월 $0 Clean-Room)."
+description: "AI 작곡·6-Stem 분리·MIDI 전사·EBU R128 마스터링 7단계 장인 음악 마스터 엔진. (/zzcraft(m) · /zz장인정신(m))"
 ---
 
-# /zzcraft(m) (4조 1셋트 ② 영문형 ➔ /zz39craft(m))
+# /zzcraft(m) (= /zz장인정신(m) · 관리번호 #39 `/zz39craft(m)`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz39craft(m)`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz39craft(m) · /zzcraft(m) · /zz장인정신(m) · /zz장인정신(m)_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\SKILL.md`
-- **실행 엔진**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py"`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\APPLIED_TECH_SBOM.md` (`/zz장인정신(m)_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzcraft(m)`** *(한글형: `/zz장인정신(m)` · 관리·레퍼런스 원본: `zzos/zz39craft(m)/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\APPLIED_TECH_SBOM.md` (`/zz장인정신(m)_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz39craft(m)\SKILL.md`의 7단계 전통 장인 음악·스템·MIDI 마스터 파이프라인과 `/zzsota` & `/zzopensource` 이중 방어막을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\scripts\zzcraft_m_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zz_dual_hub_builder.py" build --domain m --out-dir "<출력폴더>"
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz39craft(m)\references\`

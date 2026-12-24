@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>/zz24direct(v) v3.1 — SOTA 비디오 생성 · 장편복제 · 멀티보이스 · 립싱크 스튜디오</title>
+  <style>
+    :root {
+      --bg:#070c18; --surface:#10182b; --surface2:#17223d; --border:#27375f;
+      --text:#eef3ff; --muted:#97a9d1; --cyan:#22d3ee; --amber:#f59e0b; --green:#34d399; --rose:#fb7185;
+    }
+    [data-theme="light"] {
+      --bg:#f2f6fc; --surface:#ffffff; --surface2:#edf2fb; --border:#cfdbee;
+      --text:#0f172a; --muted:#475569; --cyan:#0284c7; --amber:#d97706; --green:#059669; --rose:#e11d48;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 18px; background:var(--surface); border-bottom:1px solid var(--border); }
+    .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(34,211,238,0.14); color:var(--cyan); border:1px solid var(--border); }
+    .badge.ok { color:var(--green); background:rgba(52,211,153,0.14); border-color:rgba(52,211,153,0.45); }
+    h1 { margin:0; font-size:17px; letter-spacing:-0.02em; }
+    button, select, input[type="text"], textarea { font-family:inherit; color:var(--text); background:var(--surface2); border:1px solid var(--border); border-radius:9px; padding:8px 11px; font-size:13px; }
+    button { cursor:pointer; font-weight:700; }
+    button:hover { border-color:var(--cyan); }
+    button.primary { background:linear-gradient(135deg,#2563eb,#06b6d4); color:#fff; border:none; padding:9px 16px; }
+    button.primary:disabled { opacity:0.55; cursor:wait; }
+    .top-panel { margin:12px 18px 8px; padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:14px; display:flex; flex-direction:column; gap:10px; }
+    .grid-top { display:grid; grid-template-columns:165px 1fr 160px 185px auto; gap:8px; }
+    .row-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); }
+    .pill { padding:3px 8px; border-radius:7px; border:1px solid var(--border); background:var(--surface2); }
+    .pill.done { border-color:var(--green); color:var(--green); }
+    .split { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:4px 18px 14px; }
+    .pane { background:var(--surface); border:1px solid var(--border); border-radius:14px; display:flex; flex-direction:column; overflow:hidden; }
+    .pane.direct { border-top:3px solid var(--cyan); }
+    .pane.craft { border-top:3px solid var(--amber); }
+    .pane.pseudo-fs { position:fixed; inset:0; z-index:9999; border-radius:0; width:100vw; height:100vh; }
+    .pane-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px; background:var(--surface2); border-bottom:1px solid var(--border); }
+    .pane-head strong { display:block; font-size:14px; }
+    .pane-head span { font-size:12px; color:var(--muted); }
+    .pane-body { flex:1; padding:14px; overflow:auto; display:flex; flex-direction:column; gap:11px; }
+    .video-stage { background:#040711; border:1px solid var(--border); border-radius:12px; padding:10px; min-height:260px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+    video { width:100%; max-height:360px; border-radius:8px; background:#000; }
+    .card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:11px 13px; font-size:13px; display:flex; flex-direction:column; gap:8px; }
+    .card h3 { margin:0; font-size:13px; color:var(--cyan); }
+    .pane.craft .card h3 { color:var(--amber); }
+    .ctrl-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; }
+    .ctrl-row input[type="range"] { flex:1; min-width:120px; }
+    pre { margin:0; padding:10px; border-radius:8px; background:var(--bg); border:1px solid var(--border); font-size:11.5px; overflow:auto; max-height:175px; white-space:pre-wrap; word-break:break-all; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; }
+    footer { margin:0 18px 14px; padding:10px 14px; background:var(--surface); border:1px solid var(--border); border-radius:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); }
+    @media (max-width:980px) { .split, .grid-top { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="badge">/zz24direct(v) v3.1 · SOTA</span>
+      <h1>실전 비디오 생성 · 장편복제 · 10인 보이스 · SOTA 립싱크</h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="badge" id="healthBadge">로컬 엔진 확인 중...</span>
+      <button type="button" id="btnTheme">테마 전환</button>
+    </div>
+  </header>
+
+  <section class="top-panel" aria-label="공통 입력 패널">
+    <div class="grid-top">
+      <select id="taskMode" aria-label="작업 모드">
+        <option value="generate">🎬 실전 비디오 생성</option>
+        <option value="clone">🔁 실전 비디오 복제</option>
+        <option value="voice">🎙️ 10인 멀티보이스</option>
+        <option value="lipsync-pack">👄 SOTA 립싱크 키트</option>
+      </select>
+      <input type="text" id="mainInput" value="TigerOS v3.0 실전 비디오 생성과 복제 표준" placeholder="생성 주제 또는 복제할 원본 MP4 경로/URL 입력" />
+      <select id="ratioSelect" aria-label="화면 비율">
+        <option value="16:9">16:9 와이드 (720p)</option>
+        <option value="9:16">9:16 쇼츠 (720×1280)</option>
+      </select>
+      <select id="voiceSelect" aria-label="한국어 신경망 성우">
+        <option value="ko-KR-SunHiNeural">여성: 선희 (SunHi)</option>
+        <option value="ko-KR-InJoonNeural">남성: 인준 (InJoon)</option>
+        <option value="en-US-AriaNeural">영어: Aria (US)</option>
+      </select>
+      <button type="button" class="primary" id="btnRun">▶ 실전 MP4 실행</button>
+    </div>
+    <div class="row-bar">
+      <div>
+        <span>파이프라인:</span>
+        <span class="pill" id="st1">1.입력/분석</span> →
+        <span class="pill" id="st2">2.edge-tts/Whisper</span> →
+        <span class="pill" id="st3">3.Pillow/OpenCV</span> →
+        <span class="pill" id="st4">4.FFmpeg H.264/AAC</span> →
+        <span class="pill" id="st5">5.QA 0-Drift</span>
+      </div>
+      <span id="statusText">대기 중 · 외부 CDN 0건 · $0 로컬 실행</span>
+    </div>
+  </section>
+
+  <main class="split">
+    <article class="pane direct" id="paneDirect">
+      <div class="pane-head">
+        <div><strong>⚡ DIRECT(v) — 원클릭 실전 MP4 출력 (/zz24direct(v))</strong><span>실제 H.264/AAC MP4 · edge-tts 한국어 음성 · 0.00초 싱크 자막</span></div>
+        <button type="button" class="fs-btn" data-target="paneDirect">[ ⛶ 전체화면 ]</button>
+      </div>
+      <div class="pane-body">
+        <div class="video-stage">
+          <video id="videoPlayer" controls playsinline></video>
+          <div id="videoPlaceholder" style="font-size:12.5px;color:var(--muted);">상단 [▶ 실전 MP4 실행]을 누르면 로컬 FFmpeg·edge-tts로 생성/복제된 실제 MP4가 즉시 재생됩니다.</div>
+        </div>
+        <div class="card">
+          <h3>실측 산출물 &amp; QA 결과</h3>
+          <div class="btn-row">
+            <a id="dlMp4" style="display:none;color:var(--green);font-weight:700;text-decoration:none;border:1px solid var(--green);padding:6px 12px;border-radius:8px;" download>⬇ 실제 MP4 다운로드</a>
+            <button type="button" id="btnCopyCli">📋 동일 CLI 명령 복사</button>
+          </div>
+          <pre id="runLog">준비 완료. 로컬 스튜디오 서버(zzdirect_v_engine.py studio) 연결 시 버튼 클릭만으로 실제 MP4를 렌더링합니다.</pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="pane craft" id="paneCraft">
+      <div class="pane-head">
+        <div><strong>🛠️ CRAFT(v) — 복제·더빙·마스킹 정밀 제어 (/zz38craft(v) 연동)</strong><span>Whisper 자막추출 · 9:16 스마트크롭 · 원본자막 ROI 마스킹 · 오토더킹</span></div>
+        <button type="button" class="fs-btn" data-target="paneCraft">[ ⛶ 전체화면 ]</button>
+      </div>
+      <div class="pane-body">
+        <div class="card">
+          <h3>복제(Clone) &amp; 오디오 마스터링 파라미터</h3>
+          <div class="ctrl-row">
+            <label for="cloneMode">복제 모드:</label>
+            <select id="cloneMode">
+              <option value="dub">dub (원본 영상 유지 + 한국어 더빙/자막)</option>
+              <option value="shorts916">shorts916 (9:16 스마트 크롭 + 더빙/자막)</option>
+              <option value="restyle">restyle (시네마 톤 보정 + 더빙/자막)</option>
+            </select>
+            <label><input type="checkbox" id="chkKeepBgm" /> 원본 오디오 배경 유지</label>
+            <label><input type="checkbox" id="chkMultiVoice" /> 10인 멀티보이스(vf08)</label>
+            <label>장편 샤딩(분): <input type="text" id="inpShardMin" value="0" style="width:52px;padding:4px 6px;" /></label>
+          </div>
+          <div class="ctrl-row">
+            <span>BGM 오토더킹</span>
+            <input type="range" id="rngDuck" min="-20" max="-6" value="-14" />
+            <b id="valDuck">-14 dB</b>
+          </div>
+          <div class="ctrl-row">
+            <span>하단 원본자막 ROI 마스킹</span>
+            <input type="range" id="rngMask" min="0" max="28" value="0" />
+            <b id="valMask">0% (OFF)</b>
+          </div>
+        </div>
+        <div class="card">
+          <h3>동등 CLI 실행 명령 (헤드리스 자동화)</h3>
+          <pre id="cliPreview"></pre>
+        </div>
+        <div class="card">
+          <h3>.ass 시네마틱 자막 (화자라벨 0건 자동 정화)</h3>
+          <pre id="assPreview">실행 완료 후 생성된 .ass 자막 원문이 이곳에 표시됩니다.</pre>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>/zz24direct(v) · /zzdirect(v) · /zz다이렉트(v) · /zz다이렉트(v)_적용기법 | FFmpeg · edge-tts · Whisper · OpenCV · Pillow</span>
+    <span>외부 CDN 0건 · 타사 복제 0건 · $0 Clean-Room</span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var isHttp = location.protocol === "http:" || location.protocol === "https:";
+      var state = { serverReady: false, fsPane: null };
+
+      function updateCliPreview() {
+        var mode = $("taskMode").value;
+        var inp = ($("mainInput").value || "").trim();
+        var voice = $("voiceSelect").value;
+        var duck = $("rngDuck").value;
+        var maskPct = Number($("rngMask").value);
+        var mvFlag = $("chkMultiVoice").checked ? " --multi-voice" : "";
+        var shardVal = Number($("inpShardMin").value || 0);
+        var shardFlag = shardVal > 0 ? (" --shard-min " + shardVal) : "";
+        var cmd = "";
+        if (mode === "generate") {
+          cmd = 'python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz24direct(v)\\scripts\\zzdirect_v_engine.py" generate --topic "' + inp + '" --ratio ' + $("ratioSelect").value + ' --voice ' + voice + mvFlag + ' --duck-db ' + duck + ' --out-dir ".\\result\\direct_v_out"';
+        } else if (mode === "clone") {
+          cmd = 'python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz24direct(v)\\scripts\\zzdirect_v_engine.py" clone --source "' + inp + '" --mode ' + $("cloneMode").value + ' --voice ' + voice + mvFlag + shardFlag + ($("chkKeepBgm").checked ? " --keep-bgm" : "") + ' --duck-db ' + duck + (maskPct > 0 ? " --mask-bottom " + (maskPct / 100).toFixed(2) : "") + ' --out-dir ".\\result\\direct_v_clone"';
+        } else if (mode === "voice") {
+          cmd = 'python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz24direct(v)\\scripts\\zzdirect_v_engine.py" voice --text "' + inp + '" --out-dir ".\\result\\direct_v_voice"';
+        } else {
+          cmd = 'python "%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz24direct(v)\\scripts\\zzdirect_v_engine.py" lipsync-pack --audio "' + inp + '" --out-dir ".\\result\\direct_v_sota_lipsync"';
+        }
+        $("cliPreview").textContent = cmd;
+      }
+
+      function setStage(doneCount) {
+        for (var i = 1; i <= 5; i++) {
+          var el = $("st" + i);
+          if (el) el.classList.toggle("done", i <= doneCount);
+        }
+      }
+
+      function checkHealth() {
+        if (!isHttp) {
+          $("healthBadge").textContent = "오프라인 미리보기 (CLI 복사 가능)";
+          return;
+        }
+        fetch("/api/health").then(function (r) { return r.json(); }).then(function (d) {
+          if (d && d.ok) {
+            state.serverReady = true;
+            var c = d.capabilities || {};
+            $("healthBadge").classList.add("ok");
+            $("healthBadge").textContent = "로컬 엔진 READY (FFmpeg:" + (c.ffmpeg ? "OK" : "NO") + " · TTS:" + ((c.edge_tts_py || c.edge_tts_cli) ? "OK" : "NO") + " · Whisper:" + (c.whisper_py ? "OK" : "NO") + ")";
+          }
+        }).catch(function () {
+          $("healthBadge").textContent = "스튜디오 서버 미연결 (CLI 모드)";
+        });
+      }
+
+      function runJob() {
+        updateCliPreview();
+        if (!isHttp || !state.serverReady) {
+          $("statusText").textContent = "로컬 서버 미실행 — 우측 CLI 명령을 복사해 실행하거나 studio 모드로 여세요.";
+          $("runLog").textContent = "[안내] 브라우저에서 직접 MP4를 렌더링하려면 터미널에서 아래 명령으로 스튜디오를 실행하세요:\npython \"%USERPROFILE%\\tigersystem\\tigeros\\zzos\\zz24direct(v)\\scripts\\zzdirect_v_engine.py\" studio";
+          return;
+        }
+        var mode = $("taskMode").value;
+        var payload = mode === "generate"
+          ? { topic: $("mainInput").value, ratio: $("ratioSelect").value, voice: $("voiceSelect").value, duck_db: Number($("rngDuck").value) }
+          : { source: $("mainInput").value, mode: $("cloneMode").value, voice: $("voiceSelect").value, keep_bgm: $("chkKeepBgm").checked, duck_db: Number($("rngDuck").value), mask_bottom: Number($("rngMask").value) / 100.0 };
+
+        $("btnRun").disabled = true;
+        setStage(2);
+        $("statusText").textContent = (mode === "generate" ? "실전 MP4 생성 중..." : "실전 MP4 복제·더빙 중...") + " (FFmpeg · edge-tts)";
+        $("runLog").textContent = "실행 중...\n" + JSON.stringify(payload, null, 2);
+
+        fetch(mode === "generate" ? "/api/generate" : "/api/clone", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          $("btnRun").disabled = false;
+          if (!d || !d.ok) {
+            $("statusText").textContent = "오류 발생: " + (d && d.error ? d.error : "알 수 없는 오류");
+            $("runLog").textContent = JSON.stringify(d, null, 2);
+            return;
+          }
+          var res = d.result;
+          setStage(5);
+          $("videoPlayer").src = res.video_url;
+          $("videoPlaceholder").style.display = "none";
+          $("dlMp4").href = res.video_url;
+          $("dlMp4").style.display = "inline-block";
+          $("assPreview").textContent = res.ass_text || "";
+          $("statusText").textContent = "완료! " + res.resolution + " · " + (res.duration_s || res.output_duration_s) + "s · QA=" + (res.qa_passed ? "PASS" : "CHECK");
+          $("runLog").textContent = JSON.stringify(res, null, 2);
+        }).catch(function (err) {
+          $("btnRun").disabled = false;
+          $("statusText").textContent = "통신 오류: " + String(err);
+        });
+      }
+
+      function toggleFullscreen(paneId) {
+        var pane = $(paneId);
+        if (!pane) return;
+        var active = document.fullscreenElement === pane || pane.classList.contains("pseudo-fs");
+        if (active) {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+          pane.classList.remove("pseudo-fs");
+          state.fsPane = null;
+        } else {
+          if (pane.requestFullscreen) {
+            pane.requestFullscreen().catch(function () { pane.classList.add("pseudo-fs"); });
+          } else {
+            pane.classList.add("pseudo-fs");
+          }
+          state.fsPane = paneId;
+        }
+        syncFsButtons();
+      }
+
+      function syncFsButtons() {
+        document.querySelectorAll(".fs-btn").forEach(function (btn) {
+          var pane = $(btn.getAttribute("data-target"));
+          var isFs = pane && (document.fullscreenElement === pane || pane.classList.contains("pseudo-fs"));
+          btn.textContent = isFs ? "[ ✕ 전체화면 닫기 ]" : "[ ⛶ 전체화면 ]";
+        });
+      }
+
+      $("btnTheme").addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+      });
+      $("taskMode").addEventListener("change", function () {
+        $("mainInput").placeholder = $("taskMode").value === "generate"
+          ? "생성할 영상 주제를 입력하세요"
+          : "복제할 원본 MP4 파일 경로 또는 URL을 입력하세요";
+        updateCliPreview();
+      });
+      ["mainInput", "ratioSelect", "voiceSelect", "cloneMode", "chkKeepBgm", "chkMultiVoice", "inpShardMin"].forEach(function (id) {
+        $(id).addEventListener("input", updateCliPreview);
+        $(id).addEventListener("change", updateCliPreview);
+      });
+      $("rngDuck").addEventListener("input", function () {
+        $("valDuck").textContent = $("rngDuck").value + " dB";
+        updateCliPreview();
+      });
+      $("rngMask").addEventListener("input", function () {
+        var v = Number($("rngMask").value);
+        $("valMask").textContent = v > 0 ? (v + "% (하단 마스킹 ON)") : "0% (OFF)";
+        updateCliPreview();
+      });
+      $("btnRun").addEventListener("click", runJob);
+      $("btnCopyCli").addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText($("cliPreview").textContent).then(function () {
+            $("statusText").textContent = "CLI 명령 복사 완료!";
+          }).catch(function () {});
+        }
+      });
+      document.querySelectorAll(".fs-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { toggleFullscreen(btn.getAttribute("data-target")); });
+      });
+      document.addEventListener("fullscreenchange", syncFsButtons);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && (document.fullscreenElement || state.fsPane)) {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+          if (state.fsPane) {
+            $(state.fsPane).classList.remove("pseudo-fs");
+            state.fsPane = null;
+          }
+          syncFsButtons();
+        }
+      });
+
+      updateCliPreview();
+      checkHealth();
+    })();
+  </script>
+</body>
+</html>

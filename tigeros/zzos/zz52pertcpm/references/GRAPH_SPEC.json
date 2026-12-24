@@ -1,0 +1,13 @@
+{
+  "schema_version": "3.0",
+  "graph_id": "zz52pertcpm_stategraph",
+  "title": "ZZ-OS [52] /zzpertcpm KS/ISO A3 PERT-CPM 공정도 생성 파이프라인",
+  "entry_node": "N1_RESOLVE_SPEC",
+  "nodes": [
+    {"id": "N1_RESOLVE_SPEC", "action": "대상 프로젝트 PERT_CPM.json 탐지 또는 init 생성", "next": ["N2_COMPUTE_PERT"]},
+    {"id": "N2_COMPUTE_PERT", "action": "Te=(O+4M+P)/6 · Kahn 위상정렬 · ES/EF/LS/LF/Slack · 임계경로(CP) 산출", "next": ["N3_LAYOUT_SVG"]},
+    {"id": "N3_LAYOUT_SVG", "action": "KS A 0005 / ISO 5457 / ISO 7200 A3(420×297mm) SVG 작도 + 현재단계(ACTIVE) 지시선 배치", "next": ["N4_EXPORT_PNG_PDF"]},
+    {"id": "N4_EXPORT_PNG_PDF", "action": "Edge 헤드리스 4200×2970 PNG · A3 가로 PDF · 정량 요약 MD 출고", "next": ["N5_QA_VERIFY"]},
+    {"id": "N5_QA_VERIFY", "action": "0-Tofu · 파일 크기 > 10KB · 외부 CDN 0건 실측 검증", "next": []}
+  ]
+}

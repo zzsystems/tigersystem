@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.17.wthangeul`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 1) 코어 인프라 · 작업 오케스트레이션 · 관제 (`01 ~ 21`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
-- **핵심 요약**: ZZ-OS [17] 공식 CLI 한글 뭉침·자모분리 방지 엔진(/zz17wthangeul · /zzwthangeul · /zz반뭉한글). Antigravity IDE 터미널(GPU가속 off·커서깜빡임 off·D2Coding 2칸 고정폭·스크롤백 1000·Unicode 11)과 Windows Terminal(`wt`) 한글 폰트·ClearType을 자동 적용하고, Windows 이전 버전 Microsoft IME 호환성 점검 및 1클릭 설정창 열기를 제공한다. /zz01basecamp · /zz02start · /zz08diet에 기본 자동 내장.
+- **핵심 요약**: CLI·Windows Terminal 한글 뭉침·자모분리 방지(D2Coding·GPU off·IME 호환) 자동 세팅. (/zz17wthangeul · /zz반뭉한글)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,51 +39,24 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 3벌식 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz17wthangeul`**
-> - **영문형**: **`/zzwthangeul`**
-> - **한글형**: **`/zz반뭉한글`**
-> - **기본 자동 내장 모듈**: **`/zz01basecamp`** · **`/zz02start`** · **`/zz08diet`** (호출 시마다 자동 점검·적용!)
->
-> **자립 실행 엔진**: `./scripts/zzwthangeul_engine.py` *(Python 표준 라이브러리 전용 · 관리자 권한 불필요 · `.bak_before_zz17` 100% 원복 지원)*
+> **공식 4조 1셋트**: `/zz17wthangeul` · `/zzwthangeul` · `/zz반뭉한글` · `/zz반뭉한글_적용기법`  
+> **자립 실행 엔진**: [scripts/zzwthangeul_engine.py](./scripts/zzwthangeul_engine.py) *(Python 3 stdlib · `$0`)*
 
----
-
-## 1. 4중 한글 뭉침 방어 체계
-1. **Antigravity IDE 터미널 5종 자동 고정** (`%APPDATA%\Antigravity IDE\User\settings.json`):
-   - `terminal.integrated.gpuAcceleration: "off"` *(WebGL ↔ IME 자모 조합 충돌 차단)*
-   - `terminal.integrated.cursorBlinking: false` *(깜빡임 리페인트로 자모 조합 끊김 방지)*
-   - `terminal.integrated.fontFamily: "'D2Coding', 'Malgun Gothic', Consolas, monospace"` *(한글 2칸 폭 정렬)*
-   - `terminal.integrated.scrollback: 1000` *(스크롤백 과부하 입력 렉 방지)*
-   - `terminal.integrated.unicodeVersion: "11"` *(유니코드 폭 계산 통일)*
-2. **Windows Terminal (`wt`) 한글 정렬 보강**:
-   - `profiles.defaults.font.face = "D2Coding"` + `antialiasingMode = "cleartype"` 자동 적용
-   - 밝은 배경으로 가독성 충돌 해소 필요 시 `--wt-light` (`One Half Light`) 옵션 지원
-3. **Windows 11 이전 버전 Microsoft IME 호환성 점검 & 1클릭 설정창 (`open-ime`)**:
-   - `Win+I → 시간 및 언어 → 언어 및 지역 → 한국어 → 언어 옵션 → Microsoft 입력기 → 이전 버전의 Microsoft IME 사용 ON` 안내 및 바로 열기
-4. **100% 안전 원상복구 (`revert`)**:
-   - 최초 수정 시 자동 생성되는 `.bak_before_zz17` 백업으로 언제든 원복 가능
-
----
-
-## 2. 호출 즉시 실행 프로토콜
-
+## 1. 호출 즉시 실행 프로토콜
 ```powershell
-# 1) 기본 실행: Antigravity IDE + Windows Terminal 한글 뭉침 방어 1초 자동 적용
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz17wthangeul\scripts\zzwthangeul_engine.py"
 python "<본_스킬폴더>\scripts\zzwthangeul_engine.py" apply
-
-# 2) Windows Terminal 배경까지 밝은 테마(One Half Light)로 함께 맞출 때
 python "<본_스킬폴더>\scripts\zzwthangeul_engine.py" apply --wt-light
-
-# 3) 현재 방어 적용 상태만 비변경 점검
 python "<본_스킬폴더>\scripts\zzwthangeul_engine.py" status
-
-# 4) Windows 이전 버전 Microsoft IME 설정창 1클릭 열기
-python "<본_스킬폴더>\scripts\zzwthangeul_engine.py" open-ime
-
-# 5) 적용 전 원본 설정으로 원상복구
-python "<본_스킬폴더>\scripts\zzwthangeul_engine.py" revert
 ```
+
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
+
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz17wthangeul" --with-opensource`)
 
 ---
 

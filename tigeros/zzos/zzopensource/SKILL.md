@@ -1,14 +1,21 @@
 ---
 name: zzopensource
-description: "[4조1셋트 ② 영문형] /zz19opensource (/zz19opensource · /zzopensource · /zz오픈소스 · /zz오픈소스_적용기법) 동일 실행 단축 명령. ZZ-OS [19] 공식 SOTA 오픈소스 최우선·토큰 최소화·결과 극대화 엔진(/zz19opensource · /zzopensource · /zz오픈소스). 딥마인드·글로벌 최정상 연구진의 Tier-1 딥러닝·3D/VR·월드모델·음성·영상·문서 오픈"
+description: "Permissive $0 SOTA 오픈소스 최우선·유료 API 0원·로컬 오프로드 감사 엔진. (/zzopensource · /zz오픈소스)"
 ---
 
-# /zzopensource (4조 1셋트 ② 영문형 ➔ /zz19opensource)
+# /zzopensource (= /zz오픈소스 · 관리번호 #19 `/zz19opensource`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz19opensource`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz19opensource · /zzopensource · /zz오픈소스 · /zz오픈소스_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz19opensource\SKILL.md`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz19opensource\APPLIED_TECH_SBOM.md` (`/zz오픈소스_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzopensource`** *(한글형: `/zz오픈소스` · 관리·레퍼런스 원본: `zzos/zz19opensource/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\APPLIED_TECH_SBOM.md` (`/zz오픈소스_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz19opensource\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\scripts\zzopensource_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\scripts\zzopensource_engine.py" matrix
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\scripts\zzopensource_engine.py" route --task "둥근 원반 3D VR 시뮬레이션과 음성 안내 구축"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\scripts\zzopensource_engine.py" search --query "vr"
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz19opensource\references\`

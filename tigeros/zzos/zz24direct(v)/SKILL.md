@@ -1,57 +1,36 @@
 ---
 name: zz24direct(v)
-description: "ZZ-OS [24] 공식 Clean-Room $0 SOTA 비디오 (동영상·타임라인·시네마) 실시간 Direct 스튜디오 엔진(/zz24direct(v) · /zzdirect(v) · /zz다이렉트(비) · /zz다이렉트(비)_적용기법). 스카이다이브 실시간 제어 패러다임을 '비디오(동영상·멀티트랙 타임라인·립싱크·렌더링)'에 전문 집중한 Clean-Room $0 SOTA 스튜디오. [4조1셋트: /zz24direct(v) · /zzdirect(v) · /zz다이렉트(비) · /zz다이렉트(비)_적용기법]"
+description: "SOTA 비디오 생성·장편 샤딩 복제·10인 멀티보이스·MuseTalk 1.5/F5-TTS GPU 키트 Dual-Display 엔진. (/zz24direct(v) · /zz다이렉트(v))"
 ---
 
-# /zz24direct(v) (= /zzdirect(v) · /zz다이렉트(비) · /zz다이렉트(비)_적용기법) — 비디오 (동영상·타임라인·시네마) 전문 실시간 Direct 스튜디오 (`v2.0`)
+# /zz24direct(v) (= /zzdirect(v) · /zz다이렉트(v)) — TigerOS v3.1 SOTA 비디오 생성·복제·보이스·립싱크 (`v3.1`)
 
-> **공식 4조 1셋트 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz24direct(v)`**
-> - **영문형**: **`/zzdirect(v)`**
-> - **한글형**: **`/zz다이렉트(비)`** *(구 호환: `zz즉석동영상`)*
-> - **적용기법·법적근거형**: **`/zz다이렉트(비)_적용기법`**
-> - **기반 모태**: `/zz22hada` (`https://www.youtube.com/shorts/m5GuiCd_dhU` — 실시간 제어 · 음성/텍스트 중간 개입 · 마우스 즉시 제어 회수 · 민감 작업 전 확인)
-> - **Clean-Room IP 방어**: 타사 상표·독점 코드 차용 `0%` · Permissive 오픈소스(`Apache-2.0`/`MIT`/`BSD-3`/`W3C`) 전용 · 자동 `audit` & `SBOM` 동봉
-> - **자립 실행 엔진**: `./scripts/zzdirect_v_engine.py` *(Python 3 표준 라이브러리 전용 · 유료 API `$0.00`)*
-
----
+> **공식 4조 1셋트**: `/zz24direct(v)` · `/zzdirect(v)` · `/zz다이렉트(v)` · `/zz다이렉트(v)_적용기법`  
+> **SOTA + Open-Source 원칙**: 본부장님 검증 자산(`vf08` 10인 보이스·속도매칭 · `vf09` 장편 샤딩 0.00s 복제 · `vf51` Lip-Close Lock) + 2026 Permissive `$0` SOTA(`MuseTalk 1.5` · `LivePortrait` · `F5-TTS` · `Modal≡HF` 이중화) 통합  
+> **자립 실행 엔진**: [scripts/zzdirect_v_engine.py](./scripts/zzdirect_v_engine.py) · [zzdirect_v_voice.py](./scripts/zzdirect_v_voice.py) · [zzdirect_v_lipsync_sota.py](./scripts/zzdirect_v_lipsync_sota.py)
 
 ## 1. 호출 즉시 실행 프로토콜
-
 ```powershell
-# 1) 대상 폴더에 Clean-Room 비디오 (동영상·타임라인·시네마) 스튜디오 + 오픈소스 SBOM 고지서 생성 (Zero-Overwrite)
-python "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" generate --dir "<대상폴더>" --title "zz24direct_v"
+# 1) 실전 비디오 생성 (단일/10인 멀티보이스 --multi-voice + 자막 + Lip-Close Lock + H.264/AAC MP4)
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" generate --topic "<주제>" --multi-voice --ratio 16:9 --out-dir "<출력폴더>"
 
-# 2) 비디오 (동영상·타임라인·시네마) 최고급 $0 SOTA 오픈소스 풀스택 & 라이선스 표 조회
-python "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" stack
+# 2) 실전 비디오 복제·장편 샤딩 (--shard-min 30 · Whisper · 한국어 더빙 · 9:16 크롭 · 하단 ROI 마스킹)
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" clone --source "<원본.mp4>" --mode shorts916 --mask-bottom 0.16 --shard-min 30 --out-dir "<출력폴더>"
 
-# 3) Clean-Room IP & 상표권 무결성 자동 감사 (타사 상표·복제 시비 패턴 0건 검증)
-python "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" audit
+# 3) vf08 10인 멀티보이스 + 속마음 Lip-Close Lock 단독 생성
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" voice --script "<대본.txt>" --out-dir "<출력폴더>"
 
-# 4) 봉인 템플릿 무결성(SHA-256) / 오픈소스 SBOM 고지서 조회
-python "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" info
-python "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" sbom
+# 4) 2026 SOTA(MuseTalk 1.5 · LivePortrait · F5-TTS) Modal≡HF + Colab T4 3중 GPU 키트 생성
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" lipsync-pack --audio "<음성.wav>" --portrait "<인물.png>" --out-dir "<출력폴더>"
+
+# 5) Dual-Display 웹 스튜디오 & 정량 QA · Clean-Room 감사
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" studio
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_engine.py" qa --dir "<출력폴더>"
 ```
 
----
+## 2. 레퍼런스 & 검증 자산 (Progressive Disclosure)
+- 실전 운영 매뉴얼 & 파라미터 규격: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md) · [references/GRAPH_SPEC.json](./references/GRAPH_SPEC.json)
+- 평가·트리거 시험지 & 실측 SBOM: [evals/evals.json](./evals/evals.json) · [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
 
-## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource 동등·초월 품질 규격
-- **적용 엔진**: **`/zz36sota`** (`/zzsota` · `/zz오픈탑`) **+** **`/zz19opensource`** (`/zzopensource` · `/zz오픈소스`) — **단독·합동 실행 완전 호환**
-- **동등·초월 품질 보증 (`G1 · SOTA ≥ Parity`)**: 저품질 타협 `0%` — 상용·기존 도구 대비 **동등 또는 동등 이상(`≥100%`)의 기술·모델·성능·출력 품질**을 기본 기준선으로 유지한다.
-- **비용 `$0`·토큰 최소화 (`G2 · Open-Source First`)**: 유료 API 강제 락인 `0%` — 허용적(Permissive) SOTA 오픈소스와 로컬·결정론 스크립트 오프로드(`85~100%`)를 최우선 적용한다. *(유료 에셋은 기본 `$0` 버전을 훼손하지 않는 선택적 플러그인 슬롯으로만 분리)*
-- **불법복제·도용 시비 `0%` (`G3 · Clean-Room 5중 방어`)**:
-  1. 타사 상용 제품의 소스코드·독점 모델 가중치·상표·UI 에셋·비공개 프롬프트 복제 **`0건`**
-  2. 공개 표준(`W3C`·`ISO`·`POSIX`·`SPDX`) 및 기능 명세로부터 **100% Clean-Room 독자 설계·구현**
-  3. 상업·교육·재배포 허용 **Permissive 라이선스(`MIT`·`Apache-2.0`·`BSD`·`PSF`·`ISC`·`OFL`)** 전용 채택
-  4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
-  5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
-     ```powershell
-     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz24direct(v)" --with-opensource
-     ```
-
----
-
-## [4조 1셋트 표준] 적용기법 · 오픈소스 법적 근거
-- **공식 4조 1셋트**: **`/zz24direct(v)`** (번호형) · **`/zzdirect(v)`** (영문형) · **`/zz다이렉트(비)`** (한글형) · **`/zz다이렉트(비)_적용기법`** (적용기법·법적근거형)
-- **오픈소스·Clean-Room 근거 명세서**: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
-- **`/zz다이렉트(비)_적용기법` 호출 시 동작**: 본 모듈에 채택된 오픈소스 라이선스(SBOM)와 타사 불법복제·도용 0% Clean-Room 독자 구현 근거를 즉시 보고한다.
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)" --with-opensource`)

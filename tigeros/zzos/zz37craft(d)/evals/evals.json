@@ -1,0 +1,25 @@
+{
+  "skill_name": "zz37craft(d)",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": [
+      "/zzcraft(d)로 4-Layer 포스터와 1280x720 3D 썸네일 정밀 제작해 줘",
+      "/zz장인정신(d) 좌 Direct / 우 Craft Dual-Display 디자인 웹앱 빌드해 줘"
+    ],
+    "negative": [
+      "2시간 영화 편집하고 자막 넣어줘 (/zz38craft(v))",
+      "클립보드 화면 캡처 읽어줘 (/zz07copy)"
+    ]
+  },
+  "eval_cases": [
+    {
+      "id": "D01",
+      "prompt": "(d) Dual-Display 웹앱 빌드 및 정량 하네스 검증",
+      "assertions": [
+        "외부 CDN 0건 및 node --check 0오류",
+        "좌 Direct(d) / 우 Craft(d) 각각 독립 전체화면 토글 및 ESC 복귀 탑재",
+        "4-Layer 개별 토글·HEX 리컬러·PNG/SVG 저장·유튜브 비교 대본 동작"
+      ]
+    }
+  ]
+}

@@ -121,16 +121,16 @@ def open_native_file_dialog(mode: str = "file", init_dir: str = "") -> str:
 
 def find_browser_exe() -> str | None:
     candidates = [
-        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
         r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
         os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     ]
     for c in candidates:
         if os.path.isfile(c):
             return c
-    return shutil.which("msedge") or shutil.which("chrome")
+    return shutil.which("chrome") or shutil.which("msedge")
 
 
 def is_server_alive(port: int = DEFAULT_PORT) -> bool:

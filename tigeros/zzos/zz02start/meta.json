@@ -1,0 +1,16 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz02start",
+  "tier": "zzos",
+  "domain": "zz_system",
+  "bom_prefix": "ts06",
+  "title": "TigerOS v3.0 순차 시동 엔진 (+ /zz04uriteam 경량 브리핑)",
+  "slug": "zz02start",
+  "requires_os": ["zz04uriteam", "zz08diet", "zz17wthangeul"],
+  "modes": ["standard"],
+  "speed_profiles": ["fast", "standard"],
+  "channels": { "cli": true, "web_dual_display": false, "moduai": false, "aws_zzarchive": false, "youtube_kit": false, "voice_ready": false, "glass_ready": false },
+  "quality": { "eval_score": 100, "trigger_precision": 1.0, "trigger_recall": 1.0, "sota_verified": true, "last_audited": "2026-12-23" },
+  "compounding_lessons": ["2026-12-23: STEP 0.7 /zz04uriteam 경량 로컬 JSON 브리핑 훅(~0.03s) 탑재"],
+  "extensions": {}
+}

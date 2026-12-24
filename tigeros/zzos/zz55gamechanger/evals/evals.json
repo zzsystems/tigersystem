@@ -1,0 +1,23 @@
+{
+  "skill": "zz55gamechanger",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": "E01_SEED_ARCHETYPES",
+      "prompt": "/zzgamechanger로 REA, CADCraft, SOLIDCraft, ARTCraft 핵심 게임체인저 원형을 금고에 초기화해줘",
+      "expected_mode": "seed-archetypes",
+      "assertions": ["vault_exists == true", "item_count >= 6"]
+    },
+    {
+      "id": "E02_ANALYZE_NEW_PARADIGM",
+      "prompt": "/zz게임체인저로 새로 나온 AI BIM 건축 자동설계 패러다임을 REA 분해해 내 자산으로 청사진 뽑아줘",
+      "expected_mode": "analyze",
+      "assertions": ["blueprint_md_exists == true"]
+    },
+    {
+      "id": "E03_NEGATIVE_NO_TRIGGER",
+      "prompt": "이 문장 오타만 교정해줘",
+      "should_trigger": false
+    }
+  ]
+}

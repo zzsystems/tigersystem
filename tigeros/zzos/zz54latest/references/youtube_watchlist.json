@@ -1,0 +1,8 @@
+{
+  "channels": [
+    {"name": "Two Minute Papers", "channel_id": "UCbfYPyITQ-7l4upoX8nvctg", "focus": "AI SOTA Research & Graphics"},
+    {"name": "Fireship", "channel_id": "UCsBjURrPoezykLs9EqgamOA", "focus": "Latest Dev & AI Frameworks"},
+    {"name": "Matt Wolfe", "channel_id": "UChpleBmo18P08aKCIgti38g", "focus": "Latest AI Tools & Workflows"},
+    {"name": "Matthew Berman", "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA", "focus": "Open-Source LLMs & Agentic AI"}
+  ]
+}

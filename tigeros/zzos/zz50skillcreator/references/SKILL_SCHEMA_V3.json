@@ -1,0 +1,85 @@
+{
+  "schema_version": "3.0",
+  "os_name": "TigerOS v3.0",
+  "paradigm": "Lee Hankyu 3rd-Generation Vibe Coding (1st-Gen Prompt-Context-Harness-Loop-Graph+ x 2nd-Gen Direct-Edge-Voice-Glass-XR)",
+  "architecture": "Dual-Plane Executable StateGraph OS (Build-Time Factory + Run-Time Slim StateGraph)",
+  "strategy_2027": {
+    "launch_stages": [
+      "1_moduai_webapp",
+      "2_aws_zzarchive_kr",
+      "3_youtube_showcase"
+    ],
+    "signature_ui": "top_input + bottom_split(left_direct_dyson | right_craft_artisan) + independent_fullscreen"
+  },
+  "zzos_slot_reservations": {
+    "01-19": "OS Core Kernel (start, team, swarm, cmd, copy, diet, restore, nightmode, sow, dod, xray, assetization, skills, callup, wthangeul, mdreader, opensource)",
+    "20-29": "3D Space & Direct Studios (diorama, panorama, hada, direct_d..mds)",
+    "30-36": "Intelligence, Cloud GPU, Registry Lists & SOTA Governance",
+    "37-45": "Craft Artisan Studios (craft_d..d.html)",
+    "46-50": "Knowledge, Publishing, Cloud Deploy, Metaverse & SkillCreator [50]",
+    "51-69": "RESERVED_FUTURE_KERNEL (voice, glass HUD, autonomous hubs — requires GEMINI.md Art.5 gate approval)",
+    "70-99": "RESERVED_FUTURE_MEDIA_STUDIOS (new creative media engines)"
+  },
+  "zzskills_domains": [
+    { "code": "zz_video", "bom_prefix": "ts01", "label_ko": "영상·영화·숏폼·보이스", "os_engines": ["zz24direct(v)", "zz38craft(v)"] },
+    { "code": "zz_doc", "bom_prefix": "ts02", "label_ko": "문서·HWPX·DOCX·PDF·출판", "os_engines": ["zz27direct(t)", "zz41craft(t)", "zz44craft(d.pdf)"] },
+    { "code": "zz_webapp", "bom_prefix": "ts03", "label_ko": "웹·앱·동적HTML·포털", "os_engines": ["zz26direct(webapp)", "zz40craft(webapp)", "zz45craft(d.html)"] },
+    { "code": "zz_design", "bom_prefix": "ts04", "label_ko": "이미지·디자인·분장/캐릭터시트·3D썸네일", "os_engines": ["zz23direct(d)", "zz37craft(d)"] },
+    { "code": "zz_data", "bom_prefix": "ts05", "label_ko": "AI·데이터 파이프라인·분석", "os_engines": ["zz32modal", "zz36sota"] },
+    { "code": "zz_system", "bom_prefix": "ts06", "label_ko": "역공학(REA)·메타시스템·자동화", "os_engines": ["zz06cmd", "zz50skillcreator"] },
+    { "code": "tf01_cad", "alias_code": "zz_cad", "bom_prefix": "tf01", "label_ko": "건축·CAD·Rhino 3D·도면", "os_engines": ["zz23direct(d)", "zz37craft(d)"] },
+    { "code": "zz_cad", "bom_prefix": "tf01", "label_ko": "건축·CAD·Rhino 3D·도면 (zz 표준)", "os_engines": ["zz23direct(d)", "zz37craft(d)"] },
+    { "code": "zz_physical", "bom_prefix": "tf02", "label_ko": "피지컬AI·로봇·하드웨어·IoT", "os_engines": ["zz37craft(d)", "zz45craft(d.html)"] },
+    { "code": "zz_edu", "bom_prefix": "te01", "label_ko": "교육·모두아이·유튜브 쇼케이스", "os_engines": ["zz28direct(ps)", "zz42craft(ps)", "zz45craft(d.html)"] },
+    { "code": "zz_future", "bom_prefix": "tx01", "label_ko": "차세대 인터페이스·보이스·글라스·XR", "os_engines": ["zz493dmetaverse", "zz50skillcreator"] }
+  ],
+  "meta_v3_template": {
+    "schema_version": "3.0",
+    "skill_id": "zzskill[0000]",
+    "legacy_id": "",
+    "tier": "zzskills",
+    "domain": "zz_video",
+    "bom_prefix": "ts01",
+    "title": "",
+    "slug": "",
+    "requires_os": [],
+    "modes": ["direct", "craft", "dual_display"],
+    "speed_profiles": ["fast", "standard", "deep"],
+    "channels": {
+      "cli": true,
+      "web_dual_display": true,
+      "moduai": true,
+      "aws_zzarchive": true,
+      "youtube_kit": true,
+      "edge_ready": false,
+      "voice_ready": false,
+      "glass_ready": false,
+      "xr_ready": false
+    },
+    "quality": {
+      "eval_score": null,
+      "trigger_precision": null,
+      "trigger_recall": null,
+      "sota_verified": false,
+      "last_audited": ""
+    },
+    "compounding_lessons": [],
+    "extensions": {}
+  },
+  "stategraph_v3_defaults": {
+    "max_loop_retries": 3,
+    "early_exit_on_pass": true,
+    "checkpointing": true,
+    "speed_profiles": {
+      "fast": { "max_retries": 1, "harness_level": "light", "label": "강의·시연 초고속" },
+      "standard": { "max_retries": 2, "harness_level": "standard", "label": "기본 균형" },
+      "deep": { "max_retries": 3, "harness_level": "full", "label": "최고품질 납품" }
+    }
+  },
+  "limits": {
+    "max_description_chars": 140,
+    "recommended_description_chars": 110,
+    "max_skill_md_lines": 100,
+    "min_sbom_bytes": 200
+  }
+}

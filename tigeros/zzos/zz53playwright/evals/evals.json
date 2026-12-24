@@ -1,0 +1,29 @@
+{
+  "skill": "zz53playwright",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": "E01_QA_LOCAL_STUDIO",
+      "prompt": "/zzplaywright로 http://127.0.0.1:8737 웹앱의 콘솔에러·외부CDN 0건 여부를 실측 검증해줘",
+      "expected_mode": "qa",
+      "assertions": ["http_status == 200", "console_errors == 0", "page_errors == 0", "external_cdn_requests == 0", "screenshot_exists == true"]
+    },
+    {
+      "id": "E02_DIRECT_RECORD_BRIDGE",
+      "prompt": "/zz타이거봇으로 Direct(d) 실시간 드로잉 화면을 5초 녹화해서 영상으로 뽑아줘",
+      "expected_mode": "record",
+      "assertions": ["video_file_exists == true", "file_size_bytes > 10000"]
+    },
+    {
+      "id": "E03_PDF_A3_PRINT",
+      "prompt": "/zzplaywright로 A3 가로 HTML 공정도를 0-Tofu PDF와 고해상도 PNG로 인쇄해줘",
+      "expected_mode": "pdf",
+      "assertions": ["pdf_exists == true", "png_exists == true"]
+    },
+    {
+      "id": "E04_NEGATIVE_NO_TRIGGER",
+      "prompt": "오늘 전주대 강의 일정표 마크다운으로 정리해줘",
+      "should_trigger": false
+    }
+  ]
+}

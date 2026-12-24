@@ -39,5 +39,5 @@
   4. **동등·초월 SOTA 성능 기준선 (`≥100% Parity`)**: 정적 매뉴얼을 넘어 `WIKI_EVOLUTION_LOG.json` 기반 사례 누적·버전 진화·재빌드 무손실 보존·자동 링크 감사를 제공.
   5. **상시 실측 감사 가능**: `/zz위키_적용기법` 조회 및 아래 명령으로 Clean-Room + `$0` 유료 락인 무결성을 언제든 재검증 가능:
      ```powershell
-     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz46wiki" --with-opensource
+     python "%USERPROFILE%\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz46wiki" --with-opensource
      ```

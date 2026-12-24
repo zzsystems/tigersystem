@@ -59,6 +59,24 @@ def safe_slug(text: str, default: str = "clipboard_capture") -> str:
     return s[:48] if s else default
 
 
+def try_screen_grab(out_png: Path, all_screens: bool = False) -> dict | None:
+    """Direct desktop capture (bypassing Windows Win+Shift+S completely when overlay glitches!)."""
+    try:
+        from PIL import ImageGrab  # type: ignore
+        img = ImageGrab.grab(all_screens=all_screens)
+        img.save(out_png, format="PNG")
+        return {
+            "kind": "image",
+            "method": "PIL.DirectScreenGrab",
+            "path": str(out_png),
+            "width": img.width,
+            "height": img.height,
+            "bytes": out_png.stat().st_size,
+        }
+    except Exception:
+        return None
+
+
 def try_pil_grab(out_png: Path) -> dict | None:
     try:
         from PIL import Image, ImageGrab  # type: ignore
@@ -207,9 +225,12 @@ def cmd_grab(args: argparse.Namespace) -> int:
         print(f"[ERROR] Target already exists (overwrite forbidden): {out_png}", file=sys.stderr)
         return 1
 
-    captured = try_pil_grab(out_png)
-    if captured is None:
-        captured = try_powershell_grab(out_png, out_txt, allow_text=not args.image_only)
+    if getattr(args, "screen", False):
+        captured = try_screen_grab(out_png, all_screens=getattr(args, "all_screens", False))
+    else:
+        captured = try_pil_grab(out_png)
+        if captured is None:
+            captured = try_powershell_grab(out_png, out_txt, allow_text=not args.image_only)
 
     if captured is None:
         payload = {
@@ -325,6 +346,8 @@ def main(argv: list[str] | None = None) -> int:
     p_grab.add_argument("--dir", default=".", help="대상 작업 폴더")
     p_grab.add_argument("--label", default="clipboard_capture", help="파일명 접미 라벨")
     p_grab.add_argument("--image-only", action="store_true", help="이미지만 허용 (텍스트 무시)")
+    p_grab.add_argument("--screen", action="store_true", help="Win+Shift+S 없이 현재 화면을 직접 캡처")
+    p_grab.add_argument("--all-screens", action="store_true", help="듀얼 모니터 전체 화면 캡처(--screen과 함께 사용)")
     p_grab.add_argument("--json", action="store_true")
 
     p_rep = sub.add_parser("report", help="result/[NNN] 분석 보고서 생성")

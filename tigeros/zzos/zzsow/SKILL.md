@@ -1,14 +1,19 @@
 ---
 name: zzsow
-description: "[4조1셋트 ② 영문형] /zz11sow (/zz11sow · /zzsow · /zz과업지시서 · /zz과업지시서_적용기법) 동일 실행 단축 명령. ZZ-OS [11] 공식 과업지시서(Statement of Work) 발행·기준선 고정 엔진(/zz11sow · /zzsow · /zz과업지시서 · 통용 /zz과업지시). 작업 착수 전 목표·범위·제외사항·필수 산출물(D01..DK)·정량 완료기준(C"
+description: "착수 전 목표·범위·산출물·정량 완료기준을 prompt/[NNN]_sow_*.md로 고정하는 과업지시서. (/zzsow · /zz과업지시서)"
 ---
 
-# /zzsow (4조 1셋트 ② 영문형 ➔ /zz11sow)
+# /zzsow (= /zz과업지시서 · 관리번호 #11 `/zz11sow`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz11sow`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz11sow · /zzsow · /zz과업지시서 · /zz과업지시서_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz11sow\SKILL.md`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz11sow\APPLIED_TECH_SBOM.md` (`/zz과업지시서_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzsow`** *(한글형: `/zz과업지시서` · 관리·레퍼런스 원본: `zzos/zz11sow/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\APPLIED_TECH_SBOM.md` (`/zz과업지시서_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz11sow\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\scripts\zzsow_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\scripts\zzsow_engine.py" create `
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz11sow\references\`

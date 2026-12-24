@@ -1,0 +1,15 @@
+{
+  "schema_version": "3.0",
+  "id": "zz53playwright",
+  "no": "53",
+  "en": "zzplaywright",
+  "ko": "zz타이거봇",
+  "tech": "zz타이거봇_적용기법",
+  "tier": "zzos",
+  "category": "kernel_browser_robot_qa",
+  "modes": ["qa", "pdf", "scrape", "run", "record"],
+  "dual_scope": ["zzdirect", "zzcraft", "zzllm", "zzagy", "zz기업agy"],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-24"
+}

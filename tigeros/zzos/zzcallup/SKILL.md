@@ -1,14 +1,18 @@
 ---
 name: zzcallup
-description: "[4조1셋트 ② 영문형] /zz16callup (/zz16callup · /zzcallup · /zz불러오기 · /zz불러오기_적용기법) 동일 실행 단축 명령. ZZ-OS [16] 공식 영구 스킬 불러오기(소환) 출구 엔진(/zz16callup · /zzcallup · /zz불러오기 · 구 /zz우렁각시 · /zzrecall 영구 호환). [14] /zz14assetization으로 [15] /zz15skil"
+description: "금고(/zz15skills)에 봉인된 실전 게임팩 스킬([NNNN])을 SHA-256 검증 후 즉석 소환 실행. (/zzcallup · /zz불러오기)"
 ---
 
-# /zzcallup (4조 1셋트 ② 영문형 ➔ /zz16callup)
+# /zzcallup (= /zz불러오기 · 관리번호 #16 `/zz16callup`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz16callup`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz16callup · /zzcallup · /zz불러오기 · /zz불러오기_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz16callup\SKILL.md`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz16callup\APPLIED_TECH_SBOM.md` (`/zz불러오기_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzcallup`** *(한글형: `/zz불러오기` · 관리·레퍼런스 원본: `zzos/zz16callup/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz16callup\APPLIED_TECH_SBOM.md` (`/zz불러오기_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz16callup\SKILL.md`의 실행 프로토콜을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz16callup\scripts\zzcallup_bridge.py"
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz16callup\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz16callup\references\`

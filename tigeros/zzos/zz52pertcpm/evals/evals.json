@@ -1,0 +1,19 @@
+{
+  "skill": "zz52pertcpm",
+  "version": "1.0",
+  "trigger_prompts": [
+    "/zzpertcpm 으로 이 프로젝트 공정도를 KS/ISO A3 도면으로 그려줘",
+    "/zz공정도 현재 진행 단계 업데이트하고 임계경로 확인해줘",
+    "새 프로젝트 PERT-CPM 공정표를 A3 PDF로 뽑아줘"
+  ],
+  "negative_prompts": [
+    "동영상 자막을 입혀줘",
+    "단순한 일러스트 그림을 그려줘"
+  ],
+  "assertions": [
+    "KS A 0005 좌측 25mm 철심여백 및 ISO 5457 A3(420x297mm) 구역좌표(1~8, A~F)가 포함된다",
+    "ISO 7200 표준 표제란과 6칸 AON 노드(ES/EF/LS/Te/SL)가 누락 없이 출력된다",
+    "ACTIVE 노드에 현재 진행 단계 지시선이 자동 표시된다",
+    "외부 CDN 0건 및 /zzsota + /zzopensource 감사 PASS"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "skill_name": "zz23direct(d)",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": [
+      "/zzdirect(d)로 다이슨형 무마찰 3D 썸네일 즉시 뽑아줘",
+      "/zz다이렉트(d) 실시간 그리기 Dual-Display 웹앱 띄워줘"
+    ],
+    "negative": [
+      "동영상 립싱크하고 9:16 쇼츠 렌더링해 줘 (/zz24direct(v))",
+      "스킬 컨텍스트 예산 감사해 줘 (/zz50skillcreator)"
+    ]
+  },
+  "eval_cases": [
+    {
+      "id": "DD01",
+      "prompt": "Direct(d) 즉시 완주 + Craft(d) 연동 Dual-Display 검증",
+      "assertions": [
+        "description <= 120자 및 3계층(SKILL.md/scripts/references) 완비",
+        "공유 zz_d_dual_studio.py 빌드 0-Error 및 SOTA Clean-Room PASS"
+      ]
+    }
+  ]
+}

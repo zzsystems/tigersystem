@@ -1,15 +1,19 @@
 ---
 name: zzcraft(d.pdf)
-description: "[4조1셋트 ② 영문형] /zz44craft(d.pdf) (/zz44craft(d.pdf) · /zzcraft(d.pdf) · /zz장인정신(d.pdf) · /zz장인정신(d.pdf)_적용기법) 동일 실행 단축 명령 — 전통 장인 방식 동적 PDF(Dynamic Interactive PDF · 버튼 클릭 이동·AcroForm) 마스터 엔진(/zzsota & /zzopensource 동등·초월 $0 Clean-Room)."
+description: "클릭 버튼·AcroForm·다중 북마크 양방향 이동 동적 인터랙티브 PDF 7단계 장인 제작 엔진. (/zzcraft(d.pdf) · /zz장인정신(d.pdf))"
 ---
 
-# /zzcraft(d.pdf) (4조 1셋트 ② 영문형 ➔ /zz44craft(d.pdf))
+# /zzcraft(d.pdf) (= /zz장인정신(d.pdf) · 관리번호 #44 `/zz44craft(d.pdf)`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 공식 ZZ-OS 모듈 **`/zz44craft(d.pdf)`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz44craft(d.pdf) · /zzcraft(d.pdf) · /zz장인정신(d.pdf) · /zz장인정신(d.pdf)_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\SKILL.md`
-- **실행 엔진**: `python "C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py"`
-- **적용기법·오픈소스 근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\APPLIED_TECH_SBOM.md` (`/zz장인정신(d.pdf)_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzcraft(d.pdf)`** *(한글형: `/zz장인정신(d.pdf)` · 관리·레퍼런스 원본: `zzos/zz44craft(d.pdf)/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\APPLIED_TECH_SBOM.md` (`/zz장인정신(d.pdf)_적용기법`)
 
-## 호출 즉시 실행 프로토콜
-1. 원본 본체 `C:\Users\note\tigersystem\tigeros\zzos\zz44craft(d.pdf)\SKILL.md`의 7단계 전통 장인 동적 PDF(Dynamic Interactive PDF) 파이프라인과 `/zzsota` & `/zzopensource` 이중 방어막을 100% 그대로 실행한다.
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\scripts\zzcraft_dpdf_engine.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zz_dual_hub_builder.py" build --domain d.pdf --out-dir "<출력폴더>"
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz44craft(d.pdf)\references\`

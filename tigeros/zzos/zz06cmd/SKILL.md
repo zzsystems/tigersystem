@@ -1,86 +1,31 @@
 ---
 name: zz06cmd
-description: "ZZ-OS [06] 공식 6대 기법 적응형 작업 실행 오케스트레이터(/zz06cmd · /zzcmd · /zz커맨드). 작업 규모·모호성·위험도에 맞춰 /graph, /grill-me, /plan, /goal, /loop, /dod 6대 기법을 적절하게 안배하여 0-Error 완주까지 지휘한다. [4조1셋트: /zz06cmd · /zzcmd · /zz커맨드 · /zz커맨드_적용기법]"
+description: "규모(S/M/L)별 6대 기법(/grill-me·/plan·/graph·/goal·/loop·/dod) 적응형 지휘 + /zz03twinteam 조건부 자동 연동. (/zz06cmd · /zz커맨드)"
 ---
 
-# /zz06cmd (= /zzcmd · /zz커맨드) — 6대 기법 적응형 작업 실행 오케스트레이터 (`v2.0`)
+# /zz06cmd (= /zzcmd · /zz커맨드) — TigerOS v3.0 적응형 지휘 오케스트레이터 (`v3.0`)
 
-> **공식 3벌식 호출 표준 (완전 고정)**:
-> - **번호형 (원본 본체)**: **`/zz06cmd`**
-> - **영문형**: **`/zzcmd`**
-> - **한글형**: **`/zz커맨드`**
->
-> **단독 책임**: 작업의 규모(`S/M/L`)·모호성·위험도·반복성에 맞춰 **`/graph` · `/grill-me` · `/plan` · `/goal` · `/loop` · `/dod`** 6대 기법을 과부족 없이 **적절하게 안배**하여 착수부터 최종 검증까지 원스톱으로 진행하는 실행 총괄 엔진.  
-> **자립 실행 엔진**: `./scripts/zzcmd_orchestrator.py` *(Python 표준 라이브러리 전용 · 외부 패키지 0개)*
+> **공식 4조 1셋트**: `/zz06cmd` · `/zzcmd` · `/zz커맨드` · `/zz커맨드_적용기법`  
+> **조건부 `/zz03twinteam` 자동 연동 (부담 0% 설계)**:  
+> - **`S` (소형)**: `/zz03twinteam` **OFF** *(초고속 단독 처리)*  
+> - **`M` (표준)**: `/zz03twinteam` **경량 레드팀 게이트 ON** *(완료 직전 결함 1회 점검)*  
+> - **`L` (대형·고위험)**: `/zz03twinteam` **풀 감독 + 독립 레드팀 자동 ON**  
+> **자립 실행 엔진**: [scripts/zzcmd_orchestrator.py](./scripts/zzcmd_orchestrator.py) *(Python 3 stdlib · `$0`)*
 
----
-
-## 1. 6대 핵심 기법의 역할 정의
-
-| 기법 | 역할 | 언제 켜는가 (안배 기준) |
-| :--- | :--- | :--- |
-| **`/grill-me`** | 착수 전 핵심 변곡점·모호점 인터랙티브 질문 | 요구사항이 모호하거나 아키텍처 갈림길·데이터 삭제/배포 등 고위험 결정이 있을 때 |
-| **`/plan`** | 실행 가능한 WBS 단계·경로·리스크 수립 | 모든 작업의 뼈대 (단발은 경량 2~4줄, 중대형은 상세 WBS) |
-| **`/graph`** | 직렬·병렬·루프·게이트를 Mermaid DAG로 시각화 | 3단계 이상 복합 공정, 분기·병렬 구간이 있어 한눈에 흐름 파악이 필요할 때 |
-| **`/goal`** | 목표 달성까지 중간 멈춤 없는 장기·자율 완주 지향 | 다단계·장기·대량 산출물 목표를 끝까지 밀어붙여 완주해야 할 때 |
-| **`/loop`** | `실행 → 실측 검증 → 표적 보완` 스마트 자율 루프 | DoD 미달·에러 발생 시 자동 재시도 (**조기 탈출** 통과 즉시 종료 · **비상 브레이크** 동일 에러 3회 시 `/grill-me` 전환) |
-| **`/dod`** | 수치·파일·실측 증거 기반 완료 기준(Definition of Done) | **전 작업 필수 게이트** — 실측 증거 없는 "완료" 선언 0% 차단 |
-
----
-
-## 2. 작업 규모별 6대 기법 적응형 안배 매트릭스 (`S / M / L`)
-
-| 등급 | `/grill-me` | `/plan` | `/graph` | `/goal` | `/loop` | `/dod` | 타 모듈 선택 연동 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`S` (경량·명확)** | 생략 *(위험 시 조건부)* | 경량 | 생략 | 생략 | 오류 시 최대 2회 | **필수** | 단독 초고속 완료 |
-| **`M` (표준·설계)** | **모호/위험 시 ON** | **표준 WBS** | **ON (DAG)** | 조건부 | **최대 5회 · 조기탈출** | **필수** | 병렬 필요 시 `/zz05swarm`, 문답 감시 `/zz03twinteam` |
-| **`L` (대형·장기·고위험)** | **필수 ON** | **상세 WBS** | **필수 ON** | **필수 ON** | **최대 10회 · 조기탈출** | **전수 감사** | `/zz03twinteam` + `/zz05swarm` 동시 연동 |
-
----
-
-## 3. 호출 즉시 실행 프로토콜
-
+## 1. 호출 즉시 실행 프로토콜
 ```powershell
-# 1) 작업 분석 -> 6대 기법 최적 안배표 자동 산출 (S/M/L 자동 판별)
-python "<본_스킬폴더>\scripts\zzcmd_orchestrator.py" route --task "<작업목표>" --batch 1
+# 1) 작업 분석 -> 6대 기법 안배표 + /zz03twinteam 조건부 훅 판정/자동 실행
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz06cmd\scripts\zzcmd_orchestrator.py" route --task "<작업목표>" --batch 1 --run-twinteam --dir "<작업폴더>"
 
-# 2) /graph: 직렬·병렬·루프·DoD 포함 Mermaid DAG 공정도 즉시 생성
-python "<본_스킬폴더>\scripts\zzcmd_orchestrator.py" graph --title "<제목>" --steps "요구사항 정렬,공통 규격,모듈 A,모듈 B,통합" --parallel "모듈 A,모듈 B"
-
-# 3) /dod: 정량 완료 기준 체크리스트·성적서 생성
-python "<본_스킬폴더>\scripts\zzcmd_orchestrator.py" dod --goal "<작업목표>" --checks "산출물 생성,단위 테스트 통과,덮어쓰기 0건"
-
-# 4) /loop: 스마트 루프 지속 / 조기 탈출 / 동일에러 3회 비상 브레이크 판정
-python "<본_스킬폴더>\scripts\zzcmd_orchestrator.py" loop-check --iter 1 --max-iter 5 --passed 3 --total 3 --same-error-streak 0
+# 2) /graph Mermaid DAG 생성 · /dod 성적서 · /loop 스마트 루프 판정
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz06cmd\scripts\zzcmd_orchestrator.py" graph --title "<제목>" --steps "정렬,계획,모듈A,모듈B,통합" --parallel "모듈A,모듈B"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz06cmd\scripts\zzcmd_orchestrator.py" loop-check --iter 1 --max-iter 5 --passed 3 --total 3 --same-error-streak 0
 ```
 
----
+## 2. 절대 금지선 & 레퍼런스 (Progressive Disclosure)
+- 과잉 프로세스 금지(`S` 작업 트윈팀 OFF) · 동일 에러 3회 비상 브레이크 · 가짜 완료 0% · 무덮어쓰기
+- 6대 기법 상세 매트릭스: [references/CMD_MATRIX.md](./references/CMD_MATRIX.md)
+- 평가 시험지 & SBOM: [evals/evals.json](./evals/evals.json) · [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
 
-## 4. 절대 금지선 (Rule)
-1. **과잉 프로세스 금지**: 단순 작업에 불필요한 질문·다이어그램·루프를 남발해 토큰과 시간을 낭비하지 않는다.
-2. **헛바퀴 루프 금지**: 동일 에러가 **3회 연속** 반복되면 즉시 비상 브레이크를 걸고 `/grill-me`로 본부장님께 보고한다.
-3. **가짜 완료 금지**: `/dod`의 모든 항목은 실제 실행 출력·파일 확인·테스트 증거로 증명한 뒤 보고한다.
-4. **무덮어쓰기**: 기존 `result/[001]~[999]` 덮어쓰기 및 무승인 데이터 삭제를 절대 금지한다.
-
----
-
-## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource 동등·초월 품질 규격
-- **적용 엔진**: **`/zz36sota`** (`/zzsota` · `/zz오픈탑`) **+** **`/zz19opensource`** (`/zzopensource` · `/zz오픈소스`) — **단독·합동 실행 완전 호환**
-- **동등·초월 품질 보증 (`G1 · SOTA ≥ Parity`)**: 저품질 타협 `0%` — 상용·기존 도구 대비 **동등 또는 동등 이상(`≥100%`)의 기술·모델·성능·출력 품질**을 기본 기준선으로 유지한다.
-- **비용 `$0`·토큰 최소화 (`G2 · Open-Source First`)**: 유료 API 강제 락인 `0%` — 허용적(Permissive) SOTA 오픈소스와 로컬·결정론 스크립트 오프로드(`85~100%`)를 최우선 적용한다. *(유료 에셋은 기본 `$0` 버전을 훼손하지 않는 선택적 플러그인 슬롯으로만 분리)*
-- **불법복제·도용 시비 `0%` (`G3 · Clean-Room 5중 방어`)**:
-  1. 타사 상용 제품의 소스코드·독점 모델 가중치·상표·UI 에셋·비공개 프롬프트 복제 **`0건`**
-  2. 공개 표준(`W3C`·`ISO`·`POSIX`·`SPDX`) 및 기능 명세로부터 **100% Clean-Room 독자 설계·구현**
-  3. 상업·교육·재배포 허용 **Permissive 라이선스(`MIT`·`Apache-2.0`·`BSD`·`PSF`·`ISC`·`OFL`)** 전용 채택
-  4. 강제 전파형 Copyleft(`GPL`/`AGPL`) 핵심 본체 미혼입 *(필요 시 외부 CLI 프로세스 호출로 완전 격리)*
-  5. 본 모듈의 [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md) 및 아래 원커맨드 실측 감사로 언제든 법적 무결성 즉시 입증:
-     ```powershell
-     python "C:\Users\note\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" verify --dir "C:\Users\note\tigersystem\tigeros\zzos\zz06cmd" --with-opensource
-     ```
-
----
-
-## [4조 1셋트 표준] 적용기법 · 오픈소스 법적 근거
-- **공식 4조 1셋트**: **`/zz06cmd`** (번호형) · **`/zzcmd`** (영문형) · **`/zz커맨드`** (한글형) · **`/zz커맨드_적용기법`** (적용기법·법적근거형)
-- **오픈소스·Clean-Room 근거 명세서**: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
-- **`/zz커맨드_적용기법` 호출 시 동작**: 본 모듈에 채택된 오픈소스 라이선스(SBOM)와 타사 불법복제·도용 0% Clean-Room 독자 구현 근거를 즉시 보고한다.
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "<본폴더>" --with-opensource`)

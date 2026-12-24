@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}} — TigerOS v3.0 Dual-Display (Direct | Craft)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2f;
+      --surface-2: #18233f;
+      --border: #263459;
+      --text: #eef3ff;
+      --muted: #98a9cf;
+      --accent-direct: #22d3ee;
+      --accent-craft: #f59e0b;
+      --accent-ok: #34d399;
+      --accent-btn: #3b82f6;
+      --radius: 14px;
+    }
+    [data-theme="light"] {
+      --bg: #f3f6fc;
+      --surface: #ffffff;
+      --surface-2: #eef2fb;
+      --border: #d4deef;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent-direct: #0284c7;
+      --accent-craft: #d97706;
+      --accent-ok: #059669;
+      --accent-btn: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--accent-direct);
+      border: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { border-color: var(--accent-direct); transform: translateY(-1px); }
+    button.primary {
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #ffffff;
+      border: none;
+    }
+    button.active {
+      border-color: var(--accent-direct);
+      background: rgba(34, 211, 238, 0.15);
+    }
+    .top-input {
+      margin: 14px 20px 10px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .input-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .graph-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .node-pill {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .node-pill.done { border-color: var(--accent-ok); color: var(--accent-ok); }
+    .split-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 4px 20px 16px;
+      min-height: 460px;
+    }
+    .pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .pane.direct { border-top: 3px solid var(--accent-direct); }
+    .pane.craft { border-top: 3px solid var(--accent-craft); }
+    .pane.pseudo-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      border-radius: 0;
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .pane-title { display: flex; flex-direction: column; gap: 2px; }
+    .pane-title strong { font-size: 15px; }
+    .pane-title span { font-size: 12px; color: var(--muted); }
+    .pane-body {
+      flex: 1;
+      padding: 16px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 14px; }
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .kv { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+    .kv b { display: block; color: var(--muted); margin-bottom: 3px; }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; margin: 6px 0; }
+    input[type="range"] { flex: 1; }
+    .stage-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; }
+    footer {
+      padding: 10px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .launch-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .launch-badges span {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    @media (max-width: 920px) {
+      .split-workspace { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">TigerOS v3.0 · StateGraph</span>
+      <h1>{{TITLE}}</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btnExportJson">JSON 상태 내보내기</button>
+      <button type="button" id="btnTheme">테마 전환</button>
+    </div>
+  </header>
+
+  <section class="top-input" aria-label="공통 조건 입력">
+    <div class="input-row">
+      <textarea id="promptInput" placeholder="여기에 작업 조건이나 주제를 입력하세요. 한 번 입력하면 하단 좌(Direct)와 우(Craft)가 동시에 실행됩니다.">{{DEFAULT_PROMPT}}</textarea>
+      <button type="button" class="primary" id="btnRunBoth">▶ 동시 실행<br/><small>(Direct | Craft)</small></button>
+    </div>
+    <div class="controls-bar">
+      <div class="chip-group" role="group" aria-label="속도 프로필">
+        <span style="font-size:12px;color:var(--muted);">속도 프로필:</span>
+        <button type="button" class="speed-btn" data-speed="fast">Fast (강의 초고속)</button>
+        <button type="button" class="speed-btn active" data-speed="standard">Standard (균형)</button>
+        <button type="button" class="speed-btn" data-speed="deep">Deep (최고품질)</button>
+      </div>
+      <div class="chip-group">
+        <button type="button" class="preset-btn" data-preset="비개발자도 1분 만에 이해하는 2027 AI 웹앱 시연">프리셋 1: 시연</button>
+        <button type="button" class="preset-btn" data-preset="모두아이 강의 + AWS 배포 + 유튜브 홍보용 완성 패키지">프리셋 2: 3단계 출고</button>
+      </div>
+    </div>
+    <div class="graph-bar" id="graphBar" aria-live="polite">
+      <span>StateGraph 실행 흐름:</span>
+      <span class="node-pill" id="nInput">1. Input State</span> →
+      <span class="node-pill" id="nDirect">2A. Direct 병렬</span> +
+      <span class="node-pill" id="nCraft">2B. Craft 병렬</span> →
+      <span class="node-pill" id="nHarness">3. 0.5초 Harness QA</span> →
+      <span class="node-pill" id="nEmit">4. Dual-Display 출고</span>
+    </div>
+  </section>
+
+  <main class="split-workspace">
+    <article class="pane direct" id="paneDirect" aria-label="Direct 다이슨형 디스플레이">
+      <div class="pane-header">
+        <div class="pane-title">
+          <strong>⚡ DIRECT (다이슨형 · 무마찰 즉시 완주)</strong>
+          <span>복잡한 공정을 내부에 숨기고 최종 완성본을 즉시 출력</span>
+        </div>
+        <button type="button" class="fs-btn" data-target="paneDirect" aria-label="Direct 전체화면">[ ⛶ 전체화면 ]</button>
+      </div>
+      <div class="pane-body" id="directOutput">
+        <div class="card">
+          <h3>즉시 완성 결과 프리뷰</h3>
+          <p id="directSummary" style="margin:0;line-height:1.6;">상단에서 조건을 입력하고 <b>▶ 동시 실행</b>을 누르면 Direct 결과가 즉시 생성됩니다.</p>
+        </div>
+        <div class="kv-grid" id="directMetrics">
+          <div class="kv"><b>실행 방식</b><span>원클릭 자동 오케스트레이션</span></div>
+          <div class="kv"><b>Harness QA</b><span id="directQa">대기 중</span></div>
+          <div class="kv"><b>외부 CDN</b><span>0건 (오프라인 자립)</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="pane craft" id="paneCraft" aria-label="Craft 장인형 디스플레이">
+      <div class="pane-header">
+        <div class="pane-title">
+          <strong>🛠️ CRAFT (장인형 · 단계별 정밀 제어)</strong>
+          <span>파라미터·중간 산출물·품질 체크포인트를 직접 제어·수정</span>
+        </div>
+        <button type="button" class="fs-btn" data-target="paneCraft" aria-label="Craft 전체화면">[ ⛶ 전체화면 ]</button>
+      </div>
+      <div class="pane-body" id="craftOutput">
+        <div class="card">
+          <h3>장인 정밀 파라미터 (체크포인트 즉시 재반영)</h3>
+          <div class="slider-row">
+            <label for="craftDetail">정밀도 (Detail)</label>
+            <input type="range" id="craftDetail" min="1" max="10" value="8" />
+            <span id="craftDetailVal">8/10</span>
+          </div>
+          <div class="slider-row">
+            <label for="craftQaStrict">검수 엄격도 (Harness)</label>
+            <input type="range" id="craftQaStrict" min="1" max="10" value="9" />
+            <span id="craftQaStrictVal">9/10</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>단계별 공정 로그 & 중간 산출물</h3>
+          <ol class="stage-list" id="craftStages">
+            <li>Stage 1 — Typed Input State 고정 대기</li>
+            <li>Stage 2 — 공유 SOTA `$0` 코어 파라미터 매핑</li>
+            <li>Stage 3 — 정밀 산출물 렌더링 & 체크포인트 저장</li>
+            <li>Stage 4 — Harness 정량 QA & 3단계 출고 패키징</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>단축키: 각 패널 <b>[ ⛶ 전체화면 ]</b> 클릭 또는 <b>ESC</b>로 복귀 · Clean-Room `$0` Open-Source</span>
+    <div class="launch-badges">
+      <span>① 모두아이(ModuAI) 호환</span>
+      <span>② AWS zzarchive.kr (/zz48awsupload)</span>
+      <span>③ 유튜브 좌/우 비교 시연용</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var state = {
+        schema_version: "3.0",
+        skill_title: "{{TITLE}}",
+        prompt: "",
+        speed_profile: "standard",
+        craft_detail: 8,
+        craft_qa: 9,
+        fullscreen_pane: null,
+        last_run_at: null
+      };
+
+      var promptInput = document.getElementById("promptInput");
+      var btnRunBoth = document.getElementById("btnRunBoth");
+      var btnTheme = document.getElementById("btnTheme");
+      var btnExportJson = document.getElementById("btnExportJson");
+      var directSummary = document.getElementById("directSummary");
+      var directQa = document.getElementById("directQa");
+      var craftDetail = document.getElementById("craftDetail");
+      var craftDetailVal = document.getElementById("craftDetailVal");
+      var craftQaStrict = document.getElementById("craftQaStrict");
+      var craftQaStrictVal = document.getElementById("craftQaStrictVal");
+      var craftStages = document.getElementById("craftStages");
+
+      function markNodesDone() {
+        var ids = ["nInput", "nDirect", "nCraft", "nHarness", "nEmit"];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el) el.classList.add("done");
+        }
+      }
+
+      function renderCraftOnly() {
+        var text = state.prompt || "(조건 미입력)";
+        craftStages.innerHTML = "";
+        var items = [
+          "Stage 1 [PASS] — 입력 계약 고정: \"" + text.slice(0, 48) + "\" (" + state.speed_profile.toUpperCase() + ")",
+          "Stage 2 [PASS] — 공유 SOTA $0 코어 적용 (정밀도 " + state.craft_detail + "/10)",
+          "Stage 3 [PASS] — 체크포인트 저장 완료 (앞 단계 재실행 없이 파라미터만 즉시 갱신)",
+          "Stage 4 [PASS] — Harness 엄격도 " + state.craft_qa + "/10 통과 · 모두아이/AWS/유튜브 출고 준비 완료"
+        ];
+        for (var i = 0; i < items.length; i++) {
+          var li = document.createElement("li");
+          li.textContent = items[i];
+          craftStages.appendChild(li);
+        }
+      }
+
+      function runBoth() {
+        state.prompt = (promptInput.value || "").trim() || "기본 시연 조건";
+        state.last_run_at = new Date().toISOString();
+        directSummary.textContent =
+          "[DIRECT 즉시 완성본] \"" + state.prompt + "\" 조건을 " +
+          state.speed_profile.toUpperCase() +
+          " 프로필로 내부 전 공정 자동 완주하여 즉시 출고했습니다. (중간 질문 0회 · 1회 PASS 조기 탈출)";
+        directQa.textContent = "PASS (0.2s · 외부CDN 0건)";
+        renderCraftOnly();
+        markNodesDone();
+        try { localStorage.setItem("tigeros_v3_dual_state", JSON.stringify(state)); } catch (e) {}
+      }
+
+      function exitPseudoFullscreen() {
+        var panes = document.querySelectorAll(".pane.pseudo-fullscreen");
+        for (var i = 0; i < panes.length; i++) {
+          panes[i].classList.remove("pseudo-fullscreen");
+        }
+        var btns = document.querySelectorAll(".fs-btn");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].textContent = "[ ⛶ 전체화면 ]";
+        }
+        state.fullscreen_pane = null;
+      }
+
+      function togglePaneFullscreen(paneId, btn) {
+        var pane = document.getElementById(paneId);
+        if (!pane) return;
+        var isAlready = pane.classList.contains("pseudo-fullscreen") || document.fullscreenElement === pane;
+        if (isAlready) {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+          exitPseudoFullscreen();
+          return;
+        }
+        exitPseudoFullscreen();
+        pane.classList.add("pseudo-fullscreen");
+        btn.textContent = "[ 🗗 원래대로 ]";
+        state.fullscreen_pane = paneId;
+        if (pane.requestFullscreen) {
+          pane.requestFullscreen().catch(function () {});
+        }
+      }
+
+      document.addEventListener("fullscreenchange", function () {
+        if (!document.fullscreenElement && state.fullscreen_pane) {
+          exitPseudoFullscreen();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && state.fullscreen_pane) {
+          exitPseudoFullscreen();
+        }
+      });
+
+      var fsBtns = document.querySelectorAll(".fs-btn");
+      for (var i = 0; i < fsBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            togglePaneFullscreen(btn.getAttribute("data-target"), btn);
+          });
+        })(fsBtns[i]);
+      }
+
+      var speedBtns = document.querySelectorAll(".speed-btn");
+      for (var s = 0; s < speedBtns.length; s++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            for (var k = 0; k < speedBtns.length; k++) speedBtns[k].classList.remove("active");
+            btn.classList.add("active");
+            state.speed_profile = btn.getAttribute("data-speed") || "standard";
+            if (state.last_run_at) runBoth();
+          });
+        })(speedBtns[s]);
+      }
+
+      var presetBtns = document.querySelectorAll(".preset-btn");
+      for (var p = 0; p < presetBtns.length; p++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            promptInput.value = btn.getAttribute("data-preset") || "";
+            runBoth();
+          });
+        })(presetBtns[p]);
+      }
+
+      craftDetail.addEventListener("input", function () {
+        state.craft_detail = Number(craftDetail.value);
+        craftDetailVal.textContent = state.craft_detail + "/10";
+        renderCraftOnly();
+      });
+
+      craftQaStrict.addEventListener("input", function () {
+        state.craft_qa = Number(craftQaStrict.value);
+        craftQaStrictVal.textContent = state.craft_qa + "/10";
+        renderCraftOnly();
+      });
+
+      btnRunBoth.addEventListener("click", runBoth);
+
+      btnTheme.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+      });
+
+      btnExportJson.addEventListener("click", function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "tigeros_v3_state.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "skill_name": "zz02start",
+  "schema_version": "3.0",
+  "trigger_tests": {
+    "positive": ["/zzstart 시동 걸어줘", "/zz02start 우리팀 아침 브리핑 포함해서 세션 점검해 줘"],
+    "negative": ["3D 썸네일 그려줘 (/zz37craft(d))", "건축쇼츠 만들어 줘 (/zz불러오기[0001])"]
+  },
+  "eval_cases": [
+    { "id": "ST01", "prompt": "zzstart_cli.py --dry-run 실행 시 STEP 0.7 우리팀 경량 브리핑 포함 전 단계 0-Error 통과", "assertions": ["STEP 0.7 /zz04uriteam 브리핑 출력", "exit code 0 및 실행 지연 최소화"] }
+  ]
+}

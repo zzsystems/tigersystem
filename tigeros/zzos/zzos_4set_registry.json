@@ -1,6 +1,6 @@
 {
   "standard": "4조 1셋트 (/zz**os · /zzos · /zz오에스 · /zz오에스_적용기법) · #==/zzNN 엄격일치",
-  "count": 48,
+  "count": 55,
   "modules": [
     {
       "no": "01",
@@ -213,8 +213,8 @@
       "no": "24",
       "primary": "zz24direct(v)",
       "en": "zzdirect(v)",
-      "ko": "zz다이렉트(비)",
-      "tech": "zz다이렉트(비)_적용기법",
+      "ko": "zz다이렉트(v)",
+      "tech": "zz다이렉트(v)_적용기법",
       "sbom": "zz24direct(v)/APPLIED_TECH_SBOM.md",
       "sota_shield": true
     },
@@ -436,6 +436,69 @@
       "tech": "zz아마존업로드_적용기법",
       "sbom": "zz48awsupload/APPLIED_TECH_SBOM.md",
       "sota_shield": true
+    },
+    {
+      "no": "49",
+      "primary": "zz493dmetaverse",
+      "en": "zz3dmetaverse",
+      "ko": "zz3d메타버스",
+      "tech": "zz3d메타버스_적용기법",
+      "sbom": "zz493dmetaverse/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "50",
+      "primary": "zz50skillcreator",
+      "en": "zzskillcreator",
+      "ko": "zz스킬생성기",
+      "tech": "zz스킬생성기_적용기법",
+      "sbom": "zz50skillcreator/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "51",
+      "primary": "zz51artsnculture",
+      "en": "zzartsnculture",
+      "ko": "zz아트앤컬쳐",
+      "tech": "zz아트앤컬쳐_적용기법",
+      "sbom": "zz51artsnculture/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "52",
+      "primary": "zz52pertcpm",
+      "en": "zzpertcpm",
+      "ko": "zz공정도",
+      "tech": "zz공정도_적용기법",
+      "sbom": "zz52pertcpm/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "53",
+      "primary": "zz53tigerbot",
+      "en": "zztigerbot",
+      "ko": "zz타이거봇",
+      "tech": "zz타이거봇_적용기법",
+      "sbom": "zz53tigerbot/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "54",
+      "primary": "zz54latest",
+      "en": "zzlatest",
+      "ko": "zz최신콘텐츠",
+      "tech": "zz최신콘텐츠_적용기법",
+      "sbom": "zz54latest/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "55",
+      "primary": "zz55gamechanger",
+      "en": "zzgamechanger",
+      "ko": "zz게임체인저",
+      "tech": "zz게임체인저_적용기법",
+      "sbom": "zz55gamechanger/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
     }
   ],
   "sota_shield_policy": {
@@ -443,7 +506,7 @@
       "/zz36sota (/zzsota · /zz오픈탑)",
       "/zz19opensource (/zzopensource · /zz오픈소스)"
     ],
-    "shielded_count": 45,
+    "shielded_count": 52,
     "exempt_readonly_count": 3,
     "exempt_modules": [
       "zz33osli",
@@ -451,5 +514,7 @@
       "zz35opensourceli"
     ],
     "quality_floor": "SOTA >= Parity (동등 및 동등 이상 유지 · 불법복제 논란 0%)"
-  }
+  },
+  "active_cli_standard": "numberless_en",
+  "numbered_reference_note": "zzNN* 폴더는 번호 기반 관리·스크립트·레퍼런스 본체로 보존하고, 실제 CLI 활성 표준은 번호 없는 en 명령(/zzcopy, /zztigerbot, /zzlatest, /zzgamechanger 등 55개)으로 운영한다."
 }

@@ -1,0 +1,16 @@
+{
+  "schema_version": "3.0",
+  "id": "zz53tigerbot",
+  "no": "53",
+  "en": "zztigerbot",
+  "ko": "zz타이거봇",
+  "tech": "zz타이거봇_적용기법",
+  "tier": "zzos",
+  "category": "kernel_browser_robot_qa",
+  "underlying_engine": "Playwright (Apache-2.0) + Local Edge + External FFmpeg",
+  "modes": ["qa", "pdf", "scrape", "run", "record"],
+  "dual_scope": ["zzdirect", "zzcraft", "zzlatest", "zzgamechanger", "zzllm", "zzagy", "zz기업agy"],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-24"
+}

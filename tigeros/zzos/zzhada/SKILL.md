@@ -1,12 +1,19 @@
 ---
 name: zzhada
-description: "[4조1셋트 ② 영문형] /zz22hada (/zz22hada · /zzhada · /zz하다 · /zz하다_적용기법) 동일 실행 명령 — /zz하다 하나로 22~29 전 8개 분야(작도·그림·비디오·음악·웹앱·문서·PPT·종합)를 Clean-Room $0 SOTA로 통합 실행한다."
+description: "22~29 전 8개 실시간 Direct 창작 모듈을 단일 명령으로 자동 라우팅·실행하는 마스터 허브. (/zzhada · /zz하다)"
 ---
 
-# /zzhada (4조 1셋트 ② 영문형 ➔ /zz22hada)
+# /zzhada (= /zz하다 · 관리번호 #22 `/zz22hada`) — TigerOS v3.0 활성 표준 명령
 
-본 명령은 ZZ-OS [22] 올인원 마스터 모듈 **`/zz22hada`**와 100% 동일하게 작동하는 **② 영문형** 명령이다.
-- **공식 4조 1셋트**: `/zz22hada · /zzhada · /zz하다 · /zz하다_적용기법`
-- **원본 본체**: `C:\Users\note\tigersystem\tigeros\zzos\zz22hada\SKILL.md`
-- **통합 실행 엔진**: `C:\Users\note\tigersystem\tigeros\zzos\zz22hada\scripts\zzhada_engine.py`
-- **적용기법·법적근거**: `C:\Users\note\tigersystem\tigeros\zzos\zz22hada\APPLIED_TECH_SBOM.md` (`/zz하다_적용기법`)
+> **표준 호출 (번호 없음)**: **`/zzhada`** *(한글형: `/zz하다` · 관리·레퍼런스 원본: `zzos/zz22hada/`)*  
+> **오픈소스·Clean-Room SBOM**: `%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\APPLIED_TECH_SBOM.md` (`/zz하다_적용기법`)
+
+## 1. 호출 즉시 실행 프로토콜
+```powershell
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zz_dual_hub_builder.py"
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\scripts\zz_dual_hub_builder.py" build --domain webapp --out-dir "<출력폴더>"
+```
+
+## 2. 관리용 원본 및 상세 레퍼런스 (Progressive Disclosure)
+- 원본 SKILL & 스크립트 본체: `%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\SKILL.md`
+- 상세 가이드·StateGraph·Eval: `%USERPROFILE%\tigersystem\tigeros\zzos\zz22hada\references\`

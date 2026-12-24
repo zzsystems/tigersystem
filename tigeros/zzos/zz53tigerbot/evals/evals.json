@@ -1,0 +1,23 @@
+{
+  "skill": "zz53tigerbot",
+  "version": "1.1",
+  "evals": [
+    {
+      "id": "E01_QA_LOCAL_STUDIO",
+      "prompt": "/zztigerbot으로 http://127.0.0.1:8737 웹앱의 콘솔에러·외부CDN 0건 여부를 실측 검증해줘",
+      "expected_mode": "qa",
+      "assertions": ["http_status == 200", "console_errors == 0", "external_requests == 0"]
+    },
+    {
+      "id": "E02_DIRECT_TO_VIDEO_MP4",
+      "prompt": "/zz타이거봇으로 Direct(d) 실시간 드로잉 화면을 5초 MP4 영상으로 녹화해줘",
+      "expected_mode": "record",
+      "assertions": ["mp4_exists == true", "file_size_bytes > 50000"]
+    },
+    {
+      "id": "E03_NEGATIVE_NO_TRIGGER",
+      "prompt": "오늘 회의록 요약해줘",
+      "should_trigger": false
+    }
+  ]
+}

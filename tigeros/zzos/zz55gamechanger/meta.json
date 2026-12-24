@@ -1,0 +1,15 @@
+{
+  "schema_version": "3.0",
+  "id": "zz55gamechanger",
+  "no": "55",
+  "en": "zzgamechanger",
+  "ko": "zz게임체인저",
+  "tech": "zz게임체인저_적용기법",
+  "tier": "zzos",
+  "category": "kernel_paradigm_rea_breaker",
+  "archetypes": ["REA", "CADCraft", "SOLIDCraft", "ARTCraft", "TigerStream", "Semantic-Z-Injection"],
+  "modes": ["seed-archetypes", "analyze", "list", "show", "absorb"],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-24"
+}

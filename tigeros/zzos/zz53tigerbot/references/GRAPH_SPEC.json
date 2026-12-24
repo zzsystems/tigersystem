@@ -1,0 +1,19 @@
+{
+  "graph_id": "zz53tigerbot_graph_v1",
+  "owner": "zz53tigerbot (/zztigerbot · /zz타이거봇)",
+  "entry": "S0_PARSE_MODE",
+  "exit": "S4_EVIDENCE_RETURN",
+  "nodes": [
+    {"id": "S0_PARSE_MODE", "desc": "5대 모드(qa/pdf/scrape/run/record) 및 대상 URL·파일 파싱"},
+    {"id": "S1_LAUNCH_EDGE", "desc": "로컬 Microsoft Edge(Chromium 폴백) 헤드리스 격리 컨텍스트 기동"},
+    {"id": "S2_EXECUTE_MODE", "desc": "0-에러/0-CDN 감시, A3/A4 PDF 인쇄, DOM 추출, JSON 액션 실행, H.264 MP4 실시간 녹화"},
+    {"id": "S3_ARTIFACT_SAVE", "desc": "PNG · PDF · JSON 리포트 · H.264 MP4 실물 파일 저장"},
+    {"id": "S4_EVIDENCE_RETURN", "desc": "정량 판정(PASS/FAIL) 및 파일 경로를 /zzdod · /zzagy · 영구등대로 반환"}
+  ],
+  "edges": [
+    {"from": "S0_PARSE_MODE", "to": "S1_LAUNCH_EDGE"},
+    {"from": "S1_LAUNCH_EDGE", "to": "S2_EXECUTE_MODE"},
+    {"from": "S2_EXECUTE_MODE", "to": "S3_ARTIFACT_SAVE"},
+    {"from": "S3_ARTIFACT_SAVE", "to": "S4_EVIDENCE_RETURN"}
+  ]
+}

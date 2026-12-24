@@ -1,0 +1,16 @@
+{
+  "schema_version": "3.0",
+  "skill_id": "zz38craft(v)",
+  "tier": "zzos",
+  "domain": "zz_video",
+  "bom_prefix": "ts01",
+  "title": "TigerOS v3.0 (v) 비디오·시네마 장인 마스터 엔진",
+  "slug": "zz38craft(v)",
+  "requires_os": ["zz24direct(v)", "zz36sota", "zz48awsupload"],
+  "modes": ["direct", "craft", "dual_display"],
+  "speed_profiles": ["fast", "standard", "deep"],
+  "channels": { "cli": true, "web_dual_display": true, "moduai": true, "aws_zzarchive": true, "youtube_kit": true, "voice_ready": false, "glass_ready": false },
+  "quality": { "eval_score": 100, "trigger_precision": 1.0, "trigger_recall": 1.0, "sota_verified": true, "last_audited": "2026-12-23" },
+  "compounding_lessons": ["2026-12-23: Wave 0 게임기 본체 — zzskills 영상 카트리지 장착형 Dual-Display 콘솔 구축"],
+  "extensions": {}
+}

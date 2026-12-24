@@ -1,9 +1,9 @@
-# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 47` · 4조 1셋트 188명령) & 살아있는 백과사전 (`/zzwiki`)
+# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 55` · 4조 1셋트 220명령) & 살아있는 백과사전 (`/zzwiki`)
 
-> **초경량 · 원클릭 1줄 설치 · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 47` 전 47모듈 · 4조 1셋트 188명령 · `/zz36sota` + `/zz19opensource` Clean-Room `$0` 이중 방어막 완비 · 전권 백과사전 `/zzwiki` 수록)**  
+> **초경량 · 원클릭 1줄 설치 · 4대 AI CLI 통합 지원 (Claude Code · Codex CLI · Gemini CLI · Antigravity) · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 55` 전 55모듈 · 4조 1셋트 220명령 · `/zz36sota` + `/zz19opensource` Clean-Room `$0` 이중 방어막 완비 · 전권 백과사전 `/zzwiki` 수록)**  
 > 공식 공개 저장소: `https://github.com/zzsystems/tigersystem`  
-> **📚 ZZ-OS 살아있는 백과사전 바로가기**: **[`zzwiki.01.basecamp` ~ `zzwiki.47.storybook` 전권 총목차 열기](./tigeros/zzos/zzwiki_encyclopedia/README.md)**  
-> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치·열람할 수 있는 **`tigeros/zzos` (`01~47` + 백과사전)** 전용 공개 배포팩입니다. 개인 작업 결과물 금고(`zzskills`)는 비공개로 완전히 분리되어 본 저장소에 포함되지 않습니다.
+> **📚 ZZ-OS 살아있는 백과사전 바로가기**: **[`zzwiki.01.basecamp` ~ `zzwiki.55.gamechanger` 전권 총목차 열기](./tigeros/zzos/zzwiki_encyclopedia/README.md)**  
+> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치·열람할 수 있는 **`tigeros/zzos` (`01~55` + 백과사전)** 전용 공개 배포팩입니다. 개인 작업 결과물 금고(`zzskills`)는 비공개로 완전히 분리되어 본 저장소에 포함되지 않습니다.
 
 ---
 
@@ -47,22 +47,22 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 ---
 
-## 📦 공개 배포 구성 (`tigeros/zzos` 01~47 · 4조 1셋트 188명령 + 백과사전 47권)
+## 📦 공개 배포 구성 (`tigeros/zzos` 01~55 · 4조 1셋트 220명령 + 백과사전)
 
 ```text
 tigersystem/
 ├── install.ps1          # 1줄 원클릭 통합 설치기 (Python 자동점검 + Claude Code/Codex/Gemini/Antigravity 4대 CLI 스킬·명령 등록 + 한글뭉침방어 + 탐색기 .md 연결)
 ├── uninstall.ps1        # 깔끔한 원복/제거기
 └── tigeros/
-    ├── zzos/            # ★ 공개 ZZ-OS 01~47 (47모듈 · 4조 1셋트 188명령 · SBOM 47/47 · 이중 방어막 44/44)
-    │   └── zzwiki_encyclopedia/  # ★ 살아있는 백과사전 (zzwiki.01.basecamp ~ zzwiki.47.storybook 전권 README + 진화DB)
+    ├── zzos/            # ★ 공개 ZZ-OS 01~55 (55모듈 · 4조 1셋트 220명령 · SBOM 완비 · 이중 방어막)
+    │   └── zzwiki_encyclopedia/  # ★ 살아있는 백과사전 (전권 README + 진화DB)
     └── zzos.ps1         # 통합 CLI 진입점
     # (개인 비공개 작업 결과물 zzskills/는 .gitignore 및 배포 스크립트에서 영구 제외)
 ```
 
 ---
 
-## 📋 공식 `ZZ-OS 01 ~ 47` 전체 모듈 일람 (4조 1셋트 표준)
+## 📋 공식 `ZZ-OS 01 ~ 55` 전체 모듈 일람 (4조 1셋트 표준)
 
 모든 모듈은 **`① 번호형(본체) · ② 영문형 · ③ 한글형 · ④ 적용기법(SBOM·Clean-Room 법적근거)`** 4조 1셋트로 통일되어 있으며, 단순조회 3종(`33~35`)을 제외한 **44개 전 모듈에 `/zz36sota` + `/zz19opensource` 이중 방어막**이 기본 탑재되어 있습니다. 각 모듈의 상세 내용·활용법·누적 사례·고도화 진화 이력은 **[📚 ZZ-OS 백과사전 총목차](./tigeros/zzos/zzwiki_encyclopedia/README.md)**에서 바로 열람할 수 있습니다.
 
@@ -122,13 +122,21 @@ tigersystem/
 | `43` | `/zz43craft(mds)` | `/zzcraft(mds)` | `/zz장인정신(mds)` | 전통 장인 — 마크다운 슬라이드(Marp·StackEdit MD Slide) 마스터 |
 | `44` | `/zz44craft(d.pdf)` | `/zzcraft(d.pdf)` | `/zz장인정신(d.pdf)` | 전통 장인 — 동적 PDF(버튼 클릭 이동·AcroForm 위젯) 마스터 |
 | `45` | `/zz45craft(d.html)` | `/zzcraft(d.html)` | `/zz장인정신(d.html)` | 전통 장인 — 동적 HTML(버튼 클릭·선택적 Supabase DB 고급화) 마스터 |
-| `46` | **`/zz46wiki`** | **`/zzwiki`** | **`/zz위키`** | **살아있는 백과사전 (`/zzwiki.01.basecamp` ~ `/zzwiki.47.storybook` README · 사례누적 · 스킬 고도화 진화)** |
+| `46` | **`/zz46wiki`** | **`/zzwiki`** | **`/zz위키`** | **살아있는 백과사전 (전 모듈 README · 사례누적 · 스킬 고도화 진화)** |
 | `47` | **`/zz47storybook`** | **`/zzstorybook`** | **`/zz스토리북`** | **Clean-Room Permissive SOTA 인터랙티브 그림동화책·지식스토리북 생성·웹스튜디오·다중출판 (`Modal ≡ HF` 병행)** |
+| `48` | **`/zz48awsupload`** | **`/zzawsupload`** | **`/zz아마존업로드`** | 신규 웹앱·콘텐츠 자동 채번·1280×720 3D 썸네일·AWS S3/CloudFront(`zzarchive.kr`) 원클릭 배포 |
+| `49` | **`/zz493dmetaverse`** | **`/zz3dmetaverse`** | **`/zz3d메타버스`** | 7단계 단체미션·20캐릭터·10공간 실시간 3D 숲 메타버스 구축·Playwright 검증·AWS 배포 엔진 |
+| `50` | **`/zz50skillcreator`** | **`/zzskillcreator`** | **`/zz스킬생성기`** | TigerOS v3.0 스킬 생성·REA 추출·재정비·예산 다이어트·Eval/트리거 검증·Dual-Display 공장 |
+| `51` | **`/zz51artsnculture`** | **`/zzartsnculture`** | **`/zz아트앤컬쳐`** | THE LAB 모티브 독자 예술·문화유산 5대 실험실(AI 파사드·4면 홀로그램·기가픽셀·사운드·XR) 스튜디오 |
+| `52` | **`/zz52pertcpm`** | **`/zzpertcpm`** | **`/zz공정도`** | KS A 0005·ISO 5457/7200 A3 공학 도면 양식 PERT-CPM 임계경로 계산·현재단계 표시 엔진 |
+| `53` | **`/zz53tigerbot`** | **`/zztigerbot`** | **`/zz타이거봇`** | 브라우저 로봇팔·웹앱 0-에러 QA·A3/A4 PDF·Direct 실시간 캔버스 MP4 녹화·웹 수집 엔진 |
+| `54` | **`/zz54latest`** | **`/zzlatest`** | **`/zz최신콘텐츠`** | 유튜브·GitHub·HuggingFace·arXiv 실시간 최신 SOTA 기법·오픈소스 탐색·자산원장 업그레이드 레이더 |
+| `55` | **`/zz55gamechanger`** | **`/zzgamechanger`** | **`/zz게임체인저`** | REA·CADCraft·SOLIDCraft·ARTCraft 등 게임체인저 저력을 `$0` SOTA로 내재화하는 엔진 |
 
 ---
 
 ## 🛡️ Clean-Room 법적 무결성 상시 감사
-설치 후 누구나 아래 1줄로 42개 전 모듈의 오픈소스 SBOM·Clean-Room·유료 락인 `0건` 무결성을 즉시 검증할 수 있습니다:
+설치 후 누구나 아래 1줄로 55개 전 모듈의 오픈소스 SBOM·Clean-Room·유료 락인 `0건` 무결성을 즉시 검증할 수 있습니다:
 
 ```powershell
 python "$env:USERPROFILE\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" audit-zzos

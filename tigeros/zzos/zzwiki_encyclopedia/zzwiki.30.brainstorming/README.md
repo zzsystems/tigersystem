@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.30.brainstorming`** · **현재 진화 버전**: **`v1.0`** · **누적 실전 사례**: **`0건`**
 - **소속 카테고리**: 3) 특화 스튜디오 · 감사 · SOTA 방어막 (`30 ~ 36`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
-- **핵심 요약**: ZZ-OS [30] 공식 AI 발산·수렴 브레인스토밍 스튜디오(/zz30brainstorming · /zzbrainstorming · /zz브레인스토밍). 5대 프레임워크(드래그·투표 포스트잇 클러스터 · SCAMPER 7대 혁신 · 드 보노 6 Thinking Hats · Crazy 8s · 2×2 임팩트×난이도 우선순위) + /grill-me + /zzcopy 캡처 보드 핀고정 + 레드팀 반론 + 회의록 Markdown(.md)/JSON result/ 자동 저장을 $0 오픈소스로 제공한다. (/zz25direct 화이트보드와도 완전 연동)
+- **핵심 요약**: 5대 프레임워크(포스트잇·SCAMPER·6 Hats·Crazy 8s·2x2) + 레드팀 브레인스토밍 스튜디오. (/zz30brainstorming · /zz브레인스토밍)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -39,18 +39,24 @@
 
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
-> **공식 3벌식 호출 표준 (영문 스펠링 `brainstorming` 확정)**: **`/zz30brainstorming`** · **`/zzbrainstorming`** · **`/zz브레인스토밍`**  
-> **5대 브레인스토밍 프레임워크**: `💡 포스트잇 클러스터(드래그·편집·투표)` · `🔄 SCAMPER` · `🎩 6 Thinking Hats` · `⚡ Crazy 8s` · `📊 2×2 임팩트×난이도`  
-> **연동 인프라**: `/zzcopy` 클립보드 캡처 즉시 핀 고정 · `/zz25direct` 화이트보드 서브모드 직결 · 모든 회의록(`.md`)·JSON `result/[NNN]_...` 직통 저장 (`$0`)
+> **공식 4조 1셋트**: `/zz30brainstorming` · `/zzbrainstorming` · `/zz브레인스토밍` · `/zz브레인스토밍_적용기법`  
+> **자립 실행 엔진**: [scripts/zzbrainstorming_engine.py](./scripts/zzbrainstorming_engine.py) *(Python 3 stdlib · `$0`)*
+> **Dual-Display 표준**: 상단 공통 입력 ➔ 하단 좌(`Direct`) / 우(`Craft`) + 각 패널 `[ ⛶ 전체화면 ]` · 3단계 출고(모두아이·AWS·유튜브)
 
-## 호출 즉시 실행 프로토콜
+## 1. 호출 즉시 실행 프로토콜
 ```powershell
-# 1) 대상 폴더의 result/에 독립 브레인스토밍 스튜디오 HTML 즉시 생성 (Zero-Overwrite)
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming\scripts\zzbrainstorming_engine.py"
 python "<본_스킬폴더>\scripts\zzbrainstorming_engine.py" generate --dir "<대상폴더>" --title "zz30brainstorming_스튜디오"
-
-# 2) 봉인 템플릿 무결성(SHA-256) 조회
 python "<본_스킬폴더>\scripts\zzbrainstorming_engine.py" info
 ```
+
+## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
+- 상세 공정·규격·원본 가이드: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md) · [references/GRAPH_SPEC.json](./references/GRAPH_SPEC.json)
+- 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
+- 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
+
+## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
+- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz30brainstorming" --with-opensource`)
 
 ---
 

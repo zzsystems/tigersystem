@@ -1,0 +1,15 @@
+{
+  "schema_version": "3.0",
+  "id": "zz54latest",
+  "no": "54",
+  "en": "zzlatest",
+  "ko": "zz최신콘텐츠",
+  "tech": "zz최신콘텐츠_적용기법",
+  "tier": "zzos",
+  "category": "kernel_sota_radar",
+  "modes": ["radar", "yt-scan", "register", "diff-ledger"],
+  "feeds": ["youtube_rss", "github_api", "huggingface_api", "arxiv_atom"],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-24"
+}

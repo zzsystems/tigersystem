@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     if not vault_py:
         print(
             "[ERROR] zz_vault.py 금고 엔진을 찾을 수 없습니다. "
-            "ZZ_VAULT_ROOT 환경변수 또는 C:\\Users\\note\\tigersystem\\zzassetization_zzrecall 경로를 확인해 주세요.",
+            "ZZ_VAULT_ROOT 환경변수 또는 %USERPROFILE%\\tigersystem\\zzassetization_zzrecall 경로를 확인해 주세요.",
             file=sys.stderr,
         )
         return 1
