@@ -2365,37 +2365,195 @@
     wrapText(vCtx, subText, 64, 628, VW - 128, 28, 2);
   }
 
+  // =========================================================================
+  // BROADCAST AUDIO RIG: Real Neural KO+EN Voice (/api/tts -> AudioContext -> MP4)
+  // + Warm Low Cello Ensemble BGM (C2~G3) with -12dB Auto-Ducking!
+  // =========================================================================
+  const TTS_API_BASE = (typeof location !== 'undefined' && location.hostname === 'zzstorybook-studio.vercel.app')
+    ? '/api/tts'
+    : 'https://zzstorybook-studio.vercel.app/api/tts';
+  const ttsRawCache = new Map();
+
+  async function fetchNeuralTtsArrayBuffer(text, langCode, speed = 1.0) {
+    const clean = String(text || '').trim().slice(0, 480);
+    if (!clean) return null;
+    const lang2 = String(langCode || 'ko').toLowerCase().slice(0, 2);
+    const pct = Math.round(((Number(speed) || 1.0) - 1.0) * 100);
+    const rateStr = `${pct >= 0 ? '+' : ''}${Math.max(-25, Math.min(25, pct))}%`;
+    const cacheKey = `${lang2}|${rateStr}|${clean}`;
+    if (ttsRawCache.has(cacheKey)) return ttsRawCache.get(cacheKey).slice(0);
+    try {
+      const u = `${TTS_API_BASE}?lang=${encodeURIComponent(lang2)}&rate=${encodeURIComponent(rateStr)}&text=${encodeURIComponent(clean)}`;
+      const res = await fetch(u);
+      if (!res.ok) return null;
+      const buf = await res.arrayBuffer();
+      if (!buf || buf.byteLength < 600) return null;
+      ttsRawCache.set(cacheKey, buf.slice(0));
+      return buf;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function createBroadcastAudioRig(listenLive = true) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    const ctx = new AC();
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (_) {} }
+    const streamDest = ctx.createMediaStreamDestination();
+
+    const voiceGain = ctx.createGain();
+    voiceGain.gain.value = 1.0;
+    voiceGain.connect(streamDest);
+    if (listenLive) voiceGain.connect(ctx.destination);
+
+    // Warm Low Cello Ensemble Bus (C2~G3 bowed cello body resonance + auto-ducking)
+    const bgmGain = ctx.createGain();
+    bgmGain.gain.value = 0.20;
+    const celloFilter = ctx.createBiquadFilter();
+    celloFilter.type = 'lowpass';
+    celloFilter.frequency.value = 340;
+    celloFilter.Q.value = 1.25;
+
+    const celloBody = ctx.createBiquadFilter();
+    celloBody.type = 'peaking';
+    celloBody.frequency.value = 185;
+    celloBody.Q.value = 1.6;
+    celloBody.gain.value = 4.5;
+
+    celloFilter.connect(celloBody);
+    celloBody.connect(bgmGain);
+    bgmGain.connect(streamDest);
+    if (listenLive) bgmGain.connect(ctx.destination);
+
+    // 8-Bar Warm Low Cello Progression (C2=65.4Hz, G2=98Hz, A1=55Hz, E2=82.4Hz, F2=87.3Hz, D2=73.4Hz)
+    const CELLO_CHORDS = [
+      [65.41, 98.00, 164.81], // C2 - G2 - E3
+      [55.00, 82.41, 130.81], // A1 - E2 - C3
+      [87.31, 130.81, 110.00], // F2 - C3 - A2
+      [73.42, 110.00, 146.83], // D2 - A2 - D3
+      [98.00, 146.83, 123.47], // G2 - D3 - B2
+      [82.41, 123.47, 164.81], // E2 - B2 - E3
+      [87.31, 130.81, 174.61], // F2 - C3 - F3
+      [65.41, 98.00, 130.81]  // C2 - G2 - C3
+    ];
+    let chordIdx = 0;
+    let bgmAlive = true;
+    let activeVoiceSrc = null;
+
+    function triggerCelloChord() {
+      if (!bgmAlive || ctx.state === 'closed') return;
+      const notes = CELLO_CHORDS[chordIdx % CELLO_CHORDS.length];
+      chordIdx++;
+      const now = ctx.currentTime;
+      const dur = 4.4;
+      notes.forEach((freq, idx) => {
+        try {
+          // Detuned bowed sawtooth + deep warm triangle sub-layer
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const vib = ctx.createOscillator();
+          const vibGain = ctx.createGain();
+          const nGain = ctx.createGain();
+
+          osc1.type = 'sawtooth'; osc1.frequency.setValueAtTime(freq, now);
+          osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 1.0022, now);
+          vib.type = 'sine'; vib.frequency.setValueAtTime(4.4 + idx * 0.2, now);
+          vibGain.gain.setValueAtTime(freq * 0.005, now);
+          vib.connect(vibGain);
+          vibGain.connect(osc1.frequency);
+
+          const peak = idx === 0 ? 0.42 : (idx === 1 ? 0.28 : 0.18);
+          nGain.gain.setValueAtTime(0.0001, now);
+          nGain.gain.linearRampToValueAtTime(peak, now + 1.35);
+          nGain.gain.setValueAtTime(peak * 0.92, now + dur - 1.45);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc1.connect(nGain);
+          osc2.connect(nGain);
+          nGain.connect(celloFilter);
+
+          osc1.start(now); osc2.start(now); vib.start(now);
+          osc1.stop(now + dur + 0.05); osc2.stop(now + dur + 0.05); vib.stop(now + dur + 0.05);
+        } catch (_) {}
+      });
+    }
+
+    triggerCelloChord();
+    const bgmTimer = setInterval(triggerCelloChord, 3800);
+
+    function setDucking(isNarrating) {
+      if (ctx.state === 'closed') return;
+      const now = ctx.currentTime;
+      const target = isNarrating ? 0.085 : 0.22;
+      bgmGain.gain.cancelScheduledValues(now);
+      bgmGain.gain.setTargetAtTime(target, now, 0.25);
+    }
+
+    async function speakWithNeuralAudio(text, langCode, speed, isAborted) {
+      if (isAborted() || !text || !text.trim()) return false;
+      const raw = await fetchNeuralTtsArrayBuffer(text, langCode, speed);
+      if (!raw || isAborted() || ctx.state === 'closed') return false;
+      try {
+        if (ctx.state === 'suspended') await ctx.resume();
+        const audioBuf = await ctx.decodeAudioData(raw);
+        if (isAborted() || ctx.state === 'closed') return false;
+        setDucking(true);
+        await new Promise((resolve) => {
+          const src = ctx.createBufferSource();
+          src.buffer = audioBuf;
+          src.connect(voiceGain);
+          activeVoiceSrc = src;
+          let done = false;
+          const fin = () => {
+            if (!done) {
+              done = true;
+              if (activeVoiceSrc === src) activeVoiceSrc = null;
+              clearTimeout(guard);
+              resolve();
+            }
+          };
+          const guard = setTimeout(fin, Math.ceil((audioBuf.duration + 2.5) * 1000));
+          src.onended = fin;
+          src.start(0);
+        });
+        setDucking(false);
+        return true;
+      } catch (_) {
+        setDucking(false);
+        return false;
+      }
+    }
+
+    function stopCurrentVoice() {
+      if (activeVoiceSrc) {
+        try { activeVoiceSrc.stop(); } catch (_) {}
+        activeVoiceSrc = null;
+      }
+    }
+
+    function close() {
+      bgmAlive = false;
+      clearInterval(bgmTimer);
+      stopCurrentVoice();
+      try { if (ctx.state !== 'closed') ctx.close(); } catch (_) {}
+    }
+
+    return { ctx, streamDest, setDucking, speakWithNeuralAudio, stopCurrentVoice, close };
+  }
+
   function createLiveNarrationRecorder(book) {
     if (typeof MediaRecorder === 'undefined') return null;
     const fmt = pickBestVideoFormat();
     const VW = 1280, VH = 720;
     const vC = document.createElement('canvas'); vC.width = VW; vC.height = VH;
     const vCtx = vC.getContext('2d');
-    const stream = vC.captureStream(12);
+    const stream = vC.captureStream(15);
 
-    let audioCtx = null, playChime = () => {};
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        audioCtx = new AC();
-        const dest = audioCtx.createMediaStreamDestination();
-        const master = audioCtx.createGain(); master.gain.value = 0.08;
-        master.connect(dest);
-        playChime = (freq = 523.25) => {
-          try {
-            const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-            osc.type = 'sine'; osc.frequency.value = freq;
-            const now = audioCtx.currentTime;
-            g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(0.28, now + 0.05);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-            osc.connect(g); g.connect(master);
-            osc.start(now); osc.stop(now + 0.55);
-          } catch (_) {}
-        };
-        dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
-      }
-    } catch (_) {}
+    const audioRig = createBroadcastAudioRig(true);
+    if (audioRig) {
+      audioRig.streamDest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
+    }
 
     const chunks = [];
     const rec = fmt.mime ? new MediaRecorder(stream, { mimeType: fmt.mime }) : new MediaRecorder(stream);
@@ -2412,15 +2570,13 @@
     async function setPage(pg, estSec) {
       cur.pg = pg; cur.t0 = performance.now(); cur.estSec = Math.max(5, estSec || 28);
       cur.pagesRecorded++;
-      playChime(cur.pagesRecorded % 2 === 0 ? 587.33 : 523.25);
       if (pg.photo) {
         if (imgCache.has(pg.photo)) cur.img = imgCache.get(pg.photo);
         else { const im = await loadImage(pg.photo); imgCache.set(pg.photo, im); cur.img = im; }
       } else cur.img = null;
-      drawTick();
     }
 
-    function setPhase(ph) { cur.phase = ph; drawTick(); }
+    function setPhase(ph) { cur.phase = ph; }
 
     function drawTick() {
       if (!alive || !cur.pg) return;
@@ -2430,27 +2586,28 @@
     }
 
     rec.start(500);
-    const timer = setInterval(drawTick, 90);
+    // Single steady 15fps timer for clean monotonic MP4 timestamps (zero DTS collision!)
+    const timer = setInterval(drawTick, 66);
 
     return {
       ext: fmt.ext,
+      audioRig,
       setPage,
       setPhase,
       getPagesRecorded: () => cur.pagesRecorded,
       async finish() {
         alive = false;
         clearInterval(timer);
-        drawTick();
         if (rec.state !== 'inactive') rec.stop();
         const blob = await stoppedPromise;
-        if (audioCtx) { try { audioCtx.close(); } catch (_) {} }
+        if (audioRig) audioRig.close();
         return { blob, ext: fmt.ext, pagesRecorded: cur.pagesRecorded };
       },
       abort() {
         alive = false;
         clearInterval(timer);
         try { if (rec.state !== 'inactive') rec.stop(); } catch (_) {}
-        if (audioCtx) { try { audioCtx.close(); } catch (_) {} }
+        if (audioRig) audioRig.close();
       }
     };
   }
@@ -2474,14 +2631,22 @@
     clearSpeakHighlights();
   }
 
-  function speakUtteranceAsync(text, lang, rate, sessionId) {
-    return new Promise((resolve) => {
-      if (!state.speaking || state.speakSessionId !== sessionId || !text || !text.trim()) {
-        resolve(); return;
-      }
+  async function speakUtteranceAsync(text, lang, rate, sessionId, audioRig) {
+    if (!state.speaking || state.speakSessionId !== sessionId || !text || !text.trim()) return;
+    const isAborted = () => (!state.speaking || state.speakSessionId !== sessionId);
+    const effRate = Math.max(0.75, Math.min(1.25, rate * (state.voiceRate || 1.0)));
+
+    // Priority 1: Real Neural Audio (/api/tts -> Web Audio -> BOTH speakers AND MP4 MediaRecorder!)
+    if (audioRig) {
+      const ok = await audioRig.speakWithNeuralAudio(text, lang, effRate, isAborted);
+      if (ok || isAborted()) return;
+    }
+
+    // Priority 2: Offline Fallback -> Browser SpeechSynthesis
+    await new Promise((resolve) => {
+      if (isAborted() || !('speechSynthesis' in window)) { resolve(); return; }
       let settled = false;
       const done = () => { if (!settled) { settled = true; clearTimeout(guard); resolve(); } };
-      // Generous safety guard (never cuts normal speech — only prevents hung browser TTS)
       const estMs = Math.max(8000, text.length * 420);
       const guard = setTimeout(done, estMs);
       try {
@@ -2489,7 +2654,7 @@
         u.lang = lang;
         const bestVoice = pickBestNaturalVoice(lang.slice(0, 2));
         if (bestVoice) u.voice = bestVoice;
-        u.rate = Math.max(0.7, Math.min(1.3, rate * (state.voiceRate || 1.0)));
+        u.rate = effRate;
         u.onend = done;
         u.onerror = done;
         window.speechSynthesis.speak(u);
@@ -2499,7 +2664,7 @@
 
   function waitMs(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
-  // Variable-Duration Full Bilingual (Heading -> KO -> EN -> Extra) Reader + Auto Page-Turn + Automatic MP4 Video Recording on Finish!
+  // Variable-Duration Full Bilingual (Heading -> KO -> EN -> Extra) Reader + Auto Page-Turn + Real Audible MP4 Recording (Voice + Low Cello BGM)!
   async function readFromCurrentPage(sessionId) {
     if (!state.book) return;
     const b = state.book;
@@ -2511,15 +2676,9 @@
       renderCurrentBook();
     }
 
-    // Start live background MP4 video recording synchronized with every page's narration!
     const liveRec = createLiveNarrationRecorder(b);
     state.liveRecorder = liveRec;
-    // Chrome TTS keepalive heartbeat (prevents Chrome pausing after 15s during 10-minute reads)
-    const keepAlive = setInterval(() => {
-      if (state.speaking && state.speakSessionId === sessionId && 'speechSynthesis' in window && window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-    }, 4000);
+    const rig = liveRec ? liveRec.audioRig : null;
 
     try {
       while (state.speaking && state.speakSessionId === sessionId && state.pageIndex < b.pages.length) {
@@ -2529,13 +2688,16 @@
         clearSpeakHighlights();
         if (liveRec) await liveRec.setPage(p, tm.totalSec);
 
-        // (1) Read Page Heading first (with visible highlight!)
+        // Pre-fetch English track in background while Korean plays for instant zero-lag transition!
+        if (p.en) fetchNeuralTtsArrayBuffer(p.en, 'en', 0.96 * (state.voiceRate || 1.0));
+
+        // (1) Read Page Heading first (Neural Korean Voice baked into MP4!)
         if (p.heading) {
           if (liveRec) liveRec.setPhase('heading');
           setNarrationHud(true, 'heading');
-          $('voiceBtnText').textContent = `낭독·녹화 (${pageTag} · 제목)`;
+          $('voiceBtnText').textContent = `낭독·MP4녹음 (${pageTag} · 제목)`;
           $('viewHeading').classList.add('speaking-heading');
-          await speakUtteranceAsync(p.heading, 'ko-KR', 0.94, sessionId);
+          await speakUtteranceAsync(p.heading, 'ko-KR', 0.98, sessionId, rig);
           $('viewHeading').classList.remove('speaking-heading');
           if (!state.speaking || state.speakSessionId !== sessionId) return;
           await waitMs(350);
@@ -2544,41 +2706,41 @@
         // (2) Read ALL Korean body sentences completely
         if (liveRec) liveRec.setPhase('ko');
         setNarrationHud(true, 'ko');
-        $('voiceBtnText').textContent = `낭독·녹화 (${pageTag} · 한글)`;
+        $('voiceBtnText').textContent = `낭독·MP4녹음 (${pageTag} · 한글)`;
         const koSpans = [...$('viewKo').querySelectorAll('.cue-span')];
         if (koSpans.length) {
           for (let i = 0; i < koSpans.length; i++) {
             if (!state.speaking || state.speakSessionId !== sessionId) return;
             koSpans.forEach((s, j) => s.classList.toggle('speaking', j === i));
-            await speakUtteranceAsync(koSpans[i].textContent, 'ko-KR', 0.94, sessionId);
+            await speakUtteranceAsync(koSpans[i].textContent, 'ko-KR', 0.98, sessionId, rig);
             if (!state.speaking || state.speakSessionId !== sessionId) return;
-            await waitMs(220);
+            await waitMs(180);
           }
         } else if (p.ko) {
-          await speakUtteranceAsync(p.ko, 'ko-KR', 0.94, sessionId);
+          await speakUtteranceAsync(p.ko, 'ko-KR', 0.98, sessionId, rig);
         }
 
         if (!state.speaking || state.speakSessionId !== sessionId) return;
         clearSpeakHighlights();
-        await waitMs(800);
+        await waitMs(750);
 
         // (3) Read ALL English sentences completely
         if (p.en) {
           if (liveRec) liveRec.setPhase('en');
           setNarrationHud(true, 'en');
-          $('voiceBtnText').textContent = `낭독·녹화 (${pageTag} · EN)`;
+          $('voiceBtnText').textContent = `낭독·MP4녹음 (${pageTag} · EN)`;
           $('viewEn').classList.add('speaking-block');
           const enSpans = [...$('viewEn').querySelectorAll('.cue-span')];
           if (enSpans.length) {
             for (let i = 0; i < enSpans.length; i++) {
               if (!state.speaking || state.speakSessionId !== sessionId) return;
               enSpans.forEach((s, j) => s.classList.toggle('speaking', j === i));
-              await speakUtteranceAsync(enSpans[i].textContent, 'en-US', 0.92, sessionId);
+              await speakUtteranceAsync(enSpans[i].textContent, 'en-US', 0.96, sessionId, rig);
               if (!state.speaking || state.speakSessionId !== sessionId) return;
-              await waitMs(220);
+              await waitMs(180);
             }
           } else {
-            await speakUtteranceAsync(p.en, 'en-US', 0.92, sessionId);
+            await speakUtteranceAsync(p.en, 'en-US', 0.96, sessionId, rig);
           }
         }
 
@@ -2587,16 +2749,16 @@
 
         // (4) Read Designated 3rd language if selected
         if (!lm.isEnglishOnly && p.extra) {
-          await waitMs(600);
-          $('voiceBtnText').textContent = `낭독·녹화 (${pageTag} · ${lm.label})`;
+          await waitMs(550);
+          $('voiceBtnText').textContent = `낭독·MP4녹음 (${pageTag} · ${lm.label})`;
           $('viewExtra').classList.add('speaking-block');
-          await speakUtteranceAsync(p.extra, lm.speech, 0.92, sessionId);
+          await speakUtteranceAsync(p.extra, lm.speech, 0.96, sessionId, rig);
           clearSpeakHighlights();
         }
 
         if (!state.speaking || state.speakSessionId !== sessionId) return;
 
-        // (5) Post-narration breathing margin (>= 2.0s) AFTER heading + Korean + English finish!
+        // (5) Post-narration breathing margin (>= 2.0s) with warm low cello swell!
         if (liveRec) liveRec.setPhase('margin');
         setNarrationHud(true, 'margin');
         if (state.pageIndex < b.pages.length - 1) {
@@ -2613,18 +2775,18 @@
           el.classList.remove('flipping-next');
           await waitMs(350);
         } else {
-          // (6) LAST PAGE FINISHED -> Automatically save recorded video as MP4 for Export!
-          $('voiceBtnText').textContent = '동영상(.mp4) 저장 중...';
-          await waitMs(2000);
+          // (6) LAST PAGE FINISHED -> Automatically save MP4 (Real KO+EN Voice + Low Cello BGM)!
+          $('voiceBtnText').textContent = '음성+첼로 MP4 저장 중...';
+          await waitMs(2200);
           if (!state.speaking || state.speakSessionId !== sessionId) return;
           if (liveRec) {
             state.liveRecorder = null;
             const res = await liveRec.finish();
             if (res && res.blob && res.blob.size > 0) {
-              storeSavedVideo(res.blob, res.ext, `음성 낭독 완주 자동 저장 (${res.pagesRecorded}장)`);
+              storeSavedVideo(res.blob, res.ext, `한·영 음성 + 낮은 첼로 BGM 완주 저장 (${res.pagesRecorded}장)`);
             }
           }
-          toast('마지막 낭독 완료! 동영상(.mp4)이 자동 저장되었습니다. [내보내기]에서 다운로드하세요.');
+          toast('마지막 낭독 완료! 한·영 음성과 낮은 첼로 BGM이 담긴 MP4가 저장되었습니다. [내보내기]에서 다운로드하세요.');
           state.speaking = false;
           $('btnVoice').classList.remove('active');
           $('voiceBtnText').textContent = '음성 낭독';
@@ -2633,19 +2795,19 @@
           return;
         }
       }
-    } finally {
-      clearInterval(keepAlive);
+    } catch (_) {
+      stopVoice();
     }
   }
 
   function toggleVoice() {
     if (state.speaking) { stopVoice(); return; }
-    if (!state.book || !('speechSynthesis' in window)) { toast('브라우저 음성 합성을 지원하지 않습니다.'); return; }
-    window.speechSynthesis.cancel();
+    if (!state.book) return;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     state.speaking = true;
     const sessionId = ++state.speakSessionId;
     $('btnVoice').classList.add('active');
-    $('voiceBtnText').textContent = '낭독 시작...';
+    $('voiceBtnText').textContent = '신경망 음성 준비...';
     readFromCurrentPage(sessionId);
   }
 
@@ -2694,6 +2856,7 @@
     ctx.restore();
   }
 
+  // Video Modal Generator: ALSO uses Real Neural KO+EN Voice + Warm Low Cello BGM baked straight into MP4!
   async function generateSmartbookVideo() {
     if (!state.book || typeof MediaRecorder === 'undefined') return;
     const btn = $('btnRenderVideo'); btn.disabled = true;
@@ -2706,193 +2869,85 @@
       ? b.pages.slice(state.pageIndex, state.pageIndex + 3)
       : b.pages;
 
-    $('videoStatus').textContent = `변동형 한·영 실사 동영상 준비 중 (${targetPages.length}장)...`;
+    $('videoStatus').textContent = `한·영 신경망 음성 + 낮은 첼로 BGM 동영상 준비 중 (${targetPages.length}장)...`;
     const vC = document.createElement('canvas'); vC.width = VW; vC.height = VH;
     const vCtx = vC.getContext('2d');
     const imgs = await Promise.all(targetPages.map((pg) => loadImage(pg.photo)));
 
-    // Combine Canvas video stream + gentle Web Audio chime track so .webm has clean audio
-    const canvasStream = vC.captureStream(18);
-    let audioCtx = null, playChime = () => {};
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        audioCtx = new AC();
-        const dest = audioCtx.createMediaStreamDestination();
-        const master = audioCtx.createGain();
-        master.gain.value = 0.08;
-        master.connect(dest);
-        playChime = (freq = 523.25) => {
-          try {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = 'sine'; osc.frequency.value = freq;
-            const now = audioCtx.currentTime;
-            g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(0.28, now + 0.06);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-            osc.connect(g); g.connect(master);
-            osc.start(now); osc.stop(now + 0.6);
-          } catch (_) {}
-        };
-        dest.stream.getAudioTracks().forEach((t) => canvasStream.addTrack(t));
-      }
-    } catch (_) {}
+    const canvasStream = vC.captureStream(15);
+    const audioRig = createBroadcastAudioRig(true);
+    if (audioRig) {
+      audioRig.streamDest.stream.getAudioTracks().forEach((t) => canvasStream.addTrack(t));
+    }
 
     const fmt = pickBestVideoFormat();
     const chunks = [];
     const rec = fmt.mime ? new MediaRecorder(canvasStream, { mimeType: fmt.mime }) : new MediaRecorder(canvasStream);
     rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
     const done = new Promise((r) => { rec.onstop = () => r(new Blob(chunks, { type: fmt.mime || 'video/mp4' })); });
-    rec.start();
+    rec.start(500);
+
+    const isCancelled = () => !!state.videoCancel;
+    let curState = { img: imgs[0], pg: targetPages[0], phase: 'heading', t0: performance.now(), estSec: 28 };
+    const frameTimer = setInterval(() => {
+      if (state.videoCancel) return;
+      const elapSec = (performance.now() - curState.t0) / 1000;
+      const pr = Math.min(1, elapSec / Math.max(1, curState.estSec));
+      drawSmartbookVideoFrame(vCtx, VW, VH, curState.img, curState.pg, b.pages.length - 1, curState.phase, pr, elapSec, curState.estSec);
+    }, 66);
 
     for (let pi = 0; pi < targetPages.length; pi++) {
       if (state.videoCancel) break;
       const pg = targetPages[pi];
       const tm = calcPageTiming(pg, lm, speed);
-      const minTargetMs = Math.round(tm.totalSec * 1000);
-      const minMarginMs = Math.round(Math.max(2000, tm.marginSec * 1000));
-      playChime(pi % 2 === 0 ? 523.25 : 587.33);
+      curState = { img: imgs[pi], pg, phase: 'heading', t0: performance.now(), estSec: tm.totalSec };
 
-      // Synchronize real KO -> EN browser narration so page NEVER turns until BOTH languages finish + >=2.0s post-read margin!
-      let curPhase = 'ko';
-      let narrationFinishedAt = null;
-      const speakOne = (txt, langCode, rt) => new Promise((resolve) => {
-        if (state.videoCancel || !txt || !('speechSynthesis' in window)) { resolve(); return; }
-        let ok = false;
-        const fin = () => { if (!ok) { ok = true; clearTimeout(g); resolve(); } };
-        const g = setTimeout(fin, Math.max(9000, txt.length * 420));
-        try {
-          const u = new SpeechSynthesisUtterance(txt);
-          u.lang = langCode; u.rate = rt; u.onend = fin; u.onerror = fin;
-          window.speechSynthesis.speak(u);
-        } catch (_) { fin(); }
-      });
+      if (pg.en) fetchNeuralTtsArrayBuffer(pg.en, 'en', speed);
 
-      const narrationPromise = (async () => {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        curPhase = 'ko';
-        const koFull = `${pg.heading || ''}. ${pg.ko || ''}`.trim();
-        if ('speechSynthesis' in window && koFull) {
-          await speakOne(koFull, 'ko-KR', 0.94 * speed);
-        } else {
-          await waitMs(Math.round(tm.koSec * 1000));
-        }
-        if (state.videoCancel) return;
-        await waitMs(Math.round(tm.langGapSec * 1000));
-        if (state.videoCancel) return;
-
-        curPhase = 'en';
-        if (pg.en) {
-          if ('speechSynthesis' in window) {
-            await speakOne(pg.en, 'en-US', 0.92 * speed);
-          } else {
-            await waitMs(Math.round(tm.enSec * 1000));
-          }
-        }
-        if (state.videoCancel) return;
-
-        if (!lm.isEnglishOnly && pg.extra) {
-          await waitMs(500);
-          if ('speechSynthesis' in window) await speakOne(pg.extra, lm.speech, 0.92 * speed);
-          else await waitMs(Math.round(tm.exSec * 1000));
-        }
-        curPhase = 'margin';
-        narrationFinishedAt = performance.now();
-      })();
-
-      const t0 = performance.now();
-      while (!state.videoCancel) {
-        const now = performance.now();
-        const elap = now - t0;
-        const postReadElap = narrationFinishedAt ? (now - narrationFinishedAt) : 0;
-        // Strict Dual Gate: BOTH (narration 100% done + >=2.0s post-read margin) AND (>= target variable duration)
-        if (narrationFinishedAt && postReadElap >= minMarginMs && elap >= minTargetMs) break;
-
-        const estTotal = Math.max(minTargetMs, narrationFinishedAt ? (narrationFinishedAt - t0 + minMarginMs) : minTargetMs);
-        const pr = Math.min(1, elap / estTotal);
-        const phase = curPhase;
-
-        $('videoStatus').textContent =
-          `변동형 동영상 생성 (${pi + 1}/${targetPages.length}장 · ${phase === 'ko' ? '한글 낭독 중' : phase === 'en' ? 'English 낭독 중' : '완독 후 여유 확보 중'} · ${(elap / 1000).toFixed(1)}s / ${(estTotal / 1000).toFixed(1)}s)`;
-
-        // Background & Ken Burns unique photo
-        vCtx.fillStyle = '#f6f5f0'; vCtx.fillRect(0, 0, VW, VH);
-        drawCoverPhoto(vCtx, imgs[pi], 40, 40, 640, 496, 1.0 + pr * 0.055);
-
-        // Right Editorial Bilingual Card
-        vCtx.fillStyle = '#ffffff';
-        vCtx.beginPath(); vCtx.roundRect(704, 40, 536, 496, 16); vCtx.fill();
-
-        vCtx.fillStyle = '#1a73e8'; vCtx.font = 'bold 16px "Malgun Gothic", sans-serif';
-        const tag = pg.pageNumber === 0 ? 'COVER · 표지' : `PAGE ${pg.pageNumber} / ${b.pages.length - 1}`;
-        vCtx.fillText(`${tag}   ·   변동형 ${(estTotal / 1000).toFixed(1)}초 (완독 후 2.0초+ 여유)`, 734, 80);
-
-        vCtx.fillStyle = '#111827'; vCtx.font = 'bold 26px "Malgun Gothic", sans-serif';
-        wrapText(vCtx, pg.heading, 734, 122, 476, 36, 2);
-
-        // Korean Block (highlighted during KO phase)
-        if (phase === 'ko') {
-          vCtx.fillStyle = '#fef9c3';
-          vCtx.beginPath(); vCtx.roundRect(722, 186, 500, 152, 10); vCtx.fill();
-        }
-        vCtx.fillStyle = phase === 'ko' ? '#111827' : '#4b5563';
-        vCtx.font = phase === 'ko' ? 'bold 19px "Malgun Gothic", sans-serif' : '19px "Malgun Gothic", sans-serif';
-        wrapText(vCtx, pg.ko, 734, 218, 476, 30, 4);
-
-        // English Block (highlighted during EN phase)
-        if (phase === 'en') {
-          vCtx.fillStyle = '#e8f0fe';
-          vCtx.beginPath(); vCtx.roundRect(722, 348, 500, 134, 10); vCtx.fill();
-        }
-        vCtx.fillStyle = phase === 'en' ? '#1e3a8a' : '#6b7280';
-        vCtx.font = phase === 'en' ? 'bold 17px "Segoe UI", sans-serif' : '17px "Segoe UI", sans-serif';
-        wrapText(vCtx, pg.en || '', 734, 378, 476, 26, 4);
-
-        // Takeaway footer
-        vCtx.fillStyle = '#6b7280'; vCtx.font = '14px "Malgun Gothic", sans-serif';
-        vCtx.fillText((pg.takeaway || '').slice(0, 46), 734, 514);
-
-        // Bottom Bilingual Live Subtitle Bar + Reading Progress Meter
-        vCtx.fillStyle = '#111827';
-        vCtx.beginPath(); vCtx.roundRect(40, 556, VW - 80, 124, 14); vCtx.fill();
-
-        vCtx.fillStyle = phase === 'ko' ? '#f59e0b' : (phase === 'en' ? '#3b82f6' : '#10b981');
-        vCtx.beginPath(); vCtx.roundRect(64, 572, 174, 26, 999); vCtx.fill();
-        vCtx.fillStyle = '#ffffff'; vCtx.font = 'bold 13px "Malgun Gothic", sans-serif';
-        vCtx.fillText(phase === 'ko' ? '1. 한글 낭독 중' : (phase === 'en' ? '2. English 낭독 중' : '3. 완독 완료 · 여유'), 82, 590);
-
-        vCtx.fillStyle = '#374151';
-        vCtx.fillRect(254, 581, VW - 416, 8);
-        vCtx.fillStyle = phase === 'ko' ? '#fbbf24' : (phase === 'en' ? '#60a5fa' : '#34d399');
-        vCtx.fillRect(254, 581, Math.round((VW - 416) * pr), 8);
-
-        vCtx.fillStyle = '#d1d5db'; vCtx.font = 'bold 13px "Segoe UI", sans-serif';
-        vCtx.fillText(`${(elap / 1000).toFixed(1)}s / ${(estTotal / 1000).toFixed(1)}s`, VW - 148, 590);
-
-        vCtx.fillStyle = '#ffffff';
-        vCtx.font = phase === 'en' ? 'bold 20px "Segoe UI", sans-serif' : 'bold 20px "Malgun Gothic", sans-serif';
-        const subText = phase === 'en'
-          ? (pg.en || pg.ko)
-          : (phase === 'ko' ? pg.ko : `한글·영문 낭독 완료 — 잠시 여운 후 다음 장면으로 넘어갑니다`);
-        wrapText(vCtx, subText, 64, 628, VW - 128, 28, 2);
-
-        await waitMs(55);
+      // 1) Heading
+      if (pg.heading && !state.videoCancel) {
+        curState.phase = 'heading';
+        $('videoStatus').textContent = `MP4 녹화 중 (${pi + 1}/${targetPages.length}장 · 1. 제목 낭독 + 낮은 첼로)`;
+        if (audioRig) await audioRig.speakWithNeuralAudio(pg.heading, 'ko', speed, isCancelled);
+        await waitMs(350);
       }
-      if ('speechSynthesis' in window && state.videoCancel) window.speechSynthesis.cancel();
-      await narrationPromise;
+      // 2) Korean Body
+      if (pg.ko && !state.videoCancel) {
+        curState.phase = 'ko';
+        $('videoStatus').textContent = `MP4 녹화 중 (${pi + 1}/${targetPages.length}장 · 2. 한글 낭독 + 낮은 첼로)`;
+        if (audioRig) await audioRig.speakWithNeuralAudio(pg.ko, 'ko', speed, isCancelled);
+        await waitMs(750);
+      }
+      // 3) English Body
+      if (pg.en && !state.videoCancel) {
+        curState.phase = 'en';
+        $('videoStatus').textContent = `MP4 녹화 중 (${pi + 1}/${targetPages.length}장 · 3. English 낭독 + 낮은 첼로)`;
+        if (audioRig) await audioRig.speakWithNeuralAudio(pg.en, 'en', speed, isCancelled);
+      }
+      // 4) Extra language
+      if (!lm.isEnglishOnly && pg.extra && !state.videoCancel) {
+        await waitMs(500);
+        if (audioRig) await audioRig.speakWithNeuralAudio(pg.extra, lm.speech, speed, isCancelled);
+      }
+      // 5) Post-read breathing margin (>= 2.2s with warm low cello swell!)
+      if (!state.videoCancel) {
+        curState.phase = 'margin';
+        $('videoStatus').textContent = `MP4 녹화 중 (${pi + 1}/${targetPages.length}장 · 4. 완독 여유 + 낮은 첼로)`;
+        await waitMs(Math.round(Math.max(2200, tm.marginSec * 1000)));
+      }
     }
 
-    rec.stop();
+    clearInterval(frameTimer);
+    if (rec.state !== 'inactive') rec.stop();
     const blob = await done;
-    if (audioCtx) { try { audioCtx.close(); } catch (_) {} }
+    if (audioRig) audioRig.close();
     stopBtn.style.display = 'none';
     storeSavedVideo(
       blob,
       fmt.ext,
       state.videoCancel
         ? `부분 녹화 저장 (${targetPages.length}장 중 중지)`
-        : `변동형 한·영 동영상 생성 (${targetPages.length}장)`
+        : `한·영 신경망 음성 + 낮은 첼로 BGM 동영상 (${targetPages.length}장)`
     );
     btn.disabled = false;
   }
