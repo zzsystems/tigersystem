@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>/zzstorybook Studio — Clean-Room $0 3단계 인터랙티브 스토리북</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 19c8-3 15-1 18 3 3-4 10-6 18-3v26c-8-3-15-1-18 3-3-4-10-6-18-3V19z' fill='url(%23g)'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #0b1220; --surface: #111a2e; --card: #16223b; --card2: #1b2a47;
+    --paper: #fdfaf3; --paper-ink: #1e2433;
+    --ink: #f1f5f9; --muted: #94a3b8; --border: rgba(148,163,184,0.2);
+    --cyan: #06b6d4; --amber: #f59e0b; --emerald: #10b981; --violet: #8b5cf6; --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', system-ui, sans-serif; }
+  button, input, select, textarea { font-family: inherit; }
+
+  /* Header */
+  header.topbar {
+    position: sticky; top: 0; z-index: 50; min-height: 58px;
+    background: rgba(11,18,32,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16px; letter-spacing: -0.02em; }
+  .brand .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 800; }
+  .badge.os { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
+  .badge.sota { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+  .nav-tabs { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
+  .nav-tabs button {
+    border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; transition: 0.15s;
+  }
+  .nav-tabs button.active { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #fff; }
+  .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn-dl-app {
+    border: 1px solid rgba(245,158,11,0.65); background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0b1220; font-weight: 900; font-size: 12.5px; padding: 7px 13px; border-radius: 10px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(245,158,11,0.28);
+  }
+  .btn-dl-app:hover { filter: brightness(1.08); }
+
+  /* Dual-Display Workspace */
+  .workspace { display: grid; grid-template-columns: 470px 1fr; gap: 14px; padding: 14px; max-width: 1760px; margin: 0 auto; }
+  .workspace.mode-direct { grid-template-columns: 1fr; max-width: 960px; }
+  .workspace.mode-direct #craftPane { display: none; }
+  .workspace.mode-craft { grid-template-columns: 1fr; max-width: 1240px; }
+  .workspace.mode-craft #directPane { display: none; }
+  @media (max-width: 1120px) { .workspace { grid-template-columns: 1fr; } }
+
+  .pane {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+  }
+  .pane.fullscreen {
+    position: fixed; inset: 10px; z-index: 200; border-radius: 16px; max-width: none; overflow-y: auto;
+  }
+  .pane-head {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .pane-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .pane-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+  .btn-fs {
+    border: 1px solid var(--border); background: var(--card2); color: var(--ink);
+    padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn-fs:hover { border-color: var(--cyan); color: #67e8f9; }
+
+  /* 3-Step Indicator */
+  .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .step-pill {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 10px; cursor: pointer; text-align: left; transition: 0.15s; color: var(--muted);
+  }
+  .step-pill.active { border-color: var(--cyan); background: rgba(6,182,212,0.14); color: #fff; }
+  .step-pill.done { border-color: rgba(16,185,129,0.55); }
+  .step-pill small { display: block; font-size: 10.5px; font-weight: 800; color: var(--cyan); }
+  .step-pill strong { display: block; font-size: 12.5px; margin-top: 2px; }
+
+  /* Cards & Controls */
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .box-title { font-size: 13px; font-weight: 800; color: #67e8f9; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 9px 0 4px; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: #0d1628; color: var(--ink); font-size: 13px; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+  textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  /* Preset & Code Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    border: 1px solid var(--border); background: #0d1628; color: #cbd5e1;
+    font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: 0.15s;
+  }
+  .chip:hover { border-color: var(--cyan); color: #fff; }
+  .chip.on { background: rgba(6,182,212,0.22); border-color: var(--cyan); color: #a5f3fc; }
+  .chip.gold.on { background: rgba(245,158,11,0.22); border-color: var(--amber); color: #fde68a; }
+
+  /* AI Engine Selector Grid */
+  .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 6px; }
+  .ai-card {
+    border: 1px solid var(--border); background: #0d1628; border-radius: 11px; padding: 8px 10px;
+    cursor: pointer; text-align: left; color: var(--ink); transition: 0.15s;
+  }
+  .ai-card:hover { border-color: var(--cyan); }
+  .ai-card.selected { border-color: var(--amber); background: rgba(245,158,11,0.14); box-shadow: 0 0 0 1px rgba(245,158,11,0.35); }
+  .ai-card .ai-name { font-size: 12.5px; font-weight: 800; display: block; }
+  .ai-card .ai-sub { font-size: 10.5px; color: var(--muted); display: block; margin-top: 2px; }
+  .ai-card.full { grid-column: 1 / -1; }
+
+  /* Action Buttons */
+  .btn {
+    border: 1px solid var(--border); background: var(--card2); color: var(--ink);
+    padding: 9px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+    text-decoration: none;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn.primary { background: linear-gradient(135deg, #06b6d4, #0284c7); border-color: transparent; color: #fff; }
+  .btn.amber { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: transparent; color: #0b1220; }
+  .btn.emerald { background: linear-gradient(135deg, #10b981, #059669); border-color: transparent; color: #fff; }
+  .btn.violet { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-color: transparent; color: #fff; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  /* Export 4-Grid */
+  .export-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .export-btn {
+    padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border); background: #0d1628;
+    color: var(--ink); cursor: pointer; text-align: left; transition: 0.15s;
+  }
+  .export-btn:hover { border-color: var(--cyan); transform: translateY(-1px); background: #13213c; }
+  .export-btn strong { display: block; font-size: 13px; }
+  .export-btn small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .status-bar { font-size: 12px; font-weight: 700; color: #67e8f9; min-height: 18px; }
+
+  /* Craft Reader (3D Flip Book) */
+  .book-stage {
+    perspective: 1400px; background: radial-gradient(circle at top, #1d2d4e, #0d1628);
+    border-radius: 16px; padding: 16px; border: 1px solid var(--border);
+  }
+  .book-spread {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px;
+    background: var(--paper); color: var(--paper-ink); border-radius: 14px; padding: 18px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.45); transform-style: preserve-3d; transition: transform 0.36s ease;
+  }
+  .book-spread.flipping { transform: rotateY(-10deg) scale(0.985); }
+  @media (max-width: 820px) { .book-spread { grid-template-columns: 1fr; } }
+  .art-frame { background: #ede7da; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .art-frame canvas { width: 100%; height: auto; border-radius: 9px; display: block; box-shadow: 0 6px 18px rgba(30,36,51,0.16); }
+  .story-col { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .page-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+  .story-title-ko { margin: 4px 0 2px; font-size: 21px; font-weight: 900; color: #16223b; line-height: 1.3; }
+  .story-title-en { font-size: 13px; color: #64748b; font-weight: 700; margin-bottom: 10px; }
+  .story-text-ko { font-size: 15.5px; line-height: 1.85; color: #1e293b; }
+  .story-text-en { font-size: 13.5px; line-height: 1.65; color: #475569; border-top: 1px dashed #cbd5e1; padding-top: 9px; margin-top: 8px; }
+  .concept-box { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 9px 12px; border-radius: 8px; font-size: 12.5px; color: #7c2d12; }
+  .cue-span { padding: 1px 3px; border-radius: 4px; transition: background 0.15s; }
+  .cue-span.active { background: #fde68a; font-weight: 800; }
+
+  .thumb-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-top: 12px; }
+  .thumb-pill {
+    flex: 0 0 auto; border: 1px solid var(--border); background: #0d1628; color: var(--muted);
+    padding: 6px 11px; border-radius: 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .thumb-pill.active { background: var(--cyan); color: #0b1220; border-color: var(--cyan); font-weight: 900; }
+
+  .prompt-preview {
+    background: #09101d; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    font-family: 'D2Coding', 'Consolas', monospace; font-size: 11.5px; color: #cbd5e1;
+    white-space: pre-wrap; max-height: 165px; overflow-y: auto; line-height: 1.5;
+  }
+  .toast {
+    position: fixed; right: 18px; bottom: 18px; z-index: 999;
+    background: #0f172a; border: 1px solid var(--cyan); color: #fff;
+    padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 800;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span>📖 /zzstorybook Studio</span>
+    <span class="badge os">ZZ-OS #47</span>
+    <span class="badge sota">$0 Clean-Room SOTA · 3단계 접근법</span>
+  </div>
+
+  <div class="nav-tabs" role="tablist">
+    <button type="button" id="tabDual" class="active">⚡ 듀얼 뷰</button>
+    <button type="button" id="tabDirect">🚀 Direct (3단계)</button>
+    <button type="button" id="tabCraft">🎨 Craft (리더·편집)</button>
+  </div>
+
+  <div class="header-actions">
+    <button type="button" class="btn-dl-app" id="btnDownloadStudentApp" title="AWS/웹에서 이 웹앱을 단일 HTML 파일로 내려받아 오프라인 즉석 실행">
+      ⬇ 수강생용 웹앱 다운로드 (즉석 실행)
+    </button>
+  </div>
+</header>
+
+<div class="workspace" id="workspace">
+  <!-- LEFT: DIRECT 3-STEP WORKFLOW -->
+  <section class="pane" id="directPane">
+    <div class="pane-head">
+      <h2>🚀 Direct — 3단계 스토리북 생성 &amp; 4종 출력</h2>
+      <button type="button" class="btn-fs" data-fs="directPane">⛶ 전체화면</button>
+    </div>
+
+    <div class="pane-body">
+      <div class="stepper">
+        <button type="button" class="step-pill active" id="st1">
+          <small>STEP 1</small><strong>제목 · AI 선택</strong>
+        </button>
+        <button type="button" class="step-pill" id="st2">
+          <small>STEP 2</small><strong>스토리북 생성</strong>
+        </button>
+        <button type="button" class="step-pill" id="st3">
+          <small>STEP 3</small><strong>4종 멀티 출력</strong>
+        </button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="box" id="boxStep1">
+        <div class="box-title">
+          <span>1단계 · 제목 입력 + AI 엔진 선택 + /zzhumanprompt</span>
+          <span style="font-size:11px;color:#fcd34d;">$0 · API키 0원</span>
+        </div>
+
+        <label for="inpTitle">스토리북 제목 / 주제</label>
+        <input type="text" id="inpTitle" value="전주 한옥마을 AI 호랑이 루미의 모험" placeholder="예: AI는 어떻게 그림을 그리고 말을 배울까?" />
+        <div class="chips" id="sampleChips">
+          <button type="button" class="chip" data-sample="전주 한옥마을 AI 호랑이 루미의 모험">🐯 전주 한옥마을 루미</button>
+          <button type="button" class="chip" data-sample="AI는 어떻게 그림을 그리고 말을 배울까?">🤖 AI 원리 지식동화</button>
+          <button type="button" class="chip" data-sample="할머니의 스마트폰 첫걸음과 디지털 친구">📱 어르신 쉬운 동화</button>
+          <button type="button" class="chip" data-sample="우주 정거장 꼬마 로봇의 하루">🚀 우주 로봇 모험</button>
+        </div>
+
+        <label>스토리 생성 AI 엔진 선택 (모두아이 · 글로벌 AI · 내장 엔진)</label>
+        <div class="ai-grid" id="aiGrid">
+          <button type="button" class="ai-card selected" data-ai="modoo-ieum" data-url="https://vibe.aitestbed.kr">
+            <span class="ai-name">🟢 모두아이 · 이음 (Ieum)</span>
+            <span class="ai-sub">모두아이 교육·협업 스토리 AI</span>
+          </button>
+          <button type="button" class="ai-card" data-ai="modoo-all" data-url="https://vibe.aitestbed.kr">
+            <span class="ai-name">🟣 모두아이 · a.ll (올)</span>
+            <span class="ai-sub">모두아이 멀티모달 통합 AI</span>
+          </button>
+          <button type="button" class="ai-card" data-ai="modoo-toktok" data-url="https://vibe.aitestbed.kr">
+            <span class="ai-name">🟠 모두아이 · 톡톡마당</span>
+            <span class="ai-sub">모두아이 대화형 창작 마당</span>
+          </button>
+          <button type="button" class="ai-card" data-ai="gpt" data-url="https://chatgpt.com">
+            <span class="ai-name">🤖 ChatGPT (GPT)</span>
+            <span class="ai-sub">OpenAI 대화형 스토리 생성</span>
+          </button>
+          <button type="button" class="ai-card" data-ai="claude" data-url="https://claude.ai">
+            <span class="ai-name">🧠 Claude</span>
+            <span class="ai-sub">Anthropic 감성·정밀 서사</span>
+          </button>
+          <button type="button" class="ai-card" data-ai="gemini" data-url="https://gemini.google.com">
+            <span class="ai-name">✨ Gemini</span>
+            <span class="ai-sub">Google 스토리북 원형 모티브</span>
+          </button>
+          <button type="button" class="ai-card full" data-ai="builtin" data-url="">
+            <span class="ai-name">⚡ TigerOS 내장 $0 SOTA 엔진 (외부 로그인 없이 즉석 생성)</span>
+            <span class="ai-sub">수업 현장·오프라인 환경에서 0.1초 만에 다페이지 스토리북 자동 완성</span>
+          </button>
+        </div>
+
+        <div class="grid2" style="margin-top:4px;">
+          <div>
+            <label for="selStyle">10대 공식 화풍</label>
+            <select id="selStyle"></select>
+          </div>
+          <div>
+            <label for="selAudience">대상 · 난이도</label>
+            <select id="selAudience">
+              <option value="kids">유아 · 초등 저학년</option>
+              <option value="elementary">초등 고학년 · 청소년</option>
+              <option value="knowledge" selected>교육 · 강의용 지식스토리북</option>
+              <option value="senior">비전공 · 어르신 초간단</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div>
+            <label for="inpChar">주인공 DNA</label>
+            <input type="text" id="inpChar" value="루미 (Lumi)" />
+          </div>
+          <div>
+            <label for="selLang">언어 모드</label>
+            <select id="selLang">
+              <option value="bilingual" selected>한/영 이중언어</option>
+              <option value="ko">한국어 전용</option>
+            </select>
+          </div>
+          <div>
+            <label for="inpPages">본문 페이지</label>
+            <input type="number" id="inpPages" min="4" max="12" value="6" />
+          </div>
+        </div>
+
+        <label>/zzhumanprompt 5대 코드 &amp; 카파시 ASD-STE100 적용</label>
+        <div class="chips" id="codeChips">
+          <button type="button" class="chip gold on" data-code="/HUMAN">/HUMAN 사람말투</button>
+          <button type="button" class="chip gold on" data-code="ELI10">ELI10 10살비유</button>
+          <button type="button" class="chip gold on" data-code="ASD-STE100">ASD-STE100 ≤25자</button>
+          <button type="button" class="chip" data-code="KILLCRITIC">KILLCRITIC 냉철검수</button>
+          <button type="button" class="chip" data-code="X10THINK">X10THINK 구조설계</button>
+          <button type="button" class="chip" data-code="ALT3">ALT3 대안3종</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button type="button" class="btn primary" id="btnGenPrompt" style="flex:1;">📋 1단계: AI 프롬프트 생성 &amp; 복사</button>
+          <button type="button" class="btn amber" id="btnInstantStory" style="flex:1;">⚡ 내장 $0 즉시 생성</button>
+        </div>
+
+        <div style="margin-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:11px;color:var(--muted);font-weight:700;" id="promptHint">선택한 AI에 붙여넣을 최적화 프롬프트</span>
+            <a id="aiLaunchLink" href="https://vibe.aitestbed.kr" target="_blank" rel="noopener" style="font-size:11.5px;color:#fcd34d;font-weight:800;text-decoration:none;">↗ 선택한 AI 바로 열기</a>
+          </div>
+          <div class="prompt-preview" id="promptOut"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="box" id="boxStep2">
+        <div class="box-title">
+          <span>2단계 · AI 생성 스토리 붙여넣기 → 스토리북 조립</span>
+          <span style="font-size:11px;color:#34d399;">4중 자동 파서</span>
+        </div>
+        <label for="txtRawStory">선택한 AI(이음·a.ll·톡톡마당·GPT·Claude·Gemini) 답변을 그대로 붙여넣으세요</label>
+        <textarea id="txtRawStory" placeholder="JSON, 마크다운(## 1장), 번호 목록(1. ...), 일반 줄바꿈 문단 모두 자동 인식합니다."></textarea>
+
+        <div class="grid2" style="align-items:end;">
+          <div>
+            <label for="inpRefImg">개인화 사진·그림 합성 (선택)</label>
+            <input type="file" id="inpRefImg" accept="image/*" style="padding:6px;" />
+          </div>
+          <button type="button" class="btn emerald" id="btnBuildBook" style="height:38px;">✨ 2단계: 스토리북 생성</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="box" id="boxStep3">
+        <div class="box-title">
+          <span>3단계 · 4종 멀티포맷 원클릭 출력 (외부 CDN 0건)</span>
+          <span style="font-size:11px;color:#a5f3fc;">HTML · 동적PDF · 슬라이드</span>
+        </div>
+        <div class="export-grid">
+          <button type="button" class="export-btn" id="expHtml">
+            <strong>🌐 자립형 HTML 스토리북</strong>
+            <small>3D 책넘김 + 낭독 + Base64 삽화 (.html)</small>
+          </button>
+          <button type="button" class="export-btn" id="expPdf">
+            <strong>📄 동적 인터랙티브 PDF</strong>
+            <small>클릭 이동 버튼(/Link) + 목차 북마크 (.pdf)</small>
+          </button>
+          <button type="button" class="export-btn" id="expHtmlSlide">
+            <strong>🎞️ HTML 슬라이드 덱</strong>
+            <small>16:9 발표용 · 방향키/전체화면 (.html)</small>
+          </button>
+          <button type="button" class="export-btn" id="expMdSlide">
+            <strong>📝 Markdown 슬라이드</strong>
+            <small>Marp · Reveal.js 호환 슬라이드 (.md)</small>
+          </button>
+        </div>
+        <div class="status-bar" id="exportStatus" style="margin-top:8px;">준비 완료 — 4종 출력 버튼으로 즉시 다운로드하세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: CRAFT 3D READER & ATOMIC PAGE EDITOR -->
+  <section class="pane" id="craftPane">
+    <div class="pane-head">
+      <h2>🎨 Craft — 3D 책넘김 리더 · 낭독 · 단일 페이지 원자적 편집</h2>
+      <div class="btn-row">
+        <button type="button" class="btn-fs" id="btnColoring">🖍️ 컬러링 선화</button>
+        <button type="button" class="btn-fs" id="btnSpeak">🔊 낭독</button>
+        <button type="button" class="btn-fs" id="btnStopSpeak">⏹ 정지</button>
+        <button type="button" class="btn-fs" data-fs="craftPane">⛶ 전체화면</button>
+      </div>
+    </div>
+
+    <div class="pane-body">
+      <div class="book-stage">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <strong id="viewBookTitle" style="font-size:17px;"></strong>
+            <div id="viewBookMeta" style="font-size:12px;color:var(--muted);margin-top:2px;"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnPrevPage">◀ 이전</button>
+            <span id="pageCounter" style="font-size:13px;font-weight:900;min-width:66px;text-align:center;">표지</span>
+            <button type="button" class="btn" id="btnNextPage">다음 ▶</button>
+          </div>
+        </div>
+
+        <div class="book-spread" id="bookSpread">
+          <div class="art-frame">
+            <canvas id="artCanvas" width="960" height="620"></canvas>
+            <div style="width:100%;display:flex;justify-content:space-between;font-size:11px;color:#475569;font-weight:700;">
+              <span id="artStyleLabel">화풍: 한국 수채·잉크</span>
+              <span id="artDnaLabel">Character DNA: 루미</span>
+            </div>
+          </div>
+          <div class="story-col">
+            <div>
+              <span class="page-tag" id="viewPageTag">COVER · 표지</span>
+              <h3 class="story-title-ko" id="viewTitleKo"></h3>
+              <div class="story-title-en" id="viewTitleEn"></div>
+              <div class="story-text-ko" id="viewTextKo"></div>
+              <div class="story-text-en" id="viewTextEn"></div>
+            </div>
+            <div class="concept-box" id="viewConcept"></div>
+          </div>
+        </div>
+
+        <div class="thumb-strip" id="thumbStrip"></div>
+      </div>
+
+      <!-- Atomic Single-Page Editor -->
+      <div class="box">
+        <div class="box-title">
+          <span>단일 페이지 원자적 편집 (0% Drift — 현재 페이지만 수정)</span>
+          <span id="editPageBadge" style="font-size:11px;color:#fcd34d;">Page 0</span>
+        </div>
+        <div class="grid2">
+          <div>
+            <label for="edTitleKo">페이지 제목 (한국어)</label>
+            <input type="text" id="edTitleKo" />
+            <label for="edTextKo">본문 (한국어 · ASD-STE100 단문 권장)</label>
+            <textarea id="edTextKo"></textarea>
+          </div>
+          <div>
+            <label for="edTitleEn">Page Title (English)</label>
+            <input type="text" id="edTitleEn" />
+            <label for="edTextEn">Story Text (English)</label>
+            <textarea id="edTextEn"></textarea>
+          </div>
+        </div>
+        <div class="grid3">
+          <div>
+            <label for="edConcept">핵심 개념 / 교훈</label>
+            <input type="text" id="edConcept" />
+          </div>
+          <div>
+            <label for="edPageStyle">이 페이지만 화풍 변경</label>
+            <select id="edPageStyle"></select>
+          </div>
+          <div style="display:flex;align-items:end;">
+            <button type="button" class="btn violet" id="btnApplyPageEdit" style="width:100%;height:38px;">✅ 현재 페이지만 반영</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const ART_STYLES = [
+    { id: 'watercolor', name: '한국 수채·잉크 동화', en: 'Korean Watercolor & Ink', bg: ['#fef9ef','#d8f3dc','#a8dadc'], accent: '#e07a5f', ink: '#1d3557' },
+    { id: 'minhwa', name: '한국 민화·일월오봉도', en: 'Korean Minhwa Folk Art', bg: ['#1d3557','#2b5876','#f4e4c1'], accent: '#e63946', ink: '#1b263b' },
+    { id: 'clay3d', name: '3D 클레이메이션', en: '3D Claymation Studio', bg: ['#ffe5d9','#ffd6a5','#cdb4db'], accent: '#ff595e', ink: '#3d405b' },
+    { id: 'crochet', name: '코바늘 뜨개·펠트', en: 'Amigurumi Crochet Felt', bg: ['#fff1e6','#fde2e4','#cddafd'], accent: '#e56b6f', ink: '#355070' },
+    { id: 'pixel', name: '레트로 픽셀아트', en: 'Retro 16-bit Pixel Art', bg: ['#0f172a','#1e3a8a','#38bdf8'], accent: '#facc15', ink: '#0f172a' },
+    { id: 'comic', name: '그래픽노블·코믹스', en: 'Graphic Novel Comics', bg: ['#fff3b0','#ffca3a','#ff595e'], accent: '#1982c4', ink: '#111827' },
+    { id: 'sketch', name: '연필·어반스케치', en: 'Urban Pencil Sketch', bg: ['#f8f5f0','#eae2d6','#d6ccc2'], accent: '#bc6c25', ink: '#2b2d42' },
+    { id: 'coloring', name: '컬러링북 흑백선화', en: 'Printable Coloring Lineart', bg: ['#ffffff','#f8fafc','#f1f5f9'], accent: '#111827', ink: '#000000' },
+    { id: 'papercut', name: '페이퍼컷 디오라마', en: 'Layered Papercut Diorama', bg: ['#023047','#219ebc','#8ecae6'], accent: '#fb8500', ink: '#023047' },
+    { id: 'pastel', name: '몽환 파스텔 동화', en: 'Dreamy Pastel Storybook', bg: ['#fdf2f8','#e0e7ff','#cffafe'], accent: '#a855f7', ink: '#312e81' }
+  ];
+
+  const AI_ENGINES = {
+    'modoo-ieum': { name: '모두아이 - 이음 (Ieum)', url: 'https://vibe.aitestbed.kr', tip: '모두아이 이음에 붙여넣고 결과 텍스트를 2단계에 붙여넣으세요.' },
+    'modoo-all': { name: '모두아이 - a.ll (올)', url: 'https://vibe.aitestbed.kr', tip: '모두아이 a.ll에서 생성한 다페이지 스토리를 2단계에 붙여넣으세요.' },
+    'modoo-toktok': { name: '모두아이 - 톡톡마당', url: 'https://vibe.aitestbed.kr', tip: '톡톡마당 대화 결과를 복사해 2단계 입력창에 붙여넣으세요.' },
+    'gpt': { name: 'ChatGPT (GPT)', url: 'https://chatgpt.com', tip: 'ChatGPT에 프롬프트를 입력하고 받은 스토리를 2단계에 붙여넣으세요.' },
+    'claude': { name: 'Claude', url: 'https://claude.ai', tip: 'Claude 응답을 복사해 2단계에 붙여넣으면 자동 조립됩니다.' },
+    'gemini': { name: 'Gemini', url: 'https://gemini.google.com', tip: 'Gemini 스토리 결과를 2단계에 붙여넣으면 4종 포맷으로 출력됩니다.' },
+    'builtin': { name: 'TigerOS 내장 $0 SOTA 엔진', url: '', tip: '외부 로그인 없이 즉시 로컬에서 고품질 스토리북을 생성합니다.' }
+  };
+
+  const AUDIENCE_LABEL = {
+    kids: '유아 · 초등 저학년',
+    elementary: '초등 고학년 · 청소년',
+    knowledge: '교육 · 강의용 지식스토리북',
+    senior: '비전공 · 어르신 초간단'
+  };
+
+  const state = {
+    ai: 'modoo-ieum',
+    codes: new Set(['/HUMAN', 'ELI10', 'ASD-STE100']),
+    coloringMode: false,
+    pageIndex: 0,
+    refImageObj: null,
+    refPalette: null,
+    book: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function slugify(s) {
+    return String(s || 'zzstorybook').trim().replace(/[^\w가-힣-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 36) || 'zzstorybook';
+  }
+
+  function styleById(id) {
+    return ART_STYLES.find((s) => s.id === id) || ART_STYLES[0];
+  }
+
+  // Build 1-step optimized prompt with /zzhumanprompt + ASD-STE100
+  function buildPrompt() {
+    const title = $('inpTitle').value.trim() || 'AI와 함께 떠나는 이야기';
+    const charName = $('inpChar').value.trim() || '루미 (Lumi)';
+    const style = styleById($('selStyle').value);
+    const audience = AUDIENCE_LABEL[$('selAudience').value] || '교육용';
+    const lang = $('selLang').value;
+    const pages = Math.max(4, Math.min(12, parseInt($('inpPages').value || '6', 10)));
+    const aiInfo = AI_ENGINES[state.ai];
+
+    const frontCodes = ['KILLCRITIC', 'X10THINK', '/HUMAN'].filter((c) => state.codes.has(c));
+    const backCodes = ['ELI10', 'ALT3'].filter((c) => state.codes.has(c));
+    const hasSte = state.codes.has('ASD-STE100');
+
+    const rules = [];
+    if (state.codes.has('/HUMAN')) rules.push('- [/HUMAN]: 번역투와 AI 과장 수식어를 빼고 담백한 사람 말투로 쓴다.');
+    if (state.codes.has('ELI10')) rules.push('- [ELI10]: 전문용어를 빼고 10살도 이해하는 쉬운 일상 비유로 쓴다.');
+    if (hasSte) rules.push('- [ASD-STE100 80%]: 한 문장에 정보 하나, 한국어 25자 이내 단문, 능동태, 숫자·조건 100% 보존.');
+    if (state.codes.has('KILLCRITIC')) rules.push('- [KILLCRITIC]: 뻔한 전개와 상투적 교훈을 금지하고 논리적 개연성을 검증한다.');
+    if (state.codes.has('X10THINK')) rules.push('- [X10THINK]: 기승전결 인과관계와 핵심 학습 목표를 먼저 설계한 뒤 집필한다.');
+    if (state.codes.has('ALT3')) rules.push('- [ALT3]: 결말에 활용 가능한 확장 아이디어 3가지를 마지막 페이지 핵심 개념에 제시한다.');
+
+    const headerLine = [...frontCodes, `"${title}" 주제로 ${pages}페이지 인터랙티브 스토리북 대본을 작성해 줘.`, ...backCodes].join(' ');
+    const prompt = [
+      headerLine,
+      '',
+      `[대상 AI 엔진] ${aiInfo.name}`,
+      `[주인공 DNA] ${charName}`,
+      `[대상 독자] ${audience}`,
+      `[화풍 스타일] ${style.name} (${style.en})`,
+      `[언어] ${lang === 'bilingual' ? '한국어 + 자연스러운 영어 병기' : '한국어 전용'}`,
+      '',
+      '[적용 프롬프트 규칙]',
+      ...(rules.length ? rules : ['- 쉽고 명확한 기승전결 스토리북 문체로 작성한다.']),
+      '',
+      '[출력 형식 — 아래 형식을 지키면 2단계에서 1초 만에 스토리북으로 자동 변환됩니다]',
+      `## 페이지 1: (소제목)`,
+      `한국어: (2~3문장 본문)`,
+      lang === 'bilingual' ? `English: (2~3 sentences matching Korean)` : '',
+      `핵심개념: (이 페이지의 한 줄 요약)`,
+      `(페이지 1부터 페이지 ${pages}까지 반복 작성)`
+    ].filter((x) => x !== null).join('\n');
+
+    $('promptOut').textContent = prompt;
+    $('promptHint').textContent = aiInfo.tip;
+    const link = $('aiLaunchLink');
+    if (aiInfo.url) {
+      link.href = aiInfo.url;
+      link.style.display = 'inline';
+      link.textContent = `↗ ${aiInfo.name} 열기`;
+    } else {
+      link.style.display = 'none';
+    }
+    return prompt;
+  }
+
+  // Built-in $0 SOTA Story Generator (instant classroom demo & offline mode)
+  function generateBuiltinStory() {
+    const title = $('inpTitle').value.trim() || '전주 한옥마을 AI 호랑이 루미의 모험';
+    const charName = $('inpChar').value.trim() || '루미 (Lumi)';
+    const styleId = $('selStyle').value;
+    const audience = $('selAudience').value;
+    const lang = $('selLang').value;
+    const nPages = Math.max(4, Math.min(12, parseInt($('inpPages').value || '6', 10)));
+    const aiLabel = AI_ENGINES[state.ai].name;
+
+    const beats = [
+      {
+        koTitle: '호기심이 반짝이는 첫 아침',
+        enTitle: 'A Bright Morning of Curiosity',
+        ko: `${charName}가 "${title}"의 첫 문을 열었습니다. 작은 질문 하나가 커다란 모험을 시작합니다. 오늘의 목표를 한 줄로 적고 출발합니다.`,
+        en: `${charName} opens the first door of "${title}". One small question starts a big adventure. We write one clear goal and begin.`,
+        concept: '핵심 1단계: 좋은 질문과 제목이 스토리의 방향을 결정합니다.',
+        motif: 'sunrise'
+      },
+      {
+        koTitle: '보이지 않던 원리를 발견하다',
+        enTitle: 'Discovering the Hidden Principle',
+        ko: `${charName}는 복잡한 내용을 세 조각으로 나누었습니다. 어려운 말은 쉬운 비유로 바꿨습니다. 그러자 누구나 10초 만에 고개를 끄덕였습니다.`,
+        en: `${charName} breaks a complex idea into three parts. Hard words become simple everyday stories. Everyone nods in ten seconds.`,
+        concept: '핵심 2단계: ELI10 비유와 ASD-STE100 단문이 이해 속도를 높입니다.',
+        motif: 'compass'
+      },
+      {
+        koTitle: '작은 실패와 단단한 실마리',
+        enTitle: 'A Small Stumble and a Strong Clue',
+        ko: `첫 번째 시도는 뜻대로 되지 않았습니다. ${charName}는 서두르지 않고 원인을 찾았습니다. 틀린 이유를 적으니 다음 길이 환하게 보였습니다.`,
+        en: `The first attempt does not work as planned. ${charName} slows down and checks the root cause. Writing down why it failed lights up the next path.`,
+        concept: '핵심 3단계: 실패 원인을 기록하면 다음 시도가 정확해집니다.',
+        motif: 'bridge'
+      },
+      {
+        koTitle: '서로 다른 도구들이 힘을 합치다',
+        enTitle: 'Tools Join Forces Together',
+        ko: `모두아이와 AI 친구들이 각자의 강점을 모았습니다. 글은 또렷해졌고 그림은 생생해졌습니다. 혼자보다 함께할 때 작품이 빛났습니다.`,
+        en: `ModooAI and AI companions combine their strengths. The words turn crisp and the artwork comes alive. Working together makes the story shine.`,
+        concept: '핵심 4단계: AI 도구와 사람의 시선을 결합해 완성도를 높입니다.',
+        motif: 'lantern'
+      },
+      {
+        koTitle: '나만의 작품을 세상과 나누다',
+        enTitle: 'Sharing Our Creation with the World',
+        ko: `${charName}는 이야기를 책과 슬라이드로 출판했습니다. 친구들은 스마트폰과 노트북으로 바로 펼쳐 보았습니다. 누구나 쉽게 따라 할 수 있었습니다.`,
+        en: `${charName} publishes the tale as a book and slide deck. Friends open it right away on phones and laptops. Anyone can try it step by step.`,
+        concept: '핵심 5단계: HTML·PDF·슬라이드 다중 출력으로 활용 범위를 넓힙니다.',
+        motif: 'stage'
+      },
+      {
+        koTitle: '다음 이야기를 향한 새로운 출발',
+        enTitle: 'A New Launch Toward the Next Story',
+        ko: `오늘의 "${title}" 이야기는 여기서 끝이 아닙니다. 이제 여러분의 제목을 넣을 차례입니다. 작은 상상력이 내일의 멋진 작품이 됩니다.`,
+        en: `Today's tale of "${title}" is only the beginning. Now it is your turn to type a new title. One spark of imagination builds tomorrow's craft.`,
+        concept: '핵심 6단계: 배운 3단계 구조로 나만의 두 번째 스토리북을 창작합니다.',
+        motif: 'stars'
+      },
+      {
+        koTitle: '빛나는 지도와 숨은 보물',
+        enTitle: 'The Glowing Map and Hidden Treasure',
+        ko: `${charName}는 배운 내용을 한 장의 지도로 그렸습니다. 시작과 끝이 선으로 이어지자 한눈에 들어왔습니다. 머릿속 생각이 보물이 되었습니다.`,
+        en: `${charName} draws every lesson on a single map. Lines connect start and finish at a glance. Ideas in the mind turn into treasure.`,
+        concept: '확장 단계: 생각의 흐름을 시각화(DAG)하면 실수가 줄어듭니다.',
+        motif: 'mountain'
+      },
+      {
+        koTitle: '함께 읽고 함께 자라는 교실',
+        enTitle: 'A Classroom Growing Together',
+        ko: `교실 친구들이 돌아가며 한 페이지씩 낭독했습니다. 목소리가 더해지자 이야기가 살아 움직였습니다. 배움은 나눌수록 두 배로 커졌습니다.`,
+        en: `Classmates take turns reading one page aloud. Voices bring every illustration to life. Knowledge doubles whenever we share it.`,
+        concept: '확장 단계: 낭독과 피드백이 스토리의 생동감을 완성합니다.',
+        motif: 'village'
+      }
+    ];
+
+    const pages = [{
+      pageNumber: 0,
+      titleKo: title,
+      titleEn: `Interactive Storybook · ${charName}`,
+      textKo: `${charName}와 함께하는 ${AUDIENCE_LABEL[audience]} 인터랙티브 스토리북입니다. 3단계 접근법과 /zzhumanprompt·ASD-STE100 규칙으로 제작했습니다.`,
+      textEn: lang === 'bilingual' ? `An interactive storybook with ${charName}. Crafted with our 3-Step Clean-Room SOTA workflow.` : '',
+      concept: `제작 엔진: ${aiLabel} · 화풍: ${styleById(styleId).name}`,
+      styleId,
+      motif: 'cover',
+      seed: 101
+    }];
+
+    for (let i = 0; i < nPages; i++) {
+      const b = beats[i % beats.length];
+      pages.push({
+        pageNumber: i + 1,
+        titleKo: b.koTitle,
+        titleEn: lang === 'bilingual' ? b.enTitle : '',
+        textKo: b.ko,
+        textEn: lang === 'bilingual' ? b.en : '',
+        concept: b.concept,
+        styleId,
+        motif: b.motif,
+        seed: 200 + i * 37
+      });
+    }
+
+    // Mirror into Step 2 textarea so users see the exact editable markdown format
+    const rawMd = pages.slice(1).map((p) => [
+      `## 페이지 ${p.pageNumber}: ${p.titleKo}`,
+      `한국어: ${p.textKo}`,
+      p.textEn ? `English: ${p.textEn}` : '',
+      `핵심개념: ${p.concept}`
+    ].filter(Boolean).join('\n')).join('\n\n');
+    $('txtRawStory').value = rawMd;
+
+    state.book = {
+      title,
+      character: charName,
+      audience,
+      styleId,
+      lang,
+      aiEngine: aiLabel,
+      codes: [...state.codes],
+      createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      pages
+    };
+    state.pageIndex = 0;
+    markStepDone(1);
+    markStepDone(2);
+    renderBook();
+    toast('⚡ 스토리북이 즉시 생성되었습니다!');
+  }
+
+  // 4-Tier Intelligent Parser for pasted AI text (ModooAI Ieum/a.ll/TokTok, GPT, Claude, Gemini)
+  function parseExternalStory(rawText) {
+    const title = $('inpTitle').value.trim() || '나만의 AI 스토리북';
+    const charName = $('inpChar').value.trim() || '루미 (Lumi)';
+    const styleId = $('selStyle').value;
+    const audience = $('selAudience').value;
+    const lang = $('selLang').value;
+    const aiLabel = AI_ENGINES[state.ai].name;
+    const motifs = ['sunrise', 'compass', 'bridge', 'lantern', 'stage', 'stars', 'mountain', 'village'];
+    const text = (rawText || '').trim();
+    if (!text) {
+      generateBuiltinStory();
+      return;
+    }
+
+    let parsed = [];
+    // 1) Try JSON
+    try {
+      const jsonMatch = text.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+      if (jsonMatch) {
+        const obj = JSON.parse(jsonMatch[0]);
+        const arr = Array.isArray(obj) ? obj : (Array.isArray(obj.pages) ? obj.pages : []);
+        if (arr.length >= 2) {
+          parsed = arr.map((it, idx) => ({
+            titleKo: it.title_ko || it.title || `페이지 ${idx + 1}`,
+            titleEn: it.title_en || '',
+            textKo: it.text_ko || it.text || it.body || '',
+            textEn: it.text_en || it.english || '',
+            concept: it.concept || it.key_concept || `핵심 포인트 ${idx + 1}`
+          }));
+        }
+      }
+    } catch (_) {}
+
+    // 2) Try Markdown headings (## 페이지 N / # 1장 / [페이지 1])
+    if (!parsed.length) {
+      const blocks = text.split(/\n(?=#{1,3}\s+|(?:\[)?(?:페이지|Page|장|Chapter)\s*\d+)/i).map((s) => s.trim()).filter(Boolean);
+      if (blocks.length >= 2) {
+        parsed = blocks.map((blk, idx) => {
+          const lines = blk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          const head = (lines.shift() || `페이지 ${idx + 1}`).replace(/^#+\s*/, '').replace(/^(?:페이지|Page)\s*\d+\s*[:.-]?\s*/i, '').trim() || `페이지 ${idx + 1}`;
+          let ko = [], en = [], concept = '';
+          for (const ln of lines) {
+            if (/^(?:한국어|본문|KR|KO)\s*[:：]/i.test(ln)) ko.push(ln.replace(/^(?:한국어|본문|KR|KO)\s*[:：]\s*/i, ''));
+            else if (/^(?:English|영문|EN)\s*[:：]/i.test(ln)) en.push(ln.replace(/^(?:English|영문|EN)\s*[:：]\s*/i, ''));
+            else if (/^(?:핵심개념|핵심|교훈|Concept|Summary)\s*[:：]/i.test(ln)) concept = ln.replace(/^(?:핵심개념|핵심|교훈|Concept|Summary)\s*[:：]\s*/i, '');
+            else ko.push(ln);
+          }
+          return {
+            titleKo: head,
+            titleEn: lang === 'bilingual' ? `Scene ${idx + 1}` : '',
+            textKo: ko.join(' ') || head,
+            textEn: en.join(' '),
+            concept: concept || `핵심 장면 ${idx + 1}`
+          };
+        });
+      }
+    }
+
+    // 3) Fallback: numbered list or blank-line paragraphs
+    if (!parsed.length) {
+      const chunks = text.split(/\n\s*\n+/).map((s) => s.trim()).filter(Boolean);
+      const list = chunks.length >= 2 ? chunks : text.split(/\n(?=\d+[.)]\s+)/).map((s) => s.trim()).filter(Boolean);
+      parsed = (list.length ? list : [text]).slice(0, 12).map((chunk, idx) => {
+        const clean = chunk.replace(/^\d+[.)]\s*/, '').trim();
+        const firstLine = clean.split(/\r?\n/)[0].slice(0, 26);
+        return {
+          titleKo: firstLine.length < 24 ? firstLine : `장면 ${idx + 1}`,
+          titleEn: lang === 'bilingual' ? `Scene ${idx + 1}` : '',
+          textKo: clean,
+          textEn: '',
+          concept: `장면 ${idx + 1} 핵심 요약`
+        };
+      });
+    }
+
+    const pages = [{
+      pageNumber: 0,
+      titleKo: title,
+      titleEn: `Interactive Storybook · ${charName}`,
+      textKo: `${aiLabel}로 생성한 "${title}" 인터랙티브 스토리북입니다. 총 ${parsed.length}페이지로 구성했습니다.`,
+      textEn: lang === 'bilingual' ? `Generated with ${aiLabel} · ${parsed.length} interactive pages.` : '',
+      concept: `AI 엔진: ${aiLabel} · 화풍: ${styleById(styleId).name}`,
+      styleId,
+      motif: 'cover',
+      seed: 101
+    }];
+
+    parsed.slice(0, 12).forEach((item, idx) => {
+      pages.push({
+        pageNumber: idx + 1,
+        titleKo: item.titleKo,
+        titleEn: item.titleEn,
+        textKo: item.textKo,
+        textEn: item.textEn,
+        concept: item.concept,
+        styleId,
+        motif: motifs[idx % motifs.length],
+        seed: 300 + idx * 41
+      });
+    });
+
+    state.book = {
+      title, character: charName, audience, styleId, lang, aiEngine: aiLabel,
+      codes: [...state.codes],
+      createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      pages
+    };
+    state.pageIndex = 0;
+    markStepDone(1);
+    markStepDone(2);
+    renderBook();
+    toast(`✨ ${parsed.length}페이지 스토리북으로 변환 완료!`);
+  }
+
+  // Deterministic PRNG for procedural 10-style illustration
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // High-resolution 10-Style Procedural Illustration Renderer (100% Zero-CDN Canvas 2D)
+  function drawIllustration(canvas, page, book, forceColoring) {
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const style = styleById(page.styleId || book.styleId);
+    const isLineart = forceColoring || style.id === 'coloring';
+    const rand = mulberry32((page.seed || 101) + page.pageNumber * 97);
+
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+
+    // 1. Sky / Backdrop gradient
+    const bgCols = (state.refPalette && !isLineart) ? [state.refPalette[0], style.bg[1], style.bg[2]] : style.bg;
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    if (isLineart) {
+      grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#ffffff');
+    } else {
+      grad.addColorStop(0, bgCols[0]); grad.addColorStop(0.55, bgCols[1]); grad.addColorStop(1, bgCols[2]);
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Style-specific texture layer
+    if (!isLineart && style.id === 'watercolor') {
+      for (let i = 0; i < 18; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.22)' : 'rgba(224,122,95,0.10)';
+        ctx.beginPath();
+        ctx.arc(rand() * W, rand() * H, 45 + rand() * 140, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (!isLineart && style.id === 'pixel') {
+      const sz = 24;
+      for (let y = 0; y < H; y += sz) {
+        for (let x = 0; x < W; x += sz) {
+          if (rand() > 0.78) {
+            ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(250,204,21,0.14)';
+            ctx.fillRect(x, y, sz - 2, sz - 2);
+          }
+        }
+      }
+    } else if (!isLineart && style.id === 'crochet') {
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 2;
+      for (let y = 16; y < H; y += 26) {
+        for (let x = 16; x < W; x += 26) {
+          ctx.beginPath();
+          ctx.arc(x, y, 8, 0, Math.PI);
+          ctx.stroke();
+        }
+      }
+    } else if (!isLineart && style.id === 'comic') {
+      ctx.fillStyle = 'rgba(17,24,39,0.08)';
+      for (let y = 12; y < H; y += 22) {
+        for (let x = 12; x < W; x += 22) {
+          ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    // 3. Celestial body (Minhwa Sun+Moon or stylized Sun/Moon/Stars)
+    if (style.id === 'minhwa' && !isLineart) {
+      // Sun (crimson) & Moon (ivory)
+      ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(W * 0.78, H * 0.22, 54, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8f9fa'; ctx.beginPath(); ctx.arc(W * 0.22, H * 0.22, 48, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(W * 0.76, H * 0.22, 52, 0, Math.PI * 2);
+      if (isLineart) { ctx.strokeStyle = '#111'; ctx.lineWidth = 3; ctx.stroke(); }
+      else { ctx.fillStyle = style.accent; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1; }
+    }
+
+    // Stars / sparkles
+    for (let i = 0; i < 12; i++) {
+      const sx = 60 + rand() * (W - 120), sy = 40 + rand() * (H * 0.4);
+      const r = 4 + rand() * 8;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.beginPath();
+      for (let k = 0; k < 4; k++) {
+        ctx.lineTo(0, -r); ctx.lineTo(r * 0.3, -r * 0.3); ctx.rotate(Math.PI / 2);
+      }
+      ctx.closePath();
+      if (isLineart) { ctx.strokeStyle = '#111'; ctx.lineWidth = 1.6; ctx.stroke(); }
+      else { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fill(); }
+      ctx.restore();
+    }
+
+    // 4. Layered hills / Hanok roof / Mountains (Papercut & Minhwa friendly)
+    const layers = [
+      { y: H * 0.64, amp: 58, col: isLineart ? '#fff' : (style.id === 'minhwa' ? '#2a9d8f' : 'rgba(40,75,99,0.28)') },
+      { y: H * 0.75, amp: 42, col: isLineart ? '#fff' : (style.id === 'minhwa' ? '#264653' : 'rgba(40,75,99,0.45)') },
+      { y: H * 0.85, amp: 26, col: isLineart ? '#fff' : style.ink }
+    ];
+    layers.forEach((ly, li) => {
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, ly.y);
+      for (let x = 0; x <= W; x += 60) {
+        const wave = Math.sin(x * 0.008 + li * 1.7 + page.pageNumber) * ly.amp;
+        ctx.lineTo(x, ly.y - Math.abs(wave));
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      if (style.id === 'papercut' && !isLineart) {
+        ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = -6;
+      }
+      ctx.fillStyle = ly.col; ctx.fill();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      if (isLineart || style.id === 'sketch' || style.id === 'comic') {
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 2.6; ctx.stroke();
+      }
+    });
+
+    // 5. Symbolic Scene Motif (Hanok Pavilion / Open Book / Lantern / Rocket / Bridge)
+    const cx = W * 0.5, cy = H * 0.54;
+    ctx.save();
+    // Glowing aura behind hero
+    if (!isLineart) {
+      const rg = ctx.createRadialGradient(cx, cy, 12, cx, cy, 155);
+      rg.addColorStop(0, 'rgba(255,255,255,0.85)');
+      rg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(cx, cy, 155, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Character DNA Mascot (Friendly Stylized Tiger / Companion Orb)
+    const heroCol = isLineart ? '#ffffff' : style.accent;
+    // Ears
+    [-46, 46].forEach((dx) => {
+      ctx.beginPath(); ctx.arc(cx + dx, cy - 58, 22, 0, Math.PI * 2);
+      ctx.fillStyle = heroCol; ctx.fill();
+      ctx.strokeStyle = style.ink; ctx.lineWidth = 3.5; ctx.stroke();
+    });
+    // Head
+    ctx.beginPath(); ctx.arc(cx, cy - 12, 68, 0, Math.PI * 2);
+    ctx.fillStyle = heroCol; ctx.fill();
+    ctx.strokeStyle = style.ink; ctx.lineWidth = 4; ctx.stroke();
+    // Face inner mask
+    ctx.beginPath(); ctx.ellipse(cx, cy + 4, 48, 36, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#fffdf7'; ctx.fill();
+    if (isLineart) { ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke(); }
+    // Eyes & smile
+    ctx.fillStyle = '#111827';
+    ctx.beginPath(); ctx.arc(cx - 20, cy - 10, 6.5, 0, Math.PI * 2); ctx.arc(cx + 20, cy - 10, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(cx - 18, cy - 12, 2.3, 0, Math.PI * 2); ctx.arc(cx + 22, cy - 12, 2.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy + 5, 13, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.strokeStyle = '#111827'; ctx.lineWidth = 3; ctx.stroke();
+    // Open Glowing Storybook in front of Hero
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + 44);
+    ctx.quadraticCurveTo(cx - 48, cy + 32, cx - 88, cy + 46);
+    ctx.lineTo(cx - 76, cy + 102);
+    ctx.quadraticCurveTo(cx - 38, cy + 88, cx, cy + 100);
+    ctx.quadraticCurveTo(cx + 38, cy + 88, cx + 76, cy + 102);
+    ctx.lineTo(cx + 88, cy + 46);
+    ctx.quadraticCurveTo(cx + 48, cy + 32, cx, cy + 44);
+    ctx.closePath();
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.strokeStyle = style.ink; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy + 44); ctx.lineTo(cx, cy + 100); ctx.stroke();
+    ctx.restore();
+
+    // 6. Optional User Reference Photo/Drawing Medallion (top-left)
+    if (state.refImageObj) {
+      ctx.save();
+      const rx = 28, ry = 28, rw = 124, rh = 124;
+      ctx.beginPath(); ctx.arc(rx + rw / 2, ry + rh / 2, rw / 2, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(state.refImageObj, rx, ry, rw, rh);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(rx + rw / 2, ry + rh / 2, rw / 2, 0, Math.PI * 2);
+      ctx.strokeStyle = isLineart ? '#111' : '#f59e0b'; ctx.lineWidth = 5; ctx.stroke();
+    }
+
+    // 7. Decorative frame & Page badge
+    ctx.strokeStyle = isLineart ? '#111' : 'rgba(255,255,255,0.65)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(14, 14, W - 28, H - 28);
+
+    // Bottom caption strip inside artwork
+    ctx.fillStyle = isLineart ? 'rgba(255,255,255,0.92)' : 'rgba(11,18,32,0.78)';
+    ctx.fillRect(26, H - 68, W - 52, 42);
+    ctx.fillStyle = isLineart ? '#111' : '#f8fafc';
+    ctx.font = 'bold 20px "Malgun Gothic", sans-serif';
+    const badgeTxt = page.pageNumber === 0 ? `COVER · ${book.title}` : `PAGE ${page.pageNumber} · ${page.titleKo}`;
+    ctx.fillText(badgeTxt.slice(0, 44), 42, H - 40);
+
+    ctx.restore();
+  }
+
+  function renderBook() {
+    if (!state.book) return;
+    const book = state.book;
+    const p = book.pages[state.pageIndex] || book.pages[0];
+    const total = book.pages.length - 1;
+
+    $('viewBookTitle').textContent = book.title;
+    $('viewBookMeta').textContent = `AI: ${book.aiEngine} · DNA: ${book.character} · 코드: ${book.codes.join(', ') || '기본'} · ${total}페이지`;
+    $('pageCounter').textContent = p.pageNumber === 0 ? '표지' : `${p.pageNumber} / ${total}`;
+    $('viewPageTag').textContent = p.pageNumber === 0 ? 'COVER · 표지' : `PAGE ${p.pageNumber} / ${total}`;
+    $('viewTitleKo').textContent = p.titleKo;
+    $('viewTitleEn').textContent = p.titleEn || '';
+
+    // Sentence spans for karaoke read-aloud
+    const sentences = (p.textKo || '').split(/(?<=[.!?다요])\s+/).filter(Boolean);
+    $('viewTextKo').innerHTML = sentences.map((s, i) => `<span class="cue-span" data-cue="${i}">${escapeHtml(s)}</span>`).join(' ');
+    $('viewTextEn').textContent = p.textEn || '';
+    $('viewTextEn').style.display = p.textEn ? 'block' : 'none';
+    $('viewConcept').innerHTML = `<strong>💡 핵심 포인트:</strong> ${escapeHtml(p.concept)}`;
+
+    const st = styleById(p.styleId || book.styleId);
+    $('artStyleLabel').textContent = `화풍: ${state.coloringMode ? '컬러링북 선화' : st.name}`;
+    $('artDnaLabel').textContent = `Character DNA: ${book.character}`;
+
+    drawIllustration($('artCanvas'), p, book, state.coloringMode);
+
+    // Thumb strip
+    $('thumbStrip').innerHTML = book.pages.map((pg, idx) =>
+      `<button type="button" class="thumb-pill ${idx === state.pageIndex ? 'active' : ''}" data-idx="${idx}">${pg.pageNumber === 0 ? '표지' : `P${pg.pageNumber}`}</button>`
+    ).join('');
+    $('thumbStrip').querySelectorAll('button').forEach((btn) => {
+      btn.onclick = () => flipTo(parseInt(btn.dataset.idx, 10));
+    });
+
+    // Sync atomic page editor
+    $('editPageBadge').textContent = p.pageNumber === 0 ? '표지 (Page 0)' : `Page ${p.pageNumber}`;
+    $('edTitleKo').value = p.titleKo;
+    $('edTitleEn').value = p.titleEn || '';
+    $('edTextKo').value = p.textKo;
+    $('edTextEn').value = p.textEn || '';
+    $('edConcept').value = p.concept;
+    $('edPageStyle').value = p.styleId || book.styleId;
+  }
+
+  function flipTo(nextIdx) {
+    if (!state.book) return;
+    stopSpeaking();
+    const clamped = Math.max(0, Math.min(state.book.pages.length - 1, nextIdx));
+    const spread = $('bookSpread');
+    spread.classList.add('flipping');
+    setTimeout(() => {
+      state.pageIndex = clamped;
+      renderBook();
+      spread.classList.remove('flipping');
+    }, 150);
+  }
+
+  // Web Speech API Read-Aloud
+  function speakCurrentPage() {
+    if (!state.book || !('speechSynthesis' in window)) {
+      toast('브라우저 음성 합성을 지원하지 않습니다.');
+      return;
+    }
+    stopSpeaking();
+    const p = state.book.pages[state.pageIndex];
+    const spans = [...$('viewTextKo').querySelectorAll('.cue-span')];
+    const chunks = spans.length ? spans.map((s) => s.textContent) : [p.textKo];
+    let idx = 0;
+    function next() {
+      spans.forEach((s) => s.classList.remove('active'));
+      if (idx >= chunks.length) return;
+      if (spans[idx]) spans[idx].classList.add('active');
+      const u = new SpeechSynthesisUtterance(chunks[idx]);
+      u.lang = 'ko-KR'; u.rate = 0.98;
+      u.onend = () => { idx++; next(); };
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+
+  function stopSpeaking() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    $('viewTextKo').querySelectorAll('.cue-span').forEach((s) => s.classList.remove('active'));
+  }
+
+  function markStepDone(stepNum) {
+    [1, 2, 3].forEach((n) => {
+      const el = $(`st${n}`);
+      el.classList.toggle('active', n === stepNum);
+      if (n <= stepNum) el.classList.add('done');
+    });
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // Render every page's illustration as JPEG dataURL for exports
+  function renderAllArtDataUrls(quality = 0.88) {
+    const c = document.createElement('canvas');
+    c.width = 960; c.height = 620;
+    return state.book.pages.map((pg) => {
+      drawIllustration(c, pg, state.book, state.coloringMode);
+      return c.toDataURL('image/jpeg', quality);
+    });
+  }
+
+  // EXPORT 1: Standalone Offline HTML Storybook (.html)
+  function exportStandaloneHtml() {
+    const book = state.book;
+    const imgs = renderAllArtDataUrls(0.86);
+    const payload = JSON.stringify({ title: book.title, character: book.character, aiEngine: book.aiEngine, pages: book.pages.map((p, i) => ({ ...p, img: imgs[i] })) }).replace(/<\/script/gi, '<\\/script');
+    const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(book.title)} — /zzstorybook</title>
+<style>
+body{margin:0;background:#0b1220;color:#f8fafc;font-family:'Malgun Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px}
+.wrap{max-width:1060px;width:100%}.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+button{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+button.pri{background:#06b6d4;color:#0b1220;border:0}
+.book{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;background:#fdfaf3;color:#1e293b;border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+@media(max-width:800px){.book{grid-template-columns:1fr}}
+img{width:100%;border-radius:12px;display:block}
+h1{margin:6px 0;font-size:22px;color:#0f172a}.en{color:#64748b;font-size:13.5px;margin-bottom:12px}
+.ko{font-size:16px;line-height:1.85}.entxt{font-size:14px;color:#475569;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:10px}
+.tip{background:#fff7ed;border-left:4px solid #f59e0b;padding:10px 12px;border-radius:8px;margin-top:14px;font-size:13px;color:#7c2d12}
+</style></head><body><div class="wrap">
+<div class="bar"><strong style="font-size:18px">📖 ${escapeHtml(book.title)}</strong><div><button onclick="go(i-1)">◀ 이전</button> <span id="pg" style="margin:0 8px;font-weight:800"></span> <button onclick="go(i+1)">다음 ▶</button> <button class="pri" onclick="speak()">🔊 읽어주기</button></div></div>
+<div class="book"><img id="im"><div style="display:flex;flex-direction:column;justify-content:space-between"><div><div id="tg" style="font-size:12px;font-weight:800;color:#0284c7"></div><h1 id="tk"></h1><div id="te" class="en"></div><div id="bk" class="ko"></div><div id="be" class="entxt"></div></div><div id="cp" class="tip"></div></div></div>
+</div><script>
+const B=${payload};let i=0;
+function go(n){if('speechSynthesis'in window)speechSynthesis.cancel();i=Math.max(0,Math.min(B.pages.length-1,n));const p=B.pages[i];im.src=p.img;tg.textContent=p.pageNumber===0?'COVER':'PAGE '+p.pageNumber+' / '+(B.pages.length-1);pg.textContent=tg.textContent;tk.textContent=p.titleKo;te.textContent=p.titleEn||'';bk.textContent=p.textKo;be.textContent=p.textEn||'';be.style.display=p.textEn?'block':'none';cp.textContent='💡 '+p.concept;}
+function speak(){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(B.pages[i].textKo);u.lang='ko-KR';speechSynthesis.speak(u);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+go(0);
+<\/script></body></html>`;
+    const fname = `${slugify(book.title)}_storybook.html`;
+    triggerDownload(new Blob([html], { type: 'text/html;charset=utf-8' }), fname);
+    markStepDone(3);
+    $('exportStatus').textContent = `✅ 자립형 HTML 스토리북 다운로드 완료: ${fname}`;
+    toast(`🌐 ${fname} 다운로드 완료!`);
+  }
+
+  // Helper: Wrap Korean/English text cleanly on Canvas 2D
+  function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
+    const words = String(text || '').split(/\s+/);
+    let line = '', count = 0;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, y + count * lineH);
+        count++;
+        if (count >= maxLines) return count;
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line && count < maxLines) {
+      ctx.fillText(line, x, y + count * lineH);
+      count++;
+    }
+    return count;
+  }
+
+  // EXPORT 2: Real Dynamic Interactive PDF 1.4 (.pdf) with clickable /Link (/GoTo) buttons & /Outlines Bookmarks! (Zero-CDN Pure JS)
+  function exportDynamicPdf() {
+    const book = state.book;
+    // PDF page size in points (A4 Landscape: 842 x 595 pt), rendered at crisp 1263 x 892 px (1.5x)
+    const PW = 842, PH = 595;
+    const CW = 1263, CH = 892;
+    const sx = PW / CW, sy = PH / CH;
+
+    const artCanvas = document.createElement('canvas');
+    artCanvas.width = 960; artCanvas.height = 620;
+    const pageCanvas = document.createElement('canvas');
+    pageCanvas.width = CW; pageCanvas.height = CH;
+    const ctx = pageCanvas.getContext('2d');
+
+    // Build page sequence: [0: Cover, 1: Interactive TOC, 2..N+1: Story Pages]
+    const pdfPages = [];
+
+    function drawNavButtons(links, pageIdx, totalPdfPages) {
+      const btnY = CH - 72, btnH = 44;
+      const defs = [
+        { label: '🏠 표지', x: 56, w: 145, target: 0 },
+        { label: '📑 목차', x: 215, w: 145, target: 1 },
+        { label: '◀ 이전 페이지', x: CW - 390, w: 165, target: Math.max(0, pageIdx - 1) },
+        { label: '다음 페이지 ▶', x: CW - 210, w: 165, target: Math.min(totalPdfPages - 1, pageIdx + 1) }
+      ];
+      defs.forEach((b) => {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(b.x, btnY, b.w, btnH);
+        ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 2;
+        ctx.strokeRect(b.x, btnY, b.w, btnH);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18px "Malgun Gothic", sans-serif';
+        ctx.fillText(b.label, b.x + 18, btnY + 29);
+        // Convert canvas top-left rect to PDF bottom-left rect
+        links.push({
+          rect: [+(b.x * sx).toFixed(1), +((CH - (btnY + btnH)) * sy).toFixed(1), +((b.x + b.w) * sx).toFixed(1), +((CH - btnY) * sy).toFixed(1)],
+          target: b.target
+        });
+      });
+    }
+
+    const totalPdfPages = book.pages.length + 1; // Cover + TOC + story pages
+
+    // Page 0: Cover
+    {
+      const p0 = book.pages[0];
+      const links = [];
+      ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, CW, CH);
+      drawIllustration(artCanvas, p0, book, state.coloringMode);
+      ctx.drawImage(artCanvas, 60, 72, 650, 420);
+      ctx.fillStyle = '#06b6d4'; ctx.font = 'bold 22px "Malgun Gothic", sans-serif';
+      ctx.fillText('ZZ-OS #47 · /zzstorybook DYNAMIC INTERACTIVE PDF', 745, 118);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px "Malgun Gothic", sans-serif';
+      wrapCanvasText(ctx, book.title, 745, 185, 460, 56, 4);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '22px "Malgun Gothic", sans-serif';
+      wrapCanvasText(ctx, p0.textKo, 745, 425, 460, 34, 4);
+      // Big clickable Start Reading button
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(745, 585, 340, 62);
+      ctx.fillStyle = '#0b1220'; ctx.font = 'bold 26px "Malgun Gothic", sans-serif';
+      ctx.fillText('▶ 목차로 이동하여 읽기', 778, 626);
+      links.push({ rect: [+(745 * sx).toFixed(1), +((CH - 647) * sy).toFixed(1), +(1085 * sx).toFixed(1), +((CH - 585) * sy).toFixed(1)], target: 1 });
+      drawNavButtons(links, 0, totalPdfPages);
+      pdfPages.push({ title: 'Cover', dataUrl: pageCanvas.toDataURL('image/jpeg', 0.86), links });
+    }
+
+    // Page 1: Interactive TOC (click any chapter card to jump directly!)
+    {
+      const links = [];
+      ctx.fillStyle = '#fdfaf3'; ctx.fillRect(0, 0, CW, CH);
+      ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, CW, 108);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px "Malgun Gothic", sans-serif';
+      ctx.fillText(`📑 인터랙티브 목차 — ${book.title}`, 56, 68);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '18px "Malgun Gothic", sans-serif';
+      ctx.fillText('아래 각 페이지 카드를 클릭하면 해당 장면으로 즉시 이동합니다 (PDF /GoTo Link 내장)', 56, 146);
+
+      const storyPages = book.pages.slice(1);
+      storyPages.forEach((sp, idx) => {
+        const col = idx % 2, row = Math.floor(idx / 2);
+        const bx = 56 + col * 585, by = 174 + row * 102, bw = 555, bh = 84;
+        if (by + bh > CH - 90) return;
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+        ctx.fillStyle = '#0284c7'; ctx.fillRect(bx, by, 76, bh);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px "Malgun Gothic", sans-serif';
+        ctx.fillText(`P${sp.pageNumber}`, bx + 20, by + 51);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 22px "Malgun Gothic", sans-serif';
+        ctx.fillText(sp.titleKo.slice(0, 26), bx + 94, by + 37);
+        ctx.fillStyle = '#475569'; ctx.font = '16px "Malgun Gothic", sans-serif';
+        ctx.fillText((sp.concept || sp.textKo).slice(0, 38), bx + 94, by + 66);
+        links.push({
+          rect: [+(bx * sx).toFixed(1), +((CH - (by + bh)) * sy).toFixed(1), +((bx + bw) * sx).toFixed(1), +((CH - by) * sy).toFixed(1)],
+          target: idx + 2
+        });
+      });
+      drawNavButtons(links, 1, totalPdfPages);
+      pdfPages.push({ title: 'Interactive TOC', dataUrl: pageCanvas.toDataURL('image/jpeg', 0.86), links });
+    }
+
+    // Pages 2..N+1: Story Pages
+    book.pages.slice(1).forEach((sp, idx) => {
+      const pIdx = idx + 2;
+      const links = [];
+      ctx.fillStyle = '#fdfaf3'; ctx.fillRect(0, 0, CW, CH);
+      drawIllustration(artCanvas, sp, book, state.coloringMode);
+      ctx.drawImage(artCanvas, 52, 66, 620, 400);
+
+      // Concept banner under art
+      ctx.fillStyle = '#fff7ed'; ctx.fillRect(52, 492, 620, 118);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(52, 492, 10, 118);
+      ctx.fillStyle = '#7c2d12'; ctx.font = 'bold 20px "Malgun Gothic", sans-serif';
+      wrapCanvasText(ctx, `💡 ${sp.concept}`, 78, 535, 575, 32, 3);
+
+      // Right text column
+      ctx.fillStyle = '#0284c7'; ctx.font = 'bold 20px "Malgun Gothic", sans-serif';
+      ctx.fillText(`PAGE ${sp.pageNumber} / ${book.pages.length - 1}`, 710, 96);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 34px "Malgun Gothic", sans-serif';
+      wrapCanvasText(ctx, sp.titleKo, 710, 150, 500, 44, 2);
+      if (sp.titleEn) {
+        ctx.fillStyle = '#64748b'; ctx.font = 'bold 20px "Segoe UI", sans-serif';
+        ctx.fillText(sp.titleEn, 710, 232);
+      }
+      ctx.fillStyle = '#1e293b'; ctx.font = '24px "Malgun Gothic", sans-serif';
+      wrapCanvasText(ctx, sp.textKo, 710, 290, 500, 38, 8);
+      if (sp.textEn) {
+        ctx.fillStyle = '#475569'; ctx.font = '19px "Segoe UI", sans-serif';
+        wrapCanvasText(ctx, sp.textEn, 710, 620, 500, 30, 5);
+      }
+
+      drawNavButtons(links, pIdx, totalPdfPages);
+      pdfPages.push({ title: `Page ${sp.pageNumber}`, dataUrl: pageCanvas.toDataURL('image/jpeg', 0.86), links });
+    });
+
+    // Assemble true binary PDF 1.4 with /Outlines bookmarks & /Annots /Link /GoTo actions
+    const pdfBlob = compileInteractivePdf14(pdfPages, PW, PH, CW, CH);
+    const fname = `${slugify(book.title)}_dynamic_interactive.pdf`;
+    triggerDownload(pdfBlob, fname);
+    markStepDone(3);
+    $('exportStatus').textContent = `✅ 동적 인터랙티브 PDF 다운로드 완료: ${fname} (${pdfPages.length}p · 클릭 링크 & 북마크 내장)`;
+    toast(`📄 ${fname} 생성 완료!`);
+  }
+
+  function dataUrlToBytes(dataUrl) {
+    const b64 = dataUrl.split(',')[1];
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function compileInteractivePdf14(pages, PW, PH, CW, CH) {
+    const enc = new TextEncoder();
+    const parts = [];
+    const offsets = [0];
+    let bytePos = 0;
+    function pushBytes(u8) { parts.push(u8); bytePos += u8.length; }
+    function pushStr(s) { pushBytes(enc.encode(s)); }
+
+    // Object numbering plan:
+    // 1: Catalog, 2: Pages, 3: Outlines root
+    // Per page i: imgObj, contentObj, pageObj, outlineItemObj, and each link annotObj
+    const pageObjs = [];
+    let nextId = 4;
+    pages.forEach((pg) => {
+      const imgId = nextId++;
+      const contId = nextId++;
+      const pageId = nextId++;
+      const outId = nextId++;
+      const annotIds = pg.links.map(() => nextId++);
+      pageObjs.push({ pg, imgId, contId, pageId, outId, annotIds });
+    });
+
+    pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+    function writeObj(id, bodyStrOrFn) {
+      offsets[id] = bytePos;
+      pushStr(`${id} 0 obj\n`);
+      if (typeof bodyStrOrFn === 'function') bodyStrOrFn();
+      else pushStr(bodyStrOrFn);
+      pushStr('\nendobj\n');
+    }
+
+    writeObj(1, `<< /Type /Catalog /Pages 2 0 R /Outlines 3 0 R /PageMode /UseOutlines >>`);
+    writeObj(2, `<< /Type /Pages /Kids [${pageObjs.map((o) => `${o.pageId} 0 R`).join(' ')}] /Count ${pageObjs.length} >>`);
+    writeObj(3, `<< /Type /Outlines /First ${pageObjs[0].outId} 0 R /Last ${pageObjs[pageObjs.length - 1].outId} 0 R /Count ${pageObjs.length} >>`);
+
+    pageObjs.forEach((o, idx) => {
+      const jpg = dataUrlToBytes(o.pg.dataUrl);
+      writeObj(o.imgId, () => {
+        pushStr(`<< /Type /XObject /Subtype /Image /Width ${CW} /Height ${CH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+        pushBytes(jpg);
+        pushStr('\nendstream');
+      });
+      const streamCmd = `q\n${PW} 0 0 ${PH} 0 0 cm\n/Im0 Do\nQ\n`;
+      writeObj(o.contId, `<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream`);
+      const annotsRef = o.annotIds.length ? ` /Annots [${o.annotIds.map((id) => `${id} 0 R`).join(' ')}]` : '';
+      writeObj(o.pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${o.imgId} 0 R >> >> /Contents ${o.contId} 0 R${annotsRef} >>`);
+
+      const prevRef = idx > 0 ? ` /Prev ${pageObjs[idx - 1].outId} 0 R` : '';
+      const nextRef = idx < pageObjs.length - 1 ? ` /Next ${pageObjs[idx + 1].outId} 0 R` : '';
+      const safeTitle = String(o.pg.title).replace(/[()\\]/g, '');
+      writeObj(o.outId, `<< /Title (${safeTitle}) /Parent 3 0 R${prevRef}${nextRef} /Dest [${o.pageId} 0 R /Fit] >>`);
+
+      o.pg.links.forEach((lk, li) => {
+        const targetPageObjId = pageObjs[Math.max(0, Math.min(pageObjs.length - 1, lk.target))].pageId;
+        writeObj(o.annotIds[li], `<< /Type /Annot /Subtype /Link /Rect [${lk.rect.join(' ')}] /Border [0 0 0] /A << /S /GoTo /D [${targetPageObjId} 0 R /Fit] >> >>`);
+      });
+    });
+
+    const xrefPos = bytePos;
+    const totalObjs = nextId;
+    pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+    for (let id = 1; id < totalObjs; id++) {
+      pushStr(`${String(offsets[id] || 0).padStart(10, '0')} 00000 n \n`);
+    }
+    pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  // EXPORT 3: Interactive 16:9 HTML Slide Deck (.html)
+  function exportHtmlSlide() {
+    const book = state.book;
+    const imgs = renderAllArtDataUrls(0.86);
+    const slides = book.pages.map((p, i) => ({ ...p, img: imgs[i] }));
+    const payload = JSON.stringify({ title: book.title, slides }).replace(/<\/script/gi, '<\\/script');
+    const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(book.title)} — HTML Slide Deck</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070d19;color:#f8fafc;font-family:'Malgun Gothic',sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.slide{width:min(1280px,95vw);aspect-ratio:16/9;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(148,163,184,.25);border-radius:20px;padding:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.slide img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tag{color:#38bdf8;font-size:13px;font-weight:900;letter-spacing:.06em}.h1{font-size:32px;font-weight:900;margin:8px 0 6px;line-height:1.25}
+.en{font-size:15px;color:#94a3b8;margin-bottom:14px}.txt{font-size:19px;line-height:1.7;color:#e2e8f0}
+.note{margin-top:16px;padding:12px 14px;background:rgba(245,158,11,.14);border-left:4px solid #f59e0b;border-radius:8px;font-size:14px;color:#fde68a}
+.bar{height:52px;background:#0b1220;border-top:1px solid rgba(148,163,184,.2);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+button{background:#1e293b;color:#fff;border:1px solid #475569;padding:6px 13px;border-radius:8px;font-weight:800;cursor:pointer}
+.prog{height:3px;background:#06b6d4;transition:width .2s}
+</style></head><body>
+<div class="prog" id="pr" style="width:10%"></div>
+<div class="stage"><div class="slide"><img id="im"><div><div class="tag" id="tg"></div><div class="h1" id="tk"></div><div class="en" id="te"></div><div class="txt" id="bk"></div><div class="note" id="cp"></div></div></div></div>
+<div class="bar"><strong style="font-size:14px">🎞️ ${escapeHtml(book.title)}</strong><div><button onclick="go(i-1)">◀ 이전</button> <span id="cnt" style="margin:0 10px;font-weight:800"></span> <button onclick="go(i+1)">다음 ▶</button> <button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">⛶ 전체화면</button></div></div>
+<script>
+const D=${payload};let i=0;
+function go(n){i=Math.max(0,Math.min(D.slides.length-1,n));const s=D.slides[i];im.src=s.img;tg.textContent=s.pageNumber===0?'COVER SLIDE':'SLIDE '+s.pageNumber+' / '+(D.slides.length-1);tk.textContent=s.titleKo;te.textContent=s.titleEn||'';bk.textContent=s.textKo;cp.textContent='💡 '+s.concept;cnt.textContent=(i+1)+' / '+D.slides.length;pr.style.width=((i+1)/D.slides.length*100)+'%';}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();});
+go(0);
+<\/script></body></html>`;
+    const fname = `${slugify(book.title)}_slides.html`;
+    triggerDownload(new Blob([html], { type: 'text/html;charset=utf-8' }), fname);
+    markStepDone(3);
+    $('exportStatus').textContent = `✅ HTML 슬라이드 다운로드 완료: ${fname}`;
+    toast(`🎞️ ${fname} 다운로드 완료!`);
+  }
+
+  // EXPORT 4: Markdown Slide Deck (.md — Marp & Reveal.js Compatible)
+  function exportMarkdownSlide() {
+    const book = state.book;
+    const lines = [
+      '---',
+      'marp: true',
+      'theme: default',
+      'paginate: true',
+      'size: 16:9',
+      `title: "${book.title.replace(/"/g, "'")}"`,
+      `author: "/zzstorybook Studio (ZZ-OS #47)"`,
+      '---',
+      '',
+      `# 📖 ${book.title}`,
+      '',
+      `> **주인공 DNA**: ${book.character} · **AI 엔진**: ${book.aiEngine} · **화풍**: ${styleById(book.styleId).name}`,
+      `> **적용 코드**: ${book.codes.join(', ') || '기본'} · **생성일시**: ${book.createdAt}`,
+      '',
+      book.pages[0].textKo
+    ];
+    book.pages.slice(1).forEach((p) => {
+      lines.push('', '---', '', `## ${p.pageNumber}. ${p.titleKo}`);
+      if (p.titleEn) lines.push(`*${p.titleEn}*`);
+      lines.push('', p.textKo);
+      if (p.textEn) lines.push('', `> ${p.textEn}`);
+      lines.push('', `**💡 핵심 포인트**: ${p.concept}`);
+    });
+    const fname = `${slugify(book.title)}_slides.md`;
+    triggerDownload(new Blob([lines.join('\n') + '\n'], { type: 'text/markdown;charset=utf-8' }), fname);
+    markStepDone(3);
+    $('exportStatus').textContent = `✅ Markdown 슬라이드 다운로드 완료: ${fname}`;
+    toast(`📝 ${fname} 다운로드 완료!`);
+  }
+
+  // Student Instant Offline WebApp Self-Download (strips any external AWS portal tags cleanly!)
+  function downloadStudentWebApp() {
+    let raw = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    raw = raw.replace(/<style id="zz-tigerstudio-badge-css">[\s\S]*?<\/style>/gi, '');
+    raw = raw.replace(/<a id="zz-ts-mark"[\s\S]*?<\/a>/gi, '');
+    raw = raw.replace(/<script[^>]*zz-(?:dict-\d+|i18n-runtime)\.js[^>]*><\/script>/gi, '');
+    const fname = 'zzstorybook-student-offline-webapp.html';
+    triggerDownload(new Blob([raw], { type: 'text/html;charset=utf-8' }), fname);
+    toast('⬇ 수강생용 오프라인 웹앱 다운로드 완료! 더블클릭으로 즉석 실행하세요.');
+  }
+
+  // Dual-Display & Hash Routing (#dual | #direct | #craft)
+  function applyViewMode(mode) {
+    const ws = $('workspace');
+    ws.classList.remove('mode-direct', 'mode-craft');
+    ['tabDual', 'tabDirect', 'tabCraft'].forEach((id) => $(id).classList.remove('active'));
+    if (mode === 'direct') { ws.classList.add('mode-direct'); $('tabDirect').classList.add('active'); }
+    else if (mode === 'craft') { ws.classList.add('mode-craft'); $('tabCraft').classList.add('active'); }
+    else { $('tabDual').classList.add('active'); }
+  }
+
+  function syncFromHash() {
+    const h = (location.hash || '#dual').replace('#', '').toLowerCase();
+    applyViewMode(['dual', 'direct', 'craft'].includes(h) ? h : 'dual');
+  }
+
+  function boot() {
+    // Populate 10 Art Styles
+    const opts = ART_STYLES.map((s) => `<option value="${s.id}">${s.name} (${s.en})</option>`).join('');
+    $('selStyle').innerHTML = opts;
+    $('edPageStyle').innerHTML = opts;
+
+    // View tabs
+    $('tabDual').onclick = () => { location.hash = '#dual'; applyViewMode('dual'); };
+    $('tabDirect').onclick = () => { location.hash = '#direct'; applyViewMode('direct'); };
+    $('tabCraft').onclick = () => { location.hash = '#craft'; applyViewMode('craft'); };
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+
+    // Panel fullscreen buttons
+    document.querySelectorAll('[data-fs]').forEach((btn) => {
+      btn.onclick = () => {
+        const pane = $(btn.dataset.fs);
+        const on = pane.classList.toggle('fullscreen');
+        btn.textContent = on ? '✕ 축소' : '⛶ 전체화면';
+      };
+    });
+
+    // Stepper scroll shortcuts
+    $('st1').onclick = () => { markStepDone(1); $('boxStep1').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    $('st2').onclick = () => { markStepDone(2); $('boxStep2').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    $('st3').onclick = () => { markStepDone(3); $('boxStep3').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+
+    // Sample topic chips
+    $('sampleChips').querySelectorAll('button').forEach((btn) => {
+      btn.onclick = () => {
+        $('inpTitle').value = btn.dataset.sample;
+        buildPrompt();
+        generateBuiltinStory();
+      };
+    });
+
+    // AI engine cards
+    $('aiGrid').querySelectorAll('.ai-card').forEach((card) => {
+      card.onclick = () => {
+        $('aiGrid').querySelectorAll('.ai-card').forEach((c) => c.classList.remove('selected'));
+        card.classList.add('selected');
+        state.ai = card.dataset.ai;
+        buildPrompt();
+        if (state.ai === 'builtin') generateBuiltinStory();
+      };
+    });
+
+    // /zzhumanprompt + ASD-STE100 toggles
+    $('codeChips').querySelectorAll('button').forEach((btn) => {
+      btn.onclick = () => {
+        const code = btn.dataset.code;
+        if (state.codes.has(code)) { state.codes.delete(code); btn.classList.remove('on'); }
+        else { state.codes.add(code); btn.classList.add('on'); }
+        buildPrompt();
+      };
+    });
+
+    ['inpTitle', 'inpChar', 'selStyle', 'selAudience', 'selLang', 'inpPages'].forEach((id) => {
+      $(id).addEventListener('change', buildPrompt);
+      $(id).addEventListener('input', buildPrompt);
+    });
+
+    // Step 1 buttons
+    $('btnGenPrompt').onclick = async () => {
+      const p = buildPrompt();
+      markStepDone(1);
+      try { await navigator.clipboard.writeText(p); toast('📋 프롬프트가 클립보드에 복사되었습니다!'); }
+      catch (_) { toast('📋 1단계 프롬프트가 생성되었습니다!'); }
+    };
+    $('btnInstantStory').onclick = () => { buildPrompt(); generateBuiltinStory(); };
+
+    // Step 2 buttons & ref image personalization
+    $('inpRefImg').onchange = (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        state.refImageObj = img;
+        // Extract dominant color tint via tiny canvas
+        const tc = document.createElement('canvas'); tc.width = 8; tc.height = 8;
+        const tctx = tc.getContext('2d'); tctx.drawImage(img, 0, 0, 8, 8);
+        const d = tctx.getImageData(0, 0, 8, 8).data;
+        let r = 0, g = 0, b = 0, n = d.length / 4;
+        for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+        state.refPalette = [`rgb(${Math.round(r/n)},${Math.round(g/n)},${Math.round(b/n)})`];
+        renderBook();
+        toast('🖼️ 업로드 이미지 색감·엠블럼이 스토리북에 반영되었습니다!');
+      };
+      img.src = URL.createObjectURL(f);
+    };
+    $('btnBuildBook').onclick = () => parseExternalStory($('txtRawStory').value);
+
+    // Step 3 4-format exporters + Student offline app download
+    $('expHtml').onclick = exportStandaloneHtml;
+    $('expPdf').onclick = exportDynamicPdf;
+    $('expHtmlSlide').onclick = exportHtmlSlide;
+    $('expMdSlide').onclick = exportMarkdownSlide;
+    $('btnDownloadStudentApp').onclick = downloadStudentWebApp;
+
+    // Craft Reader controls
+    $('btnPrevPage').onclick = () => flipTo(state.pageIndex - 1);
+    $('btnNextPage').onclick = () => flipTo(state.pageIndex + 1);
+    $('btnColoring').onclick = () => { state.coloringMode = !state.coloringMode; renderBook(); };
+    $('btnSpeak').onclick = speakCurrentPage;
+    $('btnStopSpeak').onclick = stopSpeaking;
+
+    // Atomic single-page edit
+    $('btnApplyPageEdit').onclick = () => {
+      if (!state.book) return;
+      const p = state.book.pages[state.pageIndex];
+      p.titleKo = $('edTitleKo').value.trim() || p.titleKo;
+      p.titleEn = $('edTitleEn').value.trim();
+      p.textKo = $('edTextKo').value.trim() || p.textKo;
+      p.textEn = $('edTextEn').value.trim();
+      p.concept = $('edConcept').value.trim() || p.concept;
+      p.styleId = $('edPageStyle').value;
+      p.seed = (p.seed || 100) + 7;
+      renderBook();
+      toast(`✅ ${p.pageNumber === 0 ? '표지' : `Page ${p.pageNumber}`}만 원자적 수정 완료 (타 페이지 0% Drift)`);
+    };
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') flipTo(state.pageIndex + 1);
+      if (e.key === 'ArrowLeft') flipTo(state.pageIndex - 1);
+    });
+
+    // Initial boot with default rich storybook ready on screen
+    buildPrompt();
+    generateBuiltinStory();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
