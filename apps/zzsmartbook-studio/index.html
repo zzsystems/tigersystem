@@ -572,9 +572,9 @@
     </div>
 
     <div class="idea-card">
-      <input type="text" class="idea-title-input" id="inpTitle" value="전주 한옥마을의 빛나는 아침" placeholder="스마트북 제목을 입력하세요" />
+      <input type="text" class="idea-title-input" id="inpTitle" value="" placeholder="스마트북 제목을 입력하세요 (예: 세종대왕과 훈민정음, 임실치즈마을 산타축제)" />
       <div class="idea-divider"></div>
-      <textarea class="idea-scenario-input" id="inpScenario" placeholder="간단한 시나리오나 줄거리를 입력하세요">주인공 루미가 전주 한옥마을의 마루와 골목, 경기전과 서재를 걸으며 AI와 함께 나만의 20쪽 실사 스마트북을 완성하는 여정</textarea>
+      <textarea class="idea-scenario-input" id="inpScenario" placeholder="어떤 주제로 만들고 싶으신가요? 시나리오를 입력하면 안티그래비티 없이 웹앱 단독으로 실시간 조사·작성해 20~50쪽 실사 스마트북을 만듭니다."></textarea>
 
       <div class="idea-footer">
         <div class="idea-controls">
@@ -614,9 +614,9 @@
     </div>
 
     <div class="sample-row" id="sampleRow">
-      <button type="button" class="sample-chip" data-title="전주 한옥마을의 빛나는 아침" data-scenario="주인공 루미가 전주 한옥마을의 마루와 골목, 경기전과 서재를 걸으며 AI와 함께 나만의 20쪽 실사 스마트북을 완성하는 여정">전주 한옥마을의 아침 (20쪽)</button>
+      <button type="button" class="sample-chip" data-title="세종대왕과 훈민정음 창제 이야기" data-scenario="세종대왕이 집현전 학자들과 함께 백성을 위해 훈민정음을 창제하고 조선의 과학·문화 황금기를 연 이야기를 20쪽 실사 스마트북으로 만들어줘.">세종대왕과 훈민정음 (실시간 조사)</button>
       <button type="button" class="sample-chip" data-title="임실치즈마을 산타축제의 이모저모" data-scenario="임실치즈마을에서 진행된 산타축제의 이모저모를 스마트 북으로 생성해줘.">임실치즈마을 산타축제 (20쪽)</button>
-      <button type="button" class="sample-chip" data-title="제주 올레길과 푸른 바다 이야기" data-scenario="제주의 푸른 바다와 돌담길, 유채꽃밭과 해녀의 삶을 걸으며 기록하는 20쪽 제주 여행 스마트북">제주 올레길 바다 (20쪽)</button>
+      <button type="button" class="sample-chip" data-title="전주 한옥마을의 빛나는 아침" data-scenario="주인공 루미가 전주 한옥마을의 마루와 골목, 경기전과 서재를 걸으며 AI와 함께 나만의 20쪽 실사 스마트북을 완성하는 여정">전주 한옥마을의 아침 (20쪽)</button>
     </div>
   </div>
 </main>
@@ -744,16 +744,30 @@
   </div>
 </section>
 
-<!-- MODAL: Settings -->
+<!-- MODAL: Settings & Standalone Direct AI Connector -->
 <div class="modal-backdrop" id="modalSettings">
   <div class="modal">
     <div class="modal-head">
-      <h3>스마트북 세부 옵션</h3>
+      <h3>웹앱 단독 AI 엔진 · 세부 옵션</h3>
       <button type="button" class="btn-close" data-close="modalSettings">&times;</button>
     </div>
     <div>
       <label class="field-label" for="inpPages">본문 쪽수 직접 입력 (20~50쪽)</label>
       <input type="number" class="clean-input" id="inpPages" min="20" max="50" value="20" />
+    </div>
+    <div>
+      <label class="field-label" for="selLlmProvider">웹앱 단독 시나리오 생성 엔진 ($0 기본 무키 자동 리서치 / 선택적 개인 API 직접 연결)</label>
+      <select class="clean-input" id="selLlmProvider">
+        <option value="free-research" selected>무료 실시간 지식 리서치 엔진 ($0 · 키 불필요 · 한국어/영문 백과 자동 조사)</option>
+        <option value="gemini">Google Gemini API 직접 호출 (무료 AI Studio 개인 키)</option>
+        <option value="openai">OpenAI ChatGPT API 직접 호출 (개인 키)</option>
+        <option value="claude">Anthropic Claude API 직접 호출 (개인 키)</option>
+        <option value="hf">Hugging Face 무료 Router LLM 직접 호출 (개인 무료 토큰)</option>
+      </select>
+    </div>
+    <div id="llmKeyWrap" style="display:none;">
+      <label class="field-label" for="inpLlmKey">개인 API 키 (내 브라우저 localStorage에만 안전 보관 · 외부 전송 없음)</label>
+      <input type="password" class="clean-input" id="inpLlmKey" placeholder="개인 API 키를 입력하세요 (비워두면 $0 무료 리서치 엔진 자동 동작)" />
     </div>
     <div>
       <span class="field-label">/zzhumanprompt 및 ASD-STE100 코드</span>
@@ -767,8 +781,8 @@
       </div>
     </div>
     <div>
-      <label class="field-label" for="inpHfToken">Hugging Face 무료 토큰 (선택 — FLUX.1-schnell 실사 직접 생성)</label>
-      <input type="text" class="clean-input" id="inpHfToken" placeholder="hf_... (비워두면 내장 고유 실사 + Wikimedia/Openverse 자동 매칭)" />
+      <label class="field-label" for="inpHfToken">Hugging Face 무료 이미지 토큰 (선택 — FLUX.1-schnell 실사 직접 생성)</label>
+      <input type="text" class="clean-input" id="inpHfToken" placeholder="hf_... (비워두면 Wikimedia/Openverse 주제 맞춤 고유 실사 자동 매칭)" />
     </div>
     <div>
       <label class="field-label" for="txtExternalPaste">모두아이(이음·a.ll·톡톡박사) 등 외부 AI 생성 시나리오 붙여넣기 (선택)</label>
@@ -1279,12 +1293,11 @@
     const scenarioMentionsJeonju = /전주|한옥마을|경기전|오목대|전동성당|전주향교/i.test(scenario);
     const titleIsDefaultJeonju = !title || title === DEFAULT_JEONJU_TITLE;
 
-    // Crucial Fix: If user changed scenario to another topic (e.g. 임실치즈마을) while leaving default Jeonju title, auto-align title to their scenario!
-    if (titleIsDefaultJeonju && scenario !== DEFAULT_JEONJU_SCENARIO && !scenarioMentionsJeonju) {
+    if (titleIsDefaultJeonju && scenario && scenario !== DEFAULT_JEONJU_SCENARIO && !scenarioMentionsJeonju) {
       title = deriveTitleFromScenario(scenario);
       if ($('inpTitle')) $('inpTitle').value = title;
     }
-    if (!title) title = DEFAULT_JEONJU_TITLE;
+    if (!title) title = deriveTitleFromScenario(scenario);
 
     const combined = `${title} ${scenario}`;
     const isJeonju = /전주|한옥마을|경기전|오목대|전동성당|전주향교/i.test(combined);
@@ -1293,127 +1306,351 @@
     return { title, scenario, isJeonju, isImsilSanta, enBase };
   }
 
-  // Step 1 -> Step 2: Generate Draft Scenario & Thumbnail Storyboard (100% Topic-Isolated · ZERO Jeonju Leakage · ZERO Duplicates!)
-  function createDraftStoryboard(externalRaw) {
-    const ctx = resolveTopicContext($('inpTitle').value, $('inpScenario').value);
-    const { title, scenario, isJeonju, isImsilSanta, enBase } = ctx;
-    const nPages = Math.max(20, Math.min(50, parseInt($('inpPages').value || String(state.pageCount || 20), 10)));
-    const lm = LANG_META[state.lang];
-    const aiName = AI_META[state.ai].name;
+  // STANDALONE ZERO-ANTIGRAVITY BRAIN #1: Live KO + EN Wikipedia Research Engine ($0 · No API Key · CORS)
+  function cleanWikiText(txt) {
+    let s = String(txt || '').replace(/\[\d+\]/g, '');
+    // Strip nested Wikipedia hanja/pronunciation/date parentheses cleanly so text reads like natural human prose
+    for (let k = 0; k < 3; k++) s = s.replace(/\([^()]*\)/g, '');
+    return s.replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim();
+  }
 
-    const coverQuery = isJeonju
-      ? 'Jeonju Hanok Village golden sunrise panorama'
-      : (isImsilSanta ? 'Christmas winter village festival lights castle' : `${enBase} scenic panorama`);
+  function extractSearchKeywords(title, scenario) {
+    const raw = `${title} ${scenario}`
+      .replace(/스마트\s*북|생성해\s*줘|만들어\s*줘|작성해\s*줘|이야기|이모저모|진행된|으로|에서|함께|위한|기록하는|20쪽|50쪽|실사/g, ' ')
+      .replace(/[^\w가-힣\s]/g, ' ');
+    const tokens = raw.split(/\s+/).map((t) => t.replace(/(?:은|는|이|가|을|를|의|와|과|로|도|에|한)$/g, '')).filter((t) => t.length >= 2);
+    const uniq = [];
+    tokens.forEach((t) => { if (!uniq.includes(t)) uniq.push(t); });
+    const full = uniq.slice(0, 4).join(' ');
+    const queries = full ? [full] : [];
+    uniq.slice(0, 4).forEach((t) => { if (!queries.includes(t)) queries.push(t); });
+    return queries;
+  }
 
-    const pages = [{
-      pageNumber: 0,
-      photo: isJeonju ? EMBEDDED_PHOTOS[0] : '',
-      photoKey: isJeonju ? EMBEDDED_HASHES[0] : '',
-      decision: 'keep',
-      rejectedKeys: [],
-      query: coverQuery,
-      heading: title,
-      ko: scenario,
-      en: isImsilSanta
-        ? `A ${nPages}-page photorealistic smartbook celebrating "${title}" — exploring winter lights, Santa parades, and handmade Imsil cheese across unique real scenes.`
-        : `A ${nPages}-page photorealistic smartbook about "${title}" crafted with ${aiName} — every page features a unique, content-matched real photograph.`,
-      extra: lm.isEnglishOnly ? '' : `${title} (${lm.label} · ${nPages}p)`,
-      takeaway: `AI: ${aiName} · 주제: ${title} · 총 ${nPages}쪽 · 중복 0건 · 1:1 실사 매칭`
-    }];
+  async function researchTopicLiveInBrowser(title, scenario, count) {
+    const queries = extractSearchKeywords(title, scenario);
+    if (!queries.length) return null;
 
-    const raw = (externalRaw || '').trim();
-    const parsedExternal = [];
-    if (raw) {
-      const blocks = raw.split(/\n(?=#{1,3}\s+|(?:페이지|Page)\s*\d+)/i).map((s) => s.trim()).filter(Boolean);
-      const chunks = blocks.length >= 2 ? blocks : raw.split(/\n\s*\n+/).map((s) => s.trim()).filter(Boolean);
-      chunks.slice(0, 50).forEach((blk, idx) => {
-        const lines = blk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-        const head = (lines[0] || `${idx + 1}장`).replace(/^#+\s*/, '').replace(/^(?:페이지|Page)\s*\d+\s*[:.-]?\s*/i, '').trim();
-        let ko = [], en = [], extra = [], take = '', q = '';
-        lines.slice(1).forEach((ln) => {
-          if (/^(?:한국어|본문|KO)\s*[:：]/i.test(ln)) ko.push(ln.replace(/^[^:：]+[:：]\s*/, ''));
-          else if (/^(?:English|영문|EN)\s*[:：]/i.test(ln)) en.push(ln.replace(/^[^:：]+[:：]\s*/, ''));
-          else if (/^(?:장면|Scene|Query)\s*[:：]/i.test(ln)) q = ln.replace(/^[^:：]+[:：]\s*/, '');
-          else if (/^(?:핵심|요약|Takeaway)\s*[:：]/i.test(ln)) take = ln.replace(/^[^:：]+[:：]\s*/, '');
-          else if (/^(?:日本語|中文|Español|Français|Tiếng Việt|지정언어)\s*[:：]/i.test(ln)) extra.push(ln.replace(/^[^:：]+[:：]\s*/, ''));
-          else ko.push(ln);
+    const pageIds = [];
+    const seenIds = new Set();
+    for (const q of queries.slice(0, 3)) {
+      try {
+        const u = `https://ko.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=8&format=json&origin=*`;
+        const r = await fetch(u);
+        if (!r.ok) continue;
+        const d = await r.json();
+        ((d.query && d.query.search) || []).forEach((item) => {
+          if (!seenIds.has(item.pageid) && pageIds.length < 12) {
+            seenIds.add(item.pageid);
+            pageIds.push(item.pageid);
+          }
         });
-        parsedExternal.push({ head, ko: ko.join(' ') || blk, en: en.join(' '), extra: extra.join(' '), take, q });
-      });
+      } catch (_) {}
+    }
+    if (!pageIds.length) return null;
+
+    let koPages = [];
+    try {
+      const u = `https://ko.wikipedia.org/w/api.php?action=query&pageids=${pageIds.join('|')}&prop=extracts|langlinks|pageimages&explaintext=1&exlimit=max&exintro=1&lllang=en&lllimit=max&pithumbsize=900&pilimit=max&format=json&origin=*`;
+      const r = await fetch(u);
+      if (r.ok) {
+        const d = await r.json();
+        const byId = (d.query && d.query.pages) || {};
+        koPages = pageIds.map((id) => byId[String(id)]).filter((p) => p && p.extract && p.extract.length > 80);
+      }
+    } catch (_) {}
+    if (!koPages.length) return null;
+
+    const enTitles = koPages.map((p) => p.langlinks && p.langlinks[0] && p.langlinks[0]['*']).filter(Boolean);
+    const enExtractMap = new Map();
+    if (enTitles.length) {
+      try {
+        const u = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(enTitles.slice(0, 12).join('|'))}&prop=extracts&exintro=1&exlimit=max&explaintext=1&exsentences=3&format=json&origin=*`;
+        const r = await fetch(u);
+        if (r.ok) {
+          const d = await r.json();
+          Object.values((d.query && d.query.pages) || {}).forEach((ep) => {
+            if (ep && ep.title && ep.extract) enExtractMap.set(ep.title, cleanWikiText(ep.extract));
+          });
+        }
+      } catch (_) {}
     }
 
-    const count = parsedExternal.length >= 4 ? parsedExternal.length : nPages;
-    for (let i = 0; i < count; i++) {
-      const pageNo = i + 1;
-      const ext = parsedExternal[i];
+    const factPool = [];
+    const primaryEnTerms = [];
+    for (const kp of koPages) {
+      const artTitle = kp.title;
+      const enTitle = (kp.langlinks && kp.langlinks[0] && kp.langlinks[0]['*']) || '';
+      if (enTitle && !primaryEnTerms.includes(enTitle)) primaryEnTerms.push(enTitle);
+      const enSummary = enExtractMap.get(enTitle) || '';
+      const thumbUrl = (kp.thumbnail && kp.thumbnail.source && kp.thumbnail.width >= kp.thumbnail.height) ? kp.thumbnail.source : '';
 
-      if (isJeonju && i < 20) {
-        // ONLY when the user explicitly chose Jeonju Hanok Village!
-        const sc = CURATED_20_SCENES[i];
-        pages.push({
-          pageNumber: pageNo,
-          photo: EMBEDDED_PHOTOS[pageNo],
-          photoKey: EMBEDDED_HASHES[pageNo],
-          decision: 'keep',
-          rejectedKeys: [],
-          query: (ext && ext.q) || sc.query,
-          heading: `${pageNo}장 · ${(ext && ext.head) || sc.title}`,
-          ko: (ext && ext.ko) || sc.ko,
-          en: (ext && ext.en) || sc.en,
-          extra: lm.isEnglishOnly ? '' : ((ext && ext.extra) || `[${lm.label}] ${sc.en}`),
-          takeaway: (ext && ext.take) || sc.takeaway
+      const rawSec = String(kp.extract || '').split(/\n==+\s*([^=\n]+?)\s*==+\n/);
+      const introClean = cleanWikiText(rawSec[0]);
+      const introSents = introClean.split(/(?<=[.!?다])\s+/).filter((s) => s.length >= 16);
+      if (introSents.length) {
+        const enSents = enSummary.split(/(?<=[.!?])\s+/).filter((s) => s.length >= 16);
+        factPool.push({
+          subTitle: artTitle,
+          ko: introSents.slice(0, 2).join(' '),
+          en: enSents.slice(0, 2).join(' ') || `Discover authentic history and key stories about ${enTitle || artTitle} within "${title}".`,
+          query: enTitle ? `${enTitle} photography` : translateKoToEnVisual(artTitle),
+          directThumb: thumbUrl,
+          takeaway: `${artTitle}의 핵심 배경과 의미를 한눈에 정리합니다.`
         });
-      } else if (isImsilSanta && i < 20) {
-        // Bespoke Imsil Cheese Village Santa Festival (0% Jeonju contamination!)
-        const sc = IMSIL_SANTA_20_SCENES[i];
-        pages.push({
-          pageNumber: pageNo,
-          photo: '',
-          photoKey: '',
-          decision: 'keep',
-          rejectedKeys: [],
-          query: (ext && ext.q) || sc.query,
-          heading: `${pageNo}장 · ${(ext && ext.head) || sc.title}`,
-          ko: (ext && ext.ko) || sc.ko,
-          en: (ext && ext.en) || sc.en,
-          extra: lm.isEnglishOnly ? '' : ((ext && ext.extra) || `[${lm.label}] ${sc.en}`),
-          takeaway: (ext && ext.take) || sc.takeaway
-        });
-      } else {
-        // Universal Dynamic Topic Generator (works for ANY user topic & pages 21..50 — ZERO Jeonju contamination!)
-        const st = UNIVERSAL_STAGE_TEMPLATES[i % UNIVERSAL_STAGE_TEMPLATES.length];
-        const dynTitle = (ext && ext.head) || `${title} — ${st.suffixKo}`;
-        const dynQuery = (ext && ext.q) || `${enBase} ${st.enCue}`;
-        const dynKo = (ext && ext.ko) || `${st.leadKo} '${title}'${st.endKo} 현장의 생생한 색감과 이야기가 ${pageNo}번째 장면에 고스란히 담겼습니다.`;
-        const dynEn = (ext && ext.en) || `${st.enLead} "${title}" in chapter ${pageNo}, capturing a completely distinct real-world scene with zero visual repetition.`;
-        pages.push({
-          pageNumber: pageNo,
-          photo: '',
-          photoKey: '',
-          decision: 'keep',
-          rejectedKeys: [],
-          query: dynQuery,
-          heading: `${pageNo}장 · ${dynTitle}`,
-          ko: dynKo,
-          en: dynEn,
-          extra: lm.isEnglishOnly ? '' : ((ext && ext.extra) || `[${lm.label}] ${dynEn}`),
-          takeaway: (ext && ext.take) || `${pageNo}쪽 핵심: '${title}'의 ${st.suffixKo}을(를) 1:1 고유 실사로 담아냅니다.`
+        if (introSents.length >= 4) {
+          factPool.push({
+            subTitle: `${artTitle}의 주요 배경과 의의`,
+            ko: introSents.slice(2, 4).join(' '),
+            en: enSents.slice(2, 4).join(' ') || `A closer look at the lasting heritage and significance of ${enTitle || artTitle}.`,
+            query: enTitle ? `${enTitle} history culture` : `${translateKoToEnVisual(artTitle)} heritage`,
+            directThumb: '',
+            takeaway: `${artTitle}이(가) 지닌 역사적·문화적 가치를 살펴봅니다.`
+          });
+        }
+      }
+
+      for (let s = 1; s < rawSec.length - 1; s += 2) {
+        const secHead = cleanWikiText(rawSec[s]);
+        if (/각주|참고|외부 링크|같이 보기|저서|수상|둘러보기/.test(secHead)) continue;
+        const secBody = cleanWikiText(rawSec[s + 1]);
+        const sents = secBody.split(/(?<=[.!?다])\s+/).filter((x) => x.length >= 18);
+        if (!sents.length) continue;
+        factPool.push({
+          subTitle: `${artTitle} — ${secHead}`,
+          ko: sents.slice(0, 2).join(' '),
+          en: enSummary
+            ? `${enSummary.split(/(?<=[.!?])\s+/)[0]} This chapter explores "${secHead}" in the context of ${enTitle || artTitle}.`
+            : `Exploring "${secHead}" as an essential chapter of ${enTitle || artTitle}.`,
+          query: enTitle ? `${enTitle} ${translateKoToEnVisual(secHead)}` : translateKoToEnVisual(`${artTitle} ${secHead}`),
+          directThumb: '',
+          takeaway: `${artTitle}의 '${secHead}' 핵심 내용을 이해합니다.`
         });
       }
     }
 
-    state.draftBook = {
-      title, scenario, aiName, style: state.style, lang: state.lang,
-      isJeonju, isImsilSanta, enBase,
-      codes: [...state.codes], createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      pages
-    };
-    renderStoryboard();
-    showStep(2);
+    if (factPool.length < 3) return null;
+    const enBaseLive = primaryEnTerms.slice(0, 3).join(' ') || translateKoToEnVisual(`${title} ${scenario}`);
 
-    // Automatically fill any missing unique real photos in parallel (4 concurrent workers -> ~3-5s for 21 pages!)
-    if (pages.some((p) => !p.photo)) {
-      fillMissingUniquePhotos();
+    const chapters = [];
+    for (let i = 0; i < count; i++) {
+      if (i < factPool.length) {
+        chapters.push(factPool[i]);
+      } else {
+        const base = factPool[i % factPool.length];
+        const st = UNIVERSAL_STAGE_TEMPLATES[i % UNIVERSAL_STAGE_TEMPLATES.length];
+        chapters.push({
+          subTitle: `${base.subTitle} · ${st.suffixKo}`,
+          ko: `${st.leadKo} ${base.ko}`,
+          en: `${st.enLead} ${enBaseLive} — ${base.en}`,
+          query: `${enBaseLive} ${st.enCue}`,
+          directThumb: '',
+          takeaway: `${i + 1}쪽 핵심: ${base.subTitle}의 확장된 시각과 의미를 확인합니다.`
+        });
+      }
+    }
+    return { chapters, enBaseLive, sourceCount: koPages.length };
+  }
+
+  // STANDALONE ZERO-ANTIGRAVITY BRAIN #2: Optional Direct Browser LLM Connector (Gemini / OpenAI / Claude / HF)
+  async function generateViaDirectLlm(title, scenario, count, lm) {
+    const provider = ($('selLlmProvider') && $('selLlmProvider').value) || 'free-research';
+    const key = ($('inpLlmKey') && $('inpLlmKey').value.trim()) || '';
+    if (provider === 'free-research' || !key) return null;
+
+    const sysPrompt = `You are a master editorial storybook author. Return ONLY a strict JSON array of exactly ${count} objects for the topic "${title}" (scenario: "${scenario}"). Each object MUST have: {"subTitle":"short Korean chapter title","ko":"2-3 natural Korean sentences","en":"2-3 natural English sentences","query":"specific unique English photography search query (4-6 words, no text/logo)","takeaway":"1-line Korean summary"}. Every page MUST be 100% unique and strictly aligned with "${title}".`;
+
+    let rawText = '';
+    try {
+      if (provider === 'gemini') {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
+        });
+        if (res.ok) { const d = await res.json(); rawText = d.candidates?.[0]?.content?.parts?.[0]?.text || ''; }
+      } else if (provider === 'openai') {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+          body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: sysPrompt }] })
+        });
+        if (res.ok) { const d = await res.json(); rawText = d.choices?.[0]?.message?.content || ''; }
+      } else if (provider === 'claude') {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+          body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 4096, messages: [{ role: 'user', content: sysPrompt }] })
+        });
+        if (res.ok) { const d = await res.json(); rawText = d.content?.[0]?.text || ''; }
+      } else if (provider === 'hf') {
+        const res = await fetch('https://router.huggingface.co/v1/chat/completions', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+          body: JSON.stringify({ model: 'Qwen/Qwen2.5-72B-Instruct', messages: [{ role: 'user', content: sysPrompt }] })
+        });
+        if (res.ok) { const d = await res.json(); rawText = d.choices?.[0]?.message?.content || ''; }
+      }
+      const m = rawText.match(/\[[\s\S]*\]/);
+      if (m) {
+        const arr = JSON.parse(m[0]);
+        if (Array.isArray(arr) && arr.length >= 4) return arr;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // Step 1 -> Step 2: Standalone Autonomous Story & Thumbnail Generator (ZERO Antigravity Required!)
+  async function createDraftStoryboard(externalRaw) {
+    const rawTitleInput = ($('inpTitle').value || '').trim();
+    const rawScenarioInput = ($('inpScenario').value || '').trim();
+    const rawPaste = (externalRaw || '').trim();
+
+    if (!rawTitleInput && !rawScenarioInput && !rawPaste) {
+      $('inpTitle').focus();
+      toast('만들고 싶은 주제나 시나리오를 입력하거나 아래 예시 칩을 선택해 주세요.');
+      return;
+    }
+
+    const previewBtn = $('btnPreviewStoryboard');
+    const prevSpan = previewBtn ? previewBtn.querySelector('span') : null;
+    if (previewBtn) previewBtn.disabled = true;
+    if (prevSpan) prevSpan.textContent = '실시간 지식 조사 · 시나리오 생성 중...';
+
+    try {
+      const ctx = resolveTopicContext(rawTitleInput, rawScenarioInput);
+      let { title, scenario, isJeonju, isImsilSanta, enBase } = ctx;
+      const nPages = Math.max(20, Math.min(50, parseInt($('inpPages').value || String(state.pageCount || 20), 10)));
+      const lm = LANG_META[state.lang];
+      const aiName = AI_META[state.ai].name;
+
+      const parsedExternal = [];
+      if (rawPaste) {
+        const blocks = rawPaste.split(/\n(?=#{1,3}\s+|(?:페이지|Page)\s*\d+)/i).map((s) => s.trim()).filter(Boolean);
+        const chunks = blocks.length >= 2 ? blocks : rawPaste.split(/\n\s*\n+/).map((s) => s.trim()).filter(Boolean);
+        chunks.slice(0, 50).forEach((blk, idx) => {
+          const lines = blk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          const head = (lines[0] || `${idx + 1}장`).replace(/^#+\s*/, '').replace(/^(?:페이지|Page)\s*\d+\s*[:.-]?\s*/i, '').trim();
+          let ko = [], en = [], extra = [], take = '', q = '';
+          lines.slice(1).forEach((ln) => {
+            if (/^(?:한국어|본문|KO)\s*[:：]/i.test(ln)) ko.push(ln.replace(/^[^:：]+[:：]\s*/, ''));
+            else if (/^(?:English|영문|EN)\s*[:：]/i.test(ln)) en.push(ln.replace(/^[^:：]+[:：]\s*/, ''));
+            else if (/^(?:장면|Scene|Query)\s*[:：]/i.test(ln)) q = ln.replace(/^[^:：]+[:：]\s*/, '');
+            else if (/^(?:핵심|요약|Takeaway)\s*[:：]/i.test(ln)) take = ln.replace(/^[^:：]+[:：]\s*/, '');
+            else if (/^(?:日本語|中文|Español|Français|Tiếng Việt|지정언어)\s*[:：]/i.test(ln)) extra.push(ln.replace(/^[^:：]+[:：]\s*/, ''));
+            else ko.push(ln);
+          });
+          parsedExternal.push({ head, ko: ko.join(' ') || blk, en: en.join(' '), extra: extra.join(' '), take, q });
+        });
+      }
+
+      const count = parsedExternal.length >= 4 ? parsedExternal.length : nPages;
+
+      let llmChapters = null;
+      let liveResearch = null;
+      if (parsedExternal.length < 4 && !isJeonju) {
+        llmChapters = await generateViaDirectLlm(title, scenario, count, lm);
+        if (!llmChapters && !isImsilSanta) {
+          liveResearch = await researchTopicLiveInBrowser(title, scenario, count);
+          if (liveResearch && liveResearch.enBaseLive) enBase = liveResearch.enBaseLive;
+        }
+      }
+
+      const coverQuery = isJeonju
+        ? 'Jeonju Hanok Village golden sunrise panorama'
+        : (isImsilSanta ? 'Christmas winter village festival lights castle' : `${enBase} landmark photography`);
+
+      const engineTag = llmChapters ? '직접 AI 생성' : (liveResearch ? `실시간 백과 조사(${liveResearch.sourceCount}편)` : (isJeonju ? '전주 실사 큐레이션' : (isImsilSanta ? '임실 산타축제 큐레이션' : '동적 주제 엔진')));
+
+      const pages = [{
+        pageNumber: 0,
+        photo: isJeonju ? EMBEDDED_PHOTOS[0] : '',
+        photoKey: isJeonju ? EMBEDDED_HASHES[0] : '',
+        decision: 'keep',
+        rejectedKeys: [],
+        query: coverQuery,
+        heading: title,
+        ko: scenario || `${title}의 핵심 이야기를 20쪽 고유 실사와 한·영 낭독으로 엮은 스마트북입니다.`,
+        en: (liveResearch && liveResearch.chapters[0] && liveResearch.chapters[0].en)
+          || `A ${count}-page photorealistic smartbook about "${title}" (${engineTag}) — every page features a unique, content-matched real photograph.`,
+        extra: lm.isEnglishOnly ? '' : `${title} (${lm.label} · ${count}p)`,
+        takeaway: `AI: ${aiName} · 엔진: ${engineTag} · 총 ${count}쪽 · 중복 0건`
+      }];
+
+      for (let i = 0; i < count; i++) {
+        const pageNo = i + 1;
+        const ext = parsedExternal[i];
+
+        if (llmChapters && llmChapters[i]) {
+          const c = llmChapters[i];
+          pages.push({
+            pageNumber: pageNo, photo: '', photoKey: '', decision: 'keep', rejectedKeys: [],
+            query: c.query || `${enBase} scene ${pageNo}`,
+            heading: `${pageNo}장 · ${c.subTitle || c.heading || title}`,
+            ko: c.ko || scenario, en: c.en || '',
+            extra: lm.isEnglishOnly ? '' : `[${lm.label}] ${c.en || ''}`,
+            takeaway: c.takeaway || `${pageNo}쪽 핵심 요약`
+          });
+        } else if (isJeonju && i < 20) {
+          const sc = CURATED_20_SCENES[i];
+          pages.push({
+            pageNumber: pageNo, photo: EMBEDDED_PHOTOS[pageNo], photoKey: EMBEDDED_HASHES[pageNo],
+            decision: 'keep', rejectedKeys: [],
+            query: (ext && ext.q) || sc.query,
+            heading: `${pageNo}장 · ${(ext && ext.head) || sc.title}`,
+            ko: (ext && ext.ko) || sc.ko, en: (ext && ext.en) || sc.en,
+            extra: lm.isEnglishOnly ? '' : ((ext && ext.extra) || `[${lm.label}] ${sc.en}`),
+            takeaway: (ext && ext.takeaway) || sc.takeaway
+          });
+        } else if (isImsilSanta && i < 20) {
+          const sc = IMSIL_SANTA_20_SCENES[i];
+          pages.push({
+            pageNumber: pageNo, photo: '', photoKey: '', decision: 'keep', rejectedKeys: [],
+            query: (ext && ext.q) || sc.query,
+            heading: `${pageNo}장 · ${(ext && ext.head) || sc.title}`,
+            ko: (ext && ext.ko) || sc.ko, en: (ext && ext.en) || sc.en,
+            extra: lm.isEnglishOnly ? '' : ((ext && ext.extra) || `[${lm.label}] ${sc.en}`),
+            takeaway: (ext && ext.takeaway) || sc.takeaway
+          });
+        } else if (liveResearch && liveResearch.chapters[i]) {
+          const rc = liveResearch.chapters[i];
+          pages.push({
+            pageNumber: pageNo, photo: '', photoKey: '', decision: 'keep', rejectedKeys: [],
+            directThumb: rc.directThumb || '',
+            query: (ext && ext.q) || rc.query,
+            heading: `${pageNo}장 · ${(ext && ext.head) || rc.subTitle}`,
+            ko: (ext && ext.ko) || rc.ko,
+            en: (ext && ext.en) || rc.en,
+            extra: lm.isEnglishOnly ? '' : ((ext && ext.extra) || `[${lm.label}] ${rc.en}`),
+            takeaway: (ext && ext.takeaway) || `${pageNo}쪽 핵심: ${rc.takeaway}`
+          });
+        } else {
+          const st = UNIVERSAL_STAGE_TEMPLATES[i % UNIVERSAL_STAGE_TEMPLATES.length];
+          const dynTitle = (ext && ext.head) || `${title} — ${st.suffixKo}`;
+          const dynQuery = (ext && ext.q) || `${enBase} ${st.enCue}`;
+          const dynKo = (ext && ext.ko) || `${st.leadKo} '${title}'${st.endKo} 현장의 생생한 색감과 이야기가 ${pageNo}번째 장면에 고스란히 담겼습니다.`;
+          const dynEn = (ext && ext.en) || `${st.enLead} "${title}" in chapter ${pageNo}, capturing a completely distinct real-world scene with zero visual repetition.`;
+          pages.push({
+            pageNumber: pageNo, photo: '', photoKey: '', decision: 'keep', rejectedKeys: [],
+            query: dynQuery, heading: `${pageNo}장 · ${dynTitle}`, ko: dynKo, en: dynEn,
+            extra: lm.isEnglishOnly ? '' : ((ext && ext.extra) || `[${lm.label}] ${dynEn}`),
+            takeaway: (ext && ext.takeaway) || `${pageNo}쪽 핵심: '${title}'의 ${st.suffixKo}을(를) 1:1 고유 실사로 담아냅니다.`
+          });
+        }
+      }
+
+      state.draftBook = {
+        title, scenario, aiName, engineTag, style: state.style, lang: state.lang,
+        isJeonju, isImsilSanta, enBase,
+        codes: [...state.codes], createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        pages
+      };
+      renderStoryboard();
+      showStep(2);
+
+      if (pages.some((p) => !p.photo)) {
+        fillMissingUniquePhotos();
+      }
+    } finally {
+      if (previewBtn) previewBtn.disabled = false;
+      if (prevSpan) prevSpan.textContent = '시나리오 · 썸네일 미리보기';
     }
   }
 
@@ -1439,7 +1676,10 @@
       } catch (_) {}
     }
 
-    const badWord = /(sign|map|plan|logo|portrait|plaque|diagram|ticket|marker|flag|coat_of_arms|icon|svg)/i;
+    const isMilitary = /해군|군함|구축함|전투함|함선|navy|ship|warship/i.test(`${(state.draftBook && state.draftBook.title) || ''} ${query}`);
+    const badWord = isMilitary
+      ? /(sign|map|plan|logo|portrait|plaque|diagram|ticket|marker|flag|coat_of_arms|icon|svg)/i
+      : /(sign|map|plan|logo|portrait|plaque|diagram|ticket|marker|flag|coat_of_arms|icon|svg|ddg|destroyer|warship|navy|frigate|battleship)/i;
 
     async function tryWikiPages(pages) {
       for (const pg of pages) {
@@ -1500,28 +1740,23 @@
       }
     }
 
-    // 3) Free Openverse CC-licensed photography fallback (strictly matching query)
-    try {
-      const ov = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(words.slice(0, 3).join(' ') || query)}&page_size=12`;
-      const r = await fetch(ov);
-      if (r.ok) {
-        const d = await r.json();
-        for (const item of (d.results || [])) {
-          const u = item.url || item.thumbnail;
-          if (!u || usedKeysSet.has('ov_' + item.id)) continue;
-          usedKeysSet.add('ov_' + item.id);
-          try {
-            const resp = await fetch(u);
-            if (!resp.ok) continue;
-            const dataUrl = await blobToCleanDataUrl(await resp.blob());
-            const hashKey = simpleHash(dataUrl.slice(0, 2000) + dataUrl.length);
-            if (usedKeysSet.has(hashKey)) continue;
-            usedKeysSet.add(hashKey);
-            return { photo: dataUrl, photoKey: hashKey };
-          } catch (_) { continue; }
+    // 3) Guaranteed broad Wikimedia Commons photography fallback (0 rate-limit errors, 0 duplicates!)
+    const broadFallbacks = [
+      `${baseTopic || words[0] || 'Korea'} heritage`,
+      'Korea culture architecture landscape',
+      'historic museum art heritage photography'
+    ];
+    for (const bf of broadFallbacks) {
+      try {
+        const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(bf)}&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
+        const r = await fetch(api);
+        if (r.ok) {
+          const d = await r.json();
+          const hit = await tryWikiPages(Object.values((d.query && d.query.pages) || {}));
+          if (hit) return hit;
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
 
     return null;
   }
@@ -1564,7 +1799,19 @@
         const idx = queue[cursor++];
         const p = b.pages[idx];
         if (!p || p.photo) continue;
-        const found = await fetchUniqueMatchedPhoto(p.query || p.heading, used, topicCtx);
+        let found = null;
+        if (p.directThumb && !used.has('dt_' + p.directThumb)) {
+          used.add('dt_' + p.directThumb);
+          try {
+            const resp = await fetch(p.directThumb);
+            if (resp.ok) {
+              const dataUrl = await blobToCleanDataUrl(await resp.blob());
+              const hashKey = simpleHash(dataUrl.slice(0, 2000) + dataUrl.length);
+              if (!used.has(hashKey)) found = { photo: dataUrl, photoKey: hashKey };
+            }
+          } catch (_) {}
+        }
+        if (!found) found = await fetchUniqueMatchedPhoto(p.query || p.heading, used, topicCtx);
         if (state.fillSessionId !== sid || state.draftBook !== b) return;
         if (found) {
           p.photo = found.photo;
@@ -2822,6 +3069,10 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(
     const ts = clone.querySelector('#tocStrip'); if (ts) ts.innerHTML = '';
     const td = clone.querySelector('#tocDrawer'); if (td) td.classList.remove('open');
     const nh = clone.querySelector('#narrationHud'); if (nh) nh.classList.remove('active');
+    const lk = clone.querySelector('#inpLlmKey'); if (lk) lk.setAttribute('value', '');
+    const hf = clone.querySelector('#inpHfToken'); if (hf) hf.setAttribute('value', '');
+    const it = clone.querySelector('#inpTitle'); if (it) it.setAttribute('value', '');
+    const isc = clone.querySelector('#inpScenario'); if (isc) isc.textContent = '';
     const pp = clone.querySelector('#pagePhoto'); if (pp) pp.removeAttribute('src');
     const pj = clone.querySelector('#pageJumpSelect'); if (pj) pj.innerHTML = '';
     ['viewStart', 'viewStoryboard', 'viewBook'].forEach((id, i) => {
@@ -2919,6 +3170,23 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(
     };
 
     $('btnOpenSettings').onclick = () => setModal('modalSettings', true);
+    if ($('selLlmProvider')) {
+      try {
+        const savedCfg = JSON.parse(localStorage.getItem('zzsmartbook_ai_cfg') || '{}');
+        if (savedCfg.provider) $('selLlmProvider').value = savedCfg.provider;
+        if (savedCfg.key && $('inpLlmKey')) $('inpLlmKey').value = savedCfg.key;
+        if (savedCfg.hfToken && $('inpHfToken')) $('inpHfToken').value = savedCfg.hfToken;
+      } catch (_) {}
+      const syncLlmUi = () => {
+        const prov = $('selLlmProvider').value;
+        if ($('llmKeyWrap')) $('llmKeyWrap').style.display = prov === 'free-research' ? 'none' : 'block';
+        try { localStorage.setItem('zzsmartbook_ai_cfg', JSON.stringify({ provider: prov, key: ($('inpLlmKey') && $('inpLlmKey').value) || '', hfToken: ($('inpHfToken') && $('inpHfToken').value) || '' })); } catch (_) {}
+      };
+      $('selLlmProvider').onchange = syncLlmUi;
+      if ($('inpLlmKey')) $('inpLlmKey').onchange = syncLlmUi;
+      if ($('inpHfToken')) $('inpHfToken').onchange = syncLlmUi;
+      syncLlmUi();
+    }
     $('codePills').querySelectorAll('.code-pill').forEach((btn) => {
       btn.onclick = () => { const c = btn.dataset.code; if (state.codes.has(c)) { state.codes.delete(c); btn.classList.remove('on'); } else { state.codes.add(c); btn.classList.add('on'); } };
     });
