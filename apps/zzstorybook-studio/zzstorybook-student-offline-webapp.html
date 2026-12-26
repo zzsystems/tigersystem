@@ -759,15 +759,18 @@
       <label class="field-label" for="selLlmProvider">웹앱 단독 시나리오 생성 엔진 ($0 기본 무키 자동 리서치 / 선택적 개인 API 직접 연결)</label>
       <select class="clean-input" id="selLlmProvider">
         <option value="free-research" selected>무료 실시간 지식 리서치 엔진 ($0 · 키 불필요 · 한국어/영문 백과 자동 조사)</option>
-        <option value="gemini">Google Gemini API 직접 호출 (무료 AI Studio 개인 키)</option>
-        <option value="openai">OpenAI ChatGPT API 직접 호출 (개인 키)</option>
-        <option value="claude">Anthropic Claude API 직접 호출 (개인 키)</option>
-        <option value="hf">Hugging Face 무료 Router LLM 직접 호출 (개인 무료 토큰)</option>
+        <option value="hf">Hugging Face 무료 Router LLM (개인 무료 토큰)</option>
+        <option value="gemini">Google Gemini Flash (무료 AI Studio 개인 키)</option>
+        <option value="custom">사용자 지정 LLM 엔드포인트 (로컬 Ollama · OpenAI 호환 URL)</option>
       </select>
     </div>
     <div id="llmKeyWrap" style="display:none;">
-      <label class="field-label" for="inpLlmKey">개인 API 키 (내 브라우저 localStorage에만 안전 보관 · 외부 전송 없음)</label>
-      <input type="password" class="clean-input" id="inpLlmKey" placeholder="개인 API 키를 입력하세요 (비워두면 $0 무료 리서치 엔진 자동 동작)" />
+      <label class="field-label" for="inpLlmKey">개인 API 키 / 토큰 (내 브라우저 localStorage에만 보관 · 외부 전송 없음)</label>
+      <input type="password" class="clean-input" id="inpLlmKey" placeholder="개인 키/토큰 입력 (로컬 Ollama는 비워도 됨)" />
+      <div id="llmEndpointWrap" style="display:none;margin-top:8px;">
+        <label class="field-label" for="inpLlmEndpoint">사용자 지정 Chat Completions URL</label>
+        <input type="text" class="clean-input" id="inpLlmEndpoint" placeholder="http://localhost:11434/v1/chat/completions" />
+      </div>
     </div>
     <div>
       <span class="field-label">/zzhumanprompt 및 ASD-STE100 코드</span>
@@ -1452,11 +1455,14 @@
     return { chapters, enBaseLive, sourceCount: koPages.length };
   }
 
-  // STANDALONE ZERO-ANTIGRAVITY BRAIN #2: Optional Direct Browser LLM Connector (Gemini / OpenAI / Claude / HF)
+  // STANDALONE ZERO-ANTIGRAVITY BRAIN #2: Optional Direct Browser LLM Connector ($0 Free HF Router / Gemini Free / Custom Local Ollama)
   async function generateViaDirectLlm(title, scenario, count, lm) {
     const provider = ($('selLlmProvider') && $('selLlmProvider').value) || 'free-research';
     const key = ($('inpLlmKey') && $('inpLlmKey').value.trim()) || '';
-    if (provider === 'free-research' || !key) return null;
+    const customUrl = ($('inpLlmEndpoint') && $('inpLlmEndpoint').value.trim()) || '';
+    if (provider === 'free-research') return null;
+    if (provider !== 'custom' && !key) return null;
+    if (provider === 'custom' && !customUrl) return null;
 
     const sysPrompt = `You are a master editorial storybook author. Return ONLY a strict JSON array of exactly ${count} objects for the topic "${title}" (scenario: "${scenario}"). Each object MUST have: {"subTitle":"short Korean chapter title","ko":"2-3 natural Korean sentences","en":"2-3 natural English sentences","query":"specific unique English photography search query (4-6 words, no text/logo)","takeaway":"1-line Korean summary"}. Every page MUST be 100% unique and strictly aligned with "${title}".`;
 
@@ -1468,23 +1474,18 @@
           body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
         });
         if (res.ok) { const d = await res.json(); rawText = d.candidates?.[0]?.content?.parts?.[0]?.text || ''; }
-      } else if (provider === 'openai') {
-        const res = await fetch('https://api.openai.com/v1/chat/completions', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-          body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: sysPrompt }] })
-        });
-        if (res.ok) { const d = await res.json(); rawText = d.choices?.[0]?.message?.content || ''; }
-      } else if (provider === 'claude') {
-        const res = await fetch('https://api.anthropic.com/v1/messages', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-          body: JSON.stringify({ model: 'claude-3-5-haiku-latest', max_tokens: 4096, messages: [{ role: 'user', content: sysPrompt }] })
-        });
-        if (res.ok) { const d = await res.json(); rawText = d.content?.[0]?.text || ''; }
       } else if (provider === 'hf') {
         const res = await fetch('https://router.huggingface.co/v1/chat/completions', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
           body: JSON.stringify({ model: 'Qwen/Qwen2.5-72B-Instruct', messages: [{ role: 'user', content: sysPrompt }] })
+        });
+        if (res.ok) { const d = await res.json(); rawText = d.choices?.[0]?.message?.content || ''; }
+      } else if (provider === 'custom') {
+        const headers = { 'Content-Type': 'application/json' };
+        if (key) headers.Authorization = `Bearer ${key}`;
+        const res = await fetch(customUrl, {
+          method: 'POST', headers,
+          body: JSON.stringify({ model: 'qwen2.5', messages: [{ role: 'user', content: sysPrompt }] })
         });
         if (res.ok) { const d = await res.json(); rawText = d.choices?.[0]?.message?.content || ''; }
       }
@@ -3180,6 +3181,7 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(
       const syncLlmUi = () => {
         const prov = $('selLlmProvider').value;
         if ($('llmKeyWrap')) $('llmKeyWrap').style.display = prov === 'free-research' ? 'none' : 'block';
+        if ($('llmEndpointWrap')) $('llmEndpointWrap').style.display = prov === 'custom' ? 'block' : 'none';
         try { localStorage.setItem('zzsmartbook_ai_cfg', JSON.stringify({ provider: prov, key: ($('inpLlmKey') && $('inpLlmKey').value) || '', hfToken: ($('inpHfToken') && $('inpHfToken').value) || '' })); } catch (_) {}
       };
       $('selLlmProvider').onchange = syncLlmUi;
