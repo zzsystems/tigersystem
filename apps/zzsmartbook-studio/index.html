@@ -181,24 +181,47 @@
     box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: border-color 0.15s;
   }
   .sb-card.dup-alert { border: 2px solid var(--err); }
+  .sb-card.replace-alert { border: 2px solid var(--warn); box-shadow: 0 6px 22px rgba(217, 119, 6, 0.14); }
   .sb-thumb-wrap {
-    position: relative; aspect-ratio: 16 / 10; background: #111827; overflow: hidden;
+    position: relative; aspect-ratio: 16 / 10; background: #111827; overflow: visible;
     display: flex; align-items: center; justify-content: center;
   }
-  .sb-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sb-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 16px 16px 0 0; }
   .sb-thumb-empty {
     color: #e5e7eb; text-align: center; padding: 20px; font-size: 14px; line-height: 1.55;
   }
   .sb-badge-num {
     position: absolute; top: 12px; left: 12px; background: rgba(17, 24, 39, 0.8); color: #fff;
-    padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; z-index: 2;
   }
   .sb-badge-ok {
-    position: absolute; top: 12px; right: 12px; background: rgba(5, 150, 105, 0.9); color: #fff;
-    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    position: absolute; top: 12px; right: 12px; background: rgba(5, 150, 105, 0.94); color: #fff;
+    border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; z-index: 5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); transition: transform 0.12s, background 0.15s;
   }
-  .sb-badge-ok.missing { background: rgba(217, 119, 6, 0.92); }
-  .sb-badge-ok.dup { background: rgba(220, 38, 38, 0.95); }
+  .sb-badge-ok:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .sb-badge-ok.missing { background: rgba(217, 119, 6, 0.94); }
+  .sb-badge-ok.replace { background: rgba(217, 119, 6, 0.96); }
+  .sb-badge-ok.dup { background: rgba(220, 38, 38, 0.96); }
+
+  .sb-decision-pop {
+    display: none; position: absolute; top: 44px; right: 12px; z-index: 25;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2); padding: 8px 10px; min-width: 176px;
+    flex-direction: column; gap: 4px;
+  }
+  .sb-decision-pop.open { display: flex; }
+  .sb-chk-row {
+    display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 9px;
+    font-size: 13.5px; font-weight: 700; color: var(--ink); cursor: pointer; user-select: none;
+  }
+  .sb-chk-row:hover { background: var(--surface-subtle); }
+  .sb-chk-row input[type="checkbox"] {
+    width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; margin: 0;
+  }
+  .sb-chk-row.replace-row input[type="checkbox"] { accent-color: var(--warn); }
+  .sb-chk-row.replace-row span { color: #b45309; }
 
   .sb-card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .sb-edit-title {
@@ -874,6 +897,7 @@
     draftBook: null,
     book: null,
     sbUploadTargetIdx: 0,
+    openDecisionIdx: -1,
     videoBlobUrl: null
   };
 
@@ -974,6 +998,8 @@
       pageNumber: 0,
       photo: EMBEDDED_PHOTOS[0],
       photoKey: EMBEDDED_HASHES[0],
+      decision: 'keep',
+      rejectedKeys: [],
       query: 'Jeonju Hanok Village golden sunrise panorama',
       heading: title,
       ko: scenario,
@@ -1013,6 +1039,8 @@
           pageNumber: pageNo,
           photo: EMBEDDED_PHOTOS[pageNo],      // 1..20 -> strictly 1 unique photo per page, NEVER modulo-cycled!
           photoKey: EMBEDDED_HASHES[pageNo],
+          decision: 'keep',
+          rejectedKeys: [],
           query: (ext && ext.q) || sc.query,
           heading: `${pageNo}장 · ${(ext && ext.head) || sc.title}`,
           ko: (ext && ext.ko) || sc.ko,
@@ -1027,6 +1055,8 @@
           pageNumber: pageNo,
           photo: '',          // Ironclad Zero-Duplicate Law: NEVER reuse earlier photo!
           photoKey: '',
+          decision: 'keep',
+          rejectedKeys: [],
           query: (ext && ext.q) || enQuery,
           heading: `${pageNo}장 · ${(ext && ext.head) || koTopic}`,
           ko: (ext && ext.ko) || `"${title}"의 ${pageNo}번째 장면에서는 '${koTopic}'의 풍경과 영감을 담아 이야기를 한 단계 더 확장합니다.`,
@@ -1051,7 +1081,7 @@
     }
   }
 
-  // Fetch a strictly UNIQUE real photo matching the page's exact scene query (Wikimedia Commons CORS -> HF FLUX -> Openverse)
+  // Fetch a strictly UNIQUE real photo matching the page's exact scene query (HF FLUX -> Wikimedia Search & Jeonju Categories -> Openverse)
   async function fetchUniqueMatchedPhoto(query, usedKeysSet) {
     const hfToken = ($('inpHfToken') ? $('inpHfToken').value.trim() : '');
     if (hfToken) {
@@ -1070,30 +1100,80 @@
       } catch (_) {}
     }
 
-    // Free CORS Wikimedia Commons keyword-matched real photography (origin=*)
+    const badWord = /(sign|map|plan|logo|portrait|plaque|diagram|ticket|marker)/i;
+
+    async function tryWikiPages(pages) {
+      for (const pg of pages) {
+        const inf = pg.imageinfo && pg.imageinfo[0];
+        if (!inf || inf.mime !== 'image/jpeg' || (inf.width || 0) < 520 || (inf.width || 0) < (inf.height || 0)) continue;
+        if (badWord.test(pg.title || '')) continue;
+        const u = inf.thumburl || inf.url;
+        const uKey = 'wiki_' + pg.pageid;
+        if (!u || usedKeysSet.has(uKey)) continue;
+        try {
+          const resp = await fetch(u);
+          if (!resp.ok) continue;
+          const dataUrl = await blobToCleanDataUrl(await resp.blob());
+          const hashKey = simpleHash(dataUrl.slice(0, 2000) + dataUrl.length);
+          if (usedKeysSet.has(hashKey)) continue;
+          usedKeysSet.add(uKey);
+          return { photo: dataUrl, photoKey: hashKey };
+        } catch (_) { continue; }
+      }
+      return null;
+    }
+
+    // 1) Free CORS Wikimedia Commons exact scene keyword search
+    const searchQueries = [query];
+    if (!/jeonju/i.test(query)) searchQueries.push(`Jeonju Hanok Village ${query}`);
+    for (const q of searchQueries) {
+      try {
+        const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=14&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
+        const r = await fetch(api);
+        if (r.ok) {
+          const d = await r.json();
+          const hit = await tryWikiPages(Object.values((d.query && d.query.pages) || {}));
+          if (hit) return hit;
+        }
+      } catch (_) {}
+    }
+
+    // 2) Authentic Jeonju Hanok Village Wikimedia Categories (100% Jeonju landmarks, zero unrelated scenes!)
+    const cats = ['Category:Jeonju Hanok Village', 'Category:Gyeonggijeon', 'Category:Jeonju Hyanggyo', 'Category:Omokdae', 'Category:Jeondong Catholic Church'];
+    for (const cat of cats) {
+      try {
+        const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=${encodeURIComponent(cat)}&gcmtype=file&gcmlimit=24&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
+        const r = await fetch(api);
+        if (r.ok) {
+          const d = await r.json();
+          const hit = await tryWikiPages(Object.values((d.query && d.query.pages) || {}));
+          if (hit) return hit;
+        }
+      } catch (_) {}
+    }
+
+    // 3) Free Openverse CC-licensed photography fallback
     try {
-      const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
-      const r = await fetch(api);
+      const ov = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=10`;
+      const r = await fetch(ov);
       if (r.ok) {
         const d = await r.json();
-        const pages = Object.values((d.query && d.query.pages) || {});
-        for (const pg of pages) {
-          const inf = pg.imageinfo && pg.imageinfo[0];
-          if (!inf || inf.mime !== 'image/jpeg' || (inf.width || 0) < 520) continue;
-          const u = inf.thumburl || inf.url;
-          const uKey = 'wiki_' + pg.pageid;
-          if (!u || usedKeysSet.has(uKey)) continue;
+        for (const item of (d.results || [])) {
+          const u = item.url || item.thumbnail;
+          if (!u || usedKeysSet.has('ov_' + item.id)) continue;
           try {
             const resp = await fetch(u);
             if (!resp.ok) continue;
             const dataUrl = await blobToCleanDataUrl(await resp.blob());
             const hashKey = simpleHash(dataUrl.slice(0, 2000) + dataUrl.length);
             if (usedKeysSet.has(hashKey)) continue;
+            usedKeysSet.add('ov_' + item.id);
             return { photo: dataUrl, photoKey: hashKey };
           } catch (_) { continue; }
         }
       }
     } catch (_) {}
+
     return null;
   }
 
@@ -1143,6 +1223,8 @@
 
     $('sbHeaderTitle').textContent = `${b.title} — 시나리오 · 실사 썸네일 사전 검토 (총 ${b.pages.length - 1}쪽)`;
 
+    const replaceCount = b.pages.filter((p) => p.decision === 'replace').length;
+
     const pills = [];
     if (aud.dupIndices.size === 0) {
       pills.push(`<span class="audit-pill ok">✓ 중복 이미지 0건 (철칙 통과)</span>`);
@@ -1154,27 +1236,50 @@
     } else {
       pills.push(`<span class="audit-pill warn">미지정 슬롯 ${aud.missingIndices.size}장 (중복 금지 — 자동 채우기 또는 사진 업로드)</span>`);
     }
-    pills.push(`<span class="audit-pill ok">✓ 1:1 본문-장면 시나리오 확인 가능</span>`);
+    if (replaceCount > 0) {
+      pills.push(`<span class="audit-pill warn">↻ 교체 선택 ${replaceCount}장 — 승인 시 자동 재생성</span>`);
+    } else {
+      pills.push(`<span class="audit-pill ok">✓ 고유실사 버튼 클릭 → 유지/교체 선택 가능</span>`);
+    }
     $('sbAuditPills').innerHTML = pills.join('');
 
     $('btnFillMissingPhotos').style.display = aud.missingIndices.size > 0 ? 'inline-flex' : 'none';
-    $('btnApproveAndBuild').disabled = aud.dupIndices.size > 0;
+    const approveBtn = $('btnApproveAndBuild');
+    approveBtn.disabled = aud.dupIndices.size > 0 && replaceCount === 0;
+    const approveSpan = approveBtn.querySelector('span');
+    if (approveSpan) {
+      approveSpan.textContent = replaceCount > 0
+        ? `교체(${replaceCount}장) 재생성 · 스마트북 생성`
+        : '승인 · 스마트북 생성';
+    }
 
     const grid = $('sbGrid');
     grid.innerHTML = b.pages.map((p, idx) => {
       const isDup = aud.dupIndices.has(idx);
       const isMiss = !p.photo;
-      const badgeCls = isDup ? 'dup' : (isMiss ? 'missing' : '');
-      const badgeTxt = isDup ? '중복 경고' : (isMiss ? '고유 실사 대기' : '고유 실사 ✓');
+      const isRep = p.decision === 'replace';
+      const isOpen = state.openDecisionIdx === idx;
+      const badgeCls = isDup ? 'dup' : (isRep ? 'replace' : (isMiss ? 'missing' : ''));
+      const badgeTxt = isDup ? '중복 경고 ▾' : (isRep ? '교체 선택 ↻ ▾' : (isMiss ? '고유 실사 대기 ▾' : '고유 실사 ✓ ▾'));
       const thumbHtml = p.photo
         ? `<img src="${p.photo}" alt="${esc(p.heading)}" />`
         : `<div class="sb-thumb-empty"><strong>중복 금지 철칙 보호 슬롯</strong><br/>아래 버튼으로 이 장면에 맞는<br/>고유 실사 이미지를 채워주세요.</div>`;
 
-      return `<div class="sb-card ${isDup ? 'dup-alert' : ''}" data-idx="${idx}">
+      return `<div class="sb-card ${isDup ? 'dup-alert' : (isRep ? 'replace-alert' : '')}" data-idx="${idx}">
         <div class="sb-thumb-wrap">
           ${thumbHtml}
           <span class="sb-badge-num">${p.pageNumber === 0 ? '표지' : `${p.pageNumber}쪽`}</span>
-          <span class="sb-badge-ok ${badgeCls}">${badgeTxt}</span>
+          <button type="button" class="sb-badge-ok ${badgeCls}" data-act="toggle-decision" aria-expanded="${isOpen ? 'true' : 'false'}" title="클릭하여 유지 또는 교체 선택">${badgeTxt}</button>
+          <div class="sb-decision-pop ${isOpen ? 'open' : ''}" data-pop="${idx}">
+            <label class="sb-chk-row">
+              <input type="checkbox" data-act="chk-keep" ${!isRep ? 'checked' : ''} />
+              <span>유지</span>
+            </label>
+            <label class="sb-chk-row replace-row">
+              <input type="checkbox" data-act="chk-replace" ${isRep ? 'checked' : ''} />
+              <span>교체 (승인 시 재생성)</span>
+            </label>
+          </div>
         </div>
         <div class="sb-card-body">
           <input type="text" class="sb-edit-title" data-field="heading" value="${esc(p.heading)}" />
@@ -1196,14 +1301,50 @@
       card.querySelectorAll('[data-field]').forEach((inp) => {
         inp.addEventListener('input', () => { b.pages[idx][inp.dataset.field] = inp.value; });
       });
+
+      // Click 고유 실사 badge -> toggle Keep / Replace checkbox menu
+      const badgeBtn = card.querySelector('[data-act="toggle-decision"]');
+      if (badgeBtn) {
+        badgeBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          state.openDecisionIdx = (state.openDecisionIdx === idx) ? -1 : idx;
+          renderStoryboard();
+        };
+      }
+      const pop = card.querySelector('.sb-decision-pop');
+      if (pop) pop.onclick = (ev) => ev.stopPropagation();
+
+      const chkKeep = card.querySelector('[data-act="chk-keep"]');
+      const chkReplace = card.querySelector('[data-act="chk-replace"]');
+      if (chkKeep) {
+        chkKeep.onchange = () => {
+          b.pages[idx].decision = chkKeep.checked ? 'keep' : 'replace';
+          state.openDecisionIdx = -1;
+          renderStoryboard();
+          toast(`${idx === 0 ? '표지' : idx + '쪽'}: ${b.pages[idx].decision === 'keep' ? '현재 실사 유지' : '승인 시 실사 교체 예약'}`);
+        };
+      }
+      if (chkReplace) {
+        chkReplace.onchange = () => {
+          b.pages[idx].decision = chkReplace.checked ? 'replace' : 'keep';
+          state.openDecisionIdx = -1;
+          renderStoryboard();
+          toast(`${idx === 0 ? '표지' : idx + '쪽'}: ${b.pages[idx].decision === 'replace' ? '교체 예약 완료 — 승인 클릭 시 자동 재생성됩니다.' : '현재 실사 유지'}`);
+        };
+      }
+
       card.querySelector('[data-act="regen"]').onclick = async (ev) => {
         const btn = ev.currentTarget;
         btn.textContent = '검색 중...'; btn.disabled = true;
         const used = new Set(b.pages.map((x, j) => (j === idx ? '' : x.photoKey)).filter(Boolean));
+        if (b.pages[idx].photoKey) used.add(b.pages[idx].photoKey);
+        (b.pages[idx].rejectedKeys || []).forEach((k) => used.add(k));
         const found = await fetchUniqueMatchedPhoto(b.pages[idx].query || b.pages[idx].heading, used);
         if (found) {
+          if (b.pages[idx].photoKey) b.pages[idx].rejectedKeys = [...(b.pages[idx].rejectedKeys || []), b.pages[idx].photoKey];
           b.pages[idx].photo = found.photo;
           b.pages[idx].photoKey = found.photoKey;
+          b.pages[idx].decision = 'keep';
           renderStoryboard();
           toast(`${idx === 0 ? '표지' : idx + '쪽'}에 고유 실사 이미지를 적용했습니다.`);
         } else {
@@ -1218,16 +1359,58 @@
     });
   }
 
-  // Step 2 -> Step 3: Approve Scenario & Thumbnails and Open Final Smartbook
-  function approveAndOpenSmartbook() {
+  // Step 2 -> Step 3: Regenerate all 'replace'-checked pages first, verify 0 duplicates, then Open Final Smartbook!
+  async function approveAndOpenSmartbook() {
     if (!state.draftBook) return;
-    const aud = auditDraftBook(state.draftBook);
+    const b = state.draftBook;
+    state.openDecisionIdx = -1;
+
+    const replaceIndices = b.pages
+      .map((p, idx) => (p.decision === 'replace' ? idx : -1))
+      .filter((idx) => idx >= 0);
+
+    if (replaceIndices.length > 0) {
+      const btn = $('btnApproveAndBuild');
+      const span = btn.querySelector('span');
+      btn.disabled = true;
+      const used = new Set(b.pages.map((p) => p.photoKey).filter(Boolean));
+      b.pages.forEach((p) => (p.rejectedKeys || []).forEach((k) => used.add(k)));
+
+      let replacedOk = 0;
+      for (let k = 0; k < replaceIndices.length; k++) {
+        const idx = replaceIndices[k];
+        const pg = b.pages[idx];
+        if (span) span.textContent = `교체 실사 재생성 중... (${k + 1}/${replaceIndices.length})`;
+        if (pg.photoKey) {
+          used.add(pg.photoKey);
+          pg.rejectedKeys = [...(pg.rejectedKeys || []), pg.photoKey];
+        }
+        const found = await fetchUniqueMatchedPhoto(pg.query || pg.heading, used);
+        if (found) {
+          pg.photo = found.photo;
+          pg.photoKey = found.photoKey;
+          used.add(found.photoKey);
+          pg.decision = 'keep';
+          replacedOk++;
+          renderStoryboard();
+        } else {
+          pg.decision = 'keep';
+        }
+      }
+      btn.disabled = false;
+      renderStoryboard();
+      toast(replacedOk > 0
+        ? `교체 선택한 ${replacedOk}장의 고유 실사를 새로 생성하고 스마트북을 완성했습니다.`
+        : '온라인 교체 검색에 실패해 기존 실사를 유지했습니다.');
+    }
+
+    const aud = auditDraftBook(b);
     if (aud.dupIndices.size > 0) {
       toast('중복 이미지가 감지되었습니다. 철칙상 중복 0건이어야 생성 가능합니다.');
       return;
     }
-    state.book = state.draftBook;
-    state.pageIndex = 0;
+    state.book = b;
+    state.pageIndex = replaceIndices.length > 0 ? replaceIndices[0] : 0;
     state.langView = 'all';
     state.videoBlobUrl = null;
     $('videoPreview').style.display = 'none';
@@ -1726,6 +1909,12 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(
 
     document.querySelectorAll('[data-close]').forEach((btn) => { btn.onclick = () => setModal(btn.dataset.close, false); });
     document.querySelectorAll('.modal-backdrop').forEach((bg) => { bg.onclick = (e) => { if (e.target === bg) bg.classList.remove('open'); }; });
+    document.addEventListener('click', () => {
+      if (state.openDecisionIdx !== -1) {
+        state.openDecisionIdx = -1;
+        renderStoryboard();
+      }
+    });
     document.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
       if (!$('viewBook').classList.contains('active')) return;
