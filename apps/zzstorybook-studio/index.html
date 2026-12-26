@@ -1452,7 +1452,7 @@
     showStep(3);
   }
 
-  // Variable-Duration Page Timing Calculator (한글 + English + 지정언어 분량별 자동 변동 배분 — 시간 부족 0%)
+  // Variable-Duration Page Timing Calculator (평균 ~30초/쪽 · 전체 ~10분 기준 · 한글/영문 완독 후 최소 2.0초 여유 보장)
   function calcPageTiming(pg, lm, speed = 1.0) {
     const sp = Math.max(0.6, Number(speed) || 1.0);
     const koText = `${pg.heading || ''} ${pg.ko || ''}`.trim();
@@ -1461,16 +1461,23 @@
     const enWords = enText ? enText.split(/\s+/).filter(Boolean).length : 0;
     const exText = (!lm.isEnglishOnly && pg.extra) ? pg.extra.trim() : '';
 
-    const koSec = koChars ? Math.max(3.0, (koChars / 5.0) + 1.0) / sp : 0;
-    const enSec = enWords ? Math.max(3.0, (enWords / 2.4) + 1.0) / sp : 0;
-    const exSec = exText ? Math.max(2.4, (exText.length / 11.0) + 0.8) / sp : 0;
-    const pauseSec = 1.2 / sp;
-    const totalSec = +(koSec + enSec + exSec + pauseSec).toFixed(1);
+    // Calibrated so 20-page book (21 scenes) averages ~28.6~30.0s/scene (~10 min total) with generous KO+EN reading + >=2.0s post-read margin
+    const koSec = koChars ? Math.max(4.5, (koChars / 5.4) + 1.2) / sp : 0;
+    const langGapSec = (koChars && enWords) ? (0.8 / sp) : 0;
+    const enSec = enWords ? Math.max(4.5, (enWords / 2.5) + 1.2) / sp : 0;
+    const exSec = exText ? Math.max(3.0, (exText.length / 11.0) + 0.8) / sp : 0;
+    const spokenEst = koSec + langGapSec + enSec + exSec;
+    // Minimum 2.0s post-read breathing room AFTER narration finishes, gently padded toward ~28.6s avg (~10 min for 21 scenes)
+    const minMarginSec = 2.0 / sp;
+    const targetFloor = 26.5 / sp;
+    const marginSec = Math.max(minMarginSec, Math.min(5.0 / sp, targetFloor - spokenEst));
+    const totalSec = +(spokenEst + marginSec).toFixed(1);
     return {
       koSec: +koSec.toFixed(1),
+      langGapSec: +langGapSec.toFixed(1),
       enSec: +enSec.toFixed(1),
       exSec: +exSec.toFixed(1),
-      pauseSec: +pauseSec.toFixed(1),
+      marginSec: +marginSec.toFixed(1),
       totalSec
     };
   }
@@ -1487,10 +1494,11 @@
     const minS = Math.min(...timings.map((t) => t.totalSec));
     const maxS = Math.max(...timings.map((t) => t.totalSec));
     const sumS = timings.reduce((acc, t) => acc + t.totalSec, 0);
+    const avgS = sumS / Math.max(1, targetPages.length);
     const mins = Math.floor(sumS / 60);
     const secs = Math.round(sumS % 60);
     $('videoTimingSummary').textContent =
-      `변동형 페이지 자동 배분: ${targetPages.length}장 · 페이지당 ${minS.toFixed(1)}초~${maxS.toFixed(1)}초 (한글+영문 완독 기준) · 총 약 ${mins > 0 ? mins + '분 ' : ''}${secs}초`;
+      `변동형 ${targetPages.length}장 · 평균 ${avgS.toFixed(1)}초/쪽 (${minS.toFixed(1)}~${maxS.toFixed(1)}초) · 총 약 ${mins > 0 ? mins + '분 ' : ''}${secs}초 · 한·영 완독 후 최소 2.0초 여유 보장`;
   }
 
   function renderCurrentBook() {
@@ -1605,24 +1613,29 @@
       const pageTag = p.pageNumber === 0 ? '표지' : `${p.pageNumber}/${b.pages.length - 1}`;
       clearSpeakHighlights();
 
-      // 1) Read ALL Korean sentences completely (variable duration — waits for exact onend!)
+      // 1) Read Korean Heading + ALL Korean sentences completely (waits for exact onend!)
       $('voiceBtnText').textContent = `낭독 중 (${pageTag} · 한글)`;
+      if (p.heading) {
+        await speakUtteranceAsync(p.heading, 'ko-KR', 0.94, sessionId);
+        if (!state.speaking || state.speakSessionId !== sessionId) return;
+        await waitMs(350);
+      }
       const koSpans = [...$('viewKo').querySelectorAll('.cue-span')];
       if (koSpans.length) {
         for (let i = 0; i < koSpans.length; i++) {
           if (!state.speaking || state.speakSessionId !== sessionId) return;
           koSpans.forEach((s, j) => s.classList.toggle('speaking', j === i));
-          await speakUtteranceAsync(koSpans[i].textContent, 'ko-KR', 0.96, sessionId);
+          await speakUtteranceAsync(koSpans[i].textContent, 'ko-KR', 0.94, sessionId);
           if (!state.speaking || state.speakSessionId !== sessionId) return;
-          await waitMs(180);
+          await waitMs(220);
         }
       } else if (p.ko) {
-        await speakUtteranceAsync(p.ko, 'ko-KR', 0.96, sessionId);
+        await speakUtteranceAsync(p.ko, 'ko-KR', 0.94, sessionId);
       }
 
       if (!state.speaking || state.speakSessionId !== sessionId) return;
       clearSpeakHighlights();
-      await waitMs(450);
+      await waitMs(800);
 
       // 2) Read ALL English sentences completely before turning the page!
       if (p.en) {
@@ -1633,12 +1646,12 @@
           for (let i = 0; i < enSpans.length; i++) {
             if (!state.speaking || state.speakSessionId !== sessionId) return;
             enSpans.forEach((s, j) => s.classList.toggle('speaking', j === i));
-            await speakUtteranceAsync(enSpans[i].textContent, 'en-US', 0.94, sessionId);
+            await speakUtteranceAsync(enSpans[i].textContent, 'en-US', 0.92, sessionId);
             if (!state.speaking || state.speakSessionId !== sessionId) return;
-            await waitMs(180);
+            await waitMs(220);
           }
         } else {
-          await speakUtteranceAsync(p.en, 'en-US', 0.94, sessionId);
+          await speakUtteranceAsync(p.en, 'en-US', 0.92, sessionId);
         }
       }
 
@@ -1647,18 +1660,19 @@
 
       // 3) Read Designated 3rd language if selected
       if (!lm.isEnglishOnly && p.extra) {
-        await waitMs(400);
+        await waitMs(600);
         $('voiceBtnText').textContent = `낭독 중 (${pageTag} · ${lm.label})`;
         $('viewExtra').classList.add('speaking-block');
-        await speakUtteranceAsync(p.extra, lm.speech, 0.94, sessionId);
+        await speakUtteranceAsync(p.extra, lm.speech, 0.92, sessionId);
         clearSpeakHighlights();
       }
 
       if (!state.speaking || state.speakSessionId !== sessionId) return;
 
-      // 4) After BOTH Korean & English completely finish, auto-flip to next page!
+      // 4) Strict Post-Narration Breathing Margin (>= 2.0s) AFTER Korean & English completely finish!
       if (state.pageIndex < b.pages.length - 1) {
-        await waitMs(750);
+        $('voiceBtnText').textContent = `완독 여유 (${pageTag} · 2.0초)`;
+        await waitMs(2000);
         if (!state.speaking || state.speakSessionId !== sessionId) return;
         const nextIdx = state.pageIndex + 1;
         const el = $('openBook');
@@ -1668,9 +1682,10 @@
         state.pageIndex = nextIdx;
         renderCurrentBook();
         el.classList.remove('flipping');
-        await waitMs(300);
+        await waitMs(350);
       } else {
-        toast('마지막 페이지까지 한글·영문 낭독을 모두 마쳤습니다.');
+        await waitMs(2000);
+        toast('마지막 페이지까지 한글·영문 낭독과 여유 마무리를 모두 완료했습니다.');
         stopVoice();
         return;
       }
@@ -1789,20 +1804,71 @@
       if (state.videoCancel) break;
       const pg = targetPages[pi];
       const tm = calcPageTiming(pg, lm, speed);
-      const durMs = Math.round(tm.totalSec * 1000);
-      const koEndMs = Math.round(tm.koSec * 1000);
-      const enEndMs = Math.round((tm.koSec + tm.enSec) * 1000);
+      const minTargetMs = Math.round(tm.totalSec * 1000);
+      const minMarginMs = Math.round(Math.max(2000, tm.marginSec * 1000));
       playChime(pi % 2 === 0 ? 523.25 : 587.33);
+
+      // Synchronize real KO -> EN browser narration so page NEVER turns until BOTH languages finish + >=2.0s post-read margin!
+      let curPhase = 'ko';
+      let narrationFinishedAt = null;
+      const speakOne = (txt, langCode, rt) => new Promise((resolve) => {
+        if (state.videoCancel || !txt || !('speechSynthesis' in window)) { resolve(); return; }
+        let ok = false;
+        const fin = () => { if (!ok) { ok = true; clearTimeout(g); resolve(); } };
+        const g = setTimeout(fin, Math.max(9000, txt.length * 420));
+        try {
+          const u = new SpeechSynthesisUtterance(txt);
+          u.lang = langCode; u.rate = rt; u.onend = fin; u.onerror = fin;
+          window.speechSynthesis.speak(u);
+        } catch (_) { fin(); }
+      });
+
+      const narrationPromise = (async () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        curPhase = 'ko';
+        const koFull = `${pg.heading || ''}. ${pg.ko || ''}`.trim();
+        if ('speechSynthesis' in window && koFull) {
+          await speakOne(koFull, 'ko-KR', 0.94 * speed);
+        } else {
+          await waitMs(Math.round(tm.koSec * 1000));
+        }
+        if (state.videoCancel) return;
+        await waitMs(Math.round(tm.langGapSec * 1000));
+        if (state.videoCancel) return;
+
+        curPhase = 'en';
+        if (pg.en) {
+          if ('speechSynthesis' in window) {
+            await speakOne(pg.en, 'en-US', 0.92 * speed);
+          } else {
+            await waitMs(Math.round(tm.enSec * 1000));
+          }
+        }
+        if (state.videoCancel) return;
+
+        if (!lm.isEnglishOnly && pg.extra) {
+          await waitMs(500);
+          if ('speechSynthesis' in window) await speakOne(pg.extra, lm.speech, 0.92 * speed);
+          else await waitMs(Math.round(tm.exSec * 1000));
+        }
+        curPhase = 'margin';
+        narrationFinishedAt = performance.now();
+      })();
 
       const t0 = performance.now();
       while (!state.videoCancel) {
-        const elap = performance.now() - t0;
-        if (elap >= durMs) break;
-        const pr = Math.min(1, elap / durMs);
-        const phase = elap < koEndMs ? 'ko' : (elap < enEndMs ? 'en' : 'next');
+        const now = performance.now();
+        const elap = now - t0;
+        const postReadElap = narrationFinishedAt ? (now - narrationFinishedAt) : 0;
+        // Strict Dual Gate: BOTH (narration 100% done + >=2.0s post-read margin) AND (>= target variable duration)
+        if (narrationFinishedAt && postReadElap >= minMarginMs && elap >= minTargetMs) break;
+
+        const estTotal = Math.max(minTargetMs, narrationFinishedAt ? (narrationFinishedAt - t0 + minMarginMs) : minTargetMs);
+        const pr = Math.min(1, elap / estTotal);
+        const phase = curPhase;
 
         $('videoStatus').textContent =
-          `변동형 동영상 생성 중 (${pi + 1}/${targetPages.length}장 · ${phase === 'ko' ? '한글 구간' : phase === 'en' ? 'English 구간' : '다음 장 전환'} · ${(elap / 1000).toFixed(1)}s / ${tm.totalSec}s)`;
+          `변동형 동영상 생성 (${pi + 1}/${targetPages.length}장 · ${phase === 'ko' ? '한글 낭독 중' : phase === 'en' ? 'English 낭독 중' : '완독 후 여유 확보 중'} · ${(elap / 1000).toFixed(1)}s / ${(estTotal / 1000).toFixed(1)}s)`;
 
         // Background & Ken Burns unique photo
         vCtx.fillStyle = '#f6f5f0'; vCtx.fillRect(0, 0, VW, VH);
@@ -1814,7 +1880,7 @@
 
         vCtx.fillStyle = '#1a73e8'; vCtx.font = 'bold 16px "Malgun Gothic", sans-serif';
         const tag = pg.pageNumber === 0 ? 'COVER · 표지' : `PAGE ${pg.pageNumber} / ${b.pages.length - 1}`;
-        vCtx.fillText(`${tag}   ·   변동형 ${tm.totalSec}초 (한 ${tm.koSec}s + 영 ${tm.enSec}s)`, 734, 80);
+        vCtx.fillText(`${tag}   ·   변동형 ${(estTotal / 1000).toFixed(1)}초 (완독 후 2.0초+ 여유)`, 734, 80);
 
         vCtx.fillStyle = '#111827'; vCtx.font = 'bold 26px "Malgun Gothic", sans-serif';
         wrapText(vCtx, pg.heading, 734, 122, 476, 36, 2);
@@ -1845,27 +1911,30 @@
         vCtx.fillStyle = '#111827';
         vCtx.beginPath(); vCtx.roundRect(40, 556, VW - 80, 124, 14); vCtx.fill();
 
-        // Phase pill + reading progress bar
         vCtx.fillStyle = phase === 'ko' ? '#f59e0b' : (phase === 'en' ? '#3b82f6' : '#10b981');
-        vCtx.beginPath(); vCtx.roundRect(64, 572, 148, 26, 999); vCtx.fill();
+        vCtx.beginPath(); vCtx.roundRect(64, 572, 174, 26, 999); vCtx.fill();
         vCtx.fillStyle = '#ffffff'; vCtx.font = 'bold 13px "Malgun Gothic", sans-serif';
-        vCtx.fillText(phase === 'ko' ? '한글 읽기 구간' : (phase === 'en' ? 'English Reading' : '다음 장 전환'), 82, 590);
+        vCtx.fillText(phase === 'ko' ? '1. 한글 낭독 중' : (phase === 'en' ? '2. English 낭독 중' : '3. 완독 완료 · 여유'), 82, 590);
 
         vCtx.fillStyle = '#374151';
-        vCtx.fillRect(228, 581, VW - 390, 8);
-        vCtx.fillStyle = phase === 'ko' ? '#fbbf24' : '#60a5fa';
-        vCtx.fillRect(228, 581, Math.round((VW - 390) * pr), 8);
+        vCtx.fillRect(254, 581, VW - 416, 8);
+        vCtx.fillStyle = phase === 'ko' ? '#fbbf24' : (phase === 'en' ? '#60a5fa' : '#34d399');
+        vCtx.fillRect(254, 581, Math.round((VW - 416) * pr), 8);
 
         vCtx.fillStyle = '#d1d5db'; vCtx.font = 'bold 13px "Segoe UI", sans-serif';
-        vCtx.fillText(`${(elap / 1000).toFixed(1)}s / ${tm.totalSec}s`, VW - 148, 590);
+        vCtx.fillText(`${(elap / 1000).toFixed(1)}s / ${(estTotal / 1000).toFixed(1)}s`, VW - 148, 590);
 
         vCtx.fillStyle = '#ffffff';
         vCtx.font = phase === 'en' ? 'bold 20px "Segoe UI", sans-serif' : 'bold 20px "Malgun Gothic", sans-serif';
-        const subText = phase === 'en' ? (pg.en || pg.ko) : (phase === 'ko' ? pg.ko : `${pg.heading} — 다음 장면으로 넘어갑니다`);
+        const subText = phase === 'en'
+          ? (pg.en || pg.ko)
+          : (phase === 'ko' ? pg.ko : `한글·영문 낭독 완료 — 잠시 여운 후 다음 장면으로 넘어갑니다`);
         wrapText(vCtx, subText, 64, 628, VW - 128, 28, 2);
 
         await waitMs(55);
       }
+      if ('speechSynthesis' in window && state.videoCancel) window.speechSynthesis.cancel();
+      await narrationPromise;
     }
 
     rec.stop();
@@ -1899,7 +1968,7 @@ button{background:#fff;border:1px solid #e5e7eb;padding:8px 15px;border-radius:9
 <script>const D=${payload};let i=0,run=0,sid=0;function go(n,k){if(!k)stop();i=Math.max(0,Math.min(D.pages.length-1,n));const p=D.pages[i];im.src=p.photo||'';tg.textContent=p.pageNumber===0?'COVER':'PAGE '+p.pageNumber+' / '+(D.pages.length-1);c.textContent=tg.textContent;hd.textContent=p.heading;ko.textContent=p.ko;en.textContent=p.en||'';tp.textContent=p.takeaway||'';ko.classList.remove('on');en.classList.remove('on');}
 function stop(){sid++;run=0;if('speechSynthesis'in window)speechSynthesis.cancel();bSp.textContent='한·영 자동낭독';ko.classList.remove('on');en.classList.remove('on');}
 function say(t,l,s){return new Promise(r=>{if(!run||sid!==s||!t)return r();const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=0.95;u.onend=u.onerror=()=>r();speechSynthesis.speak(u);});}
-async function toggleSp(){if(run){stop();return;}if(!('speechSynthesis'in window))return;run=1;const s=++sid;bSp.textContent='낭독 정지';while(run&&sid===s&&i<D.pages.length){const p=D.pages[i];ko.classList.add('on');await say(p.ko,'ko-KR',s);ko.classList.remove('on');if(!run||sid!==s)break;await new Promise(r=>setTimeout(r,400));if(p.en){en.classList.add('on');await say(p.en,'en-US',s);en.classList.remove('on');}if(!run||sid!==s)break;if(i<D.pages.length-1){await new Promise(r=>setTimeout(r,700));if(!run||sid!==s)break;go(i+1,1);}else{stop();break;}}}
+async function toggleSp(){if(run){stop();return;}if(!('speechSynthesis'in window))return;run=1;const s=++sid;bSp.textContent='낭독 정지';while(run&&sid===s&&i<D.pages.length){const p=D.pages[i];ko.classList.add('on');await say((p.heading?p.heading+'. ':'')+p.ko,'ko-KR',s);ko.classList.remove('on');if(!run||sid!==s)break;await new Promise(r=>setTimeout(r,800));if(p.en){en.classList.add('on');await say(p.en,'en-US',s);en.classList.remove('on');}if(!run||sid!==s)break;if(i<D.pages.length-1){await new Promise(r=>setTimeout(r,2000));if(!run||sid!==s)break;go(i+1,1);}else{stop();break;}}}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});go(0);<\/script></body></html>`;
     saveBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), `${slug(b.title)}_smartbook.html`);
     toast('변동형 한·영 자동낭독 자립형 HTML을 다운로드했습니다.');
