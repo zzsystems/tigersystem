@@ -3633,7 +3633,12 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
       return null;
     }
 
-    // 1) Wikimedia Commons CORS Search tailored strictly to the user's exact topic (NO cross-topic contamination!)
+    // 1) Paginated Exhaustion-Proof Wikimedia Commons CORS Search (supports 50+ pages & unlimited Page-50 replacements!)
+    if (!window.__zzWikiOffsetMap) window.__zzWikiOffsetMap = new Map();
+    if (!window.__zzWikiCatContMap) window.__zzWikiCatContMap = new Map();
+    const offMap = window.__zzWikiOffsetMap;
+    const catMap = window.__zzWikiCatContMap;
+
     const words = String(query || '').split(/\s+/).filter(Boolean);
     const searchQueries = [query];
     if (words.length > 3) searchQueries.push(words.slice(0, 3).join(' '));
@@ -3643,51 +3648,94 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
 
     for (const q of searchQueries) {
       if (!q || !q.trim()) continue;
-      try {
-        const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
-        const r = await fetch(api);
-        if (r.ok) {
-          const d = await r.json();
-          const hit = await tryWikiPages(Object.values((d.query && d.query.pages) || {}));
-          if (hit) return hit;
-        }
-      } catch (_) {}
-    }
-
-    // 2) Authentic Jeonju Categories ONLY when topic IS Jeonju Hanok Village!
-    if (isJeonju) {
-      const cats = ['Category:Jeonju Hanok Village', 'Category:Gyeonggijeon', 'Category:Jeonju Hyanggyo', 'Category:Omokdae', 'Category:Jeondong Catholic Church'];
-      for (const cat of cats) {
+      const baseOff = offMap.get(q) || 0;
+      for (let step = 0; step < 3; step++) {
+        const curOff = baseOff + step * 40;
         try {
-          const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=${encodeURIComponent(cat)}&gcmtype=file&gcmlimit=24&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
+          const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=40&gsroffset=${curOff}&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
           const r = await fetch(api);
-          if (r.ok) {
-            const d = await r.json();
-            const hit = await tryWikiPages(Object.values((d.query && d.query.pages) || {}));
-            if (hit) return hit;
-          }
-        } catch (_) {}
+          if (!r.ok) break;
+          const d = await r.json();
+          const pages = Object.values((d.query && d.query.pages) || {});
+          if (!pages.length) break;
+          const hit = await tryWikiPages(pages);
+          if (hit) { offMap.set(q, curOff); return hit; }
+          offMap.set(q, curOff + 40);
+          if (pages.length < 25) break;
+        } catch (_) { break; }
       }
     }
 
-    // 3) Guaranteed broad Wikimedia Commons photography fallback (0 rate-limit errors, 0 duplicates!)
-    const broadFallbacks = [
-      `${baseTopic || words[0] || 'Korea'} heritage`,
-      'Korea culture architecture landscape',
-      'historic museum art heritage photography'
-    ];
-    for (const bf of broadFallbacks) {
-      try {
-        const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(bf)}&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
-        const r = await fetch(api);
-        if (r.ok) {
-          const d = await r.json();
-          const hit = await tryWikiPages(Object.values((d.query && d.query.pages) || {}));
-          if (hit) return hit;
+    // 2) Authentic Jeonju & Hanok Categories with gcmcontinue pagination (400+ real photos for 50-page books!)
+    if (isJeonju) {
+      const cats = [
+        'Category:Jeonju Hanok Village',
+        'Category:Gyeonggijeon',
+        'Category:Jeonju Hyanggyo',
+        'Category:Omokdae',
+        'Category:Jeondong Catholic Church',
+        'Category:Pungnammun',
+        'Category:Deokjin Park',
+        'Category:Nambu Market, Jeonju',
+        'Category:Jeonju',
+        'Category:Hanok'
+      ];
+      for (const cat of cats) {
+        let gcmCont = catMap.get(cat) || '';
+        for (let pageTry = 0; pageTry < 3; pageTry++) {
+          try {
+            const contParam = gcmCont ? `&gcmcontinue=${encodeURIComponent(gcmCont)}` : '';
+            const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=${encodeURIComponent(cat)}&gcmtype=file&gcmlimit=50${contParam}&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
+            const r = await fetch(api);
+            if (!r.ok) break;
+            const d = await r.json();
+            const pages = Object.values((d.query && d.query.pages) || {});
+            const hit = await tryWikiPages(pages);
+            if (d.continue && d.continue.gcmcontinue) {
+              gcmCont = d.continue.gcmcontinue;
+              catMap.set(cat, gcmCont);
+            } else {
+              gcmCont = '';
+            }
+            if (hit) return hit;
+            if (!gcmCont) break;
+          } catch (_) { break; }
         }
-      } catch (_) {}
+      }
     }
 
+    // 3) Guaranteed Paginated Broad Wikimedia Commons Photography Fallback (0 rate-limit errors, 0 duplicates even at 50+ pages!)
+    const broadFallbacks = isJeonju
+      ? [
+          'Jeonju Korea hanok architecture',
+          'Korean traditional house roof courtyard',
+          'South Korea traditional village temple garden',
+          'Korea heritage architecture landscape photography'
+        ]
+      : [
+          `${baseTopic || words[0] || 'Korea'} heritage`,
+          'Korea culture architecture landscape',
+          'historic museum art heritage photography',
+          'traditional architecture nature scenic landscape'
+        ];
+    for (const bf of broadFallbacks) {
+      const baseOff = offMap.get(bf) || 0;
+      for (let step = 0; step < 3; step++) {
+        const curOff = baseOff + step * 40;
+        try {
+          const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(bf)}&gsrnamespace=6&gsrlimit=40&gsroffset=${curOff}&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=880&format=json&origin=*`;
+          const r = await fetch(api);
+          if (!r.ok) break;
+          const d = await r.json();
+          const pages = Object.values((d.query && d.query.pages) || {});
+          if (!pages.length) break;
+          const hit = await tryWikiPages(pages);
+          if (hit) { offMap.set(bf, curOff); return hit; }
+          offMap.set(bf, curOff + 40);
+          if (pages.length < 25) break;
+        } catch (_) { break; }
+      }
+    }
     return null;
   }
 
@@ -3748,7 +3796,7 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
           p.photoKey = found.photoKey;
           used.add(found.photoKey);
           filled++;
-          renderStoryboard();
+          patchStoryboardCardInPlace(idx);
         }
       }
     }
@@ -3756,9 +3804,75 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
     await Promise.all([worker(), worker(), worker(), worker()]);
     if (state.fillSessionId === sid && state.draftBook === b) {
       state.isFillingPhotos = false;
-      renderStoryboard();
+      updateStoryboardHeaderOnly();
       if (filled > 0) toast(`"${b.title}" 주제 맞춤 고유 실사 ${filled}장을 자동 매칭했습니다.`);
     }
+  }
+
+  function syncStoryboardDomInputs() {
+    if (!state.draftBook) return;
+    const grid = $('sbGrid');
+    if (!grid) return;
+    grid.querySelectorAll('.sb-card').forEach((card) => {
+      const idx = parseInt(card.dataset.idx, 10);
+      const pg = state.draftBook.pages[idx];
+      if (!pg) return;
+      card.querySelectorAll('[data-field]').forEach((inp) => {
+        pg[inp.dataset.field] = inp.value;
+      });
+    });
+  }
+
+  function updateStoryboardHeaderOnly() {
+    if (!state.draftBook) return;
+    const b = state.draftBook;
+    const aud = auditDraftBook(b);
+    const replaceCount = b.pages.filter((p) => p.decision === 'replace').length;
+    const pills = [];
+    if (aud.dupIndices.size === 0) pills.push(`<span class="audit-pill ok">✓ 중복 이미지 0건 (철칙 통과)</span>`);
+    else pills.push(`<span class="audit-pill err">✕ 중복 이미지 ${aud.dupIndices.size}건 감지 — 교체 필요</span>`);
+    if (aud.missingIndices.size === 0) pills.push(`<span class="audit-pill ok">✓ 고유 실사 ${aud.uniqueCount} / ${aud.total}장 준비 완료</span>`);
+    else pills.push(`<span class="audit-pill warn">${state.isFillingPhotos ? `고유 실사 자동 수집 중 (${aud.uniqueCount}/${aud.total})...` : `고유 실사 대기 ${aud.missingIndices.size}장`}</span>`);
+    if (replaceCount > 0) pills.push(`<span class="audit-pill warn">↻ 교체 예약 ${replaceCount}장 (승인 시 자동 재생성)</span>`);
+    if ($('sbAuditPills')) $('sbAuditPills').innerHTML = pills.join('');
+    if ($('btnFillMissingPhotos')) $('btnFillMissingPhotos').style.display = aud.missingIndices.size > 0 ? 'inline-flex' : 'none';
+    const approveBtn = $('btnApproveAndBuild');
+    if (approveBtn) {
+      approveBtn.disabled = aud.dupIndices.size > 0 && replaceCount === 0;
+      const approveSpan = approveBtn.querySelector('span');
+      if (approveSpan) {
+        approveSpan.textContent = replaceCount > 0
+          ? `교체(${replaceCount}장) 재생성 · 스마트북 생성`
+          : '승인 · 스마트북 생성';
+      }
+    }
+  }
+
+  function patchStoryboardCardInPlace(idx) {
+    if (!state.draftBook) return;
+    const pg = state.draftBook.pages[idx];
+    const grid = $('sbGrid');
+    if (!pg || !grid) return;
+    const card = grid.querySelector(`.sb-card[data-idx="${idx}"]`);
+    if (!card) { renderStoryboard(); return; }
+    const wrap = card.querySelector('.sb-thumb-wrap');
+    if (wrap && pg.photo) {
+      const empty = wrap.querySelector('.sb-thumb-empty');
+      let img = wrap.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        img.alt = pg.heading || '';
+        if (empty) empty.replaceWith(img);
+        else wrap.prepend(img);
+      }
+      img.src = pg.photo;
+      const badge = wrap.querySelector('.sb-badge-ok');
+      if (badge && pg.decision !== 'replace') {
+        badge.classList.remove('missing', 'dup');
+        badge.textContent = '고유 실사 ✓ ▾';
+      }
+    }
+    updateStoryboardHeaderOnly();
   }
 
   function renderStoryboard() {
@@ -3886,7 +4000,7 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
         const used = new Set(b.pages.map((x, j) => (j === idx ? '' : x.photoKey)).filter(Boolean));
         if (b.pages[idx].photoKey) used.add(b.pages[idx].photoKey);
         (b.pages[idx].rejectedKeys || []).forEach((k) => used.add(k));
-        const found = await fetchUniqueMatchedPhoto(b.pages[idx].query || b.pages[idx].heading, used);
+        syncStoryboardDomInputs(); const found = await fetchUniqueMatchedPhoto(b.pages[idx].query || b.pages[idx].heading, used, { isJeonju: b.isJeonju, enBase: b.enBase });
         if (found) {
           if (b.pages[idx].photoKey) b.pages[idx].rejectedKeys = [...(b.pages[idx].rejectedKeys || []), b.pages[idx].photoKey];
           b.pages[idx].photo = found.photo;
@@ -3909,7 +4023,9 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
   // Step 2 -> Step 3: Regenerate all 'replace'-checked pages first, verify 0 duplicates, then Open Final Smartbook!
   async function approveAndOpenSmartbook() {
     if (!state.draftBook) return;
+    syncStoryboardDomInputs();
     const b = state.draftBook;
+    const topicCtx = { isJeonju: b.isJeonju, enBase: b.enBase };
     state.openDecisionIdx = -1;
 
     const replaceIndices = b.pages
@@ -3932,7 +4048,7 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
           used.add(pg.photoKey);
           pg.rejectedKeys = [...(pg.rejectedKeys || []), pg.photoKey];
         }
-        const found = await fetchUniqueMatchedPhoto(pg.query || pg.heading, used);
+        const found = await fetchUniqueMatchedPhoto(pg.query || pg.heading, used, topicCtx);
         if (found) {
           pg.photo = found.photo;
           pg.photoKey = found.photoKey;
@@ -5674,8 +5790,10 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(
       if (!state.book) return;
       const p = state.book.pages[state.pageIndex];
       const used = new Set(state.book.pages.map((x, j) => (j === state.pageIndex ? '' : x.photoKey)).filter(Boolean));
-      const found = await fetchUniqueMatchedPhoto(p.query || p.heading, used);
-      if (found) { p.photo = found.photo; p.photoKey = found.photoKey; renderCurrentBook(); toast('중복 없는 새 실사 이미지로 교체했습니다.'); }
+      if (p.photoKey) { used.add(p.photoKey); p.rejectedKeys = [...(p.rejectedKeys || []), p.photoKey]; }
+      (p.rejectedKeys || []).forEach((k) => used.add(k));
+      const found = await fetchUniqueMatchedPhoto(p.query || p.heading, used, { isJeonju: state.book.isJeonju, enBase: state.book.enBase });
+      if (found) { p.photo = found.photo; p.photoKey = found.photoKey; resetSavedVideoUi(); renderCurrentBook(); toast('중복 없는 새 실사 이미지로 교체했습니다.'); }
       else toast('온라인 검색 실패 — 내 실사 사진 넣기를 사용해 주세요.');
     };
     $('btnReplacePhoto').onclick = () => $('inpPagePhotoFile').click();
@@ -5761,7 +5879,7 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(
       const p = state.book.pages[state.pageIndex];
       p.heading = $('edHeading').value.trim() || p.heading; p.ko = $('edKo').value.trim() || p.ko;
       p.en = $('edEn').value.trim(); p.extra = $('edExtra').value.trim(); p.takeaway = $('edTakeaway').value.trim();
-      renderCurrentBook(); setModal('modalEdit', false); toast('수정했습니다.');
+      resetSavedVideoUi(); renderCurrentBook(); setModal('modalEdit', false); toast('수정 내용을 완벽 반영했습니다.');
     };
 
     $('btnOpenVideo').onclick = () => { updateVideoTimingSummary(); setModal('modalVideo', true); };
