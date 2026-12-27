@@ -1,0 +1,37 @@
+{
+  "skill": "zz61smartnotebook",
+  "version": "1.0",
+  "positive_triggers": [
+    "/zzsmartnotebook 으로 이 딥리서치 보고서를 인포그래픽과 12장 PPTX로 변환해줘",
+    "/zz스마트노트북 슬라이드·인포그래픽 최적화 소스팩 만들어줘",
+    "/zz61smartnotebook 로 PDF 자료에서 KPI 보드와 타임라인 추출해줘",
+    "/zz스마트노트북_적용기법 오픈소스 SBOM과 10대 기법 보여줘"
+  ],
+  "negative_triggers": [
+    "C 드라이브 용량 점검해줘",
+    "3D 숲 메타버스 구축해줘",
+    "Windows Terminal 한글 폰트 설정해줘"
+  ],
+  "benchmark_checks": [
+    {
+      "id": "E01",
+      "check": "Unified Clean-Room brand 'SmartNotebook' with zero third-party trademark lock-in"
+    },
+    {
+      "id": "E02",
+      "check": "Extracts 6 Hero KPI cards, chronological timeline, contrast pairs, and 12-slide assertion-title storyboard from any MD/PDF/TXT"
+    },
+    {
+      "id": "E03",
+      "check": "Generates 3 physical outputs: SmartNotebook source (.md), Zero-CDN interactive infographic board (.html), and editable 16:9 native PPTX (.pptx)"
+    },
+    {
+      "id": "E04",
+      "check": "Generates 3 tailored Korean master prompts (Slide Deck / Infographic / Dual-Analyst Audio Briefing)"
+    },
+    {
+      "id": "E05",
+      "check": "Zero paid API keys or endpoints (/zz36sota & /zz19opensource 100% PASS)"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "standard": "4조 1셋트 (/zz**os · /zzos · /zz오에스 · /zz오에스_적용기법) · #==/zzNN 엄격일치",
-  "count": 55,
+  "count": 61,
   "modules": [
     {
       "no": "01",
@@ -499,6 +499,60 @@
       "tech": "zz게임체인저_적용기법",
       "sbom": "zz55gamechanger/APPLIED_TECH_SBOM.md",
       "sota_shield": true
+    },
+    {
+      "no": "56",
+      "primary": "zz56asd-ste100",
+      "en": "zzasd-ste100",
+      "ko": "zz정비매뉴얼",
+      "tech": "zz정비매뉴얼_적용기법",
+      "sbom": "zz56asd-ste100/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "57",
+      "primary": "zz57research-visuals",
+      "en": "zzresearch-visuals",
+      "ko": "zz리서치시각화",
+      "tech": "zz리서치시각화_적용기법",
+      "sbom": "zz57research-visuals/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "58",
+      "primary": "zz58humanprompt",
+      "en": "zzhumanprompt",
+      "ko": "zz휴먼프롬프트",
+      "tech": "zz휴먼프롬프트_적용기법",
+      "sbom": "zz58humanprompt/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "59",
+      "primary": "zz59smartbook",
+      "en": "zzsmartbook",
+      "ko": "zz스마트북",
+      "tech": "zz스마트북_적용기법",
+      "sbom": "zz59smartbook/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "60",
+      "primary": "zz60smartresearch",
+      "en": "zzsmartresearch",
+      "ko": "zz스마트리서치",
+      "tech": "zz스마트리서치_적용기법",
+      "sbom": "zz60smartresearch/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
+    },
+    {
+      "no": "61",
+      "primary": "zz61smartnotebook",
+      "en": "zzsmartnotebook",
+      "ko": "zz스마트노트북",
+      "tech": "zz스마트노트북_적용기법",
+      "sbom": "zz61smartnotebook/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
     }
   ],
   "sota_shield_policy": {
@@ -506,7 +560,7 @@
       "/zz36sota (/zzsota · /zz오픈탑)",
       "/zz19opensource (/zzopensource · /zz오픈소스)"
     ],
-    "shielded_count": 52,
+    "shielded_count": 58,
     "exempt_readonly_count": 3,
     "exempt_modules": [
       "zz33osli",
@@ -516,5 +570,5 @@
     "quality_floor": "SOTA >= Parity (동등 및 동등 이상 유지 · 불법복제 논란 0%)"
   },
   "active_cli_standard": "numberless_en",
-  "numbered_reference_note": "zzNN* 폴더는 번호 기반 관리·스크립트·레퍼런스 본체로 보존하고, 실제 CLI 활성 표준은 번호 없는 en 명령(/zzcopy, /zztigerbot, /zzlatest, /zzgamechanger 등 55개)으로 운영한다."
+  "numbered_reference_note": "zzNN* 폴더는 번호 기반 관리·스크립트·레퍼런스 본체로 보존하고, 실제 CLI 활성 표준은 번호 없는 en 명령(/zzcopy, /zztigerbot, /zzlatest, /zzgamechanger, /zzsmartnotebook 등 61개)으로 운영한다."
 }

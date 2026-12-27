@@ -1,0 +1,16 @@
+{
+  "schema_version": "3.0",
+  "id": "zz58humanprompt",
+  "no": "58",
+  "en": "zzhumanprompt",
+  "ko": "zz휴먼프롬프트",
+  "tech": "zz휴먼프롬프트_적용기법",
+  "tier": "zzos",
+  "category": "prompt_engineering_humanizer_5codes",
+  "source_reference": "https://www.youtube.com/shorts/R87a8A6uTxA",
+  "codes": ["KILLCRITIC", "ALT3", "X10THINK", "ELI10", "/HUMAN"],
+  "modes": ["compile", "dictionary", "audit", "presets"],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-26"
+}

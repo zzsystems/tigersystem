@@ -1,0 +1,58 @@
+{
+  "graph_id": "zz59smartbook_stategraph_v1",
+  "entry": "step1_idea_and_ai",
+  "nodes": [
+    {
+      "id": "step1_idea_and_ai",
+      "role": "Google-minimal empty UI: AI selection (ModooAI/GPT/Claude/Gemini), title/scenario, 20-50p, 6 languages (EN default)"
+    },
+    {
+      "id": "standalone_research_brain",
+      "role": "Zero-Antigravity $0 live KO+EN Wikipedia research (disambiguation & 3-pass cleaner) or optional Direct LLM (HF/Gemini/Ollama)"
+    },
+    {
+      "id": "step2_preapproval_gate",
+      "role": "Mandatory scenario & unique real-photo thumbnail grid with Keep/Replace checkboxes + 4-worker Wikimedia CORS fetch (0 duplicates)"
+    },
+    {
+      "id": "step3_3d_book_reader",
+      "role": "3D hardcover spread reader (3 themes, visual TOC filmstrip, 1-click /HUMAN & ELI10 polish, variable KO+EN narration)"
+    },
+    {
+      "id": "turbo_webcodecs_mp4",
+      "role": "33x non-real-time WebCodecs H.264+AAC MP4 (16-worker /api/tts + 32s Warm Low Cello -12dB ducking + MIT mp4-muxer + MediaRecorder fallback)"
+    },
+    {
+      "id": "export_and_deploy",
+      "role": "5-format export (HTML, Dynamic PDF 1.4, HTML Slide, Marp MD Slide, MP4) + clean student offline app + ModooAI/AWS/Vercel/GitHub"
+    }
+  ],
+  "edges": [
+    {
+      "from": "step1_idea_and_ai",
+      "to": "standalone_research_brain"
+    },
+    {
+      "from": "standalone_research_brain",
+      "to": "step2_preapproval_gate"
+    },
+    {
+      "from": "step2_preapproval_gate",
+      "to": "step2_preapproval_gate",
+      "condition": "replace_checked_count > 0"
+    },
+    {
+      "from": "step2_preapproval_gate",
+      "to": "step3_3d_book_reader",
+      "condition": "user_approved"
+    },
+    {
+      "from": "step3_3d_book_reader",
+      "to": "turbo_webcodecs_mp4"
+    },
+    {
+      "from": "turbo_webcodecs_mp4",
+      "to": "export_and_deploy"
+    }
+  ]
+}

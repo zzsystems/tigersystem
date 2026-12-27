@@ -1,0 +1,20 @@
+{
+  "skill": "zz58humanprompt",
+  "version": "1.0",
+  "positive_triggers": [
+    "/zzhumanprompt 로 사업계획서 비판 검토해줘",
+    "/zz휴먼프롬프트 코드 사전 보여줘",
+    "KILLCRITIC 하고 ALT3 붙여서 홍보문구 짜줘",
+    "AI 티 나는 글 /HUMAN 이랑 ELI10 으로 쉽게 고쳐줘"
+  ],
+  "negative_triggers": [
+    "3D 프린터 모델링 STL 파일 만들어줘",
+    "C 드라이브 용량 점검해줘"
+  ],
+  "benchmark_checks": [
+    {"id": "E01", "check": "5 codes (KILLCRITIC, ALT3, X10THINK, ELI10, /HUMAN) all defined with exact front/back & slash rules"},
+    {"id": "E02", "check": "compile mode generates valid combined prompt with disclaimer guardrails"},
+    {"id": "E03", "check": "dictionary mode outputs copy-ready Custom Instructions pack"},
+    {"id": "E04", "check": "audit mode scores AI tone and flags clichés deterministically"}
+  ]
+}

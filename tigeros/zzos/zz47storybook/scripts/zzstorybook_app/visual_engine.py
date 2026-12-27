@@ -616,3 +616,48 @@ def render_page_illustration(
     page.image_rel = f"assets/images/{img_path.name}"
     page.coloring_rel = f"assets/coloring/{col_path.name}"
     return img_path, col_path, backend
+
+
+def compute_image_dhash(image_path: Path) -> int:
+    """Compute 64-bit difference hash (dHash) for visual duplicate detection."""
+    with Image.open(image_path) as im:
+        g = im.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+        px = list(g.get_flattened_data()) if hasattr(g, "get_flattened_data") else list(g.getdata())
+    bits = 0
+    for r in range(8):
+        for c in range(8):
+            bits = (bits << 1) | (1 if px[r * 9 + c] > px[r * 9 + c + 1] else 0)
+    return bits
+
+
+def verify_zero_duplicate_images(image_paths: list[Path], min_hamming: int = 6) -> dict[str, Any]:
+    """
+    [IRONCLAD LAW] Strictly guarantees ZERO duplicate or near-duplicate images across all pages.
+    Raises ValueError if any single image appears 2 or more times.
+    """
+    import hashlib
+
+    sha_seen: dict[str, str] = {}
+    dhash_seen: list[tuple[int, str]] = []
+    duplicates: list[str] = []
+
+    for p in image_paths:
+        if not p.is_file():
+            continue
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if sha in sha_seen:
+            duplicates.append(f"EXACT_SHA256_DUP: {p.name} == {sha_seen[sha]}")
+            continue
+        sha_seen[sha] = p.name
+
+        dh = compute_image_dhash(p)
+        for prev_dh, prev_name in dhash_seen:
+            dist = bin(dh ^ prev_dh).count("1")
+            if dist < min_hamming:
+                duplicates.append(f"VISUAL_NEAR_DUP(dist={dist}): {p.name} ~ {prev_name}")
+                break
+        dhash_seen.append((dh, p.name))
+
+    if duplicates:
+        raise ValueError(f"[ZERO-DUPLICATE LAW VIOLATION] Duplicate images detected: {duplicates}")
+    return {"ok": True, "unique_count": len(sha_seen), "duplicate_count": 0}

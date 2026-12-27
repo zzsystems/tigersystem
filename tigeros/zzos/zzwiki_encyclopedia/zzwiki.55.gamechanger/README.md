@@ -1,6 +1,6 @@
 # 📖 `/zzwiki.55.gamechanger` — ZZ-OS `[55]` `/zz55gamechanger` 백과사전
 
-> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.54.latest`](../zzwiki.54.latest/README.md) &nbsp;|&nbsp; ▶ 다음 없음  
+> [📚 전체 백과사전 총목차](../README.md) &nbsp;|&nbsp; [◀ 이전: `/zzwiki.54.latest`](../zzwiki.54.latest/README.md) &nbsp;|&nbsp; [▶ 다음: `/zzwiki.56.asd-ste100`](../zzwiki.56.asd-ste100/README.md)  
 > [원본 SKILL.md](../../zz55gamechanger/SKILL.md) &nbsp;|&nbsp; [법적근거 SBOM](../../zz55gamechanger/APPLIED_TECH_SBOM.md)
 
 ---

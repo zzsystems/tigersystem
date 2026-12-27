@@ -29,6 +29,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz24direct(v)\scripts\zzdirect_v_
 ```
 
 ## 2. 레퍼런스 & 검증 자산 (Progressive Disclosure)
+- **통합 호출 규약 (`/zzdirect(v)+/zzcraft(v)`)**: 두 명령을 함께 호출 시 단일 통합 코어(`zz38craft(v)/scripts/zz_video_unified.py` + `[0039]` 6대 대량생산 팩토리·Modal 렌더팜 `tiger-video-render-farm`)로 자동 라우팅하여 정밀 마스터(`craft`) + 고속/다국어 대량 양산(`direct`)을 최적 배합 실행한다.
 - 실전 운영 매뉴얼 & 파라미터 규격: [references/DETAIL_GUIDE.md](./references/DETAIL_GUIDE.md) · [references/GRAPH_SPEC.json](./references/GRAPH_SPEC.json)
 - 평가·트리거 시험지 & 실측 SBOM: [evals/evals.json](./evals/evals.json) · [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
 

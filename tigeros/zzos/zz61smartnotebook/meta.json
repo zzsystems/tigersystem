@@ -1,0 +1,34 @@
+{
+  "schema_version": "3.0",
+  "id": "zz61smartnotebook",
+  "no": "61",
+  "en": "zzsmartnotebook",
+  "ko": "zz스마트노트북",
+  "tech": "zz스마트노트북_적용기법",
+  "tier": "zzos",
+  "category": "smartnotebook_infographic_slide_pptx_studio",
+  "case_free_universal": true,
+  "techniques_count": 10,
+  "brand_unified": "SmartNotebook",
+  "linked_os_modules": [
+    "zz60smartresearch",
+    "zz58humanprompt",
+    "zz48awsupload"
+  ],
+  "iron_rules": [
+    "UNIFIED_CLEANROOM_BRAND_SMARTNOTEBOOK",
+    "VISUAL_FIRST_KPI_TIMELINE_CONTRAST_STORYBOARD_EXTRACTION",
+    "ONE_CLICK_TRIPLE_OUTPUT_MD_HTML_INFOGRAPHIC_EDITABLE_PPTX",
+    "ZERO_HALLUCINATION_SOURCE_CITED_METRICS_ONLY",
+    "ZERO_CDN_PERMISSIVE_MIT_PSF_ZERO_PAID_LOCKIN"
+  ],
+  "modes": [
+    "info",
+    "techniques",
+    "convert",
+    "verify"
+  ],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-27"
+}

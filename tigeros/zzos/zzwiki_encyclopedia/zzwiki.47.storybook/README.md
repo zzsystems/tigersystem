@@ -10,7 +10,7 @@
 - **위키 항목 ID**: **`/zzwiki.47.storybook`** · **현재 진화 버전**: **`v3.0`** · **누적 실전 사례**: **`1건`**
 - **소속 카테고리**: 5) 살아있는 백과사전 · 차세대 확장 (`46 ~`)
 - **방어막 등급**: 🛡️ `/zz36sota` + `/zz19opensource` 이중 방어막 탑재 (`SOTA ≥ Parity` · Clean-Room 0% 시비)
-- **핵심 요약**: Permissive $0 SOTA 10대 화풍·캐릭터 일관성·다국어 낭독 인터랙티브 그림동화책 출판 엔진. (/zz47storybook · /zz스토리북)
+- **핵심 요약**: Permissive $0 SOTA 3단계 스토리북 웹앱(모두아이·GPT·Claude·Gemini·/zzhumanprompt) 및 4종 출력(HTML·동적PDF·슬라이드) 출판 엔진. (/zz47storybook · /zz스토리북)
 
 | 구분 | 호출 명령어 | 역할 |
 | :--- | :--- | :--- |
@@ -28,7 +28,7 @@
    - 장인·안전 풀조합 추천: `/zzsow + /zzstorybook + /zzsota + /zzopensource + /zzdod`
 2. **CLI 자립 엔진 직접 실행**:
    ```powershell
-   python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook_engine.py"
+   python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\render_10min_bilingual_mp4.py"
    ```
 3. **실시간 Clean-Room 무결성 검증**:
    ```powershell
@@ -40,14 +40,18 @@
 ## 3. 상세 명세 · 아키텍처 · 실행 프로토콜 (원본 `SKILL.md` 직결)
 
 > **공식 4조 1셋트**: `/zz47storybook` · `/zzstorybook` · `/zz스토리북` · `/zz스토리북_적용기법`  
-> **자립 실행 엔진**: [scripts/zzstorybook_engine.py](./scripts/zzstorybook_engine.py) *(Python 3 stdlib · `$0`)*
-> **Dual-Display 표준**: 상단 공통 입력 ➔ 하단 좌(`Direct`) / 우(`Craft`) + 각 패널 `[ ⛶ 전체화면 ]` · 3단계 출고(모두아이·AWS·유튜브)
+> **자립 실행 엔진**: [scripts/zzstorybook_engine.py](./scripts/zzstorybook_engine.py) *(Python 3 stdlib · `$0`)*  
+> **3단계 Zero-CDN 오프라인 웹앱**: [scripts/zzstorybook_3step_webapp.html](./scripts/zzstorybook_3step_webapp.html) *(수강생 즉석 다운로드·오프라인 실행)*  
+> **라이브 포털**: AWS `#020` (`https://www.zzarchive.kr/apps/020-zzstorybook-studio/`) · Vercel (`https://zzstorybook-studio.vercel.app`)  
+> **Dual-Display 표준**: 좌(`Direct` 3단계: 제목+AI선택 → 스토리북 생성 → HTML·동적PDF·HTML슬라이드·Markdown슬라이드 4종 출력) / 우(`Craft` 3D 책넘김 리더·낭독·원자적 편집) + 각 패널 `[ ⛶ 전체화면 ]`
 
 ## 1. 호출 즉시 실행 프로토콜
 ```powershell
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook_engine.py"
 python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook_engine.py" list-styles
-python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook_engine.py" create `
+python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook_engine.py" create --dir "<대상폴더>" --topic "<주제>"
+# Zero-CDN 3단계 웹앱 즉시 실행 (브라우저 더블클릭)
+Start-Process "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook_3step_webapp.html"
 ```
 
 ## 2. 상세 매뉴얼 & 검증 자산 (Progressive Disclosure)
@@ -55,8 +59,13 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook
 - 평가·트리거 시험지: [evals/evals.json](./evals/evals.json)
 - 오픈소스 SBOM & Clean-Room 법적 근거: [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)
 
+## [절대 철칙 · 2대 불변 법칙] 중복 이미지 0건 & 시나리오·썸네일 사전 승인 게이트
+1. **중복 금지 철칙 (1페이지 = 1고유 실사·원화)**: 표지 및 본문 20~50쪽 전 페이지에서 **단 한 장의 이미지도 2번 이상 반복 사용을 절대 금지**한다 (`SHA-256 + dHash` 자동 검증, 도형 삽화 금지).
+2. **시나리오·썸네일 사전 승인 기본 공정 (본문-장면 1:1 일치)**: 최종 스마트북을 바로 생성하지 않고, **작성 전 반드시 전 페이지 시나리오(제목·본문·장면 지시문)와 썸네일을 먼저 화면에 보여주고 본문과 무관한 장면이 0건임을 확인·승인**받은 뒤 최종 스마트북을 생성한다.
+3. **실음성 MP4 & 낮은 첼로 BGM 기본 원칙**: 모든 동영상은 피아노 대신 **따뜻한 낮은 첼로(`C2~G3`) BGM + `-12 dB` 오토덕킹**을 기본 적용하며, 실제 신경망 한·영 나레이션 음성을 MP4 오디오 트랙에 직접 내장하고 완독 후 최소 `2.0초` 여유를 확보한다.
+
 ## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
-- `/zz36sota` + `/zz19opensource` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook" --with-opensource`)
+- `/zz36sota` + `/zz19opensource` + `/zz58humanprompt` + `/zz56asd-ste100` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook" --with-opensource`)
 
 ---
 
@@ -64,14 +73,14 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz47storybook\scripts\zzstorybook
 
 | 계층 | 적용 기술 / 오픈소스 | 공식 라이선스 | 적용 역할 및 Clean-Room 근거 |
 | :--- | :--- | :---: | :--- |
-| **핵심 런타임** | `Python 3 표준 라이브러리` (`argparse`·`json`·`wave`·`pathlib`·`hashlib`·`urllib`) | **PSF License (Permissive)** | 스토리보드 스키마·Character DNA·원자적 페이지 수정·0-Drift 감사·CLI 오케스트레이션 |
-| **스토리 기획 LLM** | `Qwen 2.5 / Qwen 3` (`Ollama` / `Modal` 어댑터) + 오프라인 결정론 블루프린트 | **Apache-2.0 / MIT** | 구조화 JSON 스토리보드·4단계 어휘 레벨러·한/영 이중언어 각색·Kid-Safe 가드 |
-| **이미지 생성 (Tier 1/2)** | `Tongyi-MAI/Z-Image-Turbo` (Modal L40S) · `FLUX.1-schnell` (HF/Colab) · `diffusers` · `transformers` | **Apache-2.0 (상업 허용)** | Modal Scale-to-Zero L40S 및 HF/Colab GPU 일러스트 생성 *(비상업 NC 모델 배제)* |
-| **로컬 화풍·선화 (Tier 3)** | `Pillow` · `OpenCV (opencv-python)` · `NumPy` | **HPND/MIT · Apache-2.0 · BSD-3** | 10대 화풍 오프라인 일러스트·참조 사진/그림 팔레트 추출·XDoG/Canny 인쇄용 컬러링북 선화 |
-| **다국어 낭독 TTS** | `Kokoro-82M` · `CosyVoice 2` (Modal) · `Piper TTS` · OS Native SAPI | **Apache-2.0 · MIT · OS API** | 한/영 다국어 페이지별 낭독 + 문장 단위 카라오케 싱크 큐 *(상업 약관 이슈 도구 본체 배제)* |
-| **웹 스튜디오 & 리더** | `FastAPI` · `Uvicorn` · `Pydantic` · Vanilla HTML5/CSS3/ES6 | **MIT · BSD · W3C Open Spec** | 3D 책넘김 인터랙티브 웹북·단일 페이지 수정 UI·외부 CDN 0건 자립 HTML 동화책 |
-| **인쇄용 PDF 출판** | `Typst` (1순위) · `ReportLab` (폴백) | **Apache-2.0 · BSD** | 300DPI 제본·인쇄용 PDF 및 컬러링 활동지 PDF *(AGPL PDF 라이브러리 본체 미사용)* |
-| **동영상 동화책 (선택)** | `FFmpeg` (**외부 CLI 서브프로세스 완전 격리**) | **외부 CLI 격리** | 본체 코드 링크 `0%` · 선택적 읽어주는 MP4 동영상 동화책 조립 |
+| **3단계 Zero-CDN 웹앱** | `Vanilla HTML5 / CSS3 / ES6` · `Canvas 2D` · `Web Speech API` | **W3C Open Spec / MIT** | 외부 CDN 0건 · 수강생 오프라인 즉석 실행 · Dual-Display(`#dual/#direct/#craft`) · 10대 화풍 프로시저럴 렌더링 |
+| **동적 인터랙티브 PDF** | 자체 Clean-Room `PDF 1.4` 바이너리 컴파일러 (`ISO 32000-1`) | **MIT (Clean-Room)** | 클릭 이동 버튼(`/Subtype /Link` + `/S /GoTo`) · 북마크 트리(`/Outlines`) · JPEG(`/DCTDecode`) 임베딩 |
+| **슬라이드 멀티 출력** | `Marp` 호환 Markdown (`---` frontmatter) · 16:9 HTML5 Slide Deck | **MIT / W3C Open Spec** | 키보드·전체화면 16:9 HTML 슬라이드 및 Marp/Reveal.js 호환 Markdown 슬라이드 즉시 생성 |
+| **프롬프트 엔진 통합** | `/zz58humanprompt` (5대 코드) · `/zz56asd-ste100` (80% 규칙) | **PSF / MIT** | `KILLCRITIC`·`X10THINK`·`/HUMAN`·`ALT3`·`ELI10` 및 25자 단문 규칙 자동 주입 |
+| **핵심 Python 런타임** | `Python 3 표준 라이브러리` (`argparse`·`json`·`wave`·`pathlib`·`hashlib`) | **PSF License (Permissive)** | 스토리보드 스키마·Character DNA·원자적 페이지 수정·0-Drift 감사·CLI 오케스트레이션 |
+| **이미지·선화 생성** | `FLUX.1-schnell` (`Apache-2.0`) · `Pillow` (`HPND/MIT`) · `OpenCV` (`Apache-2.0`) | **Apache-2.0 / MIT** | 1280×720 3D 썸네일 · 10대 화풍 오프라인 일러스트 · XDoG 컬러링 선화 |
+| **초고속 오프라인 MP4 엔진** | `W3C WebCodecs API` (`VideoEncoder` H.264 · `AudioEncoder` AAC) · `mp4-muxer@5.2.2` · `Web Audio / OfflineAudioContext` | **W3C Open Spec / MIT** | 1:1 실시간 대기 없이 **30~40배 초고속(12분 30초 영상 → ~22초)** 브라우저 단독 H.264+AAC MP4 생성 · 16병렬 신경망 TTS · 따뜻한 낮은 첼로 BGM (`C2~G3`, `-12dB` 오토 덕킹) · 외부 CDN 0건 인라인 내장 |
+| **다국어 낭독 & PDF/영상** | `Kokoro-82M` / `CosyVoice 2` (`Apache-2.0`) · `edge-tts` (`LGPL-3.0` 서버리스 격리) · `Typst` (`Apache-2.0`) · `ReportLab` (`BSD`) · `FFmpeg` (외부 CLI 격리) | **Apache-2.0 / BSD / 격리** | 다국어 낭독 · 300DPI 인쇄 PDF · 선택적 MP4 격리 조립 *(Copyleft 본체 미혼입)* |
 
 > 상세 5대 법적 소명 및 Clean-Room 체크리스트는 [`/zz스토리북_적용기법` (APPLIED_TECH_SBOM.md)](../../zz47storybook/APPLIED_TECH_SBOM.md)에서 확인할 수 있습니다.
 

@@ -18,7 +18,9 @@
       "assertions": [
         "description <= 120자 및 SKILL.md <= 80줄 준수",
         "scripts/zzstorybook_engine.py Python AST 문법 오류 0건",
-        "references/DETAIL_GUIDE.md 및 APPLIED_TECH_SBOM.md 완비"
+        "references/DETAIL_GUIDE.md 및 APPLIED_TECH_SBOM.md 완비",
+        "절대 철칙 ①: 단 한 장의 이미지도 2번 이상 중복 출력 0건 (SHA-256 및 dHash 100% 고유)",
+        "절대 철칙 ②: 작성 전 전 페이지 시나리오 및 썸네일 사전 검토·승인 화면 기본 제공 (본문 무관 장면 0건)"
       ]
     }
   ]

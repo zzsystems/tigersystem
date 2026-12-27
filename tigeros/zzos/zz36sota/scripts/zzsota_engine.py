@@ -93,8 +93,8 @@ CLEAN_ROOM_AUDIT_PATTERNS = [
     (r"GNU AFFERO GENERAL PUBLIC LICENSE|SPDX-License-Identifier:\s*[^\n]*AGPL|\"license\"\s*:\s*\"[^\"]*AGPL", "AGPL 라이선스 선언 감지 (네트워크 배포 시 소스 공개 의무 확인 필요)"),
     (r"SPDX-License-Identifier:\s*[^\n]*GPL|\"license\"\s*:\s*\"[^\"]*GPL", "GPL 라이선스 선언 감지 (Permissive 대체 또는 CLI 격리 확인 필요)"),
     (r"CC-BY-NC|CC-BY-ND|non-commercial\s+license|\"license\"\s*:\s*\"[^\"]*NC", "비상업(Non-Commercial) 라이선스 선언 감지 (상업용 대체 모델 권장)"),
-    (r"sk-[A-Za-z0-9]{20,}", "하드코딩된 유료 API Secret Key 패턴"),
-    (r"AIza[0-9A-Za-z\-_]{35}", "하드코딩된 Google API Key 패턴"),
+    (r"(?-i:sk-[A-Za-z0-9]{20,})", "하드코딩된 유료 API Secret Key 패턴"),
+    (r"(?-i:AIza[0-9A-Za-z\-_]{35})", "하드코딩된 Google API Key 패턴"),
 ]
 
 

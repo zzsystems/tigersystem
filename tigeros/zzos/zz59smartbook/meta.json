@@ -1,0 +1,30 @@
+{
+  "schema_version": "3.0",
+  "id": "zz59smartbook",
+  "no": "59",
+  "en": "zzsmartbook",
+  "ko": "zz스마트북",
+  "tech": "zz스마트북_적용기법",
+  "tier": "zzos",
+  "category": "photoreal_smartbook_webcodecs_mp4_studio",
+  "case_free_universal": true,
+  "techniques_count": 16,
+  "iron_rules": [
+    "ZERO_DUPLICATE_IMAGES_SHA256_DHASH",
+    "MANDATORY_STEP2_SCENARIO_THUMB_PREAPPROVAL_KEEP_REPLACE",
+    "ZERO_ANTIGRAVITY_STANDALONE_BROWSER_BRAIN",
+    "WARM_LOW_CELLO_BGM_C2_G3_MINUS12DB_DUCKING_NO_PIANO",
+    "WEBCODECS_NON_REALTIME_TURBO_MP4_MIT_MP4_MUXER",
+    "ZERO_CASE_DATA_BLOAT"
+  ],
+  "modes": [
+    "info",
+    "techniques",
+    "scaffold",
+    "audit-images",
+    "verify"
+  ],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-27"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "3.0",
+  "id": "zz60smartresearch",
+  "no": "60",
+  "en": "zzsmartresearch",
+  "ko": "zz스마트리서치",
+  "tech": "zz스마트리서치_적용기법",
+  "tier": "zzos",
+  "category": "unlimited_deep_research_cross_verification_studio",
+  "case_free_universal": true,
+  "techniques_count": 14,
+  "benchmark_vs_gemini_110": {
+    "D01_D04_pct": 95.6,
+    "D01_D08_pct": 107.5,
+    "TOTAL_110_pct": 124.0,
+    "unique_direct_domains": 139,
+    "fulltext_pages_read": 58,
+    "elapsed_sec": 12.26
+  },
+  "iron_rules": [
+    "DIRECT_PUBLISHER_URL_ZERO_WRAPPER_100PLUS_DOMAINS",
+    "FOUR_ROUND_ENTITY_RECURSION_85_FULLTEXT_READER",
+    "SIX_CLASS_QUANT_FACT_CROSS_AND_CONFLICT_VERIFICATION",
+    "ZERO_BOILERPLATE_ZERO_AI_CLICHE_HUMANPROMPT_5CODES",
+    "ZERO_CDN_DUAL_MODE_ZERO_CONSOLE_ERROR_ONE_CLICK_MD_PDF"
+  ],
+  "modes": [
+    "info",
+    "techniques",
+    "scaffold",
+    "serve",
+    "run",
+    "audit",
+    "verify"
+  ],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-27"
+}

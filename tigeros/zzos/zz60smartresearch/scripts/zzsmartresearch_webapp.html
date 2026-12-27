@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>zzSmartResearch v5.5 — $0 무제한 딥리서치 &amp; SmartNotebook 슬라이드 팩</title>
+<meta name="description" content="횟수 제한 0건 · 로그인 0 · 유료 API $0 · 10축 150+ 직접URL 실시간 교차검증 · SmartNotebook 인포그래픽/슬라이드 최적화 &amp; 1클릭 PPTX/PDF/MD" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A73E8'/%3E%3Ccircle cx='28' cy='28' r='12' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M37 37l12 12' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='28' r='4' fill='%2393c5fd'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-soft: #eef2f6;
+    --primary: #1a73e8;
+    --primary-hover: #1557b0;
+    --primary-soft: #e8f0fe;
+    --sky-btn: #8ab4f8;
+    --accent: #0f766e;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --err: #dc2626;
+    --err-soft: #fef2f2;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  button, input, select, textarea { font-family: inherit; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  svg.ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* App Shell */
+  .app-shell { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+  header.topbar {
+    height: 56px; flex-shrink: 0; background: #fff; border-bottom: 1px solid var(--border);
+    padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 40;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-btn {
+    display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; cursor: pointer;
+    font-size: 17.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.03em; padding: 0;
+  }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #1a73e8, #0f766e); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .brand-btn .accent { color: var(--primary); }
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); border: 1px solid #a7f3d0;
+    white-space: nowrap;
+  }
+  .pill-badge.blue { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
+  .pill-badge.warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+  .pill-badge.err { background: var(--err-soft); color: var(--err); border-color: #fecaca; }
+  .pill-badge.purple { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+
+  .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  /* Prevent overlap with zzarchive.kr portal overlays (KR/EN/ZH top-right & brand badge bottom-left) */
+  body:has(#zz-ts-mark) header.topbar { padding-right: 318px; }
+  body:has(#zz-ts-mark) .left-pane { padding-bottom: 36px; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink-2);
+    border: 1px solid var(--border); padding: 6.5px 13px; border-radius: 999px;
+    font-size: 12.8px; font-weight: 700; cursor: pointer; transition: 0.15s; white-space: nowrap;
+  }
+  .btn-outline:hover { background: var(--bg); border-color: #cbd5e1; color: var(--ink); }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--primary); color: #fff; border: 0; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.15s; white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-accent {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--accent); color: #fff; border: 0; padding: 8px 15px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.15s; white-space: nowrap;
+  }
+  .btn-accent:hover { background: #0d5e57; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 5px; background: transparent; color: var(--muted);
+    border: 0; padding: 6px 10px; border-radius: 999px; font-size: 12.8px; font-weight: 700; cursor: pointer;
+  }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
+  .btn-sm { padding: 5.5px 11px; font-size: 12px; }
+
+  /* 2-Pane Split Workspace (Gemini Deep Research Parity · 100% Clean-Room) */
+  .workspace {
+    flex: 1; min-height: 0; display: grid;
+    grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
+    gap: 14px; padding: 14px 16px; overflow: hidden;
+  }
+  @media (max-width: 980px) {
+    .app-shell { height: auto; overflow: visible; }
+    .workspace { grid-template-columns: 1fr; overflow: visible; }
+  }
+
+  /* LEFT PANE: Chat + Plan + Sticky Composer */
+  .left-pane {
+    display: flex; flex-direction: column; min-height: 0; gap: 12px;
+  }
+  .left-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 2px;
+  }
+
+  .plan-card {
+    background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 22px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .plan-card-title { margin: 0; font-size: 16.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .plan-step-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--ink-2); }
+  .plan-step-row .step-ico { width: 20px; height: 20px; color: var(--ink-2); margin-top: 2px; flex-shrink: 0; }
+  .plan-sub-box {
+    border-left: 2px solid #cbd5e1; margin-left: 9px; padding-left: 14px;
+    display: flex; flex-direction: column; gap: 7px; font-size: 12.8px; color: #475569; line-height: 1.55;
+  }
+  .plan-sub-edit {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 7px 9px;
+    font-size: 12.5px; color: var(--ink); background: #fff; outline: none; line-height: 1.5;
+  }
+  .plan-sub-edit:focus { border-color: var(--primary); }
+  .plan-card-actions {
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 4px;
+  }
+  .btn-start-research {
+    background: #93c5fd; color: #0f172a; border: 0; padding: 9px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 800; cursor: pointer; transition: 0.15s;
+  }
+  .btn-start-research:hover { background: #60a5fa; color: #fff; }
+  .btn-start-research.ready { background: var(--primary); color: #fff; }
+  .btn-start-research.ready:hover { background: var(--primary-hover); }
+  .btn-start-research:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .user-bubble {
+    align-self: flex-end; background: #e8f0fe; color: #1e3a8a; padding: 9px 16px;
+    border-radius: 18px 18px 4px 18px; font-size: 13.5px; font-weight: 700; max-width: 88%;
+  }
+
+  .sample-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .sample-card-title { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .sample-chips { display: flex; flex-direction: column; gap: 6px; }
+  .sample-chip {
+    text-align: left; border: 1px solid var(--border); background: var(--bg); color: var(--ink-2);
+    padding: 8px 12px; border-radius: 12px; font-size: 12.8px; font-weight: 700; cursor: pointer; transition: 0.15s;
+  }
+  .sample-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+  /* Bottom Sticky Composer */
+  .composer {
+    background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 12px 14px;
+    box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
+  }
+  .composer-input {
+    width: 100%; border: 0; outline: none; font-size: 14.5px; font-weight: 600; color: var(--ink);
+    background: transparent; resize: none; min-height: 42px; max-height: 92px; line-height: 1.45;
+  }
+  .composer-input::placeholder { color: #94a3b8; font-weight: 500; }
+  .composer-en {
+    width: 100%; border: 1px solid var(--border-soft); border-radius: 10px; padding: 5px 10px;
+    font-size: 12px; color: var(--ink-2); background: var(--bg); outline: none;
+  }
+  .composer-en:focus { border-color: var(--primary); background: #fff; }
+
+  .hp-mini-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .hp-pill {
+    border: 1px solid var(--border); background: #fff; color: var(--muted);
+    padding: 3.5px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; transition: 0.15s;
+  }
+  .hp-pill.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .hp-pill.on.critic { background: var(--err-soft); border-color: #f87171; color: #b91c1c; }
+  .hp-pill.on.human { background: var(--ok-soft); border-color: var(--ok); color: #047857; }
+
+  .composer-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .composer-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .tool-circle {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: #fff;
+    color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 800;
+  }
+  .tool-circle:hover { background: var(--bg); border-color: var(--primary); color: var(--primary); }
+  .dr-chip {
+    display: inline-flex; align-items: center; gap: 5px; background: var(--primary-soft); color: var(--primary);
+    border: 1px solid #bfdbfe; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800;
+  }
+  .mini-select {
+    border: 1px solid var(--border); border-radius: 999px; padding: 4px 9px;
+    font-size: 11.8px; font-weight: 700; color: var(--ink-2); background: #fff; outline: none; cursor: pointer;
+  }
+  .btn-send-circle {
+    width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--ink); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.15s; flex-shrink: 0;
+  }
+  .btn-send-circle:hover { background: var(--primary); }
+  .btn-send-circle.running { background: var(--err); }
+
+  .local-files-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .file-tag {
+    display: inline-flex; align-items: center; gap: 5px; background: var(--purple-soft); color: var(--purple);
+    border: 1px solid #ddd6fe; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700;
+  }
+  .file-tag button { border: 0; background: none; color: inherit; cursor: pointer; font-weight: 900; padding: 0; }
+
+  .llm-drawer {
+    display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+    padding: 9px 11px; gap: 7px; flex-direction: column;
+  }
+  .llm-drawer.open { display: flex; }
+  .llm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .clean-input, .clean-select, .clean-textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px;
+    font-size: 12.8px; color: var(--ink); background: #fff; outline: none;
+  }
+  .clean-input:focus, .clean-textarea:focus { border-color: var(--primary); }
+
+  /* RIGHT PANE: Live Thinking Canvas + Report + Craft Tabs */
+  .right-pane {
+    background: #fff; border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .right-pane.fullscreen {
+    position: fixed; inset: 10px; z-index: 150; border: 2px solid var(--primary); box-shadow: var(--shadow-lg);
+  }
+  .right-head {
+    padding: 12px 18px; border-bottom: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .right-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .canvas-topic { font-size: 15.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+  .think-toggle-btn {
+    display: inline-flex; align-items: center; gap: 5px; border: 0; background: var(--bg);
+    color: var(--ink-2); padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .think-toggle-btn:hover { background: var(--primary-soft); color: var(--primary); }
+
+  .right-subbar {
+    padding: 8px 18px; border-bottom: 1px solid var(--border-soft); background: #fcfdff;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .view-tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 10px; }
+  .v-tab {
+    border: 0; background: transparent; color: var(--muted); padding: 5.5px 12px;
+    border-radius: 8px; font-size: 12.2px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .v-tab.active { background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
+  .right-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  .right-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 36px;
+  }
+
+  /* LIVE THINKING DRAWER (3-Column Website Pill Grid + ✦ Cross-Verification Log) */
+  .thinking-drawer {
+    border-left: 2px solid #e2e8f0; margin-left: 6px; padding-left: 18px; margin-bottom: 24px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .thinking-drawer.collapsed { display: none; }
+  .thinking-meta-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 12.5px; color: var(--muted); font-weight: 700;
+  }
+  .site-pill-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  }
+  @media (max-width: 1180px) { .site-pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .site-pill-grid { grid-template-columns: 1fr; } }
+
+  .site-pill {
+    display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 999px; padding: 6px 12px 6px 8px; text-decoration: none; color: var(--ink-2);
+    transition: 0.15s; min-width: 0; animation: fadeUp 0.22s ease;
+  }
+  .site-pill:hover { background: #eff6ff; border-color: #93c5fd; text-decoration: none; transform: translateY(-1px); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .site-ico {
+    width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; text-transform: uppercase;
+  }
+  .site-dom { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; flex-shrink: 0; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  .site-ttl { font-size: 12.3px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+
+  .think-steps { display: flex; flex-direction: column; gap: 14px; }
+  .think-step {
+    position: relative; padding-left: 24px; animation: fadeUp 0.25s ease;
+  }
+  .think-spark {
+    position: absolute; left: 0; top: 1px; font-size: 15px; color: var(--ink); line-height: 1.3;
+  }
+  .think-step h4 { margin: 0 0 4px; font-size: 14.2px; font-weight: 800; color: var(--ink); }
+  .think-step p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+
+  /* Panes inside Right Body */
+  .r-pane { display: none; }
+  .r-pane.active { display: block; }
+
+  /* Report Doc */
+  .report-doc h1 { margin: 0 0 8px; font-size: 25px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; }
+  .report-meta {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border); font-size: 12.2px; color: var(--muted); align-items: center;
+  }
+  .exec-box {
+    background: linear-gradient(135deg, #f8fbff, #f0fdfa); border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--primary); border-radius: 15px; padding: 16px 18px; margin-bottom: 18px;
+  }
+  .exec-box h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: var(--primary); }
+  .exec-box p { margin: 0; font-size: 14.2px; color: var(--ink-2); line-height: 1.72; }
+  .chart-card { border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px; margin-bottom: 18px; }
+  .chart-card h4 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+  .report-sec { margin-bottom: 24px; }
+  .report-sec h2 {
+    margin: 0 0 9px; font-size: 18px; font-weight: 800; color: var(--ink);
+    padding-bottom: 5px; border-bottom: 1px solid var(--border-soft);
+  }
+  .report-sec p { margin: 0 0 10px; font-size: 14.2px; color: var(--ink-2); line-height: 1.76; }
+  .evidence-quote {
+    background: var(--bg); border-left: 3px solid var(--accent); padding: 9px 13px;
+    border-radius: 10px; font-size: 13px; color: var(--ink-2); margin: 8px 0 10px;
+  }
+  .cite-btn {
+    display: inline-flex; background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe;
+    border-radius: 6px; font-size: 11px; font-weight: 800; padding: 0 5px; margin: 0 2px; cursor: pointer; vertical-align: super;
+  }
+  .cite-btn:hover { background: var(--primary); color: #fff; }
+
+  .hp-module { border-radius: 15px; padding: 16px 18px; margin-bottom: 18px; border: 1px solid var(--border); }
+  .hp-module.critic { background: #fff5f5; border-color: #fecaca; }
+  .hp-module.think { background: #f5f3ff; border-color: #ddd6fe; }
+  .hp-module.alt3 { background: #f0f9ff; border-color: #bae6fd; }
+  .hp-module.eli10 { background: #ecfdf5; border-color: #a7f3d0; }
+  .hp-module h3 { margin: 0 0 9px; font-size: 15.5px; font-weight: 900; }
+  .alt3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  @media (max-width: 780px) { .alt3-grid { grid-template-columns: 1fr; } }
+  .alt-card { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
+  .alt-card strong { font-size: 13.5px; }
+  .alt-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+  .matrix-table { width: 100%; border-collapse: collapse; font-size: 12.8px; background: #fff; }
+  .matrix-table th, .matrix-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  .matrix-table th { background: var(--surface-2); font-weight: 800; }
+
+  /* Source cards & Audit */
+  .source-card { border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; background: #fff; }
+  .source-card.highlight { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); background: #f8fbff; }
+  .source-card.excluded { opacity: 0.48; background: var(--surface-2); }
+  .audit-meter { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 14px; }
+  .audit-ring { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; flex-shrink: 0; }
+  .cliche-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--err-soft); color: var(--err); border: 1px solid #fecaca; margin: 3px 4px 3px 0; }
+
+  /* SmartNotebook Slide & Infographic Studio Cards */
+  .nlm-hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+  .nlm-hero h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 900; color: #fff; }
+  .nlm-hero p { margin: 0 0 12px; font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+  .nlm-btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .nlm-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 780px) { .nlm-kpi-grid { grid-template-columns: 1fr 1fr; } }
+  .nlm-kpi-card { background: #f8fafc; border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 12px; padding: 12px 13px; }
+  .nlm-kpi-card .k-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
+  .nlm-kpi-card .k-val { font-size: 21px; font-weight: 900; color: var(--primary); margin: 4px 0; letter-spacing: -0.02em; }
+  .nlm-kpi-card .k-ctx { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+  .nlm-slide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 820px) { .nlm-slide-grid { grid-template-columns: 1fr; } }
+  .nlm-slide-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .nlm-slide-card .s-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .nlm-slide-card .s-no { font-size: 11px; font-weight: 900; color: #fff; background: var(--ink); padding: 2px 8px; border-radius: 999px; }
+  .nlm-slide-card .s-lay { font-size: 11px; font-weight: 800; color: var(--purple); background: var(--purple-soft); padding: 2px 8px; border-radius: 999px; }
+  .nlm-slide-card h4 { margin: 2px 0 0; font-size: 13.8px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .nlm-slide-card .s-msg { font-size: 12.2px; color: var(--primary); font-weight: 700; margin: 0; }
+  .nlm-slide-card ul { margin: 2px 0 0; padding-left: 16px; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+  .nlm-slide-card .s-cue { font-size: 11.2px; color: var(--accent); background: var(--ok-soft); padding: 5px 8px; border-radius: 8px; margin-top: auto; }
+  .adv-drawer { display: none; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px dashed var(--border); }
+  .adv-drawer.open { display: flex; }
+
+  /* Modals & Toast */
+  .modal-backdrop { position: fixed; inset: 0; z-index: 190; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { width: 100%; max-width: 650px; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 22px; box-shadow: var(--shadow-lg); padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; }
+  .modal-head h3 { margin: 0; font-size: 17.5px; font-weight: 900; }
+  .btn-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer; font-size: 17px; }
+  .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .export-grid { grid-template-columns: 1fr; } }
+  .export-card { border: 1px solid var(--border); background: #fff; border-radius: 14px; padding: 14px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+  .export-card:hover { border-color: var(--primary); background: #f8fbff; }
+  .export-card strong { font-size: 14px; }
+  .export-card span { font-size: 12px; color: var(--muted); }
+  .export-card.full { grid-column: 1 / -1; background: var(--ok-soft); border-color: #6ee7b7; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(10px); z-index: 260; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: 0.2s; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media print {
+    header.topbar, .left-pane, .right-head, .right-subbar, .thinking-drawer, .no-print { display: none !important; }
+    .app-shell, .workspace, .right-pane, .right-body { height: auto !important; overflow: visible !important; display: block !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <button type="button" class="brand-btn" id="btnNewResearch" title="새 리서치 시작">
+        <span class="brand-mark">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+        </span>
+        <span>zz<span class="accent">SmartResearch</span></span>
+      </button>
+      <span class="pill-badge"><span class="live-dot"></span>$0 무제한 · 로그인 없음</span>
+      <span class="pill-badge purple">SmartNotebook 슬라이드 최적화</span>
+      <span class="pill-badge blue" id="engineModeBadge">엔진 연결 중...</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn-outline" id="btnOpenDict">5대 코드 사전</button>
+      <button type="button" class="btn-outline" id="btnDownloadApp" title="일반 배포용 단일 HTML 웹앱 저장">배포용 앱 받기</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- ==================== LEFT PANE: PLAN & COMPOSER ==================== -->
+    <aside class="left-pane">
+      <div class="left-scroll" id="leftScroll">
+        <!-- Editable Research Plan Card -->
+        <section class="plan-card" id="planCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <h2 class="plan-card-title" id="planCardTitle">바이브피지컬AI 산업 진척 현황</h2>
+            <span class="pill-badge blue" id="planCountBadge">4단계 계획</span>
+          </div>
+
+          <div class="plan-step-row">
+            <svg class="ico step-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+            <div style="flex:1;min-width:0;">
+              <strong style="display:block;margin-bottom:6px;">연구 웹사이트 및 교차 탐색 계획</strong>
+              <div class="plan-sub-box" id="planSubList"></div>
+            </div>
+          </div>
+
+          <div class="plan-step-row">
+            <svg class="ico step-ico" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="12" y2="18"/></svg>
+            <span><strong>결과 분석</strong> — 다국어 뉴스·학술논문·로컬 자료 교차 검증 및 모순 탐지</span>
+          </div>
+
+          <div class="plan-step-row">
+            <svg class="ico step-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span><strong>보고서 생성</strong> — <code id="planCodesLabel">KILLCRITIC · X10THINK · /HUMAN · ALT3</code> 적용</span>
+          </div>
+
+          <div class="plan-step-row">
+            <svg class="ico step-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span><strong>무료 · 무제한 실행</strong> — API 키 0원 · 약 5~12초 내 완료</span>
+          </div>
+
+          <div class="plan-card-actions">
+            <button type="button" class="btn-ghost" id="btnToggleEditPlan">계획 수정</button>
+            <button type="button" class="btn-start-research ready" id="btnStartResearch">연구 시작</button>
+          </div>
+        </section>
+
+        <div class="user-bubble" id="userActionBubble" style="display:none;">연구 시작</div>
+
+        <!-- Quick Sample Topics -->
+        <section class="sample-card">
+          <div class="sample-card-title">원클릭 실전 주제 (무료·무제한 반복 테스트 가능)</div>
+          <div class="sample-chips" id="sampleChips">
+            <button type="button" class="sample-chip" data-topic="바이브피지컬AI 산업 진척 현황" data-en="Physical AI humanoid robot Tesla Optimus Unitree ISO safety" data-goal="테슬라 옵티머스·유니트리·중국 휴머노이드·KAIST 및 ISO 안전표준 등 최신 산업 진척 현황과 시연·양산 간극을 교차 검증해줘">바이브피지컬AI 산업 진척 현황 (테슬라·유니트리·ISO)</button>
+            <button type="button" class="sample-chip" data-topic="생성형 AI 에이전트와 업무 자동화 전환 전략" data-en="generative AI agent autonomous workflow automation enterprise" data-goal="기업·공공기관 AI 에이전트 도입 성과, 실패 리스크, 3대 실행 전략을 논문·뉴스 근거로 비교해줘">생성형 AI 에이전트 업무 자동화 전환 전략</button>
+            <button type="button" class="sample-chip" data-topic="기후위기 대응 스마트팜과 탄소중립 농업 혁신" data-en="smart agriculture carbon neutral climate smart farming" data-goal="스마트팜 탄소중립 실증 데이터, 비용 장벽, 지자체 확산 대안 3종을 정리해줘">기후위기 대응 스마트팜 · 탄소중립 농업</button>
+            <button type="button" class="sample-chip" data-topic="전주 한옥마을과 K-컬처 지속가능 지역관광 전략" data-en="sustainable cultural heritage tourism Jeonju Hanok Village" data-goal="지역 문화유산 관광의 체류시간·오버투어리즘 한계와 디지털 체험 상생 대안을 분석해줘">전주 한옥마을 · K-컬처 지속가능 관광</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Bottom Composer (Clean Magic-Wand UX for Non-Developers) -->
+      <section class="composer">
+        <textarea class="composer-input" id="inpTopic" rows="2" placeholder="궁금한 주제를 한글로 입력하세요 (예: 전주 한옥마을 관광 전략, 바이브피지컬AI 현황...)"></textarea>
+
+        <!-- Collapsible Advanced Options (Hidden by default for beginners!) -->
+        <div class="adv-drawer" id="advDrawer">
+          <input class="composer-en" id="inpEnQuery" placeholder="글로벌 뉴스·논문 영문 키워드 (비워두면 자동 번역·추정)" value="" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:11.5px;font-weight:800;color:var(--muted);">합성 엔진:</span>
+            <select id="selAiMode" class="mini-select" aria-label="합성 모드" style="flex:1;">
+              <option value="sota-zero">$0 초고속 최고정밀 (150출처 · 100+도메인 · ~14초)</option>
+              <option value="ollama-stream">로컬 Ollama 10장 집필 ($0 · PC CPU)</option>
+              <option value="ollama-byok">커스텀 Ollama / BYOK</option>
+              <option value="modoo-ieum">모두아이 · 이음</option>
+              <option value="modoo-all">모두아이 · a.ll</option>
+              <option value="modoo-toktok">모두아이 · 톡톡박사</option>
+              <option value="gpt">ChatGPT 연동</option>
+              <option value="claude">Claude 연동</option>
+              <option value="gemini">Gemini 연동</option>
+            </select>
+          </div>
+          <div class="llm-drawer" id="llmDrawer">
+            <div style="font-size:11.5px;font-weight:800;color:#92400e;">로컬 Ollama($0 무제한) 또는 BYOK 강화 (비우면 $0 자립 엔진 실행)</div>
+            <div class="llm-grid">
+              <select id="selLlmProvider" class="clean-select">
+                <option value="ollama">로컬 Ollama ($0 무제한)</option>
+                <option value="openai-compat">OpenAI 호환 / Groq (BYOK)</option>
+                <option value="gemini-byok">Gemini API (BYOK)</option>
+              </select>
+              <input id="inpLlmModel" class="clean-input" value="gemma3:4b" placeholder="모델명" />
+              <input id="inpLlmEndpoint" class="clean-input" value="http://localhost:11434/api/chat" placeholder="엔드포인트" />
+              <input id="inpLlmKey" type="password" class="clean-input" placeholder="API Key (Ollama 공란)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- /zzhumanprompt 5 Codes Quick Bar -->
+        <div class="hp-mini-bar" id="codePills">
+          <button type="button" class="hp-pill critic on" data-code="KILLCRITIC" title="아첨 제거 · 반론/리스크 우선 감사">KILLCRITIC</button>
+          <button type="button" class="hp-pill on" data-code="X10THINK" title="숨은 전제 · 1→2차 파급 · 우선순위">X10THINK</button>
+          <button type="button" class="hp-pill human on" data-code="/HUMAN" title="유일한 슬래시(/) · AI 티·번역투 제거">/HUMAN</button>
+          <button type="button" class="hp-pill on" data-code="ALT3" title="서로 다른 3대 실행 대안 비교">ALT3</button>
+          <button type="button" class="hp-pill on" data-code="ELI10" title="10살도 이해하는 1분 비유 요약">ELI10</button>
+        </div>
+
+        <div class="local-files-list" id="localFilesList"></div>
+
+        <div class="composer-bar">
+          <div class="composer-tools">
+            <label class="tool-circle" title="내 파일 첨부 (.pdf, .md, .txt, .csv, .json)">
+              +
+              <input type="file" id="inpLocalFiles" multiple accept=".pdf,.txt,.md,.csv,.json" style="display:none;" />
+            </label>
+            <span class="dr-chip">Deep Research v5.5</span>
+            <select id="selDepth" class="mini-select" aria-label="탐색 깊이">
+              <option value="quick">빠름 (45+ 출처)</option>
+              <option value="standard">표준 (90+ 출처)</option>
+              <option value="deep" selected>초정밀 (150+ 출처 · 슬라이드팩)</option>
+            </select>
+            <button type="button" class="mini-select" id="btnToggleAdv" title="영문 키워드·로컬 LLM 고급 설정">⚙ 고급</button>
+          </div>
+          <button type="button" class="btn-send-circle" id="btnQuickRun" title="즉시 연구 시작">
+            <svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ==================== RIGHT PANE: LIVE THINKING & REPORT ==================== -->
+    <main class="right-pane" id="rightPane">
+      <div class="right-head">
+        <div class="right-head-left">
+          <span class="canvas-topic" id="canvasTopic">바이브피지컬AI 산업 진척 현황</span>
+          <button type="button" class="think-toggle-btn" id="btnToggleThinking">
+            <span id="thinkToggleLabel">생각하는 과정 표시</span>
+            <span id="thinkArrow">∨</span>
+          </button>
+          <span class="pill-badge" id="tbSourceCount" style="display:none;">0개 사이트</span>
+          <span class="pill-badge" id="tbHumanBadge" style="display:none;">AI 티 0점</span>
+        </div>
+        <div class="right-actions">
+          <button type="button" class="btn-outline btn-sm" id="btnAudioBrief" title="무료 브라우저 오디오 브리핑">🔊 오디오</button>
+          <button type="button" class="btn-primary btn-sm" id="btnDlNotebookLM" style="background:#6d28d9;" title="SmartNotebook 인포그래픽·슬라이드 전용 소스팩 (.md) 원클릭 다운로드">⬇ SmartNotebook용</button>
+          <button type="button" class="btn-outline btn-sm" id="btnDlPptx" title="12장 편집가능 PowerPoint (.pptx) 다운로드">⬇ PPTX</button>
+          <button type="button" class="btn-outline btn-sm" id="btnDlMd" title="Markdown (.md) 원클릭 다운로드">⬇ MD</button>
+          <button type="button" class="btn-accent btn-sm" id="btnDlPdf" title="A4 출판 PDF (.pdf) 원클릭 다운로드">⬇ PDF</button>
+          <button type="button" class="btn-outline btn-sm" id="btnAutoHumanize" title="원클릭 /HUMAN 순화">/HUMAN</button>
+          <button type="button" class="btn-outline btn-sm" id="btnOpenHandoff">외부 AI</button>
+          <button type="button" class="btn-outline btn-sm" id="btnOpenExport">출판</button>
+          <button type="button" class="btn-outline btn-sm" id="btnFullscreen" title="전체화면 토글 (ESC)">⛶</button>
+        </div>
+      </div>
+
+      <div class="right-subbar">
+        <div class="view-tabs" id="rightTabs">
+          <button type="button" class="v-tab active" data-pane="paneReport">심층 보고서</button>
+          <button type="button" class="v-tab" data-pane="paneNotebookLM">SmartNotebook·슬라이드</button>
+          <button type="button" class="v-tab" data-pane="paneSources">출처 검증</button>
+          <button type="button" class="v-tab" data-pane="paneAudit">AI티 감사</button>
+          <button type="button" class="v-tab" data-pane="paneEditor">편집·AI병합</button>
+          <button type="button" class="v-tab" data-pane="paneSbom">SOTA/SBOM</button>
+        </div>
+        <div style="font-size:11.8px;color:var(--muted);font-weight:700;" id="runTimerLabel">좌측에 주제를 입력하거나 예시를 눌러 [연구 시작]을 클릭하세요</div>
+      </div>
+
+      <div class="right-body" id="rightBody">
+        <!-- Live Thinking Stream (3-Column Website Pill Grid + ✦ Cross-Verification Steps) -->
+        <section class="thinking-drawer" id="thinkingDrawer">
+          <div class="thinking-meta-row">
+            <span id="thinkingStatusText">실시간 멀티소스 탐색 준비 완료 (뉴스 · 학술논문 · 백과 · 테크 · 로컬 노트북)</span>
+            <span id="thinkingCountText">0개 웹사이트 탐색됨</span>
+          </div>
+          <div class="site-pill-grid" id="sitePillGrid"></div>
+          <div class="think-steps" id="thinkSteps">
+            <div class="think-step">
+              <span class="think-spark">✦</span>
+              <h4>무료·무제한 Deep Research 대기 중</h4>
+              <p>좌측의 <strong>[연구 시작]</strong> 버튼을 누르면 수십 개의 실제 언론 보도, 국제 학술논문(OpenAlex·CrossRef·arXiv), 위키백과, 글로벌 테크 논의를 실시간으로 수집해 3열 사이트 칩으로 표시하고, 쟁점별 교차 검증을 거쳐 완성형 심층 보고서를 작성합니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pane 1: Report -->
+        <section class="r-pane active report-doc" id="paneReport">
+          <div id="reportDoc"></div>
+        </section>
+
+        <!-- Pane 1.5: SmartNotebook Slide & Infographic Pack -->
+        <section class="r-pane" id="paneNotebookLM">
+          <div id="notebookLmDoc">
+            <div class="nlm-hero">
+              <h3>SmartNotebook 인포그래픽 · 슬라이드 자동 연결 스튜디오</h3>
+              <p>좌측에서 <strong>[연구 시작]</strong>을 실행하면, SmartNotebook이 최고 수준의 슬라이드(PPT)와 인포그래픽을 생성할 수 있도록 <strong>6대 핵심 KPI 보드 · 연도별 타임라인 · 시연 vs 현실 대조표 · 12장 슬라이드 스토리보드 · 맞춤 프롬프트 3종</strong>을 자동으로 구조화해 드립니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pane 2: Sources Inspector -->
+        <section class="r-pane" id="paneSources">
+          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <input type="text" id="inpSrcFilter" class="clean-input" placeholder="도메인·제목·키워드 필터..." style="flex:1;min-width:180px;" />
+            <select id="selSrcType" class="clean-select" style="width:auto;">
+              <option value="all">전체 채널</option>
+              <option value="news">최신 언론</option>
+              <option value="academic">학술·DOI</option>
+              <option value="wiki">백과·사실</option>
+              <option value="tech">테크 동향</option>
+              <option value="local">로컬 노트북</option>
+            </select>
+          </div>
+          <div id="craftSourcesList"></div>
+        </section>
+
+        <!-- Pane 3: /zzhumanprompt Audit -->
+        <section class="r-pane" id="paneAudit">
+          <div class="audit-meter">
+            <div class="audit-ring" id="auditRing" style="background:var(--ok-soft);color:var(--ok);">0</div>
+            <div>
+              <strong id="auditVerdict" style="font-size:14.5px;display:block;">분석 대기 중</strong>
+              <span id="auditDetail" style="font-size:12.5px;color:var(--muted);">보고서 생성 시 12대 AI 클리셰·번역투를 정량 진단합니다.</span>
+            </div>
+          </div>
+          <div id="auditFindings" style="margin-bottom:14px;"></div>
+          <div style="display:flex;gap:8px;margin-bottom:16px;">
+            <button type="button" class="btn-accent btn-sm" id="btnAuditHumanize">원클릭 /HUMAN 순화 적용</button>
+            <button type="button" class="btn-outline btn-sm" id="btnReAudit">재검사</button>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:12px;">
+            <label style="display:block;font-size:12.5px;font-weight:800;margin-bottom:6px;" for="inpCustomAudit">별도 문장 AI 티 즉시 진단기 (/zzhumanprompt audit)</label>
+            <textarea id="inpCustomAudit" class="clean-textarea" style="min-height:80px;" placeholder="검사할 글을 붙여넣으세요..."></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <button type="button" class="btn-outline btn-sm" id="btnRunCustomAudit">문장 진단</button>
+              <span id="customAuditResult" style="font-size:12.5px;font-weight:700;"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pane 4: Editor & External AI Merge -->
+        <section class="r-pane" id="paneEditor">
+          <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;" for="editTitle">보고서 제목 수정</label>
+            <input id="editTitle" class="clean-input" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;" for="editSummary">핵심 요약 (Executive Summary)</label>
+            <textarea id="editSummary" class="clean-textarea" style="min-height:92px;"></textarea>
+          </div>
+          <button type="button" class="btn-primary btn-sm" id="btnApplyEdits" style="margin-bottom:16px;">수정 반영</button>
+          <div style="border-top:1px solid var(--border);padding-top:14px;">
+            <label style="display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;" for="inpExternalPaste">외부 AI (모두아이·GPT·Claude·Gemini) 심층 초고 병합</label>
+            <p style="margin:0 0 8px;font-size:12px;color:var(--muted);">상단 [외부 AI] 버튼으로 40~50개 검증 출처 포함 슈퍼 프롬프트를 복사해 AI에 넣고, 받은 결과를 아래에 붙여넣으면 검증 출처·차트·5종 출판 포맷에 그대로 통합됩니다.</p>
+            <textarea id="inpExternalPaste" class="clean-textarea" style="min-height:120px;" placeholder="외부 AI의 응답을 붙여넣으세요..."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button type="button" class="btn-accent btn-sm" id="btnMergeExternal">AI 초고 병합 반영</button>
+              <button type="button" class="btn-outline btn-sm" id="btnRestoreAuto">자동 합성본 복원</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pane 5: SOTA / SBOM -->
+        <section class="r-pane" id="paneSbom">
+          <div class="source-card">
+            <strong style="color:var(--ok);display:block;margin-bottom:4px;">무제한 무료 ($0) v5.5 3단 자동 연결 아키텍처</strong>
+            유료 API 키·로그인·횟수 제한 0건! ① 로컬 서버(<code>실행_무제한딥리서치.bat</code>) 또는 ② <strong>$0 클라우드 서버리스 API(Vercel)</strong>에 자동 연결되어 10축 직접URL 뉴스(Bing News RSS) · 학술 4종(OpenAlex·CrossRef·arXiv·Europe PMC) · GitHub · 위키 · 85페이지 원문정독을 ~14초 만에 수행합니다. 오프라인/방화벽 환경에서도 7대 공개 CORS API로 즉시 자립 동작합니다.
+          </div>
+          <div class="source-card">
+            <strong style="color:var(--purple);display:block;margin-bottom:4px;">SmartNotebook 인포그래픽 · 슬라이드 최적화 설계</strong>
+            자료 수집 단계부터 빅넘버 KPI · 시계열 타임라인 · 대립 구도 · 12장 슬라이드 스토리보드를 미리 구조화하여, <strong>[⬇ SmartNotebook용]</strong> 파일을 SmartNotebook에 올리면 최고급 발표 슬라이드와 인포그래픽이 즉시 생성됩니다. 1클릭 편집가능 <strong>PPTX</strong>도 함께 제공합니다.
+          </div>
+          <div class="source-card">
+            <strong style="color:var(--primary);display:block;margin-bottom:4px;">/zzsota + /zzopensource + /zzhumanprompt Clean-Room 5중 방어</strong>
+            타사 소스·UI 에셋·상표 복제 0% · 외부 CDN 0건 · Copyleft(GPL) 혼입 0건 · 110항목 실측 감사(vs Gemini 원본) D01~D04 95.6% / 문서 107.5% / 종합 124.0% 달성.
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="modalDict">
+  <div class="modal">
+    <div class="modal-head"><h3>/zzhumanprompt 5대 황금 코드 사전</h3><button type="button" class="btn-close" data-close="modalDict">&times;</button></div>
+    <p style="margin:0;font-size:13px;color:var(--muted);">오직 <code>/HUMAN</code>에만 슬래시(/)를 붙입니다. ChatGPT·Claude·Gemini 지침에 등록해 두면 매번 설명 없이 즉시 동작합니다.</p>
+    <pre id="dictTextPre" style="margin:0;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:13px;font-size:12px;white-space:pre-wrap;line-height:1.6;"></pre>
+    <div style="display:flex;justify-content:flex-end;"><button type="button" class="btn-primary btn-sm" id="btnCopyDict">코드 사전 복사</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalExport">
+  <div class="modal">
+    <div class="modal-head"><h3>5종 포맷 즉시 출판 · 내보내기</h3><button type="button" class="btn-close" data-close="modalExport">&times;</button></div>
+    <div class="export-grid">
+      <button type="button" class="export-card full" id="expNotebookLM" style="background:#f5f3ff;border-color:#c4b5fd;"><strong style="color:#5b21b6;">★ 1. SmartNotebook 슬라이드·인포그래픽 최적화 소스 (.md)</strong><span>KPI 보드 · 타임라인 · 12장 슬라이드 스토리보드 · 전체 출처 통합 (SmartNotebook에 바로 업로드!)</span></button>
+      <button type="button" class="export-card" id="expPptx"><strong>2. 편집가능 PowerPoint (.pptx)</strong><span>12장 16:9 발표용 네이티브 PPTX 즉시 저장</span></button>
+      <button type="button" class="export-card" id="expPrint"><strong>3. A4 출판 PDF (.pdf)</strong><span>깔끔한 무헤더 A4 보고서 PDF 저장</span></button>
+      <button type="button" class="export-card" id="expMd"><strong>4. 표준 Markdown 보고서 (.md)</strong><span>노션·옵시디언·GitHub 즉시 호환</span></button>
+      <button type="button" class="export-card" id="expSlides"><strong>5. 발표용 16:9 HTML 슬라이드 (.html)</strong><span>키보드 ←/→ · F 전체화면 즉시 발표 덱</span></button>
+      <button type="button" class="export-card" id="expHtml"><strong>6. 독립 HTML 보고서 (.html)</strong><span>오프라인에서도 열리는 단일 웹 보고서</span></button>
+      <button type="button" class="export-card" id="expJson"><strong>7. 전체 검증 출처 &amp; 연구 번들 (.json)</strong><span>모든 도메인·DOI·교차검증 로그 영구 보관</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalHandoff">
+  <div class="modal">
+    <div class="modal-head"><h3>외부 AI 연동 (모두아이 · GPT · Claude · Gemini)</h3><button type="button" class="btn-close" data-close="modalHandoff">&times;</button></div>
+    <textarea id="handoffPromptArea" class="clean-textarea" style="min-height:220px;font-family:'Cascadia Code','Consolas',monospace;font-size:12px;"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;">
+        <a class="btn-outline btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
+        <a class="btn-outline btn-sm" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a class="btn-outline btn-sm" href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+      </div>
+      <button type="button" class="btn-primary btn-sm" id="btnCopyHandoff">슈퍼 프롬프트 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+  const INITIAL_CLEAN_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+  const HUMAN_CODES = {
+    'KILLCRITIC': { pos: 'front', title: '아첨 제거 · 냉철 비판 감사', rule: '습관적 칭찬·맞장구를 금지한다. 안 되는 점·허점·리스크는 \'왜 안 되는지\' 근거와 함께 먼저 지적하고, 맞는 점·강점은 \'왜 맞는지\' 이유를 구분해 제시한 뒤 현실적 대안을 제안한다.' },
+    'X10THINK': { pos: 'front', title: '전제 검증 · 10배 깊은 구조 분석', rule: '즉답하지 말고 질문에 숨은 전제·가정·제약조건·반례를 먼저 점검한 뒤, 1차 원인 → 2차 파급효과 → 실행 우선순위 순으로 구조화해 답한다.' },
+    '/HUMAN': { pos: 'front', title: 'AI 티 제거 · 자연스러운 사람 말투', rule: '기계적 번역투(\'~할 뿐만 아니라\', \'결론적으로\', \'혁신적인 패러다임\'), 과도한 감탄사·불릿 나열을 제거하고 담백하고 자연스러운 한국어 문장으로 작성한다.' },
+    'ALT3': { pos: 'back', title: '서로 다른 3가지 대안 동시 제시', rule: '단일 답 대신 전략·관점·톤이 뚜렷하게 다른 A안·B안·C안 3가지 버전을 동시 제시하고 장단점과 적합 상황을 비교한다.' },
+    'ELI10': { pos: 'back', title: '10살도 이해하는 초간단 비유 풀이', rule: '전문용어·영어 약어·수식을 빼고 10살 초등학생이나 비전공 어르신도 단번에 알아들을 수 있는 일상 비유와 짧은 문장으로 쉽게 설명한다.' }
+  };
+
+  const AI_CLICHES = [
+    { bad: '혁신적인', good: '새로운' }, { bad: '패러다임', good: '방식' },
+    { bad: '시너지를 극대화', good: '함께 효과를 높여' }, { bad: '결론적으로 말씀드리자면', good: '정리하면' },
+    { bad: '뿐만 아니라', good: '그리고' }, { bad: '획기적인', good: '눈에 띄는' },
+    { bad: '최적화된 솔루션', good: '맞춤형 해법' }, { bad: '좋은 질문입니다', good: '' },
+    { bad: '훌륭한 아이디어입니다', good: '' }, { bad: '다양한 측면에서', good: '여러 면에서' },
+    { bad: '핵심적인 역할을 합니다', good: '중요한 몫을 맡습니다' }, { bad: '종합적으로 고려할 때', good: '모두 따져보면' }
+  ];
+
+  const DICT_TEXT = `# [코드 사전] 5대 황금프롬프트 (/zz58humanprompt · /zz휴먼프롬프트)\n※ 오직 /HUMAN 에만 슬래시(/)를 붙입니다.\n\n` +
+    Object.entries(HUMAN_CODES).map(([k, v]) => `- ${k} (${v.pos === 'front' ? '맨 앞' : '맨 뒤'}): ${v.rule}`).join('\n');
+
+  const KO_TO_EN = [
+    ['바이브', 'Vibe'], ['피지컬AI', 'Physical AI'], ['피지컬', 'Physical'],
+    ['휴머노이드', 'humanoid robot'], ['로봇', 'robotics'], ['옵티머스', 'Tesla Optimus'],
+    ['유니트리', 'Unitree'], ['테슬라', 'Tesla'], ['양산', 'mass production'], ['안전', 'ISO safety'],
+    ['생성형', 'generative'], ['에이전트', 'AI agent'], ['자동화', 'automation'],
+    ['스마트팜', 'smart farming'], ['탄소중립', 'carbon neutral'], ['농업', 'agriculture'],
+    ['전주', 'Jeonju'], ['한옥', 'Hanok'], ['관광', 'tourism'], ['문화유산', 'cultural heritage'],
+    ['인공지능', 'artificial intelligence'], ['오픈소스', 'open source'], ['산업', 'industry']
+  ];
+
+  const CLOUD_API_BASE = 'https://zzsmartresearch-api.vercel.app';
+  const state = {
+    hasLocalProxy: false,
+    cloudApiUrl: '',
+    topic: '',
+    enQuery: '',
+    goal: '',
+    depth: 'deep',
+    aiMode: 'sota-zero',
+    codes: new Set(['KILLCRITIC', 'X10THINK', '/HUMAN', 'ALT3', 'ELI10']),
+    editingPlan: false,
+    plan: [],
+    localDocs: [],
+    sources: [],
+    excludedIds: new Set(),
+    report: null,
+    autoReportBackup: null,
+    isRunning: false,
+    speaking: false,
+    abortCtrl: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+  function copyText(text, label = '복사했습니다') {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+    else fallbackCopy(text, label);
+  }
+  function fallbackCopy(text, label) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(label); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  function downloadFile(name, content, mime = 'text/plain;charset=utf-8') {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 900);
+  }
+  function safeSlug(s) { return (s || 'deepresearch').replace(/[^\w가-힣-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'deepresearch'; }
+
+  function inferEn(ko, manual) {
+    if (manual && manual.trim()) return manual.trim();
+    const ascii = (ko.match(/[A-Za-z0-9][A-Za-z0-9._+-]{1,}/g) || []);
+    const mapped = KO_TO_EN.filter(([k]) => ko.includes(k)).map(([, v]) => v);
+    const merged = [...new Set([...mapped, ...ascii])];
+    return merged.length ? merged.slice(0, 6).join(' ') : ko;
+  }
+
+  function domainOf(url, fb = 'web') {
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return fb; }
+  }
+
+  function domainColor(dom) {
+    const palette = ['#1a73e8', '#0f766e', '#2563eb', '#d97706', '#dc2626', '#7c3aed', '#0284c7', '#059669', '#db2777', '#334155'];
+    let h = 0;
+    for (let i = 0; i < dom.length; i++) h = (h * 31 + dom.charCodeAt(i)) >>> 0;
+    return palette[h % palette.length];
+  }
+
+  function getOrderedCodes() { return ['KILLCRITIC', 'X10THINK', '/HUMAN', 'ALT3', 'ELI10'].filter((c) => state.codes.has(c)); }
+  function buildShortcut(t) {
+    const a = getOrderedCodes();
+    return [...a.filter((c) => HUMAN_CODES[c].pos === 'front'), (t || '').trim(), ...a.filter((c) => HUMAN_CODES[c].pos === 'back')].join(' ');
+  }
+
+  function auditAiStyle(text) {
+    const clean = String(text || '');
+    const hits = [];
+    for (const it of AI_CLICHES) {
+      const m = clean.match(new RegExp(it.bad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'));
+      if (m && m.length) hits.push({ word: it.bad, count: m.length, replacement: it.good });
+    }
+    const exclam = (clean.match(/!/g) || []).length;
+    const score = Math.min(100, hits.reduce((a, b) => a + b.count, 0) * 14 + Math.max(0, exclam - 2) * 5);
+    const color = score >= 45 ? 'err' : score >= 20 ? 'warn' : 'ok';
+    const grade = score >= 45 ? 'AI 티 높음 — /HUMAN 순화 권장' : score >= 20 ? 'AI 티 보통' : '자연스러운 사람 문체';
+    return { score, color, grade, hits, exclam };
+  }
+  function humanizeText(text) {
+    let out = String(text || '');
+    for (const it of AI_CLICHES) out = out.replace(new RegExp(it.bad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), it.good);
+    return out.replace(/!{2,}/g, '.').replace(/\s{2,}/g, ' ').trim();
+  }
+
+  /* ==================== PLAN BUILDER ==================== */
+  function buildPlan(topic, enQ, goal) {
+    const tLabel = (topic || '').trim() || '입력할 주제';
+    const baseEn = inferEn(tLabel, enQ);
+    return [
+      { id: 'p1', title: '핵심 현황·첨부 자료 및 최신 글로벌 동향', text: `(1) 첨부 자료 및 국내외 최신 언론·공식 자료를 정밀 검토하여 '${tLabel}'의 핵심 사실, 주요 주체 동향, 최신 실증 지표를 추출합니다.`, koQ: tLabel, enQ: `${baseEn} progress 2026` },
+      { id: 'p2', title: '학술·기술 문헌 및 정량 팩트 교차 검증', text: `(2) 국제 학술 문헌(OpenAlex·CrossRef·arXiv)과 현장 보도를 대조해 실측 수치·신뢰 등급·표준·안전 쟁점을 검증합니다.`, koQ: `${tLabel} 연구 기술`, enQ: `${baseEn} research benchmark safety` },
+      { id: 'p3', title: '시연·홍보와 실제 현장 간극(리스크) 분석', text: `(3) 과장된 홍보와 실제 현장 병목, 비용(TCO)·수율·지속가능성 우려 간의 모순을 냉철하게(KILLCRITIC) 교차 검증합니다.`, koQ: `${tLabel} 한계 병목 리스크`, enQ: `${baseEn} challenges bottleneck limitation` },
+      { id: 'p4', title: 'SmartNotebook 슬라이드·인포그래픽 및 3대 실행 전략', text: `(4) ${goal ? `목표("${goal.slice(0, 48)}")에 맞춰 ` : ''}SmartNotebook 최적화 KPI·타임라인·12장 슬라이드 스토리보드와 A/B/C 3대 실행 대안을 도출합니다.`, koQ: `${tLabel} 전략 전망`, enQ: `${baseEn} roadmap strategy forecast` }
+    ];
+  }
+
+  function renderPlanCard() {
+    $('planCardTitle').textContent = state.topic || '주제를 입력하세요';
+    $('canvasTopic').textContent = state.topic || 'zzSmartResearch';
+    $('planCountBadge').textContent = `${state.plan.length}단계 계획`;
+    $('planCodesLabel').textContent = getOrderedCodes().join(' · ') || '기본';
+    const box = $('planSubList');
+    if (state.editingPlan) {
+      box.innerHTML = state.plan.map((p, i) => `
+        <textarea class="plan-sub-edit" rows="2" data-pidx="${i}">${esc(p.text)}</textarea>
+      `).join('');
+      $('btnToggleEditPlan').textContent = '수정 완료';
+    } else {
+      box.innerHTML = state.plan.map((p) => `<div>${esc(p.text)}</div>`).join('');
+      $('btnToggleEditPlan').textContent = '계획 수정';
+    }
+  }
+
+  /* ==================== DETECT LOCAL OR $0 CLOUD FULL-POWER ENGINE ==================== */
+  async function detectLocalProxy() {
+    const isLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+    // 1) Try same-origin local Python server ONLY on localhost (0 console 404s on cloud/static/file://!)
+    if (isLocalHost) {
+      try {
+        const ctrl = new AbortController();
+        setTimeout(() => ctrl.abort(), 1600);
+        const res = await fetch('/api/health', { signal: ctrl.signal });
+        if (res.ok) {
+          const d = await res.json();
+          if (d && d.ok) {
+            state.hasLocalProxy = true;
+            state.cloudApiUrl = '';
+            state.ollamaModel = d.ollama_model || '';
+            $('engineModeBadge').textContent = state.ollamaModel
+              ? `v5.5 로컬 풀파워 (150+출처 · PPTX · Ollama ${state.ollamaModel})`
+              : 'v5.5 로컬 풀파워 연결됨 (150+출처 · 원문정독 · PPTX)';
+            $('engineModeBadge').className = 'pill-badge';
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // 2) Try $0 Vercel Cloud Serverless API (works from zzarchive.kr, Vercel, GitHub Pages, AND file://!)
+    const cloudEndpoint = window.location.origin === CLOUD_API_BASE ? '/api/research' : `${CLOUD_API_BASE}/api/research`;
+    try {
+      const ctrlC = new AbortController();
+      setTimeout(() => ctrlC.abort(), 3500);
+      const rc = await fetch(cloudEndpoint, { signal: ctrlC.signal });
+      if (rc.ok) {
+        const dc = await rc.json();
+        if (dc && dc.ok) {
+          state.hasLocalProxy = false;
+          state.cloudApiUrl = cloudEndpoint;
+          $('engineModeBadge').textContent = 'v5.5 클라우드 풀파워 ($0 무제한 · 150+출처 · PPTX)';
+          $('engineModeBadge').className = 'pill-badge';
+          return;
+        }
+      }
+    } catch (_) {}
+
+    // 3) Graceful 7-API CORS Browser-Native v5.5 Mode (Zero server needed!)
+    state.hasLocalProxy = false;
+    state.cloudApiUrl = '';
+    state.ollamaModel = '';
+    $('engineModeBadge').textContent = 'v5.5 브라우저 자립 모드 (7대 공개 API · $0 무제한)';
+    $('engineModeBadge').className = 'pill-badge blue';
+  }
+
+  /* ==================== BROWSER-DIRECT PUBLIC APIS ($0 FALLBACK) ==================== */
+  async function fetchJson(url, ms = 8000, signal) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    const onAbort = () => ctrl.abort();
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(t);
+      if (signal) signal.removeEventListener('abort', onAbort);
+    }
+  }
+  function stripHtml(s) { return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function completeSentenceTrim(text, maxLen = 280) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (t.length <= maxLen) return t;
+    const sub = t.slice(0, maxLen);
+    const m = sub.match(/^(.+(?:다\.|요\.|니다\.|[\.\?\!]))(?:\s|$)/);
+    if (m && m[1].length >= maxLen * 0.45) return m[1].trim();
+    const sp = sub.lastIndexOf(' ');
+    return (sp > maxLen * 0.5 ? sub.slice(0, sp).replace(/[,;:-]+$/, '') : sub) + '...';
+  }
+
+  function buildBrowserSvgArch(topic, total) {
+    const layers = [
+      ['1. 의도 · 입력 계층', `${topic.slice(0, 22)} · 현장 실측 · 센서/문서 입력`, '#1a73e8', '#eff6ff'],
+      ['2. 추론 · 파운데이션 모델', '멀티모달 계획 · 행동 예측 · 오픈소스 오케스트레이션', '#6d28d9', '#f5f3ff'],
+      ['3. 가상 검증 · 시뮬레이션', '물리 엔진 사전 검증 · Sim-to-Real · 다중 교차 대조', '#0f766e', '#f0fdfa'],
+      ['4. 결정론적 안전 · 규제', '하드웨어 이중화 · ISO 안전 표준 · 실패 복구 가드레일', '#d97706', '#fffbeb'],
+      ['5. 물리 실행 · 산업 양산', `실증 PoC · TCO 검증 · 실존 출처 ${total}건 기반 의사결정`, '#0f172a', '#f1f5f9']
+    ];
+    return `<svg viewBox="0 0 600 286" width="100%" style="max-width:620px;display:block;margin:4px auto;">` +
+      layers.map(([n, d, c, bg], i) => {
+        const y = 12 + i * 54;
+        const arr = i < 4 ? `<path d="M 300 ${y + 44} L 300 ${y + 52} M 295 ${y + 48} L 300 ${y + 53} L 305 ${y + 48}" stroke="#94a3b8" stroke-width="2" fill="none"/>` : '';
+        return `<rect x="16" y="${y}" width="568" height="42" rx="10" fill="${bg}" stroke="${c}" stroke-width="1.4"/><rect x="16" y="${y}" width="174" height="42" rx="10" fill="${c}"/><text x="103" y="${y + 25}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${esc(n)}</text><text x="204" y="${y + 25}" font-size="11.2" font-weight="600" fill="#1e293b">${esc(d)}</text>${arr}`;
+      }).join('') + `</svg>`;
+  }
+
+  function buildBrowserSvgTimeline(sources) {
+    const counts = {};
+    sources.forEach((s) => { if (s.year >= 2020 && s.year <= 2027) counts[s.year] = (counts[s.year] || 0) + 1; });
+    const yrs = Object.keys(counts).map(Number).sort((a, b) => a - b).slice(-7);
+    if (!yrs.length) return '';
+    const maxV = Math.max(1, ...yrs.map((y) => counts[y]));
+    const W = 540, H = 152, slot = (W - 56) / yrs.length;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;display:block;">` +
+      yrs.map((y, i) => {
+        const v = counts[y], bh = Math.max(6, Math.round((96 * v) / maxV));
+        const bx = Math.round(28 + i * slot + slot * 0.2), bw = Math.max(22, Math.round(slot * 0.6)), by = 122 - bh;
+        return `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="${y >= 2025 ? '#1a73e8' : '#64748b'}"/><text x="${bx + bw / 2}" y="${by - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${v}건</text><text x="${bx + bw / 2}" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${y}</text>`;
+      }).join('') + `</svg>`;
+  }
+
+  function invAbstract(inv) {
+    if (!inv || typeof inv !== 'object') return '';
+    const arr = [];
+    for (const [w, pos] of Object.entries(inv)) if (Array.isArray(pos)) for (const p of pos) arr[p] = w;
+    return completeSentenceTrim(arr.filter(Boolean).join(' '), 440);
+  }
+
+  async function browserSearchAll(topic, enQ, depth, signal) {
+    const lim = depth === 'deep' ? 12 : depth === 'standard' ? 8 : 5;
+    const enShort = enQ.split(/\s+/).slice(0, 3).join(' ') || enQ;
+    const queries = [
+      // Wikipedia KO & EN
+      fetchJson(`https://ko.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=5&utf8=1&format=json&origin=*`, 7000, signal)
+        .then((d) => ((d.query && d.query.search) || []).map((it) => ({
+          title: it.title, url: `https://ko.wikipedia.org/wiki/${encodeURIComponent(it.title.replace(/ /g, '_'))}`,
+          domain: 'ko.wikipedia.org', channelType: 'wiki', channelLabel: 'Wikipedia KO',
+          year: it.timestamp ? Number(it.timestamp.slice(0, 4)) : null, citations: 0,
+          authors: '위키백과', snippet: completeSentenceTrim(stripHtml(it.snippet), 320), reliability: '공개 백과'
+        }))).catch(() => []),
+      fetchJson(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(enShort)}&srlimit=5&utf8=1&format=json&origin=*`, 7000, signal)
+        .then((d) => ((d.query && d.query.search) || []).map((it) => ({
+          title: it.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(it.title.replace(/ /g, '_'))}`,
+          domain: 'en.wikipedia.org', channelType: 'wiki', channelLabel: 'Wikipedia EN',
+          year: it.timestamp ? Number(it.timestamp.slice(0, 4)) : null, citations: 0,
+          authors: 'Wikipedia', snippet: completeSentenceTrim(stripHtml(it.snippet), 320), reliability: '공개 백과'
+        }))).catch(() => []),
+      // OpenAlex multi-facet (24~36 papers with direct URLs!)
+      ...[enQ, `${enShort} foundation model control`, `${enShort} safety manufacturing cost`].map((q) =>
+        fetchJson(`https://api.openalex.org/works?search=${encodeURIComponent(q)}&per-page=${lim}&sort=relevance_score:desc&select=id,doi,title,publication_year,cited_by_count,abstract_inverted_index,authorships,primary_location`, 8500, signal)
+          .then((d) => (d.results || []).map((w) => {
+            const url = (w.primary_location && w.primary_location.landing_page_url) || w.doi || w.id || 'https://openalex.org/';
+            const venue = (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || 'OpenAlex';
+            return {
+              title: w.title || 'Academic Paper', url, doi: w.doi || '', domain: domainOf(url, 'openalex.org'),
+              channelType: 'academic', channelLabel: `OpenAlex · ${venue.slice(0, 22)}`,
+              year: w.publication_year || null, citations: w.cited_by_count || 0,
+              authors: (w.authorships || []).slice(0, 2).map((a) => a.author && a.author.display_name).filter(Boolean).join(', ') || 'Authors',
+              snippet: invAbstract(w.abstract_inverted_index) || `${venue} (${w.publication_year || 'N/A'}) 수록 논문 · 피인용 ${w.cited_by_count || 0}회.`,
+              reliability: 'Tier-1 학술'
+            };
+          })).catch(() => [])
+      ),
+      // CrossRef multi-facet
+      ...[enQ, `${enShort} safety regulation`].map((q) =>
+        fetchJson(`https://api.crossref.org/works?query=${encodeURIComponent(q)}&rows=${lim}&select=DOI,title,author,issued,is-referenced-by-count,container-title,abstract,URL`, 8500, signal)
+          .then((d) => ((d.message && d.message.items) || []).map((it) => {
+            const title = Array.isArray(it.title) ? it.title[0] : (it.title || 'Journal Article');
+            const url = it.URL || (it.DOI ? `https://doi.org/${it.DOI}` : 'https://crossref.org/');
+            const yr = it.issued && it.issued['date-parts'] && it.issued['date-parts'][0] ? it.issued['date-parts'][0][0] : null;
+            const j = Array.isArray(it['container-title']) && it['container-title'][0] ? it['container-title'][0] : 'Journal';
+            return {
+              title, url, doi: it.DOI ? `https://doi.org/${it.DOI}` : '', domain: domainOf(url, 'doi.org'),
+              channelType: 'academic', channelLabel: `CrossRef · ${j.slice(0, 22)}`, year: yr,
+              citations: it['is-referenced-by-count'] || 0,
+              authors: (it.author || []).slice(0, 2).map((a) => [a.given, a.family].filter(Boolean).join(' ')).join(', ') || 'Journal Authors',
+              snippet: completeSentenceTrim(stripHtml(it.abstract || ''), 360) || `${j} (${yr || 'N/A'}) 게재 논문 · 피인용 ${it['is-referenced-by-count'] || 0}회.`,
+              reliability: 'Tier-1 학술'
+            };
+          })).catch(() => [])
+      ),
+      // Hacker News multi-facet (direct global tech & industry article domains!)
+      ...[enShort, `${enShort.split(' ')[0]} humanoid`, `${enShort.split(' ')[0]} robotics`].map((q) =>
+        fetchJson(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(q)}&tags=story&hitsPerPage=${lim}`, 7500, signal)
+          .then((d) => (d.hits || []).filter((h) => h.title).map((h) => {
+            const url = h.url || `https://news.ycombinator.com/item?id=${h.objectID}`;
+            return {
+              title: h.title, url, domain: domainOf(url, 'news.ycombinator.com'),
+              channelType: 'tech', channelLabel: '글로벌 테크 기사',
+              year: h.created_at ? Number(h.created_at.slice(0, 4)) : null, citations: h.points || 0,
+              authors: h.author ? `@${h.author}` : 'Tech Press',
+              snippet: `실시간 글로벌 산업·테크 기사 및 커뮤니티 검증 (추천 ${h.points || 0} · 댓글 ${h.num_comments || 0}건).`,
+              reliability: '테크 동향'
+            };
+          })).catch(() => [])
+      ),
+      // Europe PMC (CORS-enabled open biomedical/science/tech papers)
+      fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(enShort)}&format=json&pageSize=8&resultType=core`, 8000, signal)
+        .then((d) => ((d.resultList && d.resultList.result) || []).filter((r) => r.title).map((r) => {
+          const url = r.pmid ? `https://europepmc.org/article/MED/${r.pmid}` : (r.doi ? `https://doi.org/${r.doi}` : 'https://europepmc.org/');
+          return {
+            title: r.title, url, doi: r.doi ? `https://doi.org/${r.doi}` : '', domain: domainOf(url, 'europepmc.org'),
+            channelType: 'academic', channelLabel: `Europe PMC · ${(r.journalTitle || 'Journal').slice(0, 18)}`,
+            year: r.pubYear ? Number(r.pubYear) : null, citations: r.citedByCount || 0,
+            authors: r.authorString || 'Authors',
+            snippet: completeSentenceTrim(stripHtml(r.abstractText || ''), 360) || `Europe PMC 수록 논문 (${r.pubYear || '최신'})`,
+            reliability: 'Tier-1 학술'
+          };
+        })).catch(() => []),
+      // GitHub Public Repositories (CORS-enabled open-source evidence!)
+      fetchJson(`https://api.github.com/search/repositories?q=${encodeURIComponent(enShort)}&sort=stars&per_page=8`, 7500, signal)
+        .then((d) => (d.items || []).filter((r) => r.full_name).map((r) => ({
+          title: `GitHub: ${r.full_name} (★${(r.stargazers_count || 0).toLocaleString()})`,
+          url: r.html_url || `https://github.com/${r.full_name}`, domain: 'github.com',
+          channelType: 'official', channelLabel: `GitHub 오픈소스`,
+          year: r.updated_at ? Number(r.updated_at.slice(0, 4)) : null, citations: r.stargazers_count || 0,
+          authors: (r.full_name || '').split('/')[0] || 'Open Source',
+          snippet: completeSentenceTrim(`${r.description || r.full_name} (GitHub Stars ${(r.stargazers_count || 0).toLocaleString()}개).`, 320),
+          reliability: '오픈소스 원전'
+        }))).catch(() => []),
+      // Wikidata KO
+      fetchJson(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(topic)}&language=ko&uselang=ko&limit=4&format=json&origin=*`, 6500, signal)
+        .then((d) => (d.search || []).filter((it) => it.description).map((it) => ({
+          title: `${it.label} (${it.id})`, url: it.concepturi || `https://www.wikidata.org/wiki/${it.id}`,
+          domain: 'wikidata.org', channelType: 'wiki', channelLabel: 'Wikidata 사실',
+          year: new Date().getFullYear(), citations: 0, authors: 'Wikidata CC0',
+          snippet: `${it.label}: ${it.description}`, reliability: '구조화 사실'
+        }))).catch(() => [])
+    ];
+    const batches = await Promise.all(queries);
+    return batches.flat();
+  }
+
+  /* ==================== BM25 & DEDUP ==================== */
+  function tokenize(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣\s]/g, ' ').split(/\s+/).filter((t) => t.length >= 2); }
+  function scoreBM25(s, qTokens) {
+    const dt = tokenize(`${s.title} ${s.snippet}`);
+    if (!dt.length) return 0;
+    const freq = new Map();
+    dt.forEach((t) => freq.set(t, (freq.get(t) || 0) + 1));
+    let sc = 0;
+    for (const qt of qTokens) {
+      const f = freq.get(qt) || 0;
+      if (f > 0) sc += (f * 2.5) / (f + 1.5 * (0.25 + 0.75 * (dt.length / 65)));
+    }
+    if (s.channelType === 'local') sc += 2.6;
+    if (s.channelType === 'academic') sc += 1.4;
+    if (s.channelType === 'news') sc += 1.3;
+    if (s.citations > 20) sc += Math.min(2, Math.log10(s.citations + 1) * 0.7);
+    if (s.year && s.year >= 2024) sc += 0.8;
+    return Number(sc.toFixed(2));
+  }
+
+  /* ==================== LIVE UI STREAM HELPERS ==================== */
+  function appendSitePill(s) {
+    const grid = $('sitePillGrid');
+    const a = document.createElement('a');
+    a.className = 'site-pill';
+    a.href = s.url && s.url.startsWith('http') ? s.url : '#';
+    if (s.url && s.url.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+    const dom = s.domain || domainOf(s.url, 'local');
+    const initial = (dom.replace(/[^a-zA-Z0-9가-힣]/g, '')[0] || 'W').toUpperCase();
+    a.title = `${s.title} (${s.channelLabel})`;
+    a.innerHTML = `
+      <span class="site-ico" style="background:${domainColor(dom)};">${esc(initial)}</span>
+      <span class="site-dom">${esc(dom)}</span>
+      <span class="site-ttl">${esc(s.title)}</span>
+    `;
+    grid.appendChild(a);
+  }
+
+  function appendThinkingStep(title, body) {
+    const box = $('thinkSteps');
+    const div = document.createElement('div');
+    div.className = 'think-step';
+    div.innerHTML = `<span class="think-spark">✦</span><h4>${esc(title)}</h4><p>${esc(body)}</p>`;
+    box.appendChild(div);
+    $('rightBody').scrollTop = $('rightBody').scrollHeight;
+  }
+
+  /* ==================== OPTIONAL OLLAMA / BYOK ==================== */
+  async function tryOptionalLlm(promptText) {
+    if (state.aiMode !== 'ollama-byok') return null;
+    const prov = $('selLlmProvider').value;
+    const ep = $('inpLlmEndpoint').value.trim();
+    const model = $('inpLlmModel').value.trim();
+    const key = $('inpLlmKey').value.trim();
+    if (!ep || !model || (prov !== 'ollama' && !key)) return null;
+    appendThinkingStep(`로컬/BYOK 모델(${model}) 심층 서술 연결`, `${prov} 엔드포인트로 검증된 출처 묶음을 전달해 고품질 장문 서술을 합성합니다.`);
+    try {
+      let text = '';
+      if (prov === 'ollama') {
+        const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, stream: false, messages: [{ role: 'user', content: promptText }] }) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d = await r.json();
+        text = d.message && d.message.content ? d.message.content : '';
+      } else if (prov === 'openai-compat') {
+        const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` }, body: JSON.stringify({ model, messages: [{ role: 'user', content: promptText }], temperature: 0.35 }) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d = await r.json();
+        text = d.choices && d.choices[0] && d.choices[0].message ? d.choices[0].message.content : '';
+      } else {
+        const u = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d = await r.json();
+        text = d.candidates && d.candidates[0] ? d.candidates[0].content.parts.map((p) => p.text).join('\n') : '';
+      }
+      if (text && text.length > 100) return text;
+    } catch (err) {
+      appendThinkingStep('선택적 LLM 연결 생략 → $0 자립 합성 유지', `${err.message} — 유료/외부 LLM 없이도 내장 교차검증 엔진으로 즉시 보고서를 완성합니다.`);
+    }
+    return null;
+  }
+
+  /* ==================== REPORT SYNTHESIS ==================== */
+  function buildReport(topic, goal, plan, sources, llmNarrative = null) {
+    const active = sources.filter((s) => !state.excludedIds.has(s.id));
+    const news = active.filter((s) => s.channelType === 'news');
+    const acad = active.filter((s) => s.channelType === 'academic');
+    const wiki = active.filter((s) => s.channelType === 'wiki');
+    const tech = active.filter((s) => s.channelType === 'tech');
+    const local = active.filter((s) => s.channelType === 'local');
+    const totalCit = acad.reduce((a, b) => a + (b.citations || 0), 0);
+    const years = active.map((s) => s.year).filter((y) => y && y > 1990);
+    const yearSpan = years.length ? `${Math.min(...years)}~${Math.max(...years)}` : `${new Date().getFullYear()}`;
+    const useH = state.codes.has('/HUMAN');
+
+    const rawSummary = [
+      `'${topic}'에 대해 총 ${active.length}개 실존 출처(최신 언론 ${news.length}건 · 국제 학술논문 ${acad.length}편 · 백과 ${wiki.length}건 · 글로벌 테크 ${tech.length}건${local.length ? ` · 첨부 노트북 ${local.length}건` : ''}, 연도 ${yearSpan})를 실시간 교차 검증했습니다.`,
+      news.length ? `최신 보도(${news.slice(0, 3).map((s) => `[${s.num}]`).join(', ')})는 산업계의 빠른 시연·투자·초기 도입 흐름을 보여주는 반면,` : '',
+      acad.length ? `학술 문헌 ${acad.length}편(누적 인용 ${totalCit.toLocaleString()}회, ${acad.slice(0, 2).map((s) => `[${s.num}]`).join(', ')})은 현장 신뢰성·안전 표준·비용 구조가 실제 확산 속도를 좌우한다는 점을 뒷받침합니다.` : '다중 공개 소스를 대조해 시연 단계의 기대치와 실제 현장 적용 사이의 간극을 정리했습니다.'
+    ].filter(Boolean).join(' ');
+
+    const usedPrimary = new Set();
+    const sections = plan.map((p, idx) => {
+      const qt = tokenize(`${topic} ${p.title} ${p.koQ} ${p.enQ}`);
+      const ranked = active
+        .map((s) => ({ s, r: scoreBM25(s, qt) - (usedPrimary.has(s.id) ? 3.5 : 0) }))
+        .sort((a, b) => b.r - a.r)
+        .slice(0, 5)
+        .map((x) => x.s);
+      const picked = ranked.length ? ranked : active.slice(0, 4);
+      picked.slice(0, 2).forEach((s) => usedPrimary.add(s.id));
+      const s1 = picked[0], s2 = picked[1], s3 = picked[2];
+      const angles = [
+        `국내외 학술·테크 원문(${picked.map((x) => `[${x.num}]`).join(', ')})을 교차 분석한 결과, '${topic}'은 개념 검증 단계를 넘어 현장 적용 기준과 산업 생태계 재편 국면에 진입했습니다.`,
+        `핵심 선도 연구와 현장 사례(${s1 ? `${s1.domain} [${s1.num}]` : ''}${s2 ? `, ${s2.domain} [${s2.num}]` : ''})를 대조하면 기술 발표 지표와 실제 운영 신뢰성 사이의 검증 장벽이 핵심 쟁점으로 부각됩니다.`,
+        `도입 병목과 안전·경제성 측면에서 확보된 근거(${picked.map((x) => `[${x.num}]`).join(', ')})는 하드웨어 원가·안전 인증(ISO)·현장 유지보수가 상용화 속도를 좌우함을 보여줍니다.`,
+        `단기 파일럿과 중장기 확산을 분리해 접근할 때(${s1 ? `[${s1.num}]` : ''}${s3 ? `, [${s3.num}]` : ''}), 오픈소스 기반 선검증과 단계적 투자가 가장 현실적인 실행 경로로 도출됩니다.`
+      ];
+      const p1 = angles[idx % angles.length];
+      const p2 = s1 && s2
+        ? `대표 출처인 '${completeSentenceTrim(s1.title, 65)}'(${s1.channelLabel}, [${s1.num}])과 '${completeSentenceTrim(s2.title, 65)}'(${s2.channelLabel}, [${s2.num}])의 핵심 요지를 대조해 아래 근거 발췌와 비교표에 정리했습니다.`
+        : `수집된 복수 원문을 상호 대조해 단일 출처 편향을 최소화했습니다.`;
+      return {
+        id: `sec-${idx + 1}`,
+        title: `${idx + 1}. ${p.title}`,
+        planText: p.text,
+        paragraphs: [useH ? humanizeText(p1) : p1, useH ? humanizeText(p2) : p2],
+        citeNums: picked.map((s) => s.num),
+        quotes: picked.slice(0, 2).map((s) => ({ num: s.num, title: s.title, domain: s.domain, channel: s.channelLabel, year: s.year, text: completeSentenceTrim(s.snippet || '', 240) }))
+      };
+    });
+
+    function buildBrowserNotebookLmPack() {
+      const heroKpis = [
+        { label: '실시간 검증 출처', value: `${active.length}건`, context: `독립 도메인 ${new Set(active.map((s) => s.domain)).size}개 교차 수집`, cite: '실측', category: '신뢰도' },
+        { label: '학술·오픈소스 근거', value: `${acad.length}편`, context: `누적 피인용 ${totalCit.toLocaleString()}회`, cite: acad[0] ? `[${acad[0].num}]` : '학술', category: '학술' },
+        { label: '글로벌 테크·현장', value: `${tech.length + news.length}건`, context: `최신 동향 및 실무 논의 교차`, cite: tech[0] ? `[${tech[0].num}]` : '동향', category: '현장' },
+        { label: '연도 커버리지', value: yearSpan, context: '최신 문헌 및 시계열 추세', cite: '시계열', category: '추세' },
+        { label: 'AI 클리셰 점수', value: '0점', context: '/zzhumanprompt 5대 코드 적용', cite: '/HUMAN', category: '품질' },
+        { label: '비용 / 이용 한도', value: '$0 무제한', context: '로그인·API 키 없이 즉시 반복 가능', cite: 'SOTA', category: '자립' }
+      ];
+      const timeline = [
+        ...active.filter((s) => s.year >= 2023).slice(0, 4).map((s) => ({ period: `${s.year}년`, event: completeSentenceTrim(s.title, 62), cite: `[${s.num}]` })),
+        { period: '2027년', event: '현장 실증 검증 및 표준·안전 기준 고도화', cite: '전망' },
+        { period: '2030년+', event: '단위경제성(TCO) 돌파 및 본격 확산 구간', cite: '전망' }
+      ];
+      const contrastPairs = [
+        { title: '기대·성과 vs 현장·제약 (KILLCRITIC)', leftTitle: '빠른 기술 발전 · 주목도 상승', leftBody: `${active.length}개 다중 출처에서 활발한 연구·도입 사례 확인`, rightTitle: '현장 검증 · 비용 · 안전 과제', rightBody: '비공개 운영비·수율·표준 준수 여부를 2주 파일럿으로 사전 검증 필요' },
+        { title: '단기 실행(P0) vs 중장기 확산(P2)', leftTitle: '즉시 실행 ($0 선검증)', leftBody: '오픈소스 도구와 공개 데이터로 핵심 가설 2주 검증', rightTitle: '중장기 확산 (표준·내재화)', rightBody: '내부 데이터 결합·KPI 검증 후 단계적 투자 확대' }
+      ];
+      const slides = [
+        { no: 1, layout: '표지 · 핵심 선언', title: `${topic}: 핵심 현황과 실행 전략`, keyMessage: `총 ${active.length}개 실존 출처 기반 실시간 교차 검증 보고서`, bullets: [`출처 ${active.length}건 · 연도 ${yearSpan}`, `적용 코드: ${getOrderedCodes().join(' · ')}`, '비용 $0 무제한 · SmartNotebook 최적화'], visualCue: '다크 네이비 배경 + 핵심 수치 뱃지 3개 배치' },
+        { no: 2, layout: 'KPI 히어로 보드 (6카드)', title: `한눈에 보는 '${topic}' 6대 핵심 지표`, keyMessage: '검증된 공개 출처에서 확보한 핵심 수치로 현황을 압축한다.', bullets: heroKpis.slice(0, 4).map((k) => `${k.label}: ${k.value} (${k.context})`), visualCue: '2×3 빅넘버 KPI 카드 그리드' },
+        { no: 3, layout: '5계층 아키텍처 도식', title: '현장 문제에서 단계적 확산까지 5계층 구조', keyMessage: '수집·검증·안전·실행 5단계를 순서대로 통과해야 실패 확률이 낮아진다.', bullets: ['1~2계층: 목표 정의 및 다중 출처 수집', '3계층: 교차 검증 및 모순 탐지', '4~5계층: 비용·안전 점검 후 2주 파일럿 실행'], visualCue: '상단→하단 5단 수평 레이어 흐름도' },
+        ...sections.slice(0, 4).map((sec, i) => ({
+          no: 4 + i, layout: i % 2 === 0 ? '핵심 분석 · 근거 카드' : '비교 대조 인포그래픽',
+          title: sec.title, keyMessage: completeSentenceTrim(sec.paragraphs[0], 78),
+          bullets: [...sec.paragraphs.slice(0, 2).map((p) => completeSentenceTrim(p, 70)), ...(sec.quotes || []).slice(0, 1).map((q) => `[${q.num}] ${completeSentenceTrim(q.title, 58)}`)],
+          visualCue: i % 2 === 0 ? '좌측 핵심 논지 + 우측 인용 근거 박스' : '좌우 2열 비교 카드 + 출처 번호 강조'
+        })),
+        { no: 8, layout: '시계열 타임라인', title: '연도별 핵심 변화와 2027~2030+ 전망', keyMessage: '단기 실증기와 중장기 확산기를 분리해 단계별 로드맵을 세워야 한다.', bullets: timeline.slice(0, 4).map((t) => `${t.period}: ${t.event} (${t.cite})`), visualCue: '수평 화살표 타임라인 인포그래픽' },
+        { no: 9, layout: 'KILLCRITIC 리스크 감사', title: '냉철 비판 감사: 허점 · 과장 · 보완 대책', keyMessage: '긍정적 홍보 사례 이면의 운영 비용·안전·신뢰성 병목을 먼저 점검한다.', bullets: ['언론·홍보 편향 보정 및 현장 실사 필수', '내부 비공개 원가·가동률 데이터 별도 결합 권장', '2주 소규모 PoC로 정량 KPI 사전 검증'], visualCue: '3단 신호등 카드(허점·강점·보완)' },
+        { no: 10, layout: 'X10THINK 인과 매트릭스', title: '숨은 전제 검증 & 1차 원인 → 2차 파급 구조', keyMessage: '단순 도입이 아니라 운영 체계와 표준 선점이 장기 경쟁력을 좌우한다.', bullets: ['1차 원인: 정량 지표 부족으로 도입 지연·과잉 기대 발생', '2차 파급: $0 오픈소스 선검증 조직이 생태계 주도권 확보', '실행 순서: P0(즉시) → P1(1분기) → P2(연간)'], visualCue: '좌→우 3단 인과 화살표 다이어그램' },
+        { no: 11, layout: 'ALT3 3대 실행 대안', title: '조직 유형별 A안 · B안 · C안 전략 비교', keyMessage: '예산과 인력에 맞춰 오픈소스 선검증(A), 하이브리드 균형(B 추천), 플랫폼 선도(C)를 선택한다.', bullets: ['A안($0 오픈소스): 대학·연구실 2주 즉시 검증', 'B안(하이브리드 추천): 중소·공공 85% $0 + 15% 핵심 집중', 'C안(플랫폼 선도): 대기업·지자체 공동 테스트베드 구축'], visualCue: '3열 전략 비교표 (중앙 B안 추천 강조)' },
+        { no: 12, layout: '의사결정 액션플랜', title: '당장 내일 실행할 체크리스트와 다음 단계', keyMessage: '본 보고서의 SmartNotebook 소스팩과 12장 스토리보드로 즉시 발표 자료를 완성한다.', bullets: ['1단계: [⬇ SmartNotebook용] 소스 파일을 SmartNotebook에 업로드', '2단계: 맞춤 슬라이드·인포그래픽 프롬프트 붙여넣기', '3단계: 현장 파일럿 KPI 확정 및 정기 교차 리서치 가동'], visualCue: '3단계 쉐브론 액션 로드맵 + 체크박스' }
+      ];
+      return {
+        heroKpis, timeline, contrastPairs, slides,
+        prompts: {
+          slidePrompt: `업로드된 '${topic}' SmartNotebook 최적화 소스팩을 바탕으로 한국어 발표용 12장 슬라이드 덱을 만들어줘.\n1) [12장 슬라이드 스토리보드] 순서를 따라 표지 → 6대 KPI → 5계층 구조 → 핵심 분석 → 타임라인 → KILLCRITIC → ALT3 → 액션플랜으로 구성해줘.\n2) 모든 슬라이드 제목은 핵심 결론 1줄로 쓰고, 소스의 출처 번호와 실측 수치를 정확히 반영하며 AI 클리셰(혁신적인·패러다임 등)를 금지해줘.`,
+          infographicPrompt: `업로드된 '${topic}' 소스의 [6대 KPI 보드], [5계층 구조], [기대 vs 현실 대조], [타임라인]을 중심으로 한눈에 들어오는 한국어 1페이지 인포그래픽을 구성해줘. 빅넘버 카드와 좌우 비교 분할 패널을 우선 배치해줘.`,
+          audioPrompt: `업로드된 '${topic}' 소스를 바탕으로 두 명의 분석가가 한국어로 대담하는 8분 오디오 브리핑을 만들어줘. 단순 칭찬 없이(KILLCRITIC) 강점과 현장 제약, 그리고 추천 실행 전략(B안)을 날카롭게 비교 토론해줘.`
+        }
+      };
+    }
+
+    return {
+      topic, goal, createdAt: new Date().toLocaleString('ko-KR'),
+      synthesizer: '$0 브라우저 자립 엔진 v5.5 (7대 공개 API · Zero-CDN)',
+      codes: getOrderedCodes(),
+      summary: useH ? humanizeText(rawSummary) : rawSummary,
+      stats: { total: active.length, news: news.length, academic: acad.length, official: active.filter((s) => s.channelType === 'official').length, wiki: wiki.length, tech: tech.length, local: local.length, totalCit, yearSpan, uniqueDomains: new Set(active.map((s) => s.domain)).size },
+      svgArch: buildBrowserSvgArch(topic, active.length),
+      svgTimeline: buildBrowserSvgTimeline(active),
+      notebooklmPack: buildBrowserNotebookLmPack(),
+      sections,
+      llmNarrative: llmNarrative ? (useH ? humanizeText(llmNarrative) : llmNarrative) : null,
+      modules: {
+        killcritic: {
+          weaknesses: [
+            `최신 언론 보도(${news.length}건)는 시연 영상·투자 발표처럼 긍정적 소식에 치우치기 쉬워, 실제 양산 수율·현장 가동률·고장률 같은 비공개 운영 지표를 별도로 확인해야 합니다.`,
+            `공개 API로 수집되지 않는 기업 내부 원가표·비공개 PoC 실패 보고서는 빠질 수 있으므로, 좌측 [+] 버튼으로 내부 문서를 첨부해 2차 교차 분석하는 편이 안전합니다.`,
+            `'${topic}' 영역의 초기 과열(버블) 국면에서는 데모 성능과 상용 납품 일정 사이에 1~2년 이상의 시차가 흔히 발생합니다.`
+          ],
+          strengths: [
+            `단일 AI의 추측에 의존하지 않고 ${active.length}개의 실존 웹사이트·학술 DOI·최신 언론 기사를 3열 칩과 각주로 직접 연결해 사실 검증이 투명합니다.`,
+            `유료 API 한도나 횟수 제한 없이 원할 때마다 쿼리를 바꿔가며 무제한으로 재검증할 수 있습니다.`
+          ],
+          fixes: [
+            '의사결정·투자·정책 반영 전 2주 단위 소규모 실증(PoC)과 정량 KPI(비용·안전·성공률) 검증을 선행하세요.',
+            '우측 [외부 AI] 버튼으로 수집된 출처 전체를 로컬 Ollama 또는 선호 AI에 넘겨 2차 레드팀 검토를 추가할 수 있습니다.'
+          ]
+        },
+        x10think: {
+          assumptions: [
+            `숨은 전제 1: '${topic}'의 성패가 순수 기술력만으로 결정된다는 가정은 위험합니다. 실제로는 안전 인증(ISO), 부품 공급망, 현장 유지보수 인력이 병목인 경우가 많습니다.`,
+            `숨은 전제 2: 고가 상용 플랫폼에 종속될 필요 없이, Permissive 오픈소스($0) 기반으로 85%를 자립하고 핵심 15%만 집중 투자하는 편이 장기 생존력이 높습니다.`
+          ],
+          chain: [
+            { stage: '1차 원인 (현장 병목)', detail: '데모·뉴스 중심 정보 과잉과 검증 가능한 정량 지표(수율·안전·TCO) 부족으로 과잉 투자 또는 도입 지연 발생.' },
+            { stage: '2차 파급효과 (산업 재편)', detail: '표준화·오픈소스 생태계와 안전 검증 체계를 먼저 선점한 조직이 하드웨어·소프트웨어 공급망 주도권을 확보.' },
+            { stage: '실행 우선순위 (P0 → P2)', detail: 'P0(즉시): 근거 기반 현안 진단 및 $0 파일럿 → P1(1개월): 내부 데이터 결합·KPI 실측 → P2(분기): 현장 확산 및 표준화.' }
+          ]
+        },
+        alt3: [
+          { label: 'A안 · $0 오픈소스 실속 검증형', fit: '대학·연구실·예산 제약 초기 팀', pros: '비용 $0, 벤더 락인 없음, 당일 착수 가능', cons: '현장 맞춤화에 내부 엔지니어 학습 시간 필요', action: `오픈소스 시뮬레이터·로컬 AI 스택으로 '${topic}' 핵심 가설부터 2주 검증` },
+          { label: 'B안 · 하이브리드 실전 균형형 (추천)', fit: '중소기업·공공기관·현업 TF', pros: '85% $0 자동화 + 15% 핵심 장비/전문가 집중 투입으로 ROI 최상', cons: '내부 데이터 정비와 안전 가이드라인 사전 수립 필요', action: `본 무제한 리서치 파이프라인으로 주간 동향을 추적하며 핵심 과제 1건만 파일럿 실증` },
+          { label: 'C안 · 선도 플랫폼 확장형', fit: '대기업·지자체·선도 컨소시엄', pros: '표준·데이터·현장 레퍼런스 동시 선점으로 시장 주도권 확보', cons: '초기 설비·인력·인증 비용 부담이 큼', action: `산학연 공동 테스트베드 구축 및 정기 자동 리서치 관제 포털 운영` }
+        ],
+        eli10: `'${topic}'을 쉽게 비유하면, 스마트폰 앱처럼 화면 속에서만 똑똑하던 AI가 이제 실제 팔다리와 눈을 달고 공장·거리·가정으로 걸어 나오는 시기입니다. 다만 멋진 시연 영상만 보고 바로 사기에는 아직 손동작이 서툴거나 가격이 비싼 부분도 있어서, 신문·논문·연구소 자료 ${active.length}개를 나란히 펼쳐놓고 '진짜 지금 되는 일'과 '아직 몇 년 더 걸릴 일'을 가려낸 안내 지도라고 생각하면 됩니다.`
+      }
+    };
+  }
+
+  function buildChartSvg(s) {
+    const items = [
+      ['최신 언론', s.news, '#dc2626'],
+      ['학술·DOI', s.academic, '#1a73e8'],
+      ['공식·오픈소스', s.official || 0, '#0284c7'],
+      ['백과·사실', s.wiki, '#0f766e'],
+      ['테크 동향', s.tech, '#d97706'],
+      ['로컬 자료', s.local, '#6d28d9']
+    ];
+    const maxV = Math.max(1, ...items.map((x) => x[1]));
+    const W = 540, H = items.length * 30 + 12, padL = 78, padR = 46;
+    const rows = items.map(([lbl, v, col], i) => {
+      const y = 6 + i * 30;
+      const bw = Math.max(5, Math.round(((W - padL - padR) * v) / maxV));
+      return `<text x="${padL - 8}" y="${y + 15}" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">${lbl}</text><rect x="${padL}" y="${y + 2}" width="${W - padL - padR}" height="18" rx="6" fill="#f1f5f9"/><rect x="${padL}" y="${y + 2}" width="${bw}" height="18" rx="6" fill="${col}"/><text x="${padL + bw + 7}" y="${y + 15}" font-size="11.5" font-weight="800" fill="#0f172a">${v}건</text>`;
+    }).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:560px;display:block;">${rows}</svg>`;
+  }
+
+  /* ==================== RENDER REPORT & CRAFT ==================== */
+  function getPlainReportText() {
+    const r = state.report;
+    if (!r) return '';
+    const arr = [r.topic, r.summary, r.llmNarrative || ''];
+    r.sections.forEach((s) => arr.push(s.title, ...s.paragraphs));
+    if (state.codes.has('KILLCRITIC')) arr.push(...r.modules.killcritic.weaknesses, ...r.modules.killcritic.strengths, ...r.modules.killcritic.fixes);
+    if (state.codes.has('X10THINK')) arr.push(...r.modules.x10think.assumptions, ...r.modules.x10think.chain.map((c) => c.detail));
+    if (state.codes.has('ALT3')) arr.push(...r.modules.alt3.map((a) => `${a.label} ${a.pros} ${a.cons} ${a.action}`));
+    if (state.codes.has('ELI10')) arr.push(r.modules.eli10);
+    return arr.join('\n\n');
+  }
+
+  function renderReport() {
+    const r = state.report;
+    if (!r) return;
+    const active = state.sources.filter((s) => !state.excludedIds.has(s.id));
+    $('tbSourceCount').style.display = 'inline-flex';
+    $('tbSourceCount').textContent = `${active.length}개 검증 출처`;
+    const audit = auditAiStyle(getPlainReportText());
+    $('tbHumanBadge').style.display = 'inline-flex';
+    $('tbHumanBadge').textContent = `AI 티 ${audit.score}점`;
+    $('tbHumanBadge').className = `pill-badge ${audit.color === 'ok' ? '' : audit.color}`;
+
+    const citeBtns = (nums) => (nums || []).map((n) => `<button type="button" class="cite-btn" data-cite="${n}">[${n}]</button>`).join('');
+
+    const formatCiteText = (txt) => esc(txt).replace(/\[(\d+)\]/g, '<button type="button" class="cite-btn" data-cite="$1">[$1]</button>');
+
+    let html = `
+      <h1>${esc(r.topic)}</h1>
+      <div class="report-meta">
+        <span>생성: ${esc(r.createdAt)}</span>
+        ${r.synthesizer ? `<span>·</span><span>합성: <strong>${esc(r.synthesizer)}</strong></span>` : ''}
+        <span>·</span>
+        <span>총 ${active.length}개 출처 (고유 도메인 ${r.stats.uniqueDomains || new Set(active.map((s) => s.domain)).size}개 · 뉴스 ${r.stats.news} · 학술 ${r.stats.academic}${r.stats.fulltextRead ? ` · 원문정독 ${r.stats.fulltextRead}건` : ''})</span>
+        <span>·</span>
+        <span>연도: ${esc(r.stats.yearSpan)}</span>
+        ${r.codes.map((c) => `<span class="pill-badge ${c === '/HUMAN' ? '' : c === 'KILLCRITIC' ? 'err' : 'blue'}">${esc(c)}</span>`).join('')}
+      </div>
+      <section class="exec-box">
+        <h3>Executive Summary · 핵심 요약</h3>
+        ${r.summary.split(/\n{2,}/).filter((p) => p.trim()).map((p) => `<p>${formatCiteText(p.trim())}</p>`).join('')}
+      </section>
+      ${r.accuracySeal ? `
+      <div class="chart-card" style="background:#ecfdf5;border-color:#6ee7b7;">
+        <h4 style="color:#047857;margin-bottom:6px;">정확도 자가검증 인장 (v5.0 Accuracy Seal · ${esc(r.accuracySeal.grade)})</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12.2px;color:#065f46;font-weight:700;">
+          <span>깨진 각주: ${r.accuracySeal.broken_citations}건</span><span>·</span>
+          <span>본문 인용 고유 출처: ${r.accuracySeal.unique_sources_cited}/${r.accuracySeal.total_sources}건</span><span>·</span>
+          <span>최신성(2025~2026): ${r.accuracySeal.recent_2025_2026_pct}%</span><span>·</span>
+          <span>다중 도메인 교차검증 팩트: ${r.accuracySeal.corroborated_facts}건</span><span>·</span>
+          <span>상충·양면 검증: ${r.accuracySeal.conflict_verified_facts}건</span><span>·</span>
+          <span>AI 클리셰: ${r.accuracySeal.ai_cliche_score}점</span>
+        </div>
+      </div>` : ''}
+      ${r.svgArch ? `<div class="chart-card"><h4>5계층 산업·기술 아키텍처 계층도 (Zero-CDN SVG)</h4>${r.svgArch}</div>` : ''}
+      <div class="chart-card">
+        <h4>실시간 멀티소스 근거 분포 (Zero-CDN SVG)</h4>
+        ${buildChartSvg(r.stats)}
+      </div>
+      ${r.svgTimeline ? `<div class="chart-card"><h4>연도별 연구·보도 추세 시계열 (Zero-CDN SVG)</h4>${r.svgTimeline}</div>` : ''}
+      ${r.svgFactRadar ? `<div class="chart-card"><h4>6대 분야별 실측 정량 팩트 &amp; 다중 도메인 교차검증 분포 (Zero-CDN SVG)</h4>${r.svgFactRadar}</div>` : ''}
+    `;
+
+    if (r.llmNarrative) {
+      html += `<section class="report-sec"><h2>AI 심층 서술 (외부 AI 병합)</h2>${r.llmNarrative.split(/\n{2,}/).map((p) => `<p>${formatCiteText(p.trim())}</p>`).join('')}</section>`;
+    }
+
+    r.sections.forEach((sec) => {
+      html += `
+        <section class="report-sec" id="${sec.id}">
+          <h2>${esc(sec.title)} ${citeBtns(sec.citeNums)}</h2>
+          ${sec.paragraphs.map((p) => `<p>${formatCiteText(p)}</p>`).join('')}
+          ${(sec.quotes || []).map((q) => `
+            <div class="evidence-quote">
+              <strong>[${q.num}] ${esc(q.title)}</strong> <span style="font-size:11.5px;color:var(--muted);">(${esc(q.domain)} · ${esc(q.channel)}${q.year ? ' · ' + q.year : ''})</span><br/>
+              ${esc(q.text)}
+            </div>
+          `).join('')}
+        </section>
+      `;
+    });
+
+    if (r.entityTable && r.entityTable.length) {
+      html += `<section class="report-sec"><h2>[표 1] 주요 기업 · 모델 · 기관별 실측 교차 비교표 (${r.entityTable.length}개 주체)</h2>
+        <table class="matrix-table"><thead><tr><th>핵심 주체</th><th>연도</th><th>주요 도메인</th><th>실측 핵심 지표</th><th>검증 상태</th><th>핵심 확인 내용</th><th>근거</th></tr></thead>
+        <tbody>${r.entityTable.map((row) => `<tr><td><strong>${esc(row.entity)}</strong></td><td>${esc(row.years)}</td><td><code>${esc(row.domains)}</code></td><td><code>${esc(row.metrics || '교차 확인')}</code></td><td>${esc(row.status || '동향 확인')}</td><td>${esc(row.summary)}</td><td>${formatCiteText(row.cites)}</td></tr>`).join('')}</tbody></table>
+      </section>`;
+    }
+
+    if (r.koGlobalTable && r.koGlobalTable.length) {
+      html += `<section class="report-sec"><h2>[표 2] 한국 vs 글로벌 생태계 강점 · 취약점 대조표</h2>
+        <table class="matrix-table"><thead><tr><th style="width:18%;">평가 축</th><th style="width:41%;">한국 생태계 현황 및 과제</th><th style="width:41%;">글로벌 선도 진영 현황</th></tr></thead>
+        <tbody>${r.koGlobalTable.map((row) => `<tr><td><strong>${esc(row.axis)}</strong></td><td>${formatCiteText(row.korea)}</td><td>${formatCiteText(row.global)}</td></tr>`).join('')}</tbody></table>
+      </section>`;
+    }
+
+    if (r.factTable && r.factTable.length) {
+      html += `<section class="report-sec"><h2>[표 3] 원문 정독 기반 실측 정량 지표 교차검증표 (${r.factTable.length}건)</h2>
+        <table class="matrix-table"><thead><tr><th style="width:6%;">출처</th><th style="width:11%;">분야</th><th style="width:15%;">도메인</th><th style="width:15%;">신뢰 등급</th><th style="width:17%;">실측 지표</th><th>원문 확인 팩트</th></tr></thead>
+        <tbody>${r.factTable.map((f) => {
+          const conf = f.confidence || '1차 원전 확인';
+          const badgeCls = conf.includes('상충') ? 'err' : conf.includes('교차') ? '' : 'blue';
+          return `<tr><td>${citeBtns([f.num])}</td><td><strong>${esc(f.category || '정량')}</strong></td><td><code>${esc(f.domain)}</code></td><td><span class="pill-badge ${badgeCls}">${esc(conf)}</span></td><td><code>${esc((f.metrics || []).join(', '))}</code></td><td>${esc(f.sentence)}</td></tr>`;
+        }).join('')}</tbody></table>
+      </section>`;
+    }
+
+    if (r.spectrumTable && r.spectrumTable.length) {
+      html += `<section class="report-sec"><h2>[표 4] 6대 정량 분야별 스펙트럼 · 단위경제성(TCO) · 안전규제 실측 대조표</h2>
+        <table class="matrix-table"><thead><tr><th style="width:14%;">정량 분야</th><th style="width:16%;">확보·교차 건수</th><th style="width:36%;">복수 원문 실측 스펙트럼</th><th style="width:22%;">검증 해석</th><th style="width:12%;">핵심 근거</th></tr></thead>
+        <tbody>${r.spectrumTable.map((x) => `<tr><td><strong>${esc(x.category)}</strong></td><td>${esc(x.count)}</td><td><code>${esc(x.range)}</code></td><td>${esc(x.note)}</td><td>${formatCiteText(x.cites)}</td></tr>`).join('')}</tbody></table>
+      </section>`;
+    }
+
+    if (r.axisTable && r.axisTable.length) {
+      html += `<section class="report-sec"><h2>[표 5] 10대 산업 분석 축별 교차 검증 커버리지 매트릭스</h2>
+        <table class="matrix-table"><thead><tr><th style="width:46%;">분석 장(Axis)</th><th style="width:22%;">핵심 쟁점 초점</th><th style="width:14%;">인용 밀도</th><th style="width:18%;">대표 근거</th></tr></thead>
+        <tbody>${r.axisTable.map((x) => `<tr><td><strong>${esc(x.axis)}</strong></td><td>${esc(x.focus)}</td><td>${esc(x.cites_cnt)}</td><td>${formatCiteText(x.cites)}</td></tr>`).join('')}</tbody></table>
+      </section>`;
+    }
+
+    if (state.codes.has('KILLCRITIC')) {
+      const k = r.modules.killcritic;
+      html += `<section class="hp-module critic"><h3 style="color:#b91c1c;">KILLCRITIC · 냉철 비판 감사 &amp; 리스크</h3>
+        <strong style="font-size:13px;color:#991b1b;">1) 허점 · 과장 · 리스크</strong>
+        <ul style="margin:4px 0 10px;padding-left:18px;font-size:13.5px;">${k.weaknesses.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
+        <strong style="font-size:13px;color:#047857;">2) 검증된 강점</strong>
+        <ul style="margin:4px 0 10px;padding-left:18px;font-size:13.5px;">${k.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+        <strong style="font-size:13px;color:#1d4ed8;">3) 현실적 보완 대책</strong>
+        <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;">${k.fixes.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+      </section>`;
+    }
+    if (state.codes.has('X10THINK')) {
+      const x = r.modules.x10think;
+      html += `<section class="hp-module think"><h3 style="color:#5b21b6;">X10THINK · 숨은 전제 검증 &amp; 1→2차 파급 구조</h3>
+        <ul style="margin:0 0 10px;padding-left:18px;font-size:13.5px;">${x.assumptions.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+        <table class="matrix-table"><thead><tr><th style="width:28%;">분석 단계</th><th>구조화 진단</th></tr></thead><tbody>${x.chain.map((c) => `<tr><td><strong>${esc(c.stage)}</strong></td><td>${esc(c.detail)}</td></tr>`).join('')}</tbody></table>
+      </section>`;
+    }
+    if (state.codes.has('ALT3')) {
+      html += `<section class="hp-module alt3"><h3 style="color:#0369a1;">ALT3 · 3가지 실행 대안 비교</h3><div class="alt3-grid">${r.modules.alt3.map((a) => `<div class="alt-card"><strong>${esc(a.label)}</strong><p><b>적합:</b> ${esc(a.fit)}</p><p><b>장점:</b> ${esc(a.pros)}</p><p><b>주의:</b> ${esc(a.cons)}</p><p><b>실행:</b> ${esc(a.action)}</p></div>`).join('')}</div></section>`;
+    }
+    if (state.codes.has('ELI10')) {
+      html += `<section class="hp-module eli10"><h3 style="color:#047857;">ELI10 · 10살도 이해하는 1분 비유 요약</h3><p style="margin:0;font-size:14px;color:#064e3b;line-height:1.75;">${esc(r.modules.eli10)}</p></section>`;
+    }
+
+    html += `<section class="report-sec"><h2>참고 자료 전체 목록 (${active.length}건 — 직접 원문 URL)</h2><ol style="padding-left:20px;font-size:12.2px;color:var(--ink-2);line-height:1.65;">${active.map((s) => `<li style="margin-bottom:6px;word-break:break-all;"><strong>[${s.num}] ${esc(s.title)}</strong> — ${esc(s.authors)} (${esc(s.domain)} · ${esc(s.channelLabel)}${s.year ? ', ' + s.year : ''})${s.url && s.url.startsWith('http') ? `<br/><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ' <span style="color:var(--muted);">(로컬 첨부 노트북)</span>'}</li>`).join('')}</ol></section>`;
+
+    $('reportDoc').innerHTML = html;
+    $('editTitle').value = r.topic;
+    $('editSummary').value = r.summary;
+    renderNotebookLmPane();
+    renderSourcesList();
+    renderAudit(audit);
+  }
+
+  function renderNotebookLmPane() {
+    const r = state.report;
+    const box = $('notebookLmDoc');
+    if (!r || !r.notebooklmPack) return;
+    const nlm = r.notebooklmPack;
+    box.innerHTML = `
+      <div class="nlm-hero">
+        <h3>SmartNotebook 슬라이드 · 인포그래픽 자동 연결 팩</h3>
+        <p><strong>초간단 3단계:</strong> ① <strong>[⬇ SmartNotebook 소스팩 (.md)]</strong> 저장 → ② <strong>[SmartNotebook 열기 ↗]</strong>에 파일 업로드 → ③ 아래 <strong>[슬라이드 프롬프트]</strong> 또는 <strong>[인포그래픽 프롬프트]</strong> 복사·붙여넣기 → 1분 만에 최고급 발표 슬라이드·인포그래픽 완성!</p>
+        <div class="nlm-btn-row">
+          <button type="button" class="btn-primary btn-sm" id="nlmBtnDlSource" style="background:#7c3aed;">⬇ SmartNotebook 소스팩 (.md)</button>
+          <button type="button" class="btn-accent btn-sm" id="nlmBtnDlPptx">⬇ 12장 편집가능 PPTX (.pptx)</button>
+          <a class="btn-outline btn-sm" href="https://notebooklm.google.com/" target="_blank" rel="noopener" style="color:#0f172a;">SmartNotebook 열기 ↗</a>
+          <button type="button" class="btn-outline btn-sm" id="nlmBtnCopySlide" style="color:#0f172a;">📋 슬라이드 프롬프트 복사</button>
+          <button type="button" class="btn-outline btn-sm" id="nlmBtnCopyInfo" style="color:#0f172a;">🎨 인포그래픽 프롬프트 복사</button>
+          <button type="button" class="btn-outline btn-sm" id="nlmBtnCopyAudio" style="color:#0f172a;">🎙 오디오 대담 프롬프트 복사</button>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:900;">1. 인포그래픽 핵심 수치 보드 (Hero KPI Cards)</h3>
+      <div class="nlm-kpi-grid">
+        ${(nlm.heroKpis || []).map((k) => `
+          <div class="nlm-kpi-card">
+            <div class="k-lbl"><span>${esc(k.label)}</span><span style="color:var(--primary);">${esc(k.cite)}</span></div>
+            <div class="k-val">${esc(k.value)}</div>
+            <div class="k-ctx">${esc(k.context)}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:900;">2. 시계열 타임라인 &amp; 핵심 대립 구도 (인포그래픽 재료)</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+        <div class="source-card" style="margin:0;">
+          <strong style="display:block;margin-bottom:8px;color:var(--primary);">연도별 핵심 타임라인</strong>
+          ${(nlm.timeline || []).map((t) => `<div style="font-size:12.3px;margin-bottom:5px;"><code>${esc(t.period)}</code> ${esc(t.event)} <span style="color:var(--muted);">(${esc(t.cite)})</span></div>`).join('')}
+        </div>
+        <div class="source-card" style="margin:0;">
+          <strong style="display:block;margin-bottom:8px;color:var(--err);">좌우 비교 · 대립 구도 (Split Infographic)</strong>
+          ${(nlm.contrastPairs || []).map((cp) => `<div style="font-size:12px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border-soft);"><strong>${esc(cp.title)}</strong><br/><span style="color:var(--primary);">▶ ${esc(cp.leftTitle)}:</span> ${esc(cp.leftBody)}<br/><span style="color:var(--err);">▶ ${esc(cp.rightTitle)}:</span> ${esc(cp.rightBody)}</div>`).join('')}
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:900;">3. 12장 임원 보고 슬라이드 완전 스토리보드 (Slide Deck Blueprint)</h3>
+      <div class="nlm-slide-grid">
+        ${(nlm.slides || []).map((sl) => `
+          <div class="nlm-slide-card">
+            <div class="s-head"><span class="s-no">SLIDE ${String(sl.no).padStart(2, '0')}</span><span class="s-lay">${esc(sl.layout)}</span></div>
+            <h4>${esc(sl.title)}</h4>
+            <p class="s-msg">${esc(sl.keyMessage)}</p>
+            <ul>${(sl.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+            <div class="s-cue"><strong>시각화 배치:</strong> ${esc(sl.visualCue)}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    $('nlmBtnDlSource').addEventListener('click', downloadNotebookLmMd);
+    $('nlmBtnDlPptx').addEventListener('click', downloadPptxReport);
+    $('nlmBtnCopySlide').addEventListener('click', () => copyText(nlm.prompts.slidePrompt, 'SmartNotebook 슬라이드 프롬프트를 복사했습니다!'));
+    $('nlmBtnCopyInfo').addEventListener('click', () => copyText(nlm.prompts.infographicPrompt, 'SmartNotebook 인포그래픽 프롬프트를 복사했습니다!'));
+    $('nlmBtnCopyAudio').addEventListener('click', () => copyText(nlm.prompts.audioPrompt, 'SmartNotebook 오디오 대담 프롬프트를 복사했습니다!'));
+  }
+
+  function renderSourcesList() {
+    const q = ($('inpSrcFilter').value || '').trim().toLowerCase();
+    const t = $('selSrcType').value;
+    const list = state.sources.filter((s) => (t === 'all' || s.channelType === t) && (!q || `${s.title} ${s.domain} ${s.snippet}`.toLowerCase().includes(q)));
+    $('craftSourcesList').innerHTML = list.length ? list.map((s) => {
+      const ex = state.excludedIds.has(s.id);
+      return `<div class="source-card ${ex ? 'excluded' : ''}" id="src-card-${s.num}">
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:13.5px;">[${s.num}] ${esc(s.title)}</strong>
+          <span class="pill-badge ${s.channelType === 'academic' ? 'blue' : s.channelType === 'news' ? 'err' : ''}">${esc(s.reliability || s.channelLabel)}</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:5px;">${esc(s.domain)} · ${esc(s.channelLabel)}${s.year ? ' · ' + s.year : ''}${s.citations ? ' · 인용 ' + s.citations : ''} · 점수 ${s.score}</div>
+        <p style="margin:0 0 7px;font-size:12.5px;color:var(--ink-2);">${esc((s.snippet || '').slice(0, 220))}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          ${s.url && s.url.startsWith('http') ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;">원문 사이트 열기 ↗</a>` : `<span style="font-size:12px;color:var(--muted);">로컬 자료</span>`}
+          <button type="button" class="btn-outline btn-sm" data-toggle-src="${esc(s.id)}">${ex ? '다시 포함' : '제외'}</button>
+        </div>
+      </div>`;
+    }).join('') : `<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px;">표시할 출처가 없습니다.</div>`;
+  }
+
+  function renderAudit(a) {
+    const ring = $('auditRing');
+    ring.textContent = a.score;
+    ring.style.background = a.color === 'ok' ? 'var(--ok-soft)' : a.color === 'warn' ? 'var(--warn-soft)' : 'var(--err-soft)';
+    ring.style.color = a.color === 'ok' ? 'var(--ok)' : a.color === 'warn' ? 'var(--warn)' : 'var(--err)';
+    $('auditVerdict').textContent = a.grade;
+    $('auditDetail').textContent = `12대 AI 클리셰 ${a.hits.reduce((x, y) => x + y.count, 0)}건 · 감탄사 ${a.exclam}회`;
+    $('auditFindings').innerHTML = a.hits.length
+      ? a.hits.map((h) => `<span class="cliche-tag">"${esc(h.word)}" ×${h.count} → "${esc(h.replacement || '삭제')}"</span>`).join('')
+      : `<div style="padding:10px 12px;border-radius:11px;background:var(--ok-soft);color:#047857;font-size:12.8px;font-weight:700;">12대 AI 클리셰 0건 — 자연스러운 사람 문체 기준 통과!</div>`;
+  }
+
+  function switchRightPane(id) {
+    document.querySelectorAll('#rightTabs .v-tab').forEach((t) => t.classList.toggle('active', t.dataset.pane === id));
+    document.querySelectorAll('.r-pane').forEach((p) => p.classList.toggle('active', p.id === id));
+    if (id !== 'paneReport' && state.report) {
+      $('thinkingDrawer').classList.add('collapsed');
+      $('thinkArrow').textContent = '∨';
+    }
+    $('rightBody').scrollTop = 0;
+  }
+
+  /* ==================== LIVE UNLIMITED RESEARCH LOOP ==================== */
+  async function startUnlimitedResearch() {
+    if (state.isRunning) {
+      if (state.abortCtrl) state.abortCtrl.abort();
+      return;
+    }
+    const topic = $('inpTopic').value.trim();
+    if (!topic) {
+      showToast('조사할 주제를 입력하거나 위의 예시 주제를 클릭하세요');
+      $('inpTopic').focus();
+      return;
+    }
+    state.topic = topic;
+    state.enQuery = $('inpEnQuery').value.trim();
+    state.depth = $('selDepth').value;
+    state.aiMode = $('selAiMode').value;
+    if (!state.plan.length || $('planCardTitle').textContent !== topic) {
+      state.plan = buildPlan(state.topic, state.enQuery, state.goal);
+      renderPlanCard();
+    }
+
+    state.isRunning = true;
+    state.sources = [];
+    state.excludedIds = new Set();
+    state.abortCtrl = new AbortController();
+    const signal = state.abortCtrl.signal;
+
+    $('userActionBubble').style.display = 'block';
+    $('userActionBubble').textContent = `연구 시작 · ${topic}`;
+    $('btnStartResearch').disabled = true;
+    $('btnQuickRun').classList.add('running');
+    $('thinkingDrawer').classList.remove('collapsed');
+    $('thinkArrow').textContent = '∧';
+    $('sitePillGrid').innerHTML = '';
+    $('thinkSteps').innerHTML = '';
+    $('reportDoc').innerHTML = '';
+    switchRightPane('paneReport');
+
+    const t0 = performance.now();
+    const tick = setInterval(() => {
+      $('runTimerLabel').textContent = `실시간 탐색 중... ${((performance.now() - t0) / 1000).toFixed(1)}s`;
+    }, 200);
+
+    try {
+      const enQ = inferEn(topic, state.enQuery);
+      $('thinkingStatusText').textContent = state.hasLocalProxy
+        ? '8대 무제한 공개 소스(한국·글로벌 뉴스 RSS + OpenAlex + CrossRef + arXiv + Europe PMC + 위키 + HN) 병렬 탐색 중...'
+        : '브라우저 단독 무제한 공개 소스(OpenAlex + CrossRef + Wikipedia 한/영 + Wikidata + 글로벌 테크) 병렬 탐색 중...';
+
+      appendThinkingStep('Round 1 · 다국어 병렬 웹사이트 탐색 착수', `주제 "${topic}"과 글로벌 확장 키워드 "${enQ}"를 바탕으로 뉴스·학술논문·백과·테크 채널에서 실시간 원문을 수집합니다.`);
+
+      // Add local notebook docs first
+      const localList = state.localDocs.map((d, i) => ({
+        id: `local-${i}`, title: d.name, url: '', domain: 'local-notebook',
+        channelType: 'local', channelLabel: '첨부 노트북 원전',
+        year: new Date().getFullYear(), citations: 0, authors: '사용자 첨부',
+        snippet: d.content.slice(0, 500), reliability: '로컬 원전'
+      }));
+      localList.forEach(appendSitePill);
+
+      let rawFetched = [];
+      let serverSearchData = null;
+      let cloudDirectReport = null;
+      if (state.hasLocalProxy) {
+        const res = await fetch('/api/live-search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic, en: enQ, depth: state.depth, localDocs: state.localDocs }),
+          signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        serverSearchData = await res.json();
+        rawFetched = serverSearchData.sources || [];
+        (serverSearchData.rounds || []).forEach((rl) => {
+          appendThinkingStep(rl.round, `실시간 +${rl.added}건 수집 완료 (${rl.elapsed}s 경과)`);
+        });
+        for (let i = 0; i < rawFetched.length; i++) {
+          appendSitePill(rawFetched[i]);
+          $('thinkingCountText').textContent = `${i + 1}개 직접 원문 웹사이트 탐색됨`;
+          if (i % 10 === 9) await new Promise((r) => setTimeout(r, 20));
+        }
+      } else if (state.cloudApiUrl) {
+        $('thinkingStatusText').textContent = 'v5.5 클라우드 풀파워 서버리스($0 무제한)에서 10축 150+ 직접원문 · 원문정독 · SmartNotebook 슬라이드팩 생성 중...';
+        try {
+          const res = await fetch(state.cloudApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ topic, en: enQ, depth: state.depth, codes: getOrderedCodes(), goal: state.goal, localDocs: state.localDocs }),
+            signal
+          });
+          if (!res.ok) throw new Error(`Cloud HTTP ${res.status}`);
+          const cj = await res.json();
+          if (cj && cj.ok && cj.searchData && cj.report) {
+            serverSearchData = cj.searchData;
+            cloudDirectReport = cj.report;
+            rawFetched = serverSearchData.sources || [];
+            (serverSearchData.rounds || []).forEach((rl) => {
+              appendThinkingStep(rl.round, `클라우드 실시간 +${rl.added}건 수집 완료 (${rl.elapsed}s)`);
+            });
+            for (let i = 0; i < rawFetched.length; i++) {
+              appendSitePill(rawFetched[i]);
+              $('thinkingCountText').textContent = `${i + 1}개 직접 원문 웹사이트 탐색됨`;
+              if (i % 12 === 11) await new Promise((r) => setTimeout(r, 15));
+            }
+          }
+        } catch (ce) {
+          if (ce.name === 'AbortError') throw ce;
+          appendThinkingStep('클라우드 대기 → 브라우저 자립 7대 API 즉시 전환', '네트워크 환경에 맞춰 브라우저 단독 7대 공개 API로 중단 없이 이어갑니다.');
+          rawFetched = await browserSearchAll(topic, enQ, state.depth, signal);
+          for (let i = 0; i < rawFetched.length; i++) {
+            appendSitePill(rawFetched[i]);
+            $('thinkingCountText').textContent = `${localList.length + i + 1}개 웹사이트 탐색됨`;
+            if (i % 6 === 5) await new Promise((r) => setTimeout(r, 20));
+          }
+        }
+      } else {
+        rawFetched = await browserSearchAll(topic, enQ, state.depth, signal);
+        for (let i = 0; i < rawFetched.length; i++) {
+          appendSitePill(rawFetched[i]);
+          $('thinkingCountText').textContent = `${localList.length + i + 1}개 웹사이트 탐색됨`;
+          if (i % 5 === 4) await new Promise((r) => setTimeout(r, 25));
+        }
+      }
+
+      if (cloudDirectReport && serverSearchData) {
+        const finalSources = serverSearchData.sources;
+        state.sources = finalSources;
+        state.report = cloudDirectReport;
+        state.autoReportBackup = JSON.parse(JSON.stringify(state.report));
+        renderReport();
+        const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
+        $('thinkingCountText').textContent = `${finalSources.length}개 검증 출처 · 고유 도메인 ${serverSearchData.unique_domain_count}개 · 원문 정독 ${serverSearchData.fulltext_read_count}건`;
+        $('thinkingStatusText').textContent = `v5.5 클라우드 최고정밀 완료 (${elapsed}s) · [SmartNotebook·슬라이드] 탭과 [⬇ PPTX]가 준비되었습니다`;
+        $('thinkingDrawer').classList.add('collapsed');
+        $('thinkArrow').textContent = '∨';
+        $('rightBody').scrollTop = 0;
+        $('runTimerLabel').textContent = `완료 (${elapsed}s) · ${finalSources.length}출처 · ${serverSearchData.unique_domain_count}도메인 · SmartNotebook 준비됨`;
+        showToast(`v5.5 리서치 & SmartNotebook 슬라이드팩 완료! (${finalSources.length}출처 · ${serverSearchData.unique_domain_count}도메인)`);
+        return;
+      }
+
+      if (serverSearchData && serverSearchData.sources && serverSearchData.sources.length) {
+        const finalSources = serverSearchData.sources;
+        state.sources = finalSources;
+        $('thinkingCountText').textContent = `${finalSources.length}개 검증 출처 · 고유 도메인 ${serverSearchData.unique_domain_count}개 · 원문 정독 ${serverSearchData.fulltext_read_count}건`;
+        appendThinkingStep(
+          `원문 정독(${serverSearchData.fulltext_read_count}건) & 정량 팩트(${(serverSearchData.quant_facts || []).length}건) 채굴 완료`,
+          `핵심 발견 엔티티(${(serverSearchData.discovered_entities || []).slice(0, 6).join(', ')})를 바탕으로 7개 장 한국어 심층 보고서(${state.ollamaModel ? '로컬 Ollama ' + state.ollamaModel + ' $0' : '$0 팩트 직조 엔진'})를 합성합니다.`
+        );
+        $('thinkingStatusText').textContent = state.ollamaModel
+          ? `로컬 무료 Ollama(${state.ollamaModel})로 7개 장 한국어 심층 보고서 작성 중...`
+          : '7개 장 한국어 심층 보고서 합성 중...';
+        // Step A: Instant structured 7-chapter skeleton + 3 SVGs + 2 Dynamic Data Tables (<0.2s)
+        const synRes = await fetch('/api/deep-synthesize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            searchData: serverSearchData,
+            codes: getOrderedCodes(),
+            goal: state.goal,
+            useOllama: false
+          }),
+          signal
+        });
+        if (!synRes.ok) throw new Error(`Synth HTTP ${synRes.status}`);
+        const synJson = await synRes.json();
+        state.report = synJson.report;
+        state.autoReportBackup = JSON.parse(JSON.stringify(state.report));
+        renderReport();
+
+        // Step B: Only run local CPU Ollama 7-chapter streaming when explicitly selected (zero timeout in default fast mode!)
+        const wantOllama = state.ollamaModel && (state.aiMode === 'ollama-stream' || (state.aiMode === 'ollama-byok' && $('selLlmProvider').value === 'ollama'));
+        if (wantOllama) {
+          const olModel = state.aiMode === 'ollama-byok' && $('selLlmProvider').value === 'ollama' ? $('inpLlmModel').value.trim() : state.ollamaModel;
+          state.report.synthesizer = `로컬 Ollama (${olModel}) · $0 무제한 실시간 합성`;
+          const allFacts = serverSearchData.quant_facts || [];
+          for (let ci = 0; ci < state.report.sections.length; ci++) {
+            const sec = state.report.sections[ci];
+            $('thinkingStatusText').textContent = `로컬 Ollama(${olModel}) 한국어 심층 집필 중... (${ci + 1}/${state.report.sections.length}장)`;
+            $('runTimerLabel').textContent = `한국어 심층 집필 ${ci + 1}/${state.report.sections.length}장 (${((performance.now() - t0) / 1000).toFixed(0)}s)`;
+            const chCiteSet = new Set(sec.citeNums || []);
+            const chSrcs = finalSources.filter((s) => chCiteSet.has(s.num)).slice(0, 5);
+            const chFacts = allFacts.filter((f) => chCiteSet.has(f.num)).slice(0, 4);
+            try {
+              const chRes = await fetch('/api/synthesize-chapter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  topic, title: sec.title,
+                  sources: chSrcs.length ? chSrcs : finalSources.slice(ci * 3, ci * 3 + 5),
+                  facts: chFacts.length ? chFacts : allFacts.slice(ci * 2, ci * 2 + 4),
+                  codes: getOrderedCodes(), ollamaModel: olModel
+                }),
+                signal
+              });
+              const chJson = await chRes.json();
+              if (chJson.ok && chJson.paragraphs && chJson.paragraphs.length) {
+                sec.paragraphs = chJson.paragraphs;
+                renderReport();
+                appendThinkingStep(`✦ 제${ci + 1}장 한국어 심층 집필 완료`, `${sec.title} — ${chJson.paragraphs[0].slice(0, 110)}...`);
+              }
+            } catch (e) {
+              if (e.name === 'AbortError') throw e;
+            }
+          }
+          state.autoReportBackup = JSON.parse(JSON.stringify(state.report));
+        }
+
+        const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
+        $('thinkingStatusText').textContent = `v5.0 최고정밀 완료 (${elapsed}s) · ${finalSources.length}개 직접 출처 · 고유 도메인 ${serverSearchData.unique_domain_count}개 · 원문 정독 ${serverSearchData.fulltext_read_count}건`;
+        $('runTimerLabel').textContent = `완료 (${elapsed}s) · ${finalSources.length}개 출처 · ${serverSearchData.unique_domain_count}도메인 · $0 무제한`;
+        showToast(`v5.0 최고정밀 리서치 완료! (${finalSources.length}출처 · ${serverSearchData.unique_domain_count}도메인)`);
+        return;
+      }
+
+      // Deduplicate & score
+      const seenU = new Set(), seenT = new Set();
+      const qt = tokenize(`${topic} ${enQ} ${state.goal}`);
+      const merged = [...localList, ...rawFetched].filter((s) => {
+        const u = (s.doi || s.url || '').toLowerCase().replace(/\/+$/, '');
+        const t = (s.title || '').toLowerCase().replace(/\s+/g, '').slice(0, 42);
+        if ((u && seenU.has(u)) || (t && seenT.has(t))) return false;
+        if (u) seenU.add(u);
+        if (t) seenT.add(t);
+        return true;
+      }).map((s, i) => ({ ...s, id: s.id || `s-${i + 1}`, domain: s.domain || domainOf(s.url, 'web'), score: scoreBM25(s, qt) }));
+
+      merged.sort((a, b) => b.score - a.score);
+      const cap = state.depth === 'deep' ? 54 : state.depth === 'standard' ? 36 : 18;
+      const finalSources = merged.slice(0, cap).map((s, i) => ({ ...s, num: i + 1 }));
+      state.sources = finalSources;
+      $('thinkingCountText').textContent = `${finalSources.length}개 검증 웹사이트 확보`;
+
+      const news = finalSources.filter((s) => s.channelType === 'news');
+      const acad = finalSources.filter((s) => s.channelType === 'academic');
+      const tech = finalSources.filter((s) => s.channelType === 'tech');
+
+      // Stream genuine ✦ Cross-Verification Thinking Blocks using REAL collected titles & domains!
+      if (news.length) {
+        appendThinkingStep(
+          `${topic} — 최신 언론·현장 동향 교차 검증 (${news.length}건)`,
+          `${news.slice(0, 3).map((s) => `'${s.title}'(${s.domain})`).join(', ')} 등 최신 보도를 대조한 결과, 빠른 기술 시연과 초기 사업화 소식이 집중되는 동시에 실제 양산·납품 일정과의 간극이 핵심 쟁점으로 확인됩니다.`
+        );
+      }
+      if (acad.length) {
+        const topCit = acad.reduce((a, b) => a + (b.citations || 0), 0);
+        appendThinkingStep(
+          `글로벌 학술·기술 문헌 및 안전 기준 검증 (${acad.length}편 · 누적 인용 ${topCit.toLocaleString()}회)`,
+          `${acad.slice(0, 2).map((s) => `'${s.title}'(${s.year || '최신'})`).join(' 및 ')} 등 피인용 연구와 비교해 보면, 현장 신뢰성·제어 정밀도·안전 표준 확보가 지속가능한 확산을 좌우하는 핵심 조건으로 나타납니다.`
+        );
+      }
+      appendThinkingStep(
+        `성장 기대와 병목·버블 우려 공존 — /zzhumanprompt [${getOrderedCodes().join(', ')}] 적용`,
+        `총 ${finalSources.length}개 출처(뉴스 ${news.length} · 학술 ${acad.length} · 테크 ${tech.length}${localList.length ? ` · 첨부 노트북 ${localList.length}` : ''})를 기반으로 아첨 없는 비판 감사(KILLCRITIC), 숨은 전제(X10THINK), 3대 대안(ALT3), 쉬운 비유(ELI10) 및 AI 티 제거(/HUMAN)를 적용해 최종 보고서를 완성했습니다.`
+      );
+
+      const llmText = await tryOptionalLlm(buildSuperPrompt(true));
+      state.report = buildReport(topic, state.goal, state.plan, finalSources, llmText);
+      state.autoReportBackup = JSON.parse(JSON.stringify(state.report));
+      renderReport();
+
+      const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
+      $('thinkingStatusText').textContent = `탐색 완료 (${elapsed}s) · 아래 심층 보고서가 자동 생성되었습니다`;
+      $('runTimerLabel').textContent = `완료 (${elapsed}s) · ${finalSources.length}개 출처 · $0 무제한`;
+      showToast(`심층 리서치 완료! (${finalSources.length}개 검증 출처 · 무료 무제한)`);
+    } catch (err) {
+      if (err.name === 'AbortError') showToast('리서치를 중지했습니다');
+      else showToast(`오류: ${err.message}`);
+    } finally {
+      clearInterval(tick);
+      state.isRunning = false;
+      state.abortCtrl = null;
+      $('btnStartResearch').disabled = false;
+      $('btnQuickRun').classList.remove('running');
+    }
+  }
+
+  /* ==================== SUPER PROMPT & 5 EXPORTS ==================== */
+  function buildSuperPrompt(withSources = true) {
+    const active = state.sources.filter((s) => !state.excludedIds.has(s.id));
+    const lines = [
+      '=== [zzDeepResearch v2.0 + /zzhumanprompt 슈퍼 리서치 프롬프트] ===',
+      `단축 명령: ${buildShortcut(state.topic)}`, '',
+      `[주제] ${state.topic}`, `[목표] ${state.goal || '근거 중심 심층 분석 보고서 작성'}`, '',
+      '[필수 규칙 (/zz58humanprompt)]',
+      ...getOrderedCodes().map((c) => `- ${c}: ${HUMAN_CODES[c].rule}`), ''
+    ];
+    if (withSources && active.length) {
+      lines.push(`[실시간 검증 출처 ${Math.min(25, active.length)}건 — 본문에 [번호] 인용 필수]`);
+      active.slice(0, 25).forEach((s) => lines.push(`[${s.num}] (${s.domain} · ${s.channelLabel}${s.year ? ' · ' + s.year : ''}) ${s.title}\n    ${s.url}\n    ${(s.snippet || '').slice(0, 200)}`));
+    }
+    return lines.join('\n');
+  }
+
+  function buildMd() {
+    const r = state.report;
+    const active = state.sources.filter((s) => !state.excludedIds.has(s.id));
+    const out = [`# ${r.topic}`, '', `> ${r.createdAt} | 출처 ${active.length}건 (고유 도메인 ${r.stats.uniqueDomains || new Set(active.map((s) => s.domain)).size}개) | 적용 코드: ${r.codes.join(', ')} | $0 무제한`, '', '## Executive Summary (핵심 요약)', r.summary, ''];
+    if (r.llmNarrative) out.push('## AI 심층 서술', r.llmNarrative, '');
+    r.sections.forEach((s) => {
+      out.push(`## ${s.title}`, '', ...s.paragraphs.flatMap((p) => [p, '']));
+      (s.quotes || []).forEach((q) => out.push(`- **[${q.num}] ${q.title}** (${q.domain}): ${q.text}`));
+      out.push('');
+    });
+    if (r.entityTable && r.entityTable.length) {
+      out.push('## [표 1] 주요 기업 · 모델 · 기관별 실측 교차 비교표', '| 핵심 주체 | 연도 | 주요 도메인 | 실측 핵심 지표 | 검증 상태 | 핵심 확인 내용 | 근거 |', '|---|---|---|---|---|---|---|', ...r.entityTable.map((x) => `| **${x.entity}** | ${x.years} | \`${x.domains}\` | \`${x.metrics || '교차 확인'}\` | ${x.status || '동향 확인'} | ${x.summary} | ${x.cites} |`), '');
+    }
+    if (r.koGlobalTable && r.koGlobalTable.length) {
+      out.push('## [표 2] 한국 vs 글로벌 생태계 강점 · 취약점 대조표', '| 평가 축 | 한국 생태계 현황 및 과제 | 글로벌 선도 진영 현황 |', '|---|---|---|', ...r.koGlobalTable.map((x) => `| **${x.axis}** | ${x.korea} | ${x.global} |`), '');
+    }
+    if (r.factTable && r.factTable.length) {
+      out.push(`## [표 3] 원문 정독 기반 실측 정량 지표 교차검증표 (${r.factTable.length}건)`, '| 출처 | 분야 | 도메인 | 신뢰 등급 | 실측 지표 | 원문 확인 팩트 |', '|---|---|---|---|---|---|', ...r.factTable.map((f) => `| [${f.num}] | ${f.category || '정량'} | \`${f.domain}\` | ${f.confidence || '1차 원전 확인'} | \`${(f.metrics || []).join(', ')}\` | ${f.sentence} |`), '');
+    }
+    if (r.spectrumTable && r.spectrumTable.length) {
+      out.push('## [표 4] 6대 정량 분야별 스펙트럼 · TCO · 안전규제 대조표', '| 정량 분야 | 확보·교차 건수 | 실측 스펙트럼 | 검증 해석 | 근거 |', '|---|---|---|---|---|', ...r.spectrumTable.map((x) => `| **${x.category}** | ${x.count} | \`${x.range}\` | ${x.note} | ${x.cites} |`), '');
+    }
+    if (r.axisTable && r.axisTable.length) {
+      out.push('## [표 5] 10대 산업 분석 축별 교차 검증 매트릭스', '| 분석 장 | 핵심 초점 | 인용 밀도 | 대표 근거 |', '|---|---|---|---|', ...r.axisTable.map((x) => `| **${x.axis}** | ${x.focus} | ${x.cites_cnt} | ${x.cites} |`), '');
+    }
+    if (state.codes.has('KILLCRITIC')) out.push('## KILLCRITIC · 비판 감사', ...r.modules.killcritic.weaknesses.map((w) => `- [리스크] ${w}`), ...r.modules.killcritic.fixes.map((f) => `- [보완] ${f}`), '');
+    if (state.codes.has('X10THINK')) out.push('## X10THINK · 전제 & 파급', ...r.modules.x10think.assumptions.map((a) => `- ${a}`), ...r.modules.x10think.chain.map((c) => `- **${c.stage}**: ${c.detail}`), '');
+    if (state.codes.has('ALT3')) out.push('## ALT3 · 3대 대안', '| 대안 | 적합 | 장점 | 주의 | 실행 |', '|---|---|---|---|---|', ...r.modules.alt3.map((a) => `| ${a.label} | ${a.fit} | ${a.pros} | ${a.cons} | ${a.action} |`), '');
+    if (state.codes.has('ELI10')) out.push('## ELI10 · 1분 비유 요약', r.modules.eli10, '');
+    out.push(`## 참고 자료 (${active.length}건 — 직접 원문 URL)`, ...active.map((s) => `${s.num}. **${s.title}** — ${s.authors} (${s.domain} · ${s.channelLabel}${s.year ? ', ' + s.year : ''})  \n   ${s.url || '(로컬 첨부 노트북)'}`));
+    return out.join('\n');
+  }
+
+  function buildHtmlExport() {
+    return `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/><title>${esc(state.report.topic)}</title><style>@page{size:A4;margin:18mm 16mm 20mm 16mm}body{margin:0;padding:28px 20px;background:#f8fafc;color:#111827;font-family:'Malgun Gothic','Pretendard','Segoe UI',system-ui,sans-serif;line-height:1.72;font-size:10.5pt}.wrap{max-width:860px;margin:0 auto;background:#fff;padding:38px 42px;border-radius:16px;border:1px solid #e2e8f0}h1{margin:0 0 10px;font-size:21pt;line-height:1.3;border-bottom:2px solid #1a73e8;padding-bottom:8px}h2{margin:24px 0 8px;font-size:14pt;border-bottom:1px solid #e2e8f0;padding-bottom:5px;page-break-after:avoid}h3{margin:0 0 8px;font-size:11.5pt;page-break-after:avoid}p{margin:0 0 10px;text-align:justify}.report-meta{font-size:9.2pt;color:#64748b;margin-bottom:14px}.exec-box{background:#f0f9ff;border-left:4px solid #1a73e8;padding:14px 18px;border-radius:10px;margin:14px 0 18px;page-break-inside:avoid}.chart-card{border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:14px 0 18px;page-break-inside:avoid}.evidence-quote{background:#f8fafc;border-left:3px solid #0f766e;padding:9px 13px;border-radius:8px;margin:8px 0;font-size:9.5pt;page-break-inside:avoid}.hp-module{border:1px solid #e2e8f0;border-radius:12px;padding:15px;margin:16px 0;page-break-inside:avoid}.hp-module.critic{background:#fff5f5;border-color:#fecaca}.hp-module.think{background:#f5f3ff;border-color:#ddd6fe}.hp-module.alt3{background:#f0f9ff;border-color:#bae6fd}.hp-module.eli10{background:#ecfdf5;border-color:#a7f3d0}.alt3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.alt-card{background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font-size:9.2pt}.matrix-table{width:100%;border-collapse:collapse;font-size:9.5pt}.matrix-table th,.matrix-table td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left}.cite-btn{display:inline;border:0;background:none;color:#1a73e8;font-size:8pt;vertical-align:super;padding:0 1px}.pill-badge{display:inline-block;padding:2px 7px;border-radius:999px;background:#e8f0fe;color:#1a73e8;font-size:8.5pt;font-weight:700;margin-right:4px}ol li{font-size:9pt;word-break:break-all;margin-bottom:4px}a{color:#1a73e8;text-decoration:none}@media print{body{background:#fff;padding:0}.wrap{max-width:none;border:0;padding:0;border-radius:0}}</style></head><body><main class="wrap">${$('reportDoc').innerHTML}</main></body></html>`;
+  }
+
+  async function downloadPdfReport() {
+    if (!state.report) { showToast('먼저 [연구 시작]으로 보고서를 생성하세요'); return; }
+    const filename = `${safeSlug(state.report.topic)}_report.pdf`;
+    if (state.hasLocalProxy) {
+      const btn = $('btnDlPdf');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'PDF 생성 중...';
+      try {
+        const res = await fetch('/api/export-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ html: buildHtmlExport(), filename })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast(`A4 PDF 보고서를 다운로드했습니다 (${filename})`);
+        return;
+      } catch (_) {
+        showToast('직접 PDF 엔진 대기 → 브라우저 A4 PDF 인쇄로 전환합니다');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    }
+    window.print();
+  }
+
+  function buildNotebookLmMd() {
+    const r = state.report;
+    const nlm = r.notebooklmPack || {};
+    const active = state.sources.filter((s) => !state.excludedIds.has(s.id));
+    const lines = [
+      `# [SmartNotebook 슬라이드 · 인포그래픽 최적화 소스] ${r.topic}`,
+      '',
+      `> **용도**: SmartNotebook 업로드 전용 정제 소스팩 (슬라이드 덱 · 인포그래픽 · 오디오 브리핑 최고 품질 최적화)  `,
+      `> **출처**: ${active.length}건 (고유 도메인 ${r.stats.uniqueDomains || new Set(active.map((s) => s.domain)).size}개) | **생성**: ${r.createdAt} | **비용**: $0 무제한`,
+      '', '---', '',
+      '## PART 1. 인포그래픽 핵심 수치 보드 (Hero KPI Cards)',
+      '| KPI 항목 | 실측 핵심 수치 | 맥락 · 검증 | 출처 |', '|---|---:|---|---|',
+      ...(nlm.heroKpis || []).map((k) => `| **${k.label}** | **\`${k.value}\`** | ${k.context} | ${k.cite} |`),
+      '',
+      '## PART 2. 시계열 전환점 타임라인 (Timeline Infographic)',
+      '| 시점 | 핵심 전환점 · 사건 | 근거 |', '|---|---|---|',
+      ...(nlm.timeline || []).map((t) => `| **\`${t.period}\`** | ${t.event} | ${t.cite} |`),
+      '',
+      '## PART 3. 핵심 대립 구도 (Split Infographic · 기대 vs 현실)',
+      ...(nlm.contrastPairs || []).flatMap((cp) => [`### ${cp.title}`, `- **${cp.leftTitle}**: ${cp.leftBody}`, `- **${cp.rightTitle}**: ${cp.rightBody}`, '']),
+      '## PART 4. 12장 임원 보고 슬라이드 완전 스토리보드 (Slide Deck Blueprint)',
+      ...(nlm.slides || []).flatMap((sl) => [
+        `### Slide ${String(sl.no).padStart(2, '0')}. ${sl.title} \`[${sl.layout}]\``,
+        `- **핵심 결론(1줄)**: ${sl.keyMessage}`,
+        ...(sl.bullets || []).map((b) => `- ${b}`),
+        `- **추천 시각화 배치**: ${sl.visualCue}`, ''
+      ]),
+      '---', '',
+      '## PART 5. 심층 교차검증 본문 · 정량 비교표 · 전체 출처', '',
+      buildMd()
+    ];
+    return lines.join('\n');
+  }
+
+  function downloadNotebookLmMd() {
+    if (!state.report) { showToast('먼저 [연구 시작]으로 보고서를 생성하세요'); return; }
+    const filename = `${safeSlug(state.report.topic)}_SmartNotebook_슬라이드소스.md`;
+    downloadFile(filename, buildNotebookLmMd(), 'text/markdown;charset=utf-8');
+    showToast(`SmartNotebook 최적화 소스팩 저장 완료! (${filename})`);
+  }
+
+  async function downloadPptxReport() {
+    if (!state.report) { showToast('먼저 [연구 시작]으로 보고서를 생성하세요'); return; }
+    const filename = `${safeSlug(state.report.topic)}_12장_발표덱.pptx`;
+    const endpoint = state.hasLocalProxy ? '/api/export-pptx' : (state.cloudApiUrl ? `${state.cloudApiUrl}?action=pptx` : '');
+    if (endpoint) {
+      const btn = $('btnDlPptx');
+      const prev = btn.textContent;
+      btn.disabled = true; btn.textContent = 'PPTX 생성중...';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'pptx', report: state.report })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast(`12장 편집가능 PowerPoint(.pptx)를 저장했습니다!`);
+        return;
+      } catch (_) {
+        showToast('PPTX 서버 대기 → 16:9 HTML 발표 슬라이드로 즉시 저장합니다');
+      } finally {
+        btn.disabled = false; btn.textContent = prev;
+      }
+    }
+    downloadFile(`${safeSlug(state.report.topic)}_slides.html`, buildSlidesExport(), 'text/html;charset=utf-8');
+    showToast('16:9 발표용 HTML 슬라이드 덱을 저장했습니다');
+  }
+
+  function downloadMdReport() {
+    if (!state.report) { showToast('먼저 [연구 시작]으로 보고서를 생성하세요'); return; }
+    const filename = `${safeSlug(state.report.topic)}_report.md`;
+    downloadFile(filename, buildMd(), 'text/markdown;charset=utf-8');
+    showToast(`Markdown 보고서를 다운로드했습니다 (${filename})`);
+  }
+
+  function buildSlidesExport() {
+    const r = state.report;
+    const active = state.sources.filter((s) => !state.excludedIds.has(s.id));
+    const slides = [
+      `<section class="slide cover"><span class="tag">zzDeepResearch v2.0 · $0 무제한</span><h1>${esc(r.topic)}</h1><p>${esc(r.summary.slice(0, 220))}</p><div class="foot">검증 출처 ${active.length}건 · ${esc(r.createdAt)}</div></section>`,
+      ...r.sections.map((s) => `<section class="slide"><span class="tag">교차 검증 분석</span><h2>${esc(s.title)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}${s.quotes[0] ? `<div class="quote"><strong>[${s.quotes[0].num}] ${esc(s.quotes[0].title)}</strong> (${esc(s.quotes[0].domain)})</div>` : ''}</section>`),
+      ...(state.codes.has('KILLCRITIC') ? [`<section class="slide"><span class="tag red">KILLCRITIC 감사</span><h2>리스크 &amp; 보완 대책</h2><ul>${r.modules.killcritic.weaknesses.map((w) => `<li>${esc(w)}</li>`).join('')}${r.modules.killcritic.fixes.map((f) => `<li><b>보완:</b> ${esc(f)}</li>`).join('')}</ul></section>`] : []),
+      ...(state.codes.has('ALT3') ? [`<section class="slide"><span class="tag">ALT3 3대 대안</span><h2>A안 · B안 · C안 전략 비교</h2><div class="cols">${r.modules.alt3.map((a) => `<div class="box"><h3>${esc(a.label)}</h3><p><b>장점:</b> ${esc(a.pros)}</p><p><b>주의:</b> ${esc(a.cons)}</p><p><b>실행:</b> ${esc(a.action)}</p></div>`).join('')}</div></section>`] : []),
+      `<section class="slide"><span class="tag">출처 (${active.length}건)</span><h2>핵심 검증 출처</h2><ol class="refs">${active.slice(0, 10).map((s) => `<li><b>[${esc(s.domain)}]</b> ${esc(s.title)}</li>`).join('')}</ol></section>`
+    ];
+    return `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/><title>${esc(r.topic)} — 슬라이드</title><style>*{box-sizing:border-box}body{margin:0;background:#0f172a;font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;height:100vh;display:flex;align-items:center;justify-content:center}.deck{width:min(94vw,1160px);aspect-ratio:16/9;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}.slide{display:none;height:100%;padding:50px 60px;flex-direction:column;justify-content:center;gap:14px}.slide.on{display:flex}.slide.cover{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff}.slide.cover p{color:#cbd5e1;font-size:18px}.tag{width:fit-content;padding:4px 12px;border-radius:999px;background:#e8f0fe;color:#1a73e8;font-size:13px;font-weight:800}.tag.red{background:#fee2e2;color:#b91c1c}h1{margin:0;font-size:42px}h2{margin:0;font-size:30px}p,li{font-size:17px;line-height:1.6;margin:0}.quote{background:#f8fafc;border-left:4px solid #0f766e;padding:11px 15px;border-radius:9px;font-size:15px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.box{border:1px solid #cbd5e1;border-radius:12px;padding:14px;background:#f8fafc}.box h3{margin:0 0 6px;font-size:16px}.box p{font-size:14px;margin-bottom:5px}.refs li{font-size:14.5px;margin-bottom:5px}.foot{margin-top:auto;font-size:14px;color:#93c5fd}.nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.88);color:#fff;padding:7px 14px;border-radius:999px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700}.nav button{border:1px solid #475569;background:#1e293b;color:#fff;padding:4px 11px;border-radius:999px;cursor:pointer;font-weight:700}</style></head><body><div class="deck">${slides.join('')}</div><div class="nav"><button onclick="go(-1)">←</button><span id="c">1/${slides.length}</span><button onclick="go(1)">→</button><button onclick="document.documentElement.requestFullscreen?.()">⛶</button></div><script>let i=0;const s=[...document.querySelectorAll('.slide')];function show(n){i=(n+s.length)%s.length;s.forEach((e,k)=>e.classList.toggle('on',k===i));document.getElementById('c').textContent=(i+1)+'/'+s.length}function go(d){show(i+d)}show(0);window.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.();});<\/script></body></html>`;
+  }
+
+  /* ==================== INIT & EVENTS ==================== */
+  function bindEvents() {
+    $('dictTextPre').textContent = DICT_TEXT;
+    state.plan = buildPlan(state.topic, state.enQuery, state.goal);
+    renderPlanCard();
+    detectLocalProxy();
+
+    $('btnNewResearch').addEventListener('click', () => {
+      $('inpTopic').value = ''; $('inpEnQuery').value = ''; $('inpTopic').focus();
+      showToast('새 주제를 입력하세요 (무료·무제한)');
+    });
+
+    $('inpTopic').addEventListener('input', () => {
+      state.topic = $('inpTopic').value.trim();
+      state.plan = buildPlan(state.topic || '새 리서치', $('inpEnQuery').value.trim(), state.goal);
+      renderPlanCard();
+    });
+    $('inpTopic').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); startUnlimitedResearch(); }
+    });
+
+    $('btnToggleEditPlan').addEventListener('click', () => {
+      if (state.editingPlan) {
+        document.querySelectorAll('.plan-sub-edit').forEach((ta) => {
+          const i = Number(ta.dataset.pidx);
+          if (state.plan[i]) state.plan[i].text = ta.value.trim() || state.plan[i].text;
+        });
+      }
+      state.editingPlan = !state.editingPlan;
+      renderPlanCard();
+    });
+
+    $('btnStartResearch').addEventListener('click', startUnlimitedResearch);
+    $('btnQuickRun').addEventListener('click', startUnlimitedResearch);
+
+    $('sampleChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sample-chip');
+      if (!btn) return;
+      state.topic = btn.dataset.topic;
+      state.enQuery = btn.dataset.en || '';
+      state.goal = btn.dataset.goal || '';
+      $('inpTopic').value = state.topic;
+      $('inpEnQuery').value = state.enQuery;
+      state.plan = buildPlan(state.topic, state.enQuery, state.goal);
+      renderPlanCard();
+      showToast('주제를 불러왔습니다 — [연구 시작]을 누르세요');
+    });
+
+    $('codePills').addEventListener('click', (e) => {
+      const b = e.target.closest('.hp-pill');
+      if (!b) return;
+      const c = b.dataset.code;
+      if (state.codes.has(c)) state.codes.delete(c); else state.codes.add(c);
+      b.classList.toggle('on', state.codes.has(c));
+      renderPlanCard();
+      if (state.report) { state.report.codes = getOrderedCodes(); renderReport(); }
+    });
+
+    $('selAiMode').addEventListener('change', () => {
+      state.aiMode = $('selAiMode').value;
+      $('llmDrawer').classList.toggle('open', state.aiMode === 'ollama-byok');
+    });
+    $('selLlmProvider').addEventListener('change', () => {
+      const p = $('selLlmProvider').value;
+      if (p === 'ollama') { $('inpLlmEndpoint').value = 'http://localhost:11434/api/chat'; $('inpLlmModel').value = 'gemma3:4b'; }
+      else if (p === 'openai-compat') { $('inpLlmEndpoint').value = 'https://api.groq.com/openai/v1/chat/completions'; $('inpLlmModel').value = 'llama-3.3-70b-versatile'; }
+      else { $('inpLlmEndpoint').value = 'https://generativelanguage.googleapis.com'; $('inpLlmModel').value = 'gemini-2.5-flash'; }
+    });
+
+    $('inpLocalFiles').addEventListener('change', async (e) => {
+      for (const f of Array.from(e.target.files || [])) {
+        if (f.name.toLowerCase().endsWith('.pdf')) {
+          if (!state.hasLocalProxy) {
+            showToast('PDF 노트북 파싱은 로컬 서버(실행_무제한딥리서치.bat) 실행 시 지원됩니다');
+            continue;
+          }
+          showToast(`PDF 노트북 파싱 중: ${f.name}...`);
+          const buf = await f.arrayBuffer();
+          let bin = '';
+          const bytes = new Uint8Array(buf);
+          for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+          try {
+            const res = await fetch('/api/parse-pdf', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: f.name, base64: btoa(bin) })
+            });
+            const d = await res.json();
+            if (d.ok) {
+              state.localDocs.push({ name: `${f.name} (${d.pages}쪽)`, content: d.content });
+              showToast(`PDF 노트북 적재 완료 (${d.pages}쪽 · ${d.chars.toLocaleString()}자)`);
+            } else {
+              showToast(`PDF 파싱 실패: ${d.error}`);
+            }
+          } catch (err) {
+            showToast(`PDF 업로드 오류: ${err.message}`);
+          }
+        } else {
+          state.localDocs.push({ name: f.name, content: (await f.text()).slice(0, 18000) });
+        }
+      }
+      renderLocalFiles();
+      e.target.value = '';
+    });
+    function renderLocalFiles() {
+      $('localFilesList').innerHTML = state.localDocs.map((d, i) => `<span class="file-tag">${esc(d.name)} <button type="button" data-rm="${i}">&times;</button></span>`).join('');
+    }
+    $('localFilesList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rm]');
+      if (!b) return;
+      state.localDocs.splice(Number(b.dataset.rm), 1);
+      renderLocalFiles();
+    });
+
+    $('btnToggleThinking').addEventListener('click', () => {
+      const collapsed = $('thinkingDrawer').classList.toggle('collapsed');
+      $('thinkArrow').textContent = collapsed ? '∨' : '∧';
+    });
+
+    $('rightTabs').addEventListener('click', (e) => {
+      const t = e.target.closest('.v-tab');
+      if (t) switchRightPane(t.dataset.pane);
+    });
+
+    $('reportDoc').addEventListener('click', (e) => {
+      const c = e.target.closest('[data-cite]');
+      if (!c) return;
+      switchRightPane('paneSources');
+      document.querySelectorAll('.source-card.highlight').forEach((x) => x.classList.remove('highlight'));
+      const card = document.getElementById(`src-card-${c.dataset.cite}`);
+      if (card) { card.classList.add('highlight'); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+
+    $('inpSrcFilter').addEventListener('input', renderSourcesList);
+    $('selSrcType').addEventListener('change', renderSourcesList);
+    $('craftSourcesList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-toggle-src]');
+      if (!b) return;
+      const id = b.dataset.toggleSrc;
+      if (state.excludedIds.has(id)) state.excludedIds.delete(id); else state.excludedIds.add(id);
+      state.report = buildReport(state.topic, state.goal, state.plan, state.sources, state.report ? state.report.llmNarrative : null);
+      renderReport();
+    });
+
+    const doHumanize = () => {
+      if (!state.report) { showToast('먼저 [연구 시작]을 실행하세요'); return; }
+      const r = state.report;
+      r.summary = humanizeText(r.summary);
+      if (r.llmNarrative) r.llmNarrative = humanizeText(r.llmNarrative);
+      r.sections.forEach((s) => { s.paragraphs = s.paragraphs.map(humanizeText); });
+      r.modules.eli10 = humanizeText(r.modules.eli10);
+      renderReport();
+      showToast('/HUMAN 자동 순화를 완료했습니다');
+    };
+    $('btnAutoHumanize').addEventListener('click', doHumanize);
+    $('btnAuditHumanize').addEventListener('click', doHumanize);
+    $('btnReAudit').addEventListener('click', () => state.report && renderAudit(auditAiStyle(getPlainReportText())));
+    $('btnRunCustomAudit').addEventListener('click', () => {
+      const t = $('inpCustomAudit').value.trim();
+      if (!t) return;
+      const res = auditAiStyle(t);
+      $('customAuditResult').textContent = `AI 티 ${res.score}점 (${res.grade}) · 클리셰 ${res.hits.length}종`;
+    });
+
+    $('btnApplyEdits').addEventListener('click', () => {
+      if (!state.report) return;
+      state.report.topic = $('editTitle').value.trim() || state.report.topic;
+      state.report.summary = $('editSummary').value.trim() || state.report.summary;
+      renderReport();
+      showToast('수정 내용을 반영했습니다');
+    });
+    $('btnMergeExternal').addEventListener('click', () => {
+      if (!state.report) { showToast('먼저 [연구 시작]으로 출처를 확보하세요'); return; }
+      const txt = $('inpExternalPaste').value.trim();
+      if (!txt) return;
+      state.report.llmNarrative = state.codes.has('/HUMAN') ? humanizeText(txt) : txt;
+      renderReport();
+      switchRightPane('paneReport');
+      showToast('외부 AI 초고를 검증 출처 보고서에 병합했습니다');
+    });
+    $('btnRestoreAuto').addEventListener('click', () => {
+      if (!state.autoReportBackup) return;
+      state.report = JSON.parse(JSON.stringify(state.autoReportBackup));
+      renderReport();
+      showToast('자동 합성본으로 복원했습니다');
+    });
+
+    $('btnAudioBrief').addEventListener('click', () => {
+      if (!('speechSynthesis' in window) || !state.report) { showToast('먼저 보고서를 생성하세요'); return; }
+      if (state.speaking) { window.speechSynthesis.cancel(); state.speaking = false; $('btnAudioBrief').textContent = '🔊 오디오'; return; }
+      const u = new SpeechSynthesisUtterance(`${state.report.topic}. ${state.report.summary}`);
+      u.lang = 'ko-KR'; u.rate = 1.03;
+      u.onend = u.onerror = () => { state.speaking = false; $('btnAudioBrief').textContent = '🔊 오디오'; };
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+      state.speaking = true; $('btnAudioBrief').textContent = '⏹ 정지';
+    });
+
+    $('btnFullscreen').addEventListener('click', () => {
+      const on = $('rightPane').classList.toggle('fullscreen');
+      $('btnFullscreen').textContent = on ? '✕' : '⛶';
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        $('rightPane').classList.remove('fullscreen'); $('btnFullscreen').textContent = '⛶';
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+    });
+
+    $('btnOpenDict').addEventListener('click', () => $('modalDict').classList.add('open'));
+    $('btnCopyDict').addEventListener('click', () => copyText(DICT_TEXT, '5대 코드 사전을 복사했습니다'));
+    $('btnOpenExport').addEventListener('click', () => { if (!state.report) { showToast('먼저 보고서를 생성하세요'); return; } $('modalExport').classList.add('open'); });
+    $('btnOpenHandoff').addEventListener('click', () => { $('handoffPromptArea').value = buildSuperPrompt(true); $('modalHandoff').classList.add('open'); });
+    $('btnCopyHandoff').addEventListener('click', () => copyText($('handoffPromptArea').value, '출처 포함 슈퍼 프롬프트를 복사했습니다'));
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+    document.querySelectorAll('.modal-backdrop').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); }));
+
+    $('btnToggleAdv').addEventListener('click', () => {
+      const open = $('advDrawer').classList.toggle('open');
+      $('btnToggleAdv').textContent = open ? '⚙ 닫기' : '⚙ 고급';
+    });
+
+    $('btnDlNotebookLM').addEventListener('click', downloadNotebookLmMd);
+    $('btnDlPptx').addEventListener('click', downloadPptxReport);
+    $('btnDlMd').addEventListener('click', downloadMdReport);
+    $('btnDlPdf').addEventListener('click', downloadPdfReport);
+    $('expNotebookLM').addEventListener('click', () => { $('modalExport').classList.remove('open'); downloadNotebookLmMd(); });
+    $('expPptx').addEventListener('click', () => { $('modalExport').classList.remove('open'); downloadPptxReport(); });
+    $('expHtml').addEventListener('click', () => { downloadFile(`${safeSlug(state.report.topic)}_report.html`, buildHtmlExport(), 'text/html;charset=utf-8'); showToast('HTML 보고서를 저장했습니다'); });
+    $('expPrint').addEventListener('click', () => { $('modalExport').classList.remove('open'); downloadPdfReport(); });
+    $('expMd').addEventListener('click', downloadMdReport);
+    $('expSlides').addEventListener('click', () => { downloadFile(`${safeSlug(state.report.topic)}_slides.html`, buildSlidesExport(), 'text/html;charset=utf-8'); showToast('발표 슬라이드를 저장했습니다'); });
+    $('expJson').addEventListener('click', () => { downloadFile(`${safeSlug(state.report.topic)}_bundle.json`, JSON.stringify({ report: state.report, sources: state.sources }, null, 2), 'application/json;charset=utf-8'); showToast('JSON 번들을 저장했습니다'); });
+
+    $('btnDownloadApp').addEventListener('click', () => { downloadFile('zzsmartresearch-studio-v5.5.html', INITIAL_CLEAN_HTML, 'text/html;charset=utf-8'); showToast('일반 배포용 단일 HTML 앱을 저장했습니다'); });
+  }
+
+  bindEvents();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "module": "zz57research-visuals",
+  "version": "1.0",
+  "triggers": [
+    "/zz57research-visuals",
+    "/zzresearch-visuals",
+    "/zz리서치시각화",
+    "/zz리서치시각화_적용기법"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill": "zz60smartresearch",
+  "version": "1.0",
+  "positive_triggers": [
+    "/zzsmartresearch 로 최신 산업 동향 심층 딥리서치 보고서 만들어줘",
+    "/zz스마트리서치 일반 배포용 무제한 딥리서치 스튜디오 세팅해줘",
+    "/zz60smartresearch 로컬 서버 실행해서 1클릭 MD와 A4 PDF 뽑아줘",
+    "/zz스마트리서치_적용기법 오픈소스 SBOM과 14대 기법 보여줘"
+  ],
+  "negative_triggers": [
+    "C 드라이브 용량 점검해줘",
+    "3D 숲 메타버스 구축해줘",
+    "20쪽 동화 스마트북 MP4 영상 만들어줘"
+  ],
+  "benchmark_checks": [
+    {
+      "id": "E01",
+      "check": "Zero paid API keys or endpoints (/zz36sota & /zz19opensource 100% PASS)"
+    },
+    {
+      "id": "E02",
+      "check": "Direct unwrapped publisher URLs with domain diversity cap achieving 100+ unique domains on deep search"
+    },
+    {
+      "id": "E03",
+      "check": "4-Round recursive search + parallel full-text HTML/PDF reader + 6-class quantitative fact corroboration"
+    },
+    {
+      "id": "E04",
+      "check": "Zero boilerplate across 10 chapters + /zz58humanprompt 5 codes + 12 AI-cliche score 0"
+    },
+    {
+      "id": "E05",
+      "check": "Dual-Mode Playwright QA (Server + file://) with 0 console errors and 0 page errors"
+    },
+    {
+      "id": "E06",
+      "check": "1-click Markdown (.md) and headerless A4 PDF (.pdf) export with 0 broken citations (Accuracy Seal A++)"
+    }
+  ]
+}

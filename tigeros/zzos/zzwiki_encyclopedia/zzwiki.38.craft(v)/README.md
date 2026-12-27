@@ -54,6 +54,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz38craft(v)\scripts\zzcraft_v_en
 ```
 
 ## 2. 절대 금지선 & 레퍼런스 (Progressive Disclosure)
+- **통합 호출 규약 (`/zzdirect(v)+/zzcraft(v)`)**: 함께 호출 시 단일 통합 코어([scripts/zz_video_unified.py](./scripts/zz_video_unified.py) + `[0039]` 6대 대량생산 팩토리·Modal 렌더팜 `tiger-video-render-farm`)로 정밀 마스터(`craft`)와 고속/다국어 대량 양산(`direct`)을 자동 배합 실행한다.
 - `0.00초` 무드리프트 · 화자라벨 노출 `0건` · BGM `-12dB` 오토더킹 · `0-Tofu` · 3단계 출고(모두아이·AWS·유튜브)
 - 공유 코어 & StateGraph: [references/SHARED_CORE_SPEC.md](./references/SHARED_CORE_SPEC.md) · [references/GRAPH_SPEC.json](./references/GRAPH_SPEC.json)
 - 평가 시험지 & SBOM: [evals/evals.json](./evals/evals.json) · [APPLIED_TECH_SBOM.md](./APPLIED_TECH_SBOM.md)

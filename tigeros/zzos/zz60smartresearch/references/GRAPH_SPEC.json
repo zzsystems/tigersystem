@@ -1,0 +1,42 @@
+{
+  "graph_id": "zz60smartresearch_stategraph_v1",
+  "entry": "step1_plan_and_humanprompt_codes",
+  "nodes": [
+    {
+      "id": "step1_plan_and_humanprompt_codes",
+      "role": "2-Pane Clean-Room UI: editable 4-step research plan, /zz58humanprompt 5-code toggles (KILLCRITIC/X10THINK//HUMAN/ALT3/ELI10), local PDF/MD/TXT notebook attachment"
+    },
+    {
+      "id": "round1_2_multi_channel_search",
+      "role": "10-axis short-query Bing News RSS (KO+EN direct publisher URLs) + GitHub Public API + OpenAlex + CrossRef + arXiv + Europe PMC + HN + Wikimedia (compliant UA)"
+    },
+    {
+      "id": "round3_entity_recursive_expansion",
+      "role": "Automatic entity discovery from Round 1-2 titles/snippets -> 8-axis entity-driven recursive follow-up short queries + Pass 0/1/2 domain diversity cap (100-140+ unique domains)"
+    },
+    {
+      "id": "round4_parallel_fulltext_reader",
+      "role": "Parallel 85-page open-access HTML/PDF full-text reader (BeautifulSoup[MIT] + smart UTF-8/CP949/EUC-KR decoder + PyMuPDF) skipping known paywalls"
+    },
+    {
+      "id": "quant_fact_corroborator",
+      "role": "6-class quantitative fact miner (Investment/Ratio/Shipment/Engineering/TCO/Standard) + multi-domain corroboration & contradiction detection + digest_fact_ko Korean synthesizer"
+    },
+    {
+      "id": "korean_10ch_synthesizer",
+      "role": "Zero-boilerplate 10-chapter Korean consulting prose + 6 dynamic tables + 4 Zero-CDN SVGs + Accuracy Seal A++ integrity audit (0 broken cites, 0 AI cliches)"
+    },
+    {
+      "id": "export_and_dual_mode_publish",
+      "role": "1-click [MD] & headerless A4 [PDF] + standalone HTML + 16:9 HTML slide deck + JSON bundle + clean student single-file app export"
+    }
+  ],
+  "edges": [
+    { "from": "step1_plan_and_humanprompt_codes", "to": "round1_2_multi_channel_search" },
+    { "from": "round1_2_multi_channel_search", "to": "round3_entity_recursive_expansion" },
+    { "from": "round3_entity_recursive_expansion", "to": "round4_parallel_fulltext_reader" },
+    { "from": "round4_parallel_fulltext_reader", "to": "quant_fact_corroborator" },
+    { "from": "quant_fact_corroborator", "to": "korean_10ch_synthesizer" },
+    { "from": "korean_10ch_synthesizer", "to": "export_and_dual_mode_publish" }
+  ]
+}

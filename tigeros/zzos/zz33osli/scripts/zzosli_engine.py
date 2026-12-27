@@ -89,8 +89,9 @@ def main():
     rows = []
 
     for idx, m in enumerate(modules, 1):
+        mod_no = int(str(m.get("no", idx)).lstrip("0") or idx)
         pri, en, ko, tech = m["primary"], m["en"], m["ko"], m["tech"]
-        if not pri.startswith(f"zz{idx:02d}"):
+        if not pri.startswith(f"zz{mod_no:02d}"):
             num_mismatches += 1
         parts_disk = sum(1 for fn in [pri, en, ko, tech] if (ZZOS_DIR / fn / "SKILL.md").exists())
         std_cmd = en if active_std == "numberless_en" else pri
@@ -114,7 +115,7 @@ def main():
         desc_path = en_md_path if (active_std == "numberless_en" and en_md_path.exists()) else pri_md_path
         _, desc = parse_skill_md(desc_path)
         if active_std == "numberless_en":
-            four_str = f"/{en}  (관리 #{idx:02d} /{pri} · /{ko} · /{tech})"
+            four_str = f"/{en}  (관리 #{mod_no:02d} /{pri} · /{ko} · /{tech})"
         else:
             four_str = f"/{pri} · /{en} · /{ko} · /{tech}"
         state = "ON " if std_active else "OFF"
@@ -122,9 +123,9 @@ def main():
             badge = "STD+SOTA" if (shield_req and shield_ok) else ("STD+RO" if not shield_req else "WARN:NO-SOTA")
         else:
             badge = f"DISK{parts_disk}/4"
-        if q and q not in f"{idx:02d} {four_str} {desc}".lower():
+        if q and q not in f"{mod_no:02d} {four_str} {desc}".lower():
             continue
-        rows.append((idx, state, badge, four_str, desc))
+        rows.append((mod_no, state, badge, four_str, desc))
 
     total_m = len(modules)
     std_label = "숫자없는 영문 표준(zz*)" if active_std == "numberless_en" else "번호형(zzNN*)"

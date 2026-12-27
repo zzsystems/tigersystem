@@ -1,0 +1,32 @@
+{
+  "graph_id": "zz61smartnotebook_stategraph_v1",
+  "entry": "ingest_multi_sources",
+  "nodes": [
+    {
+      "id": "ingest_multi_sources",
+      "role": "Ingest /zzsmartresearch output, Markdown (.md), PDF (.pdf), or plain text (.txt) sources cleanly with UTF-8/CP949 decoding"
+    },
+    {
+      "id": "mine_visual_primitives",
+      "role": "Extract verified Big-Number KPIs ($/원/%/대/명/시간), dated timeline milestones (YYYY/YYYY-MM-DD), and opportunity-vs-risk polarity pairs"
+    },
+    {
+      "id": "compose_12slide_storyboard",
+      "role": "Build 12-slide executive storyboard with Korean assertion titles, explicit layout cues, concise cited bullets, and visual placement instructions"
+    },
+    {
+      "id": "render_triple_outputs",
+      "role": "Simultaneously export (1) SmartNotebook optimized source (.md), (2) Zero-CDN interactive infographic HTML board, and (3) 16:9 editable native PowerPoint (.pptx)"
+    },
+    {
+      "id": "generate_prompts_and_audit",
+      "role": "Attach 3 ready-to-paste Korean prompts (Slide/Infographic/Audio) and verify 0 AI cliches (/zz58humanprompt) and 0 paid lock-in"
+    }
+  ],
+  "edges": [
+    { "from": "ingest_multi_sources", "to": "mine_visual_primitives" },
+    { "from": "mine_visual_primitives", "to": "compose_12slide_storyboard" },
+    { "from": "compose_12slide_storyboard", "to": "render_triple_outputs" },
+    { "from": "render_triple_outputs", "to": "generate_prompts_and_audit" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "graph_id": "zz58humanprompt_stategraph_v1",
+  "entry": "parse_codes",
+  "nodes": [
+    {"id": "parse_codes", "role": "Normalize 5 codes (KILLCRITIC, ALT3, X10THINK, ELI10, /HUMAN) and validate placement"},
+    {"id": "compile_prompt", "role": "Inject structured constraints, anti-sycophancy, premise check, and natural Korean rules"},
+    {"id": "audit_ai_tone", "role": "Detect AI clichés, translationese, excessive bullets, and jargon; score human naturalness (0-100)"},
+    {"id": "emit_output", "role": "Output ready-to-paste compiled prompt, custom-instructions dictionary, or rewrite checklist"}
+  ],
+  "edges": [
+    {"from": "parse_codes", "to": "compile_prompt", "condition": "mode == compile"},
+    {"from": "parse_codes", "to": "audit_ai_tone", "condition": "mode == audit"},
+    {"from": "compile_prompt", "to": "emit_output"},
+    {"from": "audit_ai_tone", "to": "emit_output"}
+  ]
+}

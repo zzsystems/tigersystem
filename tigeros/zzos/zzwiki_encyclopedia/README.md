@@ -1,7 +1,7 @@
 # 📚 TigerSYSTEM ZZ-OS 살아있는 백과사전 (`/zzwiki`)
 
 > **공식 관리 엔진**: `ZZ-OS [46]` **`/zz46wiki`** (`= /zzwiki` · `/zz위키` · `/zz위키_적용기법`)  
-> **최근 동기화**: `2026-12-24` · **수록 모듈**: **`55권` (`01 ~ 55`)** · **이중 방어막**: **`52/55`** · **누적 실전 사례**: **`5건`** · **진화 기록**: **`59건`**  
+> **최근 동기화**: `2026-12-27` · **수록 모듈**: **`61권` (`01 ~ 61`)** · **이중 방어막**: **`58/61`** · **누적 실전 사례**: **`5건`** · **진화 기록**: **`65건`**  
 > **공개/비공개 원칙**: 본 백과사전은 누구나 열람·활용할 수 있는 공개 `tigeros/zzos` 전용 지식베이스입니다 *(개인 작업 금고 `zzskills`는 완전 비공개 격리)*.
 
 ---
@@ -32,7 +32,7 @@
 
 ---
 
-## 📖 ZZ-OS 전권 백과사전 총목차 (`01 ~ 55`)
+## 📖 ZZ-OS 전권 백과사전 총목차 (`01 ~ 61`)
 
 ### 1) 코어 인프라 · 작업 오케스트레이션 · 관제 (`01 ~ 21`)
 
@@ -104,7 +104,7 @@
 | # | 백과사전 항목 (클릭 열람) | 4조 1셋트 호출 (영문 · 한글) | 버전 | 누적사례 | 핵심 요약 |
 | :-: | :--- | :--- | :---: | :---: | :--- |
 | `46` | [`/zzwiki.46.wiki`](./zzwiki.46.wiki/README.md) | `/zzwiki` · `/zz위키` | `v1.1` | `1건` | 전 ZZ-OS 모듈 백과사전 자동 동기화·실전 사례 누적·스킬 진화 이력 영구 축적 위키 엔진. (/zz46wiki ... |
-| `47` | [`/zzwiki.47.storybook`](./zzwiki.47.storybook/README.md) | `/zzstorybook` · `/zz스토리북` | `v3.0` | `1건` | Permissive $0 SOTA 10대 화풍·캐릭터 일관성·다국어 낭독 인터랙티브 그림동화책 출판 엔진. (/zz4... |
+| `47` | [`/zzwiki.47.storybook`](./zzwiki.47.storybook/README.md) | `/zzstorybook` · `/zz스토리북` | `v3.0` | `1건` | Permissive $0 SOTA 3단계 스토리북 웹앱(모두아이·GPT·Claude·Gemini·/zzhumanpro... |
 | `48` | [`/zzwiki.48.awsupload`](./zzwiki.48.awsupload/README.md) | `/zzawsupload` · `/zz아마존업로드` | `v1.0` | `1건` | 신규 웹앱·콘텐츠 자동 채번·1280x720 3D 썸네일·AWS S3/CloudFront(zzarchive.kr) 원... |
 | `49` | [`/zzwiki.49.3dmetaverse`](./zzwiki.49.3dmetaverse/README.md) | `/zz3dmetaverse` · `/zz3d메타버스` | `v1.0` | `0건` | 7단계 단체미션·20캐릭터·10공간 실시간 3D 숲 메타버스 구축·Playwright 검증·AWS 배포 엔진. (/z... |
 | `50` | [`/zzwiki.50.skillcreator`](./zzwiki.50.skillcreator/README.md) | `/zzskillcreator` · `/zz스킬생성기` | `v1.0` | `0건` | TigerOS v3.0 스킬 생성·REA 추출·재정비·예산 다이어트·Eval/트리거 검증·Dual-Display 공장... |
@@ -113,6 +113,12 @@
 | `53` | [`/zzwiki.53.tigerbot`](./zzwiki.53.tigerbot/README.md) | `/zztigerbot` · `/zz타이거봇` | `v1.0` | `0건` | /zzllm·/zzagy 브라우저 로봇팔·웹앱 0-에러 QA·A3/A4 PDF·Direct 실시간 캔버스 MP4 녹화... |
 | `54` | [`/zzwiki.54.latest`](./zzwiki.54.latest/README.md) | `/zzlatest` · `/zz최신콘텐츠` | `v1.0` | `0건` | 유튜브·GitHub·HuggingFace·arXiv 실시간 최신 SOTA 기법·오픈소스 탐색·자산원장 업그레이드 레이... |
 | `55` | [`/zzwiki.55.gamechanger`](./zzwiki.55.gamechanger/README.md) | `/zzgamechanger` · `/zz게임체인저` | `v1.0` | `0건` | REA·CADCraft·SOLIDCraft·ARTCraft 등 기존 질서를 무너뜨리는 게임체인저 저력을 $0 SOTA... |
+| `56` | [`/zzwiki.56.asd-ste100`](./zzwiki.56.asd-ste100/README.md) | `/zzasd-ste100` · `/zz정비매뉴얼` | `v1.0` | `0건` | 안드레 카파시 ASD-STE100(80% 규칙) 무군더더기 AI 설명·실시간 정량 감사/정제·4단계 설명 사다리·Ti... |
+| `57` | [`/zzwiki.57.research-visuals`](./zzwiki.57.research-visuals/README.md) | `/zzresearch-visuals` · `/zz리서치시각화` | `v1.0` | `0건` | Google Gemini research-visuals $0 Clean-Room 3-Track(2x HTML/SVG ... |
+| `58` | [`/zzwiki.58.humanprompt`](./zzwiki.58.humanprompt/README.md) | `/zzhumanprompt` · `/zz휴먼프롬프트` | `v1.0` | `0건` | 상위 10% 5대 프롬프트 코드(KILLCRITIC·ALT3·X10THINK·ELI10·/HUMAN) 컴파일·코드사전... |
+| `59` | [`/zzwiki.59.smartbook`](./zzwiki.59.smartbook/README.md) | `/zzsmartbook` · `/zz스마트북` | `v1.0` | `0건` | 실사 0중복·사전승인·33배 초고속 WebCodecs MP4·한영실음성·낮은첼로 BGM 범용 스마트북 엔진. (/zz... |
+| `60` | [`/zzwiki.60.smartresearch`](./zzwiki.60.smartresearch/README.md) | `/zzsmartresearch` · `/zz스마트리서치` | `v1.0` | `0건` | $0 무제한 10축 150+직접URL·100+도메인·원문정독·A++교차검증·1클릭 MD/PDF 딥리서치 스튜디오. (... |
+| `61` | [`/zzwiki.61.smartnotebook`](./zzwiki.61.smartnotebook/README.md) | `/zzsmartnotebook` · `/zz스마트노트북` | `v1.0` | `0건` | $0 Clean-Room 멀티소스 지식 노트북·6대 KPI 인포그래픽·12장 편집가능 PPTX·오디오 대담 통합 변환... |
 
 ---
 

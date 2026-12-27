@@ -1,0 +1,31 @@
+{
+  "module": "zz56asd-ste100",
+  "version": "2.0",
+  "triggers": ["/zz56asd-ste100", "/zzasd-ste100", "/zz정비매뉴얼", "/zz정비매뉴얼_적용기법"],
+  "evals": [
+    {
+      "id": "E01",
+      "name": "CLI 기본 가이드 및 5단계 표준 출력",
+      "cmd": "python scripts/zzasd_ste100_engine.py",
+      "expect_contains": ["ASD-STE100", "Stage 1", "Stage 5"]
+    },
+    {
+      "id": "E02",
+      "name": "한국어 장문 80% 정제 및 숫자 100% 보존",
+      "cmd": "python scripts/zzasd_ste100_engine.py rewrite --text \"매우 다양한 지표가 개선되어지고 있으며, 매출이 18% 증가한 것으로 판단됩니다.\"",
+      "expect_contains": ["18%", "숫자 보존율: 100.0%"]
+    },
+    {
+      "id": "E03",
+      "name": "신기술 1단계 해체 및 FULL 게이트 판정",
+      "cmd": "python scripts/zzasd_ste100_engine.py dissect --title \"테스트\" --problem \"느리다.\" --mechanism \"규칙 적용.\" --metric \"33자에서 21자로 단축.\" --constraint \"딱딱함.\" --oss \"Python 3 stdlib MIT ($0)\"",
+      "expect_contains": ["FULL", "STE100"]
+    },
+    {
+      "id": "E04",
+      "name": "카파시 4단계 설명 사다리 라우팅",
+      "cmd": "python scripts/zzasd_ste100_engine.py ladder --topic \"트랜스포머\" --complexity high",
+      "expect_contains": ["L1", "L2", "L3"]
+    }
+  ]
+}

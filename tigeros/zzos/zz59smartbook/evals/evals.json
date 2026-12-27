@@ -1,0 +1,37 @@
+{
+  "skill": "zz59smartbook",
+  "version": "1.0",
+  "positive_triggers": [
+    "/zzsmartbook 으로 20쪽 실사 스마트북 만들어줘",
+    "/zz스마트북 초고속 WebCodecs MP4 엔진으로 새 프로젝트 세팅해줘",
+    "중복 이미지 0건·사전 승인·한영 실음성·낮은 첼로 BGM 스마트북 웹앱 생성해줘",
+    "/zz스마트북_적용기법 오픈소스 SBOM 보여줘"
+  ],
+  "negative_triggers": [
+    "C 드라이브 용량 점검해줘",
+    "HWPX 공문서 조판해줘",
+    "3D 프린터 STL 모델링 해줘"
+  ],
+  "benchmark_checks": [
+    {
+      "id": "E01",
+      "check": "Zero case data bloat (no hardcoded Jeonju/Imsil scenes or multi-MB embedded base64 photos)"
+    },
+    {
+      "id": "E02",
+      "check": "All 16 verified techniques documented in DETAIL_GUIDE.md and active in universal webapp"
+    },
+    {
+      "id": "E03",
+      "check": "MIT mp4-muxer@5.2.2 + WebCodecs VideoEncoder/AudioEncoder + Low Cello DSP embedded with 0 CDN"
+    },
+    {
+      "id": "E04",
+      "check": "Step 2 mandatory pre-approval gate with Keep/Replace checkboxes preserved"
+    },
+    {
+      "id": "E05",
+      "check": "Zero paid API keys or endpoints (/zz19opensource & /zz36sota 100% PASS)"
+    }
+  ]
+}
