@@ -1,6 +1,6 @@
 # /zz08diet (=zzdiet · zz다이어트) — 상세 매뉴얼 & 원본 스펙 (Progressive Disclosure)
 
-# /zz08diet (= /zzdiet · /zz다이어트) — 100% 토씨 무손실 원문 저장 · 리듬 유지 · 화면 경량화 (`v2.1`)
+# /zz08diet (= /zzdiet · /zz다이어트) — 100% 토씨 무손실 원문 저장 · `/compact` 이중 다이어트 · 리듬 유지 (`v3.0`)
 
 > **공식 3벌식 호출 표준 (완전 고정)**:
 > - **번호형 (원본 본체)**: **`/zz08diet`**
@@ -36,12 +36,16 @@ python "<본_스킬폴더>\scripts\zzdiet_engine.py" --dir "<현재_작업폴더
 
 ---
 
-## 2. 실제 화면 길이 축소 & 복원 안내 (실행 직후 필수 브리핑)
+## 2. Double-Diet `/compact` 통합 경량화 & 복원 안내 (실행 직후 필수 브리핑)
 1. **저장 완료 링크 3종**(`FULL.md`, `FULL.html`, `HANDOFF.md`)과 **최근 N단계 핵심 리듬 요약**을 간결하게 브리핑한다.
-2. **화면 길이 축소 2가지 방법**을 즉시 제공한다:
-   - **① 현재 창 유지 경량화**: 입력창에 **`/compact`** 실행으로 AI 문맥 즉시 압축
-   - **② 완전 0줄 새 창 진입 (글씨 깨짐·버벅임 근본 해결)**: 출력된 `agy "핸드오프 파일 읽고 이어 진행..."` 1줄 실행(또는 외부 터미널에서 `zzdiet_engine.py --fresh`) → 스크롤 0줄 초경량 화면 + 최근 N단계 리듬 100% 승계
-3. **원래 화면 복원 안내**: 줄어든 화면이 불편하면 언제든 **`/zz09restore`** (`=/zzrestore` · `/zz복원`) 또는 **`/resume <원본_대화_ID>`**로 다이어트 전 원래 화면 그대로 100% 복원 가능함을 안내한다.
+2. **맞춤 `/compact` 자동 생성 + 클립보드 자동 복사 (`v3.0` 핵심 고도화)**:
+   - 엔진이 방금 저장된 `FULL.md` · `HANDOFF.md` · 원본 대화 ID(`/resume <ID>`) · 유지 포커스(`--compact-focus`)를 결합한 **1줄 `/compact ...` 명령어**를 자동 조립하고 Windows Unicode 클립보드(`CF_UNICODETEXT`)에 자동 복사한다 (`--no-copy`로 비활성화 가능).
+   - `/compact`는 사용자 전용 CLI 슬래시 명령이므로, AI는 이 1줄을 응답 최상단에 강조 제시하고 사용자가 **`Ctrl+V → Enter`**만으로 **디스크 100% 원문 보존 + AI 컨텍스트 윈도우 토큰 즉시 압축(Double-Diet)**을 1초 만에 완결하도록 안내한다.
+   - **4대 AI CLI 압축 명령 대응**:
+     - **Antigravity (`agy`) · Claude Code (`claude`) · OpenAI Codex (`codex`)**: `/compact <자동생성 지시문>`
+     - **Gemini CLI (`gemini`)**: `/compress <자동생성 지시문>`
+   - **초경량 0줄 새 창 진입 (글씨 깨짐·버벅임 근본 해결)**: 출력된 `agy "핸드오프 파일 읽고 이어 진행..."` 1줄 실행(또는 외부 터미널에서 `zzdiet_engine.py --fresh`) → 스크롤 0줄 초경량 화면 + 최근 N단계 리듬 100% 승계
+3. **원래 화면 복원 안내**: `/compact` 압축이나 새 창 전환 후에도 언제든 **`/zz09restore`** (`=/zzrestore` · `/zz복원`) 또는 **`/resume <원본_대화_ID>`**로 다이어트 전 원래 화면 그대로 100% 복원 가능함을 안내한다.
 4. **한글 뭉침 자동 방어 (`/zz17wthangeul` 내장)**: 다이어트 실행 시 인접 `zz17wthangeul/scripts/zzwthangeul_engine.py apply --quiet`를 자동 호출하여 대화 경량화와 함께 CLI 한글 자모분리·뭉침 방지 설정을 항상 유지한다.
 
 ---

@@ -76,7 +76,7 @@ tigersystem/
 | `05` | `/zz05swarm` | `/zzswarm` | `/zz병렬작업` | 선택적 병렬작업 가속 엔진 |
 | `06` | `/zz06cmd` | `/zzcmd` | `/zz커맨드` | 6대 기법(`/graph·/grill-me·/plan·/goal·/loop·/dod`) 적응형 오케스트레이터 |
 | `07` | `/zz07copy` | `/zzcopy` | `/zz복사` | 클립보드 화면 캡처 직결 분석 엔진 |
-| `08` | `/zz08diet` | `/zzdiet` | `/zz다이어트` | 터미널 대화 경량화·상세저장 엔진 |
+| `08` | `/zz08diet` | `/zzdiet` | `/zz다이어트` | 터미널 대화 100% 원문 저장 + 맞춤 `/compact` 클립보드 자동복사 이중 다이어트 엔진 (`v3.0`) |
 | `09` | `/zz09restore` | `/zzrestore` | `/zz복원` | 대화·화면 100% 복원 엔진 |
 | `10` | `/zz10nightmode` | `/zznightmode` | `/zz야간작업` | 야간·대용량 무중단 연속작업 통합 사령부 |
 | `11` | `/zz11sow` | `/zzsow` | `/zz과업지시서` | 과업지시서(SOW) 발행·기준선 고정 엔진 |

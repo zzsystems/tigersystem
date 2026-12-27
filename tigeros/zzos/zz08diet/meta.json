@@ -33,10 +33,11 @@
     "trigger_precision": 1.0,
     "trigger_recall": 1.0,
     "sota_verified": true,
-    "last_audited": "2026-12-23"
+    "last_audited": "2026-12-27"
   },
   "compounding_lessons": [
-    "2026-12-23: TigerOS v3.0 3계층(SKILL.md/scripts/references)·evals·meta v3.0 전수 업그레이드 완료"
+    "2026-12-23: TigerOS v3.0 3계층(SKILL.md/scripts/references)·evals·meta v3.0 전수 업그레이드 완료",
+    "2026-12-27: Double-Diet v3.0 고도화 — conversation/[NNN] 100% 원문 백업 + 맞춤 /compact(/compress) 1줄 자동 생성 및 Windows Unicode 클립보드 자동 복사 탑재"
   ],
   "extensions": {}
 }

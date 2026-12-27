@@ -3,7 +3,8 @@
 """
 ZZ-OS Module 08: /zz08diet (= /zzdiet · /zz다이어트)
 ===============================================================================
-터미널 대화 경량화 · conversation/[001]~[999] 100% 토씨 무손실 원문 저장 · 최근 N단계 리듬 유지 엔진 (v2.1)
+터미널 대화 경량화 · conversation/[001]~[999] 100% 토씨 무손실 원문 저장 ·
+최근 N단계 리듬 유지 + /compact 이중 다이어트(Double-Diet) 엔진 (v3.0)
 
 [절대 헌법 — conversation/ 100% 토씨 무손실 원문 기록 원칙]
 - 요약·축약·생략 절대 금지 (0%).
@@ -11,17 +12,19 @@ ZZ-OS Module 08: /zz08diet (= /zzdiet · /zz다이어트)
   명령/도구 실행 출력(GENERIC)·시스템 알림(SYSTEM_MESSAGE)을 토씨 하나 빠뜨리지 않고 100% 원문 보존한다.
   (단, 내부 비공개 `thinking` 블록은 보안 정책에 따라 제외)
 
-[핵심 기능]
+[핵심 기능 — v3.0 Double-Diet]
 1. 현재 활성 Antigravity 대화(`transcript_full.jsonl` 1순위, fallback `transcript.jsonl`)를 100% 토씨 무손실 파싱
 2. 현재 작업 폴더의 `conversation/`에 /zz01basecamp 채번 규격(누락 0 · 중첩 0 · 덮어쓰기 0)으로 3종 저장:
    - [NNN]_diet_FULL_<시각>.md      : 1번 턴~현재까지 전체 대화·도구·실행결과 100% 토씨 무손실 원문
    - [NNN+1]_diet_FULL_<시각>.html  : 키워드 검색·필터 가능 다크 채팅 뷰어 (100% 원문 + 도구 로그 포함)
-   - [NNN+2]_diet_HANDOFF_<시각>.md : 작업 리듬 유지용 최근 K단계(기본 5단계=10턴) 원문 + 복원 정보
-3. 글로벌 금고(`~/.gemini/zzos/diet_vault/`)에 원본 JSONL 백업 및 `latest_diet_state.json` 포인터 기록
+   - [NNN+2]_diet_HANDOFF_<시각>.md : 작업 리듬 유지용 최근 K단계(기본 5단계=10턴) 원문 + /compact 복원 포인터
+3. [/compact 이중 다이어트 고도화]
+   - 방금 저장된 FULL.md · HANDOFF.md · 원본 대화 ID · 최근 작업 포커스를 결합한 맞춤 `/compact` 1줄 명령어 자동 조립
+   - Windows Unicode 클립보드(`CF_UNICODETEXT`) 자동 복사 (`--no-copy`로 비활성화 가능) -> `Ctrl+V → Enter` 1초 컨텍스트 압축
+   - 4대 AI CLI 대응 안내 (`agy`·`claude`·`codex`: `/compact`, `gemini`: `/compress`)
+4. 글로벌 금고(`~/.gemini/zzos/diet_vault/`)에 원본 JSONL 백업 및 `latest_diet_state.json` 포인터 기록
    -> 언제든 `/zz09restore` (= /zzrestore · /zz복원)로 원본 대화(`/resume <ID>`) 및 전체 뷰어 100% 복원
-4. 실제 화면 길이 축소 지원:
-   - 현재 채팅창: 최근 K단계 리듬 요약 출력 + `/compact` 병행 안내
-   - 초경량 새 창(`--fresh`): HANDOFF 파일 기반 새 `agy` 창 즉시 진입(스크롤 0줄 · 리듬 100% 승계)
+5. 초경량 새 창(`--fresh`) + `/zz17wthangeul` 한글 뭉침 자동 방어
 
 Zero external dependencies (Python 3 standard library only · 100% portable).
 ===============================================================================
@@ -29,8 +32,10 @@ Zero external dependencies (Python 3 standard library only · 100% portable).
 from __future__ import annotations
 
 import argparse
+import ctypes
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -290,6 +295,69 @@ def render_full_md(
     return "\n".join(lines)
 
 
+def build_compact_command(
+    conv_id: str,
+    full_md: Path,
+    handoff_md: Path,
+    focus: str = "",
+) -> tuple[str, str]:
+    """Build tailored 1-line /compact (agy/claude/codex) & /compress (gemini) commands."""
+    focus_part = focus.strip() or "최근 핵심 결정·생성 파일·미완료 과업만 유지하고 이전 탐색·중복 로그는 압축"
+    body = (
+        f"{focus_part}. "
+        f"[100% 원문백업: {full_md.name} | 최근핸드오프: {handoff_md.name} | 원본복원: /resume {conv_id[:8]}]"
+    )
+    return f"/compact {body}", f"/compress {body}"
+
+
+def copy_to_clipboard(text: str) -> bool:
+    """Copy UTF-16LE Unicode text directly to Windows clipboard (100% Hangul safe, $0 stdlib)."""
+    if os.name == "nt":
+        try:
+            CF_UNICODETEXT = 13
+            GMEM_MOVEABLE = 0x0002
+            user32 = ctypes.windll.user32
+            kernel32 = ctypes.windll.kernel32
+            kernel32.GlobalAlloc.argtypes = [ctypes.c_uint, ctypes.c_size_t]
+            kernel32.GlobalAlloc.restype = ctypes.c_void_p
+            kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
+            kernel32.GlobalLock.restype = ctypes.c_void_p
+            kernel32.GlobalUnlock.argtypes = [ctypes.c_void_p]
+            user32.OpenClipboard.argtypes = [ctypes.c_void_p]
+            user32.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
+            user32.SetClipboardData.restype = ctypes.c_void_p
+
+            encoded = (text + "\x00").encode("utf-16-le")
+            h_mem = kernel32.GlobalAlloc(GMEM_MOVEABLE, len(encoded))
+            if not h_mem:
+                return False
+            ptr = kernel32.GlobalLock(h_mem)
+            if not ptr:
+                return False
+            ctypes.memmove(ptr, encoded, len(encoded))
+            kernel32.GlobalUnlock(h_mem)
+
+            if not user32.OpenClipboard(None):
+                return False
+            try:
+                user32.EmptyClipboard()
+                if not user32.SetClipboardData(CF_UNICODETEXT, h_mem):
+                    return False
+                return True
+            finally:
+                user32.CloseClipboard()
+        except Exception:
+            return False
+    for cmd in (["pbcopy"], ["xclip", "-selection", "clipboard"]):
+        if shutil.which(cmd[0]):
+            try:
+                subprocess.run(cmd, input=text, text=True, check=True, timeout=5)
+                return True
+            except Exception:
+                pass
+    return False
+
+
 def render_handoff_md(
     conv_id: str,
     workspace: Path,
@@ -298,9 +366,10 @@ def render_handoff_md(
     recent_turns: list[dict[str, str]],
     full_md: Path,
     full_html: Path,
+    compact_cmd: str = "",
 ) -> str:
     lines = [
-        "# /zz08diet 작업 리듬 유지용 최근 맥락 핸드오프 (Context Handoff)",
+        "# /zz08diet 작업 리듬 유지용 최근 맥락 핸드오프 (Context Handoff · v3.0)",
         "",
         f"- **원본 대화 ID**: `{conv_id}` *(불편 시 `/zz09restore` 또는 `/resume {conv_id}`로 100% 원복)*",
         f"- **작업 폴더**: `{workspace}`",
@@ -308,12 +377,16 @@ def render_handoff_md(
         f"- **보존 구간**: 전체 {total:,}턴 중 상단 {cut_idx:,}턴 아카이브 완료 · **최근 {len(recent_turns):,}턴 원문 유지**",
         f"- **전체 상세 백업(MD)**: `{full_md}`",
         f"- **검색형 뷰어(HTML)**: `{full_html}`",
+    ]
+    if compact_cmd:
+        lines.append(f"- **즉시 `/compact` 압축 명령**: `{compact_cmd}`")
+    lines.extend([
         "",
         "> **안내**: 아래 최근 대화 맥락을 그대로 이어받아 작업 리듬이 끊이지 않게 진행합니다.",
         "",
         "---",
         "",
-    ]
+    ])
     for idx, t in enumerate(recent_turns, cut_idx + 1):
         badge = "👤 본부장님" if t["role"] == "USER" else "🤖 Antigravity"
         lines.append(f"## [{idx:03d}] {badge} ({t['time']})")
@@ -400,6 +473,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--keep-steps", type=int, default=5, help="리듬 유지용 최근 문답 단계 수 (기본 5단계=10턴)")
     parser.add_argument("--keep", type=int, default=0, help="직접 턴 수 지정 (지정 시 --keep-steps 대신 사용)")
     parser.add_argument("--conv-id", default="", help="특정 대화 ID (생략 시 최신 활성 대화)")
+    parser.add_argument("--compact-focus", default="", help="/compact 압축 시 반드시 유지할 핵심 포커스 메모")
+    parser.add_argument("--no-copy", action="store_true", help="/compact 명령어 클립보드 자동 복사 생략")
     parser.add_argument("--fresh", action="store_true", help="외부 터미널에서 스크롤백 초기화 후 초경량 새 agy 세션 진입")
     parser.add_argument("--no-clear", action="store_true", help="터미널 ANSI 클리어 생략")
     parser.add_argument("--no-vault-update", action="store_true", help="글로벌 latest_diet_state.json 갱신 생략 (테스트용)")
@@ -431,6 +506,11 @@ def main(argv: list[str] | None = None) -> int:
     full_html = conv_dir / f"[{n1 + 1:03d}]_diet_FULL_{stamp}.html"
     handoff_md = conv_dir / f"[{n1 + 2:03d}]_diet_HANDOFF_{stamp}.md"
 
+    compact_cmd, gemini_compress_cmd = build_compact_command(
+        conv_id, full_md, handoff_md, focus=args.compact_focus
+    )
+    copied_compact = False if args.no_copy else copy_to_clipboard(compact_cmd)
+
     # 1) Save 3 consecutive numbered files in workspace/conversation/ (0-duplicate, 0-gap, 0-overwrite, clean LF)
     full_md_text = render_full_md(conv_id, workspace, turns, events=events, stats=stats, source_name=tp.name)
     with full_md.open("w", encoding="utf-8", newline="\n") as fp:
@@ -438,7 +518,11 @@ def main(argv: list[str] | None = None) -> int:
     with full_html.open("w", encoding="utf-8", newline="\n") as fp:
         fp.write(render_html(conv_id, workspace, turns))
     with handoff_md.open("w", encoding="utf-8", newline="\n") as fp:
-        fp.write(render_handoff_md(conv_id, workspace, total, cut_idx, recent_turns, full_md, full_html))
+        fp.write(
+            render_handoff_md(
+                conv_id, workspace, total, cut_idx, recent_turns, full_md, full_html, compact_cmd=compact_cmd
+            )
+        )
 
     # Verbatim 100% self-verification
     user_ok = sum(1 for e in events if e["kind"] == "USER" and e["text"] in full_md_text)
@@ -458,7 +542,7 @@ def main(argv: list[str] | None = None) -> int:
 
     meta = {
         "module": "zz08diet",
-        "version": "2.1",
+        "version": "3.0",
         "source_transcript": tp.name,
         "verbatim_lossless": verbatim_ok,
         "verbatim_stats": {
@@ -483,6 +567,9 @@ def main(argv: list[str] | None = None) -> int:
         "handoff_md": str(handoff_md),
         "raw_backup": str(raw_backup),
         "raw_full_backup": raw_full_backup,
+        "compact_command": compact_cmd,
+        "gemini_compress_command": gemini_compress_cmd,
+        "compact_copied_to_clipboard": copied_compact,
     }
     if not args.no_vault_update:
         update_vault_state(meta)
@@ -495,16 +582,16 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write("\x1b[3J\x1b[2J\x1b[H")
         sys.stdout.flush()
 
-    print("=" * 78)
-    print("  [ZZ-OS 08] /zz08diet (= /zzdiet · /zz다이어트) v2.1 — 100% 토씨 무손실 원문 저장 완료")
-    print("=" * 78)
+    print("=" * 84)
+    print("  [ZZ-OS 08] /zz08diet (= /zzdiet · /zz다이어트) v3.0 — Double-Diet (원문 백업 + /compact)")
+    print("=" * 84)
     print(f"  원본 대화 ID  : {conv_id}  (소스: {tp.name})")
     print(f"  무손실 검증   : {'100% PASS' if verbatim_ok else 'CHECK'} | 발화 {user_ok}/{stats['user']} · 응답 {ai_ok}/{stats['ai']} · 도구 {stats['tool_calls']}건 · 출력 {stats['generic']}건")
     print(f"  전체 대화 턴  : {total:,}턴 (상단 아카이브: {cut_idx:,}턴 | 리듬 유지: 최근 {len(recent_turns):,}턴)")
     print(f"  상세 원문 MD  : {full_md}")
     print(f"  검색형 HTML   : {full_html}")
     print(f"  리듬 승계 MD  : {handoff_md}")
-    print("-" * 78)
+    print("-" * 84)
     print(f"  [리듬 유지 — 최근 {len(recent_turns)}개 대화 요약]")
     for idx, t in enumerate(recent_turns, cut_idx + 1):
         who = "본부장님" if t["role"] == "USER" else "AI"
@@ -512,12 +599,14 @@ def main(argv: list[str] | None = None) -> int:
         if len(snippet) > 92:
             snippet = snippet[:89] + "..."
         print(f"    [{idx:03d}] {who:<5}: {snippet}")
-    print("-" * 78)
-    print("  [화면 길이 줄이기 2가지 방법]")
-    print("    1) 현재 창 유지 경량화 : 입력창에 `/compact` 실행 (AI 문맥 즉시 압축)")
-    print("    2) 완전 0줄 새 창 진입 : 새 터미널에서 아래 1줄 실행 (글씨 엉킴 0% · 리듬 100% 승계)")
+    print("-" * 84)
+    clip_badge = "클립보드 자동 복사 완료 -> Ctrl+V 후 Enter!" if copied_compact else "아래 1줄 복사 후 입력창에 실행"
+    print(f"  [STEP 2 · Double-Diet 마무리: /compact 즉시 실행 ({clip_badge})]")
+    print(f"    • agy / claude / codex : {compact_cmd}")
+    print(f"    • gemini CLI           : {gemini_compress_cmd}")
+    print("    • 초경량 0줄 새 창     : 새 터미널에서 아래 1줄 실행 (글씨 엉킴 0% · 리듬 100% 승계)")
     print(f'       agy "다음 핸드오프 파일을 읽고 최근 맥락 그대로 이어서 진행해줘: {handoff_md}"')
-    print("-" * 78)
+    print("-" * 84)
     print("  [원래 화면 100% 복원 (/zz09restore)]")
     print(f"    • 원래 대화창 그대로 복귀 : /resume {conv_id}  (또는 터미널 `agy --resume {conv_id}`)")
     print("    • 전체 대화 뷰어/출력     : /zz09restore  (= /zzrestore · /zz복원)")

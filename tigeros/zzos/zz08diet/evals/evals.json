@@ -17,7 +17,7 @@
       "prompt": "/zz08diet (zz다이어트) 기본 실행 및 하네스 검증",
       "assertions": [
         "description <= 120자 및 SKILL.md <= 80줄 준수",
-        "scripts/zzdiet_engine.py Python AST 문법 오류 0건",
+        "scripts/zzdiet_engine.py Python AST 문법 오류 0건 및 /compact 명령 생성·클립보드 복사(--no-copy) 지원",
         "references/DETAIL_GUIDE.md 및 APPLIED_TECH_SBOM.md 완비"
       ]
     }

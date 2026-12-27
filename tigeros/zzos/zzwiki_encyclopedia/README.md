@@ -1,7 +1,7 @@
 # 📚 TigerSYSTEM ZZ-OS 살아있는 백과사전 (`/zzwiki`)
 
 > **공식 관리 엔진**: `ZZ-OS [46]` **`/zz46wiki`** (`= /zzwiki` · `/zz위키` · `/zz위키_적용기법`)  
-> **최근 동기화**: `2026-12-27` · **수록 모듈**: **`61권` (`01 ~ 61`)** · **이중 방어막**: **`58/61`** · **누적 실전 사례**: **`5건`** · **진화 기록**: **`65건`**  
+> **최근 동기화**: `2026-12-27` · **수록 모듈**: **`61권` (`01 ~ 61`)** · **이중 방어막**: **`58/61`** · **누적 실전 사례**: **`5건`** · **진화 기록**: **`66건`**  
 > **공개/비공개 원칙**: 본 백과사전은 누구나 열람·활용할 수 있는 공개 `tigeros/zzos` 전용 지식베이스입니다 *(개인 작업 금고 `zzskills`는 완전 비공개 격리)*.
 
 ---
@@ -20,6 +20,7 @@
 
 ## 🔥 최근 사례 누적 & 스킬 고도화 피드
 
+- `2026-12-27` **[고도화 v3.0]** [`/zzwiki.08.diet`](./zzwiki.08.diet/README.md) — Double-Diet 고도화: conversation/[NNN] 100% 토씨 무손실 3종 백업 + 맞춤 /compact(/compress) 1줄 명령 자동 생성 및 Windows Unicode 클립보드 자동 복사 탑재
 - `2026-12-21` **[사례]** [`/zzwiki.32.modal`](./zzwiki.32.modal/README.md) — `CASE-32-001` ZZ-OS [32] /zz32modal 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·$29 무료 한도 잠금 실전 적용
 - `2026-12-21` **[고도화 v2.0]** [`/zzwiki.32.modal`](./zzwiki.32.modal/README.md) — 실전 사례 반영: /zz32modal·/zzmodal·/zz모달 4조1셋트 명칭 통일 및 Modal ≡ Hugging Face 필수 무중단 이중화·Usage limit $29 안전 잠금 원칙 명문화
 - `2026-12-21` **[사례]** [`/zzwiki.47.storybook`](./zzwiki.47.storybook/README.md) — `CASE-47-001` 무인(Zero-Human) 자동차 엔진오일 교환 OEM 전문 스토리북(PDF·1080p 한/영 영상) 및 3회 제한 AWS·모두아이 복제 도우미 웹앱 구축
@@ -45,7 +46,7 @@
 | `05` | [`/zzwiki.05.swarm`](./zzwiki.05.swarm/README.md) | `/zzswarm` · `/zz병렬작업` | `v1.0` | `0건` | 독립 공정을 선별해 멀티에이전트 병렬 가속(Fan-out/Fan-in)으로 실행하는 병렬작업 엔진. (/zz05swa... |
 | `06` | [`/zzwiki.06.cmd`](./zzwiki.06.cmd/README.md) | `/zzcmd` · `/zz커맨드` | `v1.0` | `0건` | 규모(S/M/L)별 6대 기법(/grill-me·/plan·/graph·/goal·/loop·/dod) 적응형 지휘 ... |
 | `07` | [`/zzwiki.07.copy`](./zzwiki.07.copy/README.md) | `/zzcopy` · `/zz복사` | `v1.0` | `0건` | Win+Shift+S 클립보드 화면 캡처·텍스트를 zzcopy/[NNN]로 추출해 즉시 시각 판독·보고. (/zz07... |
-| `08` | [`/zzwiki.08.diet`](./zzwiki.08.diet/README.md) | `/zzdiet` · `/zz다이어트` | `v1.0` | `0건` | 길어진 터미널 대화 전체를 conversation/[NNN]에 저장하고 최근 맥락만 남겨 경량화. (/zz08diet... |
+| `08` | [`/zzwiki.08.diet`](./zzwiki.08.diet/README.md) | `/zzdiet` · `/zz다이어트` | `v3.0` | `0건` | 대화 전체를 conversation/[NNN]에 100% 원문 저장하고 맞춤 /compact 클립보드 자동복사로 컨텍... |
 | `09` | [`/zzwiki.09.restore`](./zzwiki.09.restore/README.md) | `/zzrestore` · `/zz복원` | `v1.0` | `0건` | 다이어트 전 원본 대화(/resume)·검색형 HTML·원문 구간 출력을 100% 복원하는 엔진. (/zz09rest... |
 | `10` | [`/zzwiki.10.nightmode`](./zzwiki.10.nightmode/README.md) | `/zznightmode` · `/zz야간작업` | `v1.0` | `0건` | 야간·대용량 무중단 연속작업(DAG·병렬·목표완주·절전차단) 통합 관제 사령부. (/zz10nightmode · /z... |
 | `11` | [`/zzwiki.11.sow`](./zzwiki.11.sow/README.md) | `/zzsow` · `/zz과업지시서` | `v1.0` | `0건` | 착수 전 목표·범위·산출물·정량 완료기준을 prompt/[NNN]_sow_*.md로 고정하는 과업지시서. (/zz11... |
