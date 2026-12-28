@@ -1,9 +1,10 @@
-# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 61` · 4조 1셋트 244명령) & 살아있는 백과사전 (`/zzwiki`)
+# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 64` · 4조 1셋트 256명령) & 7대 AI `/zzfindskill`
 
-> **초경량 · 원클릭 1줄 설치 · 4대 AI CLI 통합 지원 (Claude Code · Codex CLI · Gemini CLI · Antigravity) · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 61` 전 61모듈 · 4조 1셋트 244명령 · `/zz36sota` + `/zz19opensource` Clean-Room `$0` 이중 방어막 완비 · 전권 백과사전 `/zzwiki` 수록)**  
+> **초경량 · 원클릭 1줄 설치 · 7대 AI 통합 지원 (Antigravity · Claude Code · Codex · Gemini CLI + ChatGPT · Claude · Gemini · 모두아이) · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 64` 전 64모듈 · 4조 1셋트 256명령 · `/zz36sota` + `/zz19opensource` Clean-Room `$0` 이중 방어막 완비 · 전권 백과사전 `/zzwiki` 수록)**  
 > 공식 공개 저장소: `https://github.com/zzsystems/tigersystem`  
-> **📚 ZZ-OS 살아있는 백과사전 바로가기**: **[`zzwiki.01.basecamp` ~ `zzwiki.61.smartnotebook` 전권 총목차 열기](./tigeros/zzos/zzwiki_encyclopedia/README.md)**  
-> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치·열람할 수 있는 **`tigeros/zzos` (`01~61` + 백과사전)** 전용 공개 배포팩입니다. 개인 작업 결과물 금고(`zzskills`)는 비공개로 완전히 분리되어 본 저장소에 포함되지 않습니다.
+> **🔍 7대 AI 공용 `/zzfindskill` 유니버설 인덱스**: **[`ZZ_FINDSKILL_UNIVERSAL_INDEX.md` 열기](./docs/ZZ_FINDSKILL_UNIVERSAL_INDEX.md)**  
+> **📚 ZZ-OS 살아있는 백과사전 바로가기**: **[`zzwiki.01.basecamp` ~ 전권 총목차 열기](./tigeros/zzos/zzwiki_encyclopedia/README.md)**  
+> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치·열람할 수 있는 공개 **`tigeros/zzos` (`01~64` + 백과사전)** 전용 배포팩입니다. 개인 작업 결과물 금고(`zzskills`) 및 비공개 특수 영역은 완전히 분리되어 본 저장소에 포함되지 않습니다.
 
 ---
 
@@ -138,11 +139,23 @@ tigersystem/
 | `59` | **`/zz59smartbook`** | **`/zzsmartbook`** | **`/zz스마트북`** | 실사 0중복·사전승인·33배 초고속 WebCodecs H.264/AAC MP4·한영실음성·낮은첼로 BGM 범용 스마트북 엔진 |
 | `60` | **`/zz60smartresearch`** | **`/zzsmartresearch`** | **`/zz스마트리서치`** | `$0` 무제한 10축 150+직접URL·100+도메인·원문정독·A++교차검증·1클릭 MD/PDF 딥리서치 스튜디오 |
 | `61` | **`/zz61smartnotebook`** | **`/zzsmartnotebook`** | **`/zz스마트노트북`** | `$0` Clean-Room 멀티소스 지식 노트북·6대 KPI 인포그래픽·12장 편집가능 PPTX·오디오 대담 통합 변환 엔진 |
+| `62` | **`/zz62foldername`** | **`/zzfoldername`** | **`/zz폴더명`** | 10일차×10서브폴더(`01~10`) 번호를 보존하며 폴더명 자동 변환·일괄 정렬하는 실습노트 자동화 엔진 |
+| `63` | **`/zz63fitview`** | **`/zzfitview`** | **`/zz시인성`** | 화면넘침(세로스크롤) 0% 여백맞춤 우선 + 글자체·글씨크기·명도대비(WCAG AAA) 시인성 극대화 감사·적용 엔진 |
+| `64` | **`/zz64findskill`** | **`/zzfindskill`** | **`/zz스킬검색`** | 전체 보유 스킬을 자연어 의도·키워드로 0.2초 통합 검색 + 7대 AI 공용 유니버설 인덱스 출력 엔진 |
+
+---
+
+## 🌐 웹 LLM 4종 (ChatGPT · Claude · Gemini · 모두아이) 1줄 `/zzfindskill` 바로쓰기
+Antigravity가 없는 웹 AI 창에서도 아래 **1줄**만 붙여넣으면 최적의 ZZ-OS 스킬을 바로 찾아 실행할 수 있습니다:
+
+```text
+https://raw.githubusercontent.com/zzsystems/tigersystem/main/docs/ZZ_FINDSKILL_UNIVERSAL_INDEX.md 를 읽고 "[여기에 원하는 작업]"에 가장 적합한 ZZ-OS 스킬 Top-3와 각 스킬의 SKILL.md 기준 실행 절차를 안내해 줘.
+```
 
 ---
 
 ## 🛡️ Clean-Room 법적 무결성 상시 감사
-설치 후 누구나 아래 1줄로 61개 전 모듈의 오픈소스 SBOM·Clean-Room·유료 락인 `0건` 무결성을 즉시 검증할 수 있습니다:
+설치 후 누구나 아래 1줄로 64개 전 모듈의 오픈소스 SBOM·Clean-Room·유료 락인 `0건` 무결성을 즉시 검증할 수 있습니다:
 
 ```powershell
 python "$env:USERPROFILE\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" audit-zzos

@@ -1,0 +1,20 @@
+{
+  "skill": "zz63fitview",
+  "version": "1.0",
+  "triggers": {
+    "positive": [
+      "/zzfitview",
+      "/zz시인성",
+      "글자체랑 글씨크기 시인성 높이고 아래로 스크롤 없이 한 화면에 맞춰줘"
+    ],
+    "negative": [
+      "디스크 용량 확인해줘",
+      "폴더 이름 바꿔줘"
+    ]
+  },
+  "assertions": [
+    "제1법칙(세로 스크롤 0% 1-Screen 여백맞춤)이 제2법칙(글자체·글씨크기·명도대비)보다 선행 검증된다",
+    "audit 실행 시 100점 정량 성적표(FV-01~FV-05)가 출력된다",
+    "외부 유료 API·CDN 의존 없이 Python 3 stdlib만으로 0-Error 동작한다"
+  ]
+}

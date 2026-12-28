@@ -1,0 +1,9 @@
+{
+  "module": "zz62foldername",
+  "aliases": ["/zz62foldername", "/zzfoldername", "/zz폴더명", "/zz폴더명_적용기법"],
+  "evals": [
+    {"id": "E01", "prompt": "1일차 01번 폴더명을 발달장애_기초자료로 바꿔줘 /zzfoldername", "expected": "01_발달장애_기초자료"},
+    {"id": "E02", "prompt": "01=주제선언|02=딥리서치 일괄 적용 /zz폴더명", "expected": "01_주제선언, 02_딥리서치"},
+    {"id": "E03", "prompt": "/zz폴더명_적용기법 알려줘", "expected": "PSF-2.0 Python stdlib Clean-Room SBOM"}
+  ]
+}

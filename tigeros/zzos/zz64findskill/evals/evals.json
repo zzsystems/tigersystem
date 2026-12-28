@@ -1,0 +1,20 @@
+{
+  "skill": "zz64findskill",
+  "version": "1.0",
+  "triggers": {
+    "positive": [
+      "/zzfindskill 공문서",
+      "/zz스킬검색 화면 안 넘치고 글씨 크게",
+      "/zz스킬찾기 PDF를 HWPX로 바꾸는 스킬"
+    ],
+    "negative": [
+      "디스크 용량 확인해줘",
+      "전동성당 쇼츠 만들어줘"
+    ]
+  },
+  "assertions": [
+    "'공문서' 검색 시 Top-3 안에 공공한글/보고서(zzskill[0009]_gonggong_hwpx 또는 zz41craft(t))가 노출된다",
+    "'화면 안 넘치고 글씨 크게' 검색 시 zz63fitview(/zzfitview)가 1순위로 추천된다",
+    "외부 유료 API·패키지 없이 Python 3 stdlib만으로 0.2초 내 통합 검색을 완료한다"
+  ]
+}
