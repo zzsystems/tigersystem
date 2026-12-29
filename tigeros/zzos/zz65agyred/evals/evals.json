@@ -1,0 +1,12 @@
+{
+  "skill": "zz65agyred",
+  "version": "1.0",
+  "triggers": {
+    "positive": ["/zzagyred", "/zz안티레드", "안티그래비티 5대 레드팀 사각지대 점검해줘"],
+    "negative": ["전동성당 쇼츠 만들어줘"]
+  },
+  "assertions": [
+    "AR-01~AR-05 5대 게이트를 100점 정량 채점한다",
+    "외부 유료 API·패키지 없이 Python 3 stdlib로 0-Error 동작한다"
+  ]
+}

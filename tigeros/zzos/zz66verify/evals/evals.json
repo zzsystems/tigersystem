@@ -1,0 +1,12 @@
+{
+  "skill": "zz66verify",
+  "version": "1.0",
+  "triggers": {
+    "positive": ["/zzverify", "/zz부식검증", "전체 zzos 부식 여부 매일 점검해줘"],
+    "negative": ["공문서 만들어줘"]
+  },
+  "assertions": [
+    "전 /zzos Python 스크립트 AST 구문 무결성을 검증한다",
+    "외부 무료정책 변동 위험 지점과 대체 처방을 자동 리포트한다"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "skill": "zz68top",
+  "version": "1.0",
+  "triggers": {
+    "positive": ["/zztop", "/zz탑레벨", "6중 통합 마스터 검증 돌려줘"],
+    "negative": ["폴더명 바꿔줘"]
+  },
+  "assertions": [
+    "sota+opensource, humanprompt, agyred, verify, forbiz 5개 통합 게이트를 1회 실행한다",
+    "통합 점수(0~100) 및 등급 성적서를 발행한다"
+  ]
+}

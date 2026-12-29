@@ -13,7 +13,7 @@ irm https://raw.githubusercontent.com/zzsystems/tigersystem/main/install.ps1 | i
 https://raw.githubusercontent.com/zzsystems/tigersystem/main/docs/ZZ_FINDSKILL_UNIVERSAL_INDEX.md 를 읽고 "[여기에 원하는 작업]"에 가장 적합한 ZZ-OS 스킬 Top-3와 각 스킬의 SKILL.md 기준 실행 절차를 안내해 줘.
 ```
 
-## 3. 공개 ZZ-OS 운영체제 스킬 일람 (67개)
+## 3. 공개 ZZ-OS 운영체제 스킬 일람 (71개)
 | 번호 | 표준 명령 | 핵심 기능 | 원문 SKILL.md |
 | :---: | :--- | :--- | :--- |
 | `ZZ-OS #01` | `/zzcopy · /zz01basecamp · /zz베이스캠프` | 프로젝트 베이스캠프·5대 폴더(conversation/prompt/zzcopy/result/upload)·채번 감사 일괄 구축. (/zz01basecamp · /zz베이스캠프) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz01basecamp/SKILL.md) |
@@ -77,9 +77,13 @@ https://raw.githubusercontent.com/zzsystems/tigersystem/main/docs/ZZ_FINDSKILL_U
 | `ZZ-OS #56` | `/zzasd-ste100 · /zz정비매뉴얼` | 안드레 카파시 ASD-STE100(80% 규칙) 무군더더기 AI 설명·실시간 정량 감사/정제·4단계 설명 사다리·TigerOS 신기술 5단계 복제·응용·자산화 표준 엔진. (/zzasd-ste100 · /zz정비매뉴얼) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz56asd-ste100/SKILL.md) |
 | `ZZ-OS #57` | `/zzresearch-visuals · /zz리서치시각화` | Google Gemini research-visuals $0 Clean-Room 3-Track(2x HTML/SVG 정밀차트·Cutaway 투명단면+HTML리더선·최소텍스트 지도) 리서치 시각화 OS 엔진. (/zzresearch-visuals · /zz리서치시각화) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz57research-visuals/SKILL.md) |
 | `ZZ-OS #58` | `/zzhumanprompt · /zz휴먼프롬프트` | 상위 10% 5대 프롬프트 코드(KILLCRITIC·ALT3·X10THINK·ELI10·/HUMAN) 컴파일·코드사전·AI티 감사 엔진. (/zzhumanprompt · /zz휴먼프롬프트) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz58humanprompt/SKILL.md) |
-| `ZZ-OS #59` | `/zzsmartstory · /zz스마트스토리` | 실사 0중복·사전승인·33배 초고속 WebCodecs MP4·한영실음성·경쾌한피아노 3종 BGM 범용 스마트스토리 엔진. (/zzsmartstory · /zz스마트스토리) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz59smartstory/SKILL.md) |
+| `ZZ-OS #59` | `/zzsmartbook · /zz스마트북` | 실사 0중복·사전승인·33배 초고속 WebCodecs MP4·한영실음성·낮은첼로 BGM 범용 스마트북 엔진. (/zzsmartbook · /zz스마트북) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz59smartbook/SKILL.md) |
 | `ZZ-OS #60` | `/zzsmartresearch · /zz스마트리서치` | $0 무제한 10축 150+직접URL·100+도메인·원문정독·A++교차검증·1클릭 MD/PDF 딥리서치 스튜디오. (/zzsmartresearch · /zz스마트리서치) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz60smartresearch/SKILL.md) |
 | `ZZ-OS #61` | `/zzsmartnotebook · /zz스마트노트북` | $0 Clean-Room 멀티소스 지식 노트북·6대 KPI 인포그래픽·12장 편집가능 PPTX·오디오 대담 통합 변환 엔진. (/zzsmartnotebook · /zz스마트노트북) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz61smartnotebook/SKILL.md) |
 | `ZZ-OS #62` | `/zzfoldername · /zz폴더명` | 10일차x10서브폴더(01~10) 번호를 보존하며 입력한 폴더명으로 자동 변환(번호_폴더명)·일괄정렬하는 실습노트 폴더명 자동화 엔진. (/zzfoldername · /zz폴더명) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz62foldername/SKILL.md) |
 | `ZZ-OS #63` | `/zzfitview · /zz시인성` | 화면넘침(세로스크롤) 0% 여백맞춤 우선 + 글자체·글씨크기·명도대비(WCAG AAA) 시인성 극대화 감사·자동적용 엔진. (/zzfitview · /zz시인성) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz63fitview/SKILL.md) |
 | `ZZ-OS #64` | `/zzfindskill · /zz스킬검색 · /zz스킬찾기` | zzos·zzskills·내장스킬 전체를 자연어 의도와 키워드로 0.2초 통합 검색(비공개 영역 완전 제외)해 최적 스킬과 실행 명령어를 추천하는 스킬 레이더. (/zzfindskill · /zz스킬검색 · /zz스킬찾기) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz64findskill/SKILL.md) |
+| `ZZ-OS #65` | `/zzagyred · /zz안티레드` | Antigravity Ultra 5대 레드팀 사각지대(Labs종속·2-Tier쿼터·SPOF·Bit-Rot·개인vs기업보안) 상시 감사·처방 엔진. (/zzagyred · /zz안티레드) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz65agyred/SKILL.md) |
+| `ZZ-OS #66` | `/zzos · /zzverify · /zz부식검증` | 등록된 /zzos 전 모듈을 일일(Daily) 전수 검증해 무료정책 변경·외부API 단절·스크립트 부식(Bit-Rot)을 조기 탐지하고 대체안을 처방하는 엔진. (/zzverify · /zz부식검증) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz66verify/SKILL.md) |
+| `ZZ-OS #67` | `/zzforbiz · /zz포비즈` | 상업용·공공조달 납품용 SLA·약관(ToS)·Enterprise DPA(데이터 학습제외)·Workspace 보안통제·라이선스 최고등급 감사 엔진. (/zzforbiz · /zz포비즈) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz67forbiz/SKILL.md) |
+| `ZZ-OS #68` | `/zzsota · /zzopensource · /zzhumanprompt` | /zzsota+/zzopensource+/zzhumanprompt+/zzagyred+/zzverify+/zzforbiz 6중 방어막을 단일 명령으로 통합 지휘·인증하는 지구최강 마스터 엔진. (/zztop · /zz탑레벨) | [SKILL.md](https://raw.githubusercontent.com/zzsystems/tigersystem/main/tigeros/zzos/zz68top/SKILL.md) |

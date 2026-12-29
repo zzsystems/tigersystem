@@ -88,7 +88,13 @@ INTENT_SYNONYMS: dict[str, list[str]] = {
     "음악": ["direct(m)", "craft(m)", "작곡", "마스터링"],
     "브라우저": ["tigerbot", "타이거봇", "playwright", "qa"],
     "프롬프트": ["humanprompt", "휴먼프롬프트", "asd-ste100"],
-    "오픈소스": ["opensource", "sota", "오픈탑", "오픈소스목록"],
+    "오픈소스": ["opensource", "sota", "오픈탑", "오픈소스목록", "top"],
+    "레드팀": ["agyred", "안티레드", "twinteam", "트윈팀", "top"],
+    "부식": ["verify", "부식검증", "bit-rot", "daily", "top"],
+    "공공조달": ["forbiz", "포비즈", "sla", "dpa", "보안통제", "top"],
+    "보안": ["forbiz", "포비즈", "dpa", "sla", "agyred", "top"],
+    "상업": ["forbiz", "포비즈", "sla", "dpa", "opensource", "sota"],
+    "탑레벨": ["top", "탑레벨", "sota", "forbiz", "verify", "agyred"],
     "스킬": ["skillcreator", "assetization", "skills", "callup", "skillsli", "findskill"],
 }
 

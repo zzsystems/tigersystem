@@ -1,0 +1,12 @@
+{
+  "skill": "zz67forbiz",
+  "version": "1.0",
+  "triggers": {
+    "positive": ["/zzforbiz", "/zz포비즈", "공공조달 SLA 약관 DPA 보안 감사해줘"],
+    "negative": ["동영상 쇼츠 만들어줘"]
+  },
+  "assertions": [
+    "BIZ-01~BIZ-06 6대 공공조달·상업보안 게이트를 100점 정량 채점한다",
+    "공공조달·기업 제출용 적합성 감사 인증서(.md)를 발행한다"
+  ]
+}
