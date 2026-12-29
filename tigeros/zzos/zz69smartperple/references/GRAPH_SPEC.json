@@ -1,0 +1,20 @@
+{
+  "skill_id": "zz69smartperple",
+  "version": "2.0.0",
+  "nodes": [
+    {"id": "S1_DECOMPOSE", "label": "다각도 쿼리 분해 및 로컬 Cross-Corpus 로드"},
+    {"id": "S2_COLLECT", "label": "6대 공개 원천 병렬 수집 + Bing 직접 URL 언래핑 + 잡음 필터"},
+    {"id": "S3_SPAN_RRF", "label": "Full-Text 정독 + 스팬 BM25/TF-IDF/근접도 RRF 랭킹"},
+    {"id": "S4_SYNTH_VERIFY", "label": "인용 보고서 생성 + 다중단위 상충탐지 + verify-md 사후감사"},
+    {"id": "S5_GATE_100", "label": "100항목(V001~V100) 채점 (5~20회, 단1항목 3%격차 시 20회 완주)"},
+    {"id": "S6_DECISION", "label": "97%x97% 충족 -> OFFICIAL_PASS(SHA-256 봉인) / 미달 -> AUTO_DISCARD(물리삭제)"}
+  ],
+  "edges": [
+    ["S1_DECOMPOSE", "S2_COLLECT"],
+    ["S2_COLLECT", "S3_SPAN_RRF"],
+    ["S3_SPAN_RRF", "S4_SYNTH_VERIFY"],
+    ["S4_SYNTH_VERIFY", "S5_GATE_100"],
+    ["S5_GATE_100", "S2_COLLECT", "iter < 5 OR any_gap > 3% (until iter == 20)"],
+    ["S5_GATE_100", "S6_DECISION", "converged OR iter == 20"]
+  ]
+}

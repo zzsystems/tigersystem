@@ -1,0 +1,39 @@
+{
+  "schema_version": "3.0",
+  "id": "zz69smartperple",
+  "no": "69",
+  "en": "zzsmartperple",
+  "ko": "zz스마트퍼플",
+  "tech": "zz스마트퍼플_적용기법",
+  "tier": "zzos",
+  "category": "perplexity_class_span_hybrid_verification_and_97gate",
+  "rival_module": "zz60smartresearch",
+  "techniques_count": 13,
+  "multi_hop_qa_chain": {
+    "min_steps": 5,
+    "max_steps": 20,
+    "strict_inline_citations": true,
+    "embedded_in_report_md_html_pdf": true
+  },
+  "gate_constitution": {
+    "verification_items": 100,
+    "min_iterations": 5,
+    "max_iterations": 20,
+    "max_single_item_gap_pct_for_early_exit": 3.0,
+    "min_passing_items_for_official_pass": 97,
+    "min_item_reliability_pct": 97.0,
+    "auto_discard_on_fail": true
+  },
+  "modes": [
+    "info",
+    "techniques",
+    "run",
+    "verify-md",
+    "gate",
+    "compete",
+    "verify"
+  ],
+  "sota_shield": true,
+  "cost": "$0.00",
+  "created_at": "2026-12-30"
+}

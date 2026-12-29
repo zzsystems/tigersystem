@@ -553,6 +553,15 @@
       "tech": "zz스마트노트북_적용기법",
       "sbom": "zz61smartnotebook/APPLIED_TECH_SBOM.md",
       "sota_shield": true
+    },
+    {
+      "no": "69",
+      "primary": "zz69smartperple",
+      "en": "zzsmartperple",
+      "ko": "zz스마트퍼플",
+      "tech": "zz스마트퍼플_적용기법",
+      "sbom": "zz69smartperple/APPLIED_TECH_SBOM.md",
+      "sota_shield": true
     }
   ],
   "sota_shield_policy": {

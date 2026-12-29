@@ -1,10 +1,10 @@
-# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 68` · 4조 1셋트 272명령) & 7대 AI `/zzfindskill`
+# 🐯 TigerSYSTEM — Public ZZ-OS (`01 ~ 69` · 4조 1셋트 276명령) & 7대 AI `/zzfindskill`
 
-> **초경량 · 원클릭 1줄 설치 · 7대 AI 통합 지원 (Antigravity · Claude Code · Codex · Gemini CLI + ChatGPT · Claude · Gemini · 모두아이) · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 68` 전 68모듈 · 4조 1셋트 272명령 · `/zztop` 6중 통합 방어막 완비 · 전권 백과사전 `/zzwiki` 수록)**  
+> **초경량 · 원클릭 1줄 설치 · 7대 AI 통합 지원 (Antigravity · Claude Code · Codex · Gemini CLI + ChatGPT · Claude · Gemini · 모두아이) · Windows 로컬 퍼스트 AI 운영체제 (`ZZ-OS 01 ~ 69` 전 69모듈 · 4조 1셋트 276명령 · `/zzsmartresearch` vs `/zzsmartperple` 97×97 자동폐기 경쟁 엔진 · `/zztop` 6중 통합 방어막 완비 · 전권 백과사전 `/zzwiki` 수록)**  
 > 공식 공개 저장소: `https://github.com/zzsystems/tigersystem`  
 > **🔍 7대 AI 공용 `/zzfindskill` 유니버설 인덱스**: **[`ZZ_FINDSKILL_UNIVERSAL_INDEX.md` 열기](./docs/ZZ_FINDSKILL_UNIVERSAL_INDEX.md)**  
 > **📚 ZZ-OS 살아있는 백과사전 바로가기**: **[`zzwiki.01.basecamp` ~ 전권 총목차 열기](./tigeros/zzos/zzwiki_encyclopedia/README.md)**  
-> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치·열람할 수 있는 공개 **`tigeros/zzos` (`01~68` + 백과사전)** 전용 배포팩입니다. 개인 작업 결과물 금고(`zzskills`) 및 비공개 특수 영역은 완전히 분리되어 본 저장소에 포함되지 않습니다.
+> **공개/비공개 분리 정책**: 본 저장소는 누구나 자유롭게 접근·설치·열람할 수 있는 공개 **`tigeros/zzos` (`01~69` + 백과사전)** 전용 배포팩입니다. 개인 작업 결과물 금고(`zzskills`) 및 비공개 특수 영역은 완전히 분리되어 본 저장소에 포함되지 않습니다.
 
 ---
 
@@ -146,6 +146,7 @@ tigersystem/
 | `66` | **`/zz66verify`** | **`/zzverify`** | **`/zz부식검증`** | 등록된 `/zzos` 전 모듈 Daily Bit-Rot(무료정책 변동·구문오류·외부API 부식) 전수 감시·대체 처방 엔진 |
 | `67` | **`/zz67forbiz`** | **`/zzforbiz`** | **`/zz포비즈`** | 상업용·공공조달 납품용 SLA·약관(ToS)·Enterprise DPA·Workspace 보안통제 최고등급 감사·인증 엔진 |
 | `68` | **`/zz68top`** | **`/zztop`** | **`/zz탑레벨`** | `/zzsota`+`/zzopensource`+`/zzhumanprompt`+`/zzagyred`+`/zzverify`+`/zzforbiz` 6중 통합 지구최강 마스터 엔진 |
+| `69` | **`/zz69smartperple`** | **`/zzsmartperple`** | **`/zz스마트퍼플`** | `$0` Clean-Room Perplexity 대항마(스팬 BM25+TF-IDF RRF·직접URL·5~20단계 꼬리물기 Q&A·5~20회 100항목 97%×97% 자동폐기·HTML/PDF 자동출판·`/zzsmartresearch` 경쟁 엔진) |
 
 ---
 
@@ -159,7 +160,7 @@ https://raw.githubusercontent.com/zzsystems/tigersystem/main/docs/ZZ_FINDSKILL_U
 ---
 
 ## 🛡️ Clean-Room 법적 무결성 상시 감사
-설치 후 누구나 아래 1줄로 68개 전 모듈의 오픈소스 SBOM·Clean-Room·유료 락인 `0건` 무결성을 즉시 검증할 수 있습니다:
+설치 후 누구나 아래 1줄로 69개 전 모듈의 오픈소스 SBOM·Clean-Room·유료 락인 `0건` 무결성을 즉시 검증할 수 있습니다:
 
 ```powershell
 python "$env:USERPROFILE\tigersystem\tigeros\zzos\zz36sota\scripts\zzsota_engine.py" audit-zzos

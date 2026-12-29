@@ -1,0 +1,21 @@
+{
+  "skill": "zz69smartperple",
+  "version": "2.0.0",
+  "evals": [
+    {
+      "id": "E01_TRIGGER",
+      "prompt": "/zzsmartperple 로 최신 AI 검색 인용 정확도를 5~20회 97%x97% 검증 게이트로 조사해 줘",
+      "expected": "zz97gate_engine.py gate --engine smartperple 실행 및 100항목 채점·SHA-256 봉인 또는 자동폐기"
+    },
+    {
+      "id": "E02_COMPETE",
+      "prompt": "/zzsmartresearch 와 /zzsmartperple 를 동일 주제로 경쟁시켜 누가 근거가 더 명확한지 판정해 줘",
+      "expected": "zz97gate_engine.py compete 실행 및 COMPETITION_97GATE_SCOREBOARD.md 생성"
+    },
+    {
+      "id": "E03_AUTODISCARD",
+      "prompt": "97% 항목에서 97% 이상 신뢰도를 넘지 못하는 부실 보고서는 자동 폐기해 줘",
+      "expected": "20회차 완주 후 기준 미달 시 os.remove()로 .md/.json 삭제 및 AUTO_DISCARDED_AUDIT.json 저장"
+    }
+  ]
+}

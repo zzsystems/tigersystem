@@ -41,3 +41,7 @@ python "%USERPROFILE%\tigersystem\tigeros\zzos\zz60smartresearch\scripts\zzsmart
 
 ## [SOTA · Open-Source 이중 방어막] /zzsota & /zzopensource
 - `/zz36sota` + `/zz19opensource` + `/zz58humanprompt` 100% Clean-Room Permissive `$0` 준수 (`zzsota_engine.py verify --dir "%USERPROFILE%\tigersystem\tigeros\zzos\zz60smartresearch" --with-opensource`)
+
+## [97×97 자동검증·자동폐기 & /zzsmartperple 경쟁 모드]
+- 5~20회 100항목 97%×97% 수렴·자동폐기 게이트 실행: `python "%USERPROFILE%\tigersystem\tigeros\zzos\zz69smartperple\scripts\zz97gate_engine.py" gate --engine smartresearch --topic "<주제>" --out "<출력접두사>"`
+- `/zzsmartresearch` vs `/zzsmartperple` 경쟁 배틀: `python "%USERPROFILE%\tigersystem\tigeros\zzos\zz69smartperple\scripts\zz97gate_engine.py" compete --topic "<주제>" --out-dir "<경쟁출력폴더>"`
