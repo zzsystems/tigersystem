@@ -160,10 +160,18 @@ def md_to_html_body(md_text: str) -> Tuple[str, str]:
             out.append("<ol>" + "".join(f"<li>{it}</li>" for it in items) + "</ol>")
             continue
 
-        # Paragraph
+        # Paragraph (always consume at least 1 line to guarantee loop termination on #hashtags or bare |)
         p_lines = []
-        while i < n and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "```", "---")) and not re.match(r"^([-*]|\d+\.)\s+", lines[i].strip()):
-            p_lines.append(inline_md_to_html(lines[i].strip()))
+        while i < n and lines[i].strip():
+            cur = lines[i].strip()
+            if p_lines and (
+                re.match(r"^#{1,6}\s+", cur)
+                or cur.startswith((">", "```", "---"))
+                or (cur.startswith("|") and i + 1 < n and re.match(r"^\|[\s:\-\|]+\|$", lines[i + 1].strip()))
+                or re.match(r"^([-*]|\d+\.)\s+", cur)
+            ):
+                break
+            p_lines.append(inline_md_to_html(cur))
             i += 1
         out.append("<p>" + " ".join(p_lines) + "</p>")
 
