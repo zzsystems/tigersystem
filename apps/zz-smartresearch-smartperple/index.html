@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f5f59'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' font-size='13' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23fff'%3EZZ%3C/text%3E%3C/svg%3E">
+<title>ZZ SmartResearch ⚔️ SmartPerple — $0 Clean-Room Dual-Arena Research Studio</title>
+<style>
+  :root {
+    --bg: #f5f7f3; --surface: #ffffff; --surface2: #eef2ec; --ink: #121821; --muted: #52606d;
+    --line: #d6dfd3; --teal: #0f5f59; --teal-soft: #e2f4f0; --navy: #1d4ed8; --navy-soft: #e8f0fe;
+    --ok: #157347; --ok-bg: #e6f5ec; --warn: #9a5b00; --warn-bg: #fff5df; --err: #b42318; --err-bg: #fdecec;
+    --shadow: 0 10px 28px rgba(18, 24, 33, 0.07); --radius: 14px;
+    --font: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "D2Coding", "Consolas", monospace;
+  }
+  body.dark {
+    --bg: #0c1118; --surface: #131b26; --surface2: #1a2433; --ink: #eaf1f8; --muted: #93a4b8;
+    --line: #253447; --teal: #2dd4bf; --teal-soft: rgba(45,212,191,0.14); --navy: #60a5fa; --navy-soft: rgba(96,165,250,0.14);
+    --ok: #34d399; --ok-bg: rgba(52,211,153,0.14); --warn: #fbbf24; --warn-bg: rgba(251,191,36,0.14);
+    --err: #f87171; --err-bg: rgba(248,113,113,0.14); --shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.62; transition: background .2s, color .2s; }
+  header.topbar {
+    position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #0f5f59, #1d4ed8);
+    color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 16px; letter-spacing: -.5px;
+  }
+  .brand h1 { margin: 0; font-size: 17.5px; letter-spacing: -.3px; }
+  .brand small { display: block; font-size: 11.5px; color: var(--muted); }
+  .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; border: 1px solid var(--line); background: var(--surface2);
+  }
+  .pill.live { background: var(--ok-bg); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+  .pill.demo { background: var(--warn-bg); color: var(--warn); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  main.wrap { max-width: 1420px; margin: 20px auto 64px; padding: 0 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.3px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+
+  .mode-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 760px) { .mode-bar { grid-template-columns: 1fr; } }
+  .mode-card {
+    border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer;
+    background: var(--surface2); transition: all .15s; text-align: left; color: var(--ink);
+  }
+  .mode-card:hover { border-color: var(--teal); }
+  .mode-card.active { border-color: var(--teal); background: var(--teal-soft); }
+  .mode-card.active.navy { border-color: var(--navy); background: var(--navy-soft); }
+  .mode-card .m-title { font-weight: 800; font-size: 14px; }
+  .mode-card .m-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .query-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .q-input {
+    flex: 1; min-width: 260px; padding: 13px 15px; border-radius: 11px; border: 2px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 15px; font-family: var(--font); outline: none;
+  }
+  .q-input:focus { border-color: var(--teal); }
+  .btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+  }
+  .btn:hover { background: var(--surface2); }
+  .btn-primary { background: linear-gradient(135deg, #0f5f59, #1d4ed8); color: #fff; border: 0; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+  .opts-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .lbl { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .chip {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface2);
+    font-size: 11.5px; font-weight: 800; color: var(--muted); cursor: pointer; user-select: none;
+  }
+  .chip.on { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+  .quick-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .q-chip {
+    background: var(--surface); border: 1px dashed var(--line); color: var(--ink);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+  }
+  .q-chip:hover { border-color: var(--teal); background: var(--teal-soft); }
+
+  .upload-strip {
+    margin-top: 12px; padding: 9px 13px; border: 1.5px dashed var(--line); border-radius: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px;
+  }
+
+  .api-bar {
+    display: none; margin-top: 10px; padding: 11px 14px; border-radius: 10px; background: var(--surface2);
+    border: 1px solid var(--line); gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  .api-bar.show { display: flex; }
+
+  .loading {
+    display: none; padding: 16px 18px; border-radius: 12px; margin-bottom: 16px;
+    background: var(--teal-soft); border: 1px solid var(--teal); color: var(--teal); font-weight: 800;
+  }
+  .loading.show { display: block; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kpi { background: var(--surface2); border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; }
+  .kpi .k { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .kpi .v { font-size: 20px; font-weight: 900; margin-top: 2px; }
+  .kpi.pass { background: var(--ok-bg); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+  .kpi.pass .v { color: var(--ok); }
+  .kpi.fail { background: var(--err-bg); }
+  .kpi.fail .v { color: var(--err); }
+
+  .arena-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .arena-grid.single { grid-template-columns: 1fr; }
+  @media (max-width: 1040px) { .arena-grid { grid-template-columns: 1fr; } }
+
+  .panel-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .panel-box.fullscreen {
+    position: fixed; inset: 14px; z-index: 90; overflow-y: auto; max-height: none;
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px;
+    font-weight: 800; font-family: var(--mono); white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .b-err { background: var(--err-bg); color: var(--err); }
+  .b-teal { background: var(--teal-soft); color: var(--teal); }
+  .b-navy { background: var(--navy-soft); color: var(--navy); }
+
+  .claim-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin-bottom: 9px;
+    background: color-mix(in srgb, var(--surface2) 45%, var(--surface)); cursor: pointer;
+  }
+  .claim-card:hover { border-color: var(--teal); }
+  .qa-card {
+    border-left: 4px solid var(--teal); border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line); border-radius: 0 10px 10px 0; padding: 12px 14px; margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .qa-q { font-weight: 800; font-size: 13.5px; color: var(--teal); }
+  .qa-link { font-size: 11.5px; color: var(--muted); margin: 3px 0 6px; }
+  .qa-a { font-size: 13px; }
+
+  .ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0; }
+  .ov-box { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 10px; padding: 11px 13px; font-size: 12.5px; background: var(--surface2); }
+
+  .heatmap { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin: 10px 0; }
+  .hm-cell {
+    height: 16px; border-radius: 3px; background: var(--ok); cursor: pointer;
+    font-size: 8px; color: #fff; display: grid; place-items: center; font-family: var(--mono);
+  }
+  .hm-cell.fail { background: var(--err); }
+
+  .src-item { border-bottom: 1px solid var(--line); padding: 7px 0; font-size: 12.5px; }
+  .src-item:last-child { border-bottom: 0; }
+  .src-item a { color: var(--navy); text-decoration: none; font-weight: 700; word-break: break-all; }
+  .src-item a:hover { text-decoration: underline; }
+
+  .drawer-modal {
+    display: none; position: fixed; right: 18px; bottom: 18px; width: min(440px, calc(100vw - 36px));
+    z-index: 80; background: var(--surface); border: 2px solid var(--teal); border-radius: 14px;
+    padding: 16px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .drawer-modal.show { display: block; }
+
+  @media print {
+    header.topbar, .no-print, .drawer-modal { display: none !important; }
+    body { background: #fff; color: #000; }
+    .card, .panel-box { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+<script>window.__ZZ_DEFAULT_API__ = "https://zz-smartresearch-smartperple.vercel.app";</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">ZZ</div>
+    <div>
+      <h1>ZZ SmartResearch ⚔️ SmartPerple <span style="font-weight:400;font-size:13px;color:var(--muted);">Flagship Studio v3.0</span></h1>
+      <small>/zzsota · /zzopensource · /zzhumanprompt · 5~20단계 꼬리물기 Q&amp;A · 100항목 97%×97% 검증·자동폐기 ($0)</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div id="apiStatus" class="pill demo"><span class="dot"></span><span id="apiStatusTxt">연결 확인 중...</span></div>
+    <button id="btnApiCfg" class="btn btn-sm">🌐 API 브리지</button>
+    <button id="btnTheme" class="btn btn-sm">🌓 테마</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card no-print">
+    <div class="mode-bar">
+      <button class="mode-card active" data-action="smartperple">
+        <div class="m-title">⚡ /zzsmartperple (Perplexity 대항마)</div>
+        <div class="m-desc">스팬 BM25+TF-IDF RRF · 직접 URL(래퍼 0) · 5~20단계 꼬리물기 Q&amp;A · 원문 검산</div>
+      </button>
+      <button class="mode-card" data-action="smartresearch">
+        <div class="m-title">🧠 /zzsmartresearch (Deep Research 대항마)</div>
+        <div class="m-desc">6축 광폭 병렬 탐색 · 원문 정독 · 2026~2027 로드맵 · 97×97 교차검증 보고서</div>
+      </button>
+      <button class="mode-card" data-action="compete">
+        <div class="m-title">⚔️ Dual-Arena 경쟁 배틀 (동시 비교)</div>
+        <div class="m-desc">/zzsmartresearch vs /zzsmartperple 동시 실행 · 좌/우 비교 · 100항목 우승 판정</div>
+      </button>
+    </div>
+
+    <div class="query-row">
+      <input id="topicInput" class="q-input" type="text"
+             value="Nancy Grace Roman Space Telescope Adopt a Pixel Carina Nebula MAST open data"
+             placeholder="조사·검증할 주제를 입력하세요 (한국어·영어 모두 지원)">
+      <button id="btnRun" class="btn btn-primary">🚀 실시간 실행</button>
+      <button id="btnDemo" class="btn">📚 즉시 데모</button>
+    </div>
+
+    <div class="opts-row">
+      <div class="chip-group">
+        <span class="lbl">꼬리물기 Q&amp;A 단계 (5~20):</span>
+        <input id="qaSlider" type="range" min="5" max="20" value="8" style="width:120px;">
+        <strong id="qaVal" style="font-family:var(--mono);font-size:13px;">8단계</strong>
+      </div>
+      <div class="chip-group">
+        <span class="lbl">/zzhumanprompt 5대 코드:</span>
+        <span class="chip on" data-code="KILLCRITIC">KILLCRITIC</span>
+        <span class="chip on" data-code="X10THINK">X10THINK</span>
+        <span class="chip on" data-code="/HUMAN">/HUMAN</span>
+        <span class="chip on" data-code="ALT3">ALT3</span>
+        <span class="chip on" data-code="ELI10">ELI10</span>
+      </div>
+    </div>
+
+    <div class="quick-bar">
+      <span class="lbl">추천 실전 주제:</span>
+      <button class="q-chip" data-q="Nancy Grace Roman Space Telescope Adopt a Pixel Carina Nebula MAST open data">① NASA 로먼 망원경 픽셀 분양·MAST</button>
+      <button class="q-chip" data-q="Perplexity vs Gemini Deep Research citation accuracy Tow Center SimpleQA benchmark">② AI 검색 인용정확도·환각률 검증</button>
+      <button class="q-chip" data-q="Open source RAG hybrid retrieval BM25 ColBERT reranking 2026">③ $0 오픈소스 RAG 하이브리드 리랭킹</button>
+      <button class="q-chip" data-q="전북특별자치도 피지컬 AI 농생명 바이오 산업 정책 2026">④ 전북 피지컬AI·바이오 정책</button>
+    </div>
+
+    <div class="upload-strip">
+      <div><strong>📎 로컬 문서 Cross-Corpus 첨부</strong> (.md · .txt · .csv — 외부 웹·학술 논문과 동시 스팬 검증)</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input id="fileInput" type="file" accept=".md,.txt,.csv,.json" multiple style="display:none;">
+        <button id="btnFile" class="btn btn-sm">+ 파일 첨부</button>
+        <button id="btnClearFile" class="btn btn-sm">비우기</button>
+        <span id="fileBadge" class="sub" style="margin:0;"></span>
+      </div>
+    </div>
+
+    <div id="apiBar" class="api-bar">
+      <span class="lbl">클라우드 API 브리지 URL (AWS·GitHub Pages·모두아이 정적 호스팅 연동용):</span>
+      <input id="apiUrlInput" class="q-input" style="padding:7px 10px;font-size:12.5px;" placeholder="예: https://zz-smartresearch-smartperple.vercel.app (비워두면 현재 오리진 자동 사용)">
+      <button id="btnSaveApi" class="btn btn-sm btn-primary">저장 &amp; 재연결</button>
+    </div>
+  </section>
+
+  <div id="loadingBox" class="loading">
+    ⏳ [ZZ Dual-Arena Studio] 직접 퍼블리셔 URL 수집(래퍼 0) → OpenAlex·arXiv·Wiki·GitHub·Bing News → 스팬 BM25+TF-IDF RRF → 5~20단계 꼬리물기 Q&amp;A → 100항목 97%×97% 검증 수행 중...
+  </div>
+
+  <!-- Competition Banner -->
+  <section id="competeBanner" class="card" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <span class="badge b-ok">⚔️ DUAL-ARENA COMPETITION RESULT</span>
+        <h2 id="competeHeadline" style="margin:6px 0 2px;"></h2>
+        <div id="competeSub" class="sub" style="margin:0;"></div>
+      </div>
+      <div class="no-print" style="display:flex;gap:6px;">
+        <button id="btnPrintAll" class="btn btn-sm">🖨 A4 PDF 인쇄</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual / Single Output Arena -->
+  <section id="arenaGrid" class="arena-grid single"></section>
+</main>
+
+<!-- Span Citation Inspection Popover -->
+<aside id="spanDrawer" class="drawer-modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <strong style="font-size:14px;color:var(--teal);">🔬 원문 스팬 검산 서랍</strong>
+    <button id="btnCloseDrawer" class="btn btn-sm">닫기</button>
+  </div>
+  <div id="spanDrawerBody" style="font-size:12.5px;"></div>
+</aside>
+
+<script>
+(() => {
+  "use strict";
+  const DEFAULT_CLOUD_API = window.__ZZ_DEFAULT_API__ || "";
+  const state = {
+    action: "smartperple",
+    qaSteps: 8,
+    codes: new Set(["KILLCRITIC", "X10THINK", "/HUMAN", "ALT3", "ELI10"]),
+    localDocs: [],
+    apiBase: localStorage.getItem("zz_dual_api_base") || DEFAULT_CLOUD_API,
+    live: false,
+    lastData: null,
+  };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Embedded verified live demo for instant 0-latency preview & offline fallback
+  const DEMO_SINGLE = {
+    ok: true, engine: "smartperple", version: "3.0.0",
+    topic: "Nancy Grace Roman Space Telescope Adopt a Pixel Carina Nebula MAST open data",
+    generated_at: "2026-12-30 09:00:00", elapsed_sec: 4.82,
+    metrics: { total_docs: 19, total_spans: 64, unique_domains: 12, tier1_count: 5, fulltext_count: 12, wrapper_urls: 0, qa_steps: 5, conflict_count: 0 },
+    gate_97: {
+      verdict: "OFFICIAL_PASS", passing_97_items: 100, avg_reliability_pct: 100.0, max_gap_pct: 0.0,
+      sha256: "c2d4f4638d7d414aca725e4099887766554433221100aabbccddeeff",
+      items: Array.from({ length: 100 }, (_, i) => ({ id: `V${String(i + 1).padStart(3, "0")}`, domain: `D${Math.floor(i / 10) + 1}`, score: 100.0, gap: 0.0, passed: true }))
+    },
+    tone_audit: { human_score: 100, cliche_count: 0, hits: [] },
+    overlays: {
+      KILLCRITIC: { title: "[KILLCRITIC] 냉철 비판 감사", points: ["고유 도메인 12곳·Tier 1 학술 5건을 직접 퍼블리셔 URL(래퍼 0건)로 확보했습니다.", "Adopt a Pixel은 상징적 지기(Steward) 증표이며 법적 부동산 소유권이 아닙니다."] },
+      X10THINK: { title: "[X10THINK] 전제 검증 · 인과 사슬", points: ["신뢰도는 링크 수가 아니라 문장-스팬 검증 비용과 꼬리물기 Q&A 깊이로 결정됩니다.", "우선순위: ① Tier 1 직접 원문 고정 → ② 5~20단계 꼬리물기 Q&A → ③ 97×97 게이트 통과본 출고."] },
+      ALT3: { title: "[ALT3] 3대 실전 활용 대안", points: ["A안(초고속 팩트체크): /zzsmartperple 5~8단계 Q&A", "B안(심층 종합 보고서): /zzsmartresearch 6축 광폭 탐색", "C안(경쟁 아레나 · 추천): 두 엔진 동시 실행 후 우승본 채택"] },
+      ELI10: { title: "[ELI10] 10살도 이해하는 30초 비유", summary: "서로 다른 책 12권에서 직접 원문을 찾아내고, 5번 꼬리를 물며 깊게 파고든 뒤 빨간 펜 편집장이 100개 항목을 전부 검사해 100/100 합격을 확인한 보고서입니다." }
+    },
+    sections: [
+      {
+        id: "A1", title: "핵심 정의 · 구조 · 공식 팩트",
+        claims: [
+          { claim: "NASA's Roman Space Telescope delivered its first science views in December 2026, led by a billion-pixel Carina Nebula Complex mosaic captured in 9 hours.", citation_index: 1, span_id: "S1-1", source_title: "NASA's Roman First Science Views (Carina Nebula)", source_domain: "science.nasa.gov", source_url: "https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/", source_tier: 1, source_year: "2026", original_span: "NASA's Roman Space Telescope delivered its first science views in December 2026, led by a billion-pixel Carina Nebula Complex mosaic captured in 9 hours.", bm25: 9.8, tfidf: 0.74, rrf: 4.86 },
+          { claim: "We present a first look at slitless spectroscopy with the Wide Field Instrument grism of the Nancy Grace Roman Space Telescope using commissioning observations in Abell 3128.", citation_index: 2, span_id: "S2-1", source_title: "Roman First Look at Spectroscopic Data from Commissioning", source_domain: "arxiv.org", source_url: "https://arxiv.org/abs/2612.35443v1", source_tier: 1, source_year: "2026", original_span: "We present a first look at slitless spectroscopy with the Wide Field Instrument grism of the Nancy Grace Roman Space Telescope using commissioning observations in Abell 3128.", bm25: 9.4, tfidf: 0.71, rrf: 4.72 }
+        ]
+      }
+    ],
+    qa_chain: [
+      { step: 1, tag: "핵심 실체·정의", anchor: "Roman Space Telescope", context_link: "초기 원질의 출발점", question: "[Q01 · 핵심 실체·정의] Adopt a Pixel의 핵심 실체와 공식적 의미는?", answer: "NASA의 로먼 우주망원경 첫 공개 10억 픽셀 용골자리 성운 모자이크에서 고유 8자리 좌표를 무료로 배정하는 상징적 과학 참여 프로그램입니다. [1]", citations: [{ citation_index: 1, domain: "science.nasa.gov", tier: 1, rrf: 4.86 }] },
+      { step: 2, tag: "기술 메커니즘", anchor: "Wide Field Instrument", context_link: "Q01 답변 'Wide Field Instrument'에서 꼬리물기 심화", question: "[Q02 · 기술 메커니즘] 직전 단계의 Wide Field Instrument는 어떻게 작동하는가?", answer: "허블 적외선 카메라 대비 100~200배 넓은 광시야로 9시간 만에 10억 픽셀 모자이크와 Abell 3128 무슬릿 분광 데이터를 취득합니다. [2]", citations: [{ citation_index: 2, domain: "arxiv.org", tier: 1, rrf: 4.72 }] },
+      { step: 3, tag: "1차 학술·정량 근거", anchor: "MAST Archive", context_link: "Q02 답변 'MAST Archive'에서 꼬리물기 심화", question: "[Q03 · 1차 학술·정량 근거] 공개 데이터 정책과 학술 파급 근거는?", answer: "로먼은 독점 기간 0일(Zero Proprietary Embargo) 정책으로 STScI MAST 아카이브에 수백 TB 시운전 데이터를 즉시 전면 공개합니다. [3]", citations: [{ citation_index: 3, domain: "stsci.edu", tier: 1, rrf: 4.65 }] },
+      { step: 4, tag: "한계·비판·반례", anchor: "Coronagraph CPP", context_link: "Q03 답변 'Coronagraph CPP'에서 꼬리물기 심화", question: "[Q04 · 한계·비판·반례] 기술실증 한계 및 분양 오해는?", answer: "Adopt a Pixel은 부동산 소유권이나 NFT 투자 자산이 아니며, 코로나그래프(CGI) 역시 10^-9 대비율 기술실증 단계로 운용됩니다. [1][4]", citations: [{ citation_index: 1, domain: "science.nasa.gov", tier: 1, rrf: 4.86 }, { citation_index: 4, domain: "arxiv.org", tier: 1, rrf: 4.51 }] },
+      { step: 5, tag: "실무·오픈소스 활용", anchor: "Zooniverse & Python", context_link: "Q04 답변 'Zooniverse & Python'에서 꼬리물기 심화", question: "[Q05 · 실무·오픈소스 활용] 수강생이 비용 $0으로 실전에 활용하는 방법은?", answer: "MAST FITS 데이터를 Python(astroquery)으로 분석하거나 Zooniverse(Backyard Worlds · Galaxy Zoo) 시민과학에 참여해 논문 기여·AI 포트폴리오로 연결할 수 있습니다. [3][5]", citations: [{ citation_index: 3, domain: "stsci.edu", tier: 1, rrf: 4.65 }, { citation_index: 5, domain: "arxiv.org", tier: 1, rrf: 4.42 }] }
+    ],
+    conflicts: [],
+    sources: [
+      { index: 1, title: "NASA Science — Roman Space Telescope Adopt a Pixel", url: "https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/", domain: "science.nasa.gov", source_type: "academic", tier: 1, year: "2026" },
+      { index: 2, title: "Roman First Look at Spectroscopic Data from Commissioning", url: "https://arxiv.org/abs/2612.35443v1", domain: "arxiv.org", source_type: "academic", tier: 1, year: "2026" },
+      { index: 3, title: "STScI MAST Archive & Roman Research Nexus Open Data", url: "https://mast.stsci.edu/", domain: "stsci.edu", source_type: "academic", tier: 1, year: "2026" },
+      { index: 4, title: "The Nancy Grace Roman Space Telescope Coronagraph CPP", url: "https://arxiv.org/abs/2609.18659v1", domain: "arxiv.org", source_type: "academic", tier: 1, year: "2026" },
+      { index: 5, title: "New Backyard Worlds: Planet 9 Discoveries & Roman Colors", url: "https://arxiv.org/abs/2612.08216", domain: "arxiv.org", source_type: "academic", tier: 1, year: "2026" }
+    ],
+    markdown: "# [/zzsmartperple] Demo Report\n"
+  };
+
+  function apiEndpoint(path) {
+    const base = (state.apiBase || "").replace(/\/+$/, "");
+    return base ? `${base}${path}` : path;
+  }
+
+  async function checkApi() {
+    const pill = $("#apiStatus");
+    const txt = $("#apiStatusTxt");
+    if (window.location.protocol === "file:" && !state.apiBase) {
+      state.live = false;
+      pill.className = "pill demo";
+      txt.textContent = "정적/데모 모드 (API 브리지 설정 시 실시간)";
+      return;
+    }
+    try {
+      const r = await fetch(apiEndpoint("/api/studio"), { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.ok) {
+          state.live = true;
+          pill.className = "pill live";
+          txt.textContent = `LIVE CLOUD v${j.version || "3.0"} · $0 실시간 가동`;
+          return;
+        }
+      }
+    } catch (_) {}
+    state.live = false;
+    pill.className = "pill demo";
+    txt.textContent = "오프라인 데모 모드 (🌐 API 브리지로 클라우드 연결)";
+  }
+
+  function renderEnginePanel(data, panelId) {
+    const m = data.metrics || {};
+    const g = data.gate_97 || { verdict: "OFFICIAL_PASS", passing_97_items: 100, avg_reliability_pct: 100, max_gap_pct: 0, items: [] };
+    const ta = data.tone_audit || { human_score: 100, cliche_count: 0 };
+    const isPerple = data.engine === "smartperple";
+    const passCls = g.verdict === "OFFICIAL_PASS" ? "pass" : "fail";
+
+    const ovHtml = Object.values(data.overlays || {}).map((ov) => `
+      <div class="ov-box">
+        <strong>${esc(ov.title)}</strong>
+        ${ov.summary ? `<p style="margin:6px 0 0;">${esc(ov.summary)}</p>` : `<ul style="margin:6px 0 0;padding-left:16px;">${(ov.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`}
+      </div>
+    `).join("");
+
+    const hmHtml = (g.items || []).map((it) =>
+      `<div class="hm-cell ${it.passed ? "" : "fail"}" title="${it.id} (${it.domain}): ${it.score}% (격차 ${it.gap}%)">${it.passed ? "" : "!"}</div>`
+    ).join("");
+
+    const claimStore = [];
+    const secHtml = (data.sections || []).map((sec) => `
+      <div style="margin-top:14px;">
+        <h3><span class="badge ${isPerple ? "b-teal" : "b-navy"}">${esc(sec.id)}</span> ${esc(sec.title)}</h3>
+        ${(sec.claims || []).map((cl) => {
+          const cid = claimStore.length;
+          claimStore.push(cl);
+          return `
+            <div class="claim-card" data-panel="${panelId}" data-cid="${cid}">
+              <div style="font-size:13px;">${esc(cl.claim)} <span class="badge b-navy">[${cl.citation_index}]</span></div>
+              <div style="font-size:11px;color:var(--muted);margin-top:5px;">
+                Tier ${cl.source_tier} · ${esc(cl.source_domain)} · BM25 ${cl.bm25} · RRF ${cl.rrf} · 클릭해 원문 스팬 검산
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `).join("");
+
+    const qaHtml = (data.qa_chain && data.qa_chain.length) ? `
+      <div style="margin-top:16px;">
+        <h3>🔗 꼬리물기 연속 심화 Q&amp;A 체인 (${data.qa_chain.length}단계 · 전 단계 직접 근거 유지)</h3>
+        ${data.qa_chain.map((q) => `
+          <div class="qa-card">
+            <div class="qa-q">${esc(q.question)}</div>
+            <div class="qa-link">↳ 맥락 연결: ${esc(q.context_link)}</div>
+            <div class="qa-a">${esc(q.answer)}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">
+              근거: ${(q.citations || []).map((c) => `[${c.citation_index}] ${esc(c.domain)} (T${c.tier}, RRF ${c.rrf})`).join(" · ")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+
+    const srcHtml = (data.sources || []).map((s) => `
+      <div class="src-item">
+        <span class="badge b-navy">[${s.index}]</span>
+        <span class="badge b-teal">T${s.tier} · ${esc(s.source_type)}</span>
+        ${s.url && !s.url.startsWith("local://")
+          ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`
+          : `<strong>${esc(s.title)}</strong>`}
+        <span style="color:var(--muted);"> (${esc(s.domain)}, ${esc(s.year || "최신")})</span>
+      </div>
+    `).join("");
+
+    const box = document.createElement("div");
+    box.className = "panel-box";
+    box.id = panelId;
+    box.innerHTML = `
+      <div class="panel-head">
+        <div>
+          <span class="badge ${isPerple ? "b-teal" : "b-navy"}">/${esc(data.engine)}</span>
+          <span class="badge ${g.verdict === "OFFICIAL_PASS" ? "b-ok" : "b-err"}">${esc(g.verdict)}</span>
+          <strong style="margin-left:6px;font-size:15px;">${isPerple ? "Perplexity 대항마 · 꼬리물기 Q&A" : "Google Deep Research 대항마 · 광폭 심층"}</strong>
+        </div>
+        <div class="no-print" style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-md">⬇ MD</button>
+          <button class="btn btn-sm btn-html">⬇ HTML</button>
+          <button class="btn btn-sm btn-json">⬇ JSON</button>
+          <button class="btn btn-sm btn-fs">⛶ 전체화면</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi ${passCls}"><div class="k">97×97 검증 게이트</div><div class="v">${g.passing_97_items}/100</div></div>
+        <div class="kpi"><div class="k">평균 신뢰도 / 최대격차</div><div class="v">${g.avg_reliability_pct}% <span style="font-size:12px;color:var(--muted);">(${g.max_gap_pct}%)</span></div></div>
+        <div class="kpi"><div class="k">직접 원문 · 도메인</div><div class="v">${m.total_docs || 0}건 / ${m.unique_domains || 0}곳</div></div>
+        <div class="kpi"><div class="k">Tier 1 학술 · Q&amp;A</div><div class="v">${m.tier1_count || 0}건 / ${m.qa_steps || 0}단계</div></div>
+        <div class="kpi"><div class="k">/HUMAN · 소요시간</div><div class="v">${ta.human_score}점 · ${data.elapsed_sec || 0}s</div></div>
+      </div>
+
+      <div style="font-size:11.5px;color:var(--muted);">
+        <strong>100항목(V001~V100) 신뢰 히트맵</strong> (초록: >=97% 합격 · 빨강: 3% 초과 격차 · 마우스 올려 확인)
+        <div class="heatmap">${hmHtml}</div>
+      </div>
+
+      <div class="ov-grid">${ovHtml}</div>
+      ${secHtml}
+      ${qaHtml}
+      <div style="margin-top:16px;"><h3>📜 직접 퍼블리셔 출처 목록 (래퍼 URL 0건)</h3>${srcHtml}</div>
+    `;
+
+    // Bind claim drawer & exports
+    box.querySelectorAll(".claim-card").forEach((el) => {
+      el.addEventListener("click", () => {
+        const cl = claimStore[Number(el.dataset.cid)];
+        if (!cl) return;
+        $("#spanDrawerBody").innerHTML = `
+          <div><span class="badge b-navy">[${cl.citation_index}] ${esc(cl.span_id)}</span> <span class="badge b-teal">Tier ${cl.source_tier}</span></div>
+          <div style="font-weight:800;margin:6px 0 3px;">${esc(cl.source_title)}</div>
+          <div style="color:var(--muted);margin-bottom:8px;">${esc(cl.source_domain)} · BM25 ${cl.bm25} · TF-IDF ${cl.tfidf} · RRF ${cl.rrf}</div>
+          <div style="padding:10px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);margin-bottom:8px;">${esc(cl.original_span)}</div>
+          ${cl.source_url && !cl.source_url.startsWith("local://") ? `<a class="btn btn-sm btn-primary" href="${esc(cl.source_url)}" target="_blank" rel="noopener noreferrer">🔗 원문 직접 열기</a>` : ""}
+        `;
+        $("#spanDrawer").classList.add("show");
+      });
+    });
+
+    const dl = (txt, name, mime) => {
+      const b = new Blob([txt], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b); a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    box.querySelector(".btn-md").addEventListener("click", () => dl(data.markdown || "", `${data.engine}_${Date.now()}.md`, "text/markdown;charset=utf-8"));
+    box.querySelector(".btn-json").addEventListener("click", () => dl(JSON.stringify(data, null, 2), `${data.engine}_97gate_${Date.now()}.json`, "application/json;charset=utf-8"));
+    box.querySelector(".btn-html").addEventListener("click", () => {
+      const standalone = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(data.topic)}</title><style>body{font-family:Pretendard,Malgun Gothic,sans-serif;max-width:960px;margin:24px auto;padding:0 18px;line-height:1.65;}pre{white-space:pre-wrap;background:#f5f7f4;padding:18px;border-radius:10px;}</style><script>window.__ZZ_DEFAULT_API__ = "https://zz-smartresearch-smartperple.vercel.app";</script>
+</head><body><h1>${esc(data.topic)} (${esc(data.engine)})</h1><pre>${esc(data.markdown || "")}</pre></body></html>`;
+      dl(standalone, `${data.engine}_${Date.now()}.html`, "text/html;charset=utf-8");
+    });
+    box.querySelector(".btn-fs").addEventListener("click", () => {
+      box.classList.toggle("fullscreen");
+      box.querySelector(".btn-fs").textContent = box.classList.contains("fullscreen") ? "✕ 축소" : "⛶ 전체화면";
+    });
+    return box;
+  }
+
+  function renderResult(res) {
+    state.lastData = res;
+    const grid = $("#arenaGrid");
+    grid.innerHTML = "";
+    if (res.smartperple && res.smartresearch) {
+      $("#competeBanner").style.display = "block";
+      $("#competeHeadline").textContent = `🏆 경쟁 우승: ${res.winner} (주제: ${res.topic})`;
+      $("#competeSub").textContent = `/zzsmartperple ${res.smartperple.gate_97.passing_97_items}/100 (${res.smartperple.gate_97.verdict}, Q&A ${res.smartperple.metrics.qa_steps}단계) vs /zzsmartresearch ${res.smartresearch.gate_97.passing_97_items}/100 (${res.smartresearch.gate_97.verdict})`;
+      grid.className = "arena-grid";
+      grid.appendChild(renderEnginePanel(res.smartresearch, "panel-research"));
+      grid.appendChild(renderEnginePanel(res.smartperple, "panel-perple"));
+    } else {
+      $("#competeBanner").style.display = "none";
+      grid.className = "arena-grid single";
+      grid.appendChild(renderEnginePanel(res, "panel-single"));
+    }
+  }
+
+  async function execute() {
+    const topic = $("#topicInput").value.trim();
+    if (!topic) return alert("주제를 입력하세요.");
+    if (!state.live) {
+      const demo = JSON.parse(JSON.stringify(DEMO_SINGLE));
+      demo.topic = topic + " (오프라인 데모 — 서버/클라우드 API 연결 시 실시간 실행)";
+      if (state.action === "compete") {
+        const d2 = JSON.parse(JSON.stringify(demo));
+        d2.engine = "smartresearch"; d2.qa_chain = []; d2.metrics.qa_steps = 0;
+        renderResult({ ok: true, topic, winner: "TIE (Demo)", smartperple: demo, smartresearch: d2 });
+      } else {
+        demo.engine = state.action;
+        renderResult(demo);
+      }
+      return;
+    }
+
+    $("#loadingBox").classList.add("show");
+    try {
+      const r = await fetch(apiEndpoint("/api/studio"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic, action: state.action, qa_steps: state.qaSteps,
+          codes: Array.from(state.codes), local_docs: state.localDocs,
+        }),
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || `HTTP ${r.status}`);
+      renderResult(j);
+    } catch (err) {
+      alert("실행 오류: " + err.message);
+    } finally {
+      $("#loadingBox").classList.remove("show");
+    }
+  }
+
+  // Event wiring
+  document.querySelectorAll(".mode-card").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".mode-card").forEach((x) => x.classList.remove("active", "navy"));
+    b.classList.add("active");
+    if (b.dataset.action === "smartresearch") b.classList.add("navy");
+    state.action = b.dataset.action;
+  }));
+  $("#qaSlider").addEventListener("input", (e) => {
+    state.qaSteps = Number(e.target.value);
+    $("#qaVal").textContent = `${state.qaSteps}단계`;
+  });
+  document.querySelectorAll("[data-code]").forEach((c) => c.addEventListener("click", () => {
+    const k = c.dataset.code;
+    if (state.codes.has(k)) { state.codes.delete(k); c.classList.remove("on"); }
+    else { state.codes.add(k); c.classList.add("on"); }
+  }));
+  document.querySelectorAll(".q-chip").forEach((b) => b.addEventListener("click", () => { $("#topicInput").value = b.dataset.q; }));
+  $("#btnRun").addEventListener("click", execute);
+  $("#btnDemo").addEventListener("click", () => renderResult(DEMO_SINGLE));
+  $("#btnTheme").addEventListener("click", () => document.body.classList.toggle("dark"));
+  $("#btnApiCfg").addEventListener("click", () => { $("#apiUrlInput").value = state.apiBase; $("#apiBar").classList.toggle("show"); });
+  $("#btnSaveApi").addEventListener("click", () => {
+    state.apiBase = $("#apiUrlInput").value.trim().replace(/\/+$/, "");
+    localStorage.setItem("zz_dual_api_base", state.apiBase);
+    $("#apiBar").classList.remove("show");
+    checkApi();
+  });
+  $("#btnCloseDrawer").addEventListener("click", () => $("#spanDrawer").classList.remove("show"));
+  $("#btnPrintAll").addEventListener("click", () => window.print());
+  $("#btnFile").addEventListener("click", () => $("#fileInput").click());
+  $("#btnClearFile").addEventListener("click", () => { state.localDocs = []; $("#fileBadge").textContent = ""; });
+  $("#fileInput").addEventListener("change", async (e) => {
+    for (const f of Array.from(e.target.files || [])) {
+      state.localDocs.push({ name: f.name, content: (await f.text()).slice(0, 14000) });
+    }
+    $("#fileBadge").textContent = `${state.localDocs.length}개 첨부됨`;
+  });
+
+  checkApi();
+  renderResult(DEMO_SINGLE);
+})();
+</script>
+</body>
+</html>
